@@ -96,9 +96,10 @@ Set `capture_control_sensor` on the data management service, with the sensor's n
 
 Within a moment, the service starts applying the sensor's readings.
 
-You don't need to add the sensor to the data management service's `depends_on`.
-The service can use any component on the machine.
-If you do list it there and later disable the sensor, the service can't start. See [Troubleshooting](#troubleshooting).
+The service finds the sensor without it being in `depends_on`.
+Add the sensor to the service's `depends_on` only if the service shouldn't start until the sensor is running, for example so that components with capture configured aren't captured at their own frequency while the module starts.
+If you do, remove the sensor from `depends_on` before you disable it.
+Viam leaves disabled resources out of the machine's configuration, so the service can't start without that dependency, and all capture and sync stop.
 
 ## 3. Start and stop recording {#start-and-stop-recording}
 
@@ -187,7 +188,7 @@ The `capture-control` module always sets one: `frequency_hz` or `default_capture
 
 - **Nothing is captured.** If the data management service can't find the sensor, or `capture_control_sensor` has no `key`, it logs an error and ignores the sensor. It picks up a sensor that becomes available later, such as one from a module that starts slowly.
 - **`DoCommand` capture fails with `DoCommand missing payload`.** The sensor enabled `DoCommand` on a component that has no `DoCommand` capture configured, so there's no `docommand_input` to send. [Configure the method with `disabled: true`](#capture-a-configured-method-only-while-recording) instead.
-- **The data management service doesn't start after you disable the sensor.** Viam leaves resources with `disabled: true` out of the configuration it sends to the machine. If the data management service lists the sensor in `depends_on`, that dependency no longer exists, so the service can't be built. Remove the sensor from `depends_on`. The service doesn't need it there.
+- **The data management service doesn't start after you disable the sensor.** Viam leaves resources with `disabled: true` out of the configuration it sends to the machine. If the data management service lists the sensor in `depends_on`, that dependency no longer exists, so the service can't be built. Remove the sensor from `depends_on`.
 - **A recording ended early or split into two sequences.** If the sensor fails while you're recording, capture can fall back to each component's own settings and the open sequence can close. Look for warnings about the capture control sensor on the **LOGS** tab.
 
 ## Advanced: write your own capture control sensor {#write-your-own-sensor}
