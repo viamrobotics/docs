@@ -32,12 +32,14 @@ The billing page displays three sections about your current and upcoming charges
 Each line shows the resource, the quantity used, and the cost.
 Resource types include:
 
-| Category      | Resources                                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Storage       | Image and video data, tabular/JSON data, recent data, pipeline sink data, packages, config history, logs, ML training logs |
-| Compute       | Standard compute, recent data compute, pipeline sink compute                                                               |
-| Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                              |
-| Other         | Remote control sessions, per-machine charges, trigger notifications                                                        |
+| Category      | Resources                                                                                                                               |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Storage       | Image and video data, tabular/JSON data, recent data, pipeline sink data, packages, config history, logs, ML training logs              |
+| Compute       | Standard compute, recent data compute, pipeline sink compute, [AI assistant](/hardware/ai-assistant/#choose-a-model-and-track-ai-usage) |
+| Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                                           |
+| Other         | Remote control sessions, per-machine charges, trigger notifications                                                                     |
+
+Usage can take up to 30 minutes to appear in the breakdown.
 
 For pricing details, see [Viam pricing](https://www.viam.com/product/pricing).
 

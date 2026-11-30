@@ -53,6 +53,10 @@ configuration change that you review before it takes effect.
   them when it generates a proposal. For example, when you ask it to fix a
   problem, it reads the error the machine reported and proposes a change that
   addresses it.
+- **Which model answers.** If model selection is enabled for your
+  organization, you can choose the model that answers each conversation, or
+  leave it on **Auto**. See
+  [Choose a model and track AI usage](#choose-a-model-and-track-ai-usage).
 
 The assistant stages every proposal for your review, and you save it or discard
 it (see [Review each staged edit](#review-each-staged-edit-then-save-or-discard)).
@@ -107,6 +111,48 @@ with **Save** and **Discard** controls:
 Because every proposal waits for you to save or discard it, you review each
 change before it reaches your machine. You can also edit a staged resource by
 hand in the Builder or in JSON before you save.
+
+## Choose a model and track AI usage
+
+If model selection is enabled for your organization, the top of the panel shows
+a model picker. If you don't see the picker, the assistant chooses the model for
+you and its usage is not billed to your organization.
+
+The picker applies to the current conversation. A new conversation starts on
+**Auto**.
+
+| Option          | Description                                        |
+| --------------- | -------------------------------------------------- |
+| **Auto**        | Viam chooses the best model for each reply.        |
+| **Fable 5.2**   | Demanding reasoning and technical problem solving. |
+| **Astra**       | Complex, extended tool orchestration.              |
+| **Opus 5.5**    | Strong general engineering agent.                  |
+| **GPT-6.1 Sol** | Practical production default.                      |
+| **Haiku 5.5**   | Fast, lower-cost model.                            |
+
+To change the model, click the picker and select an option before you send your
+next request. You can't change the model while the assistant is replying.
+
+On **Auto**, different replies can come from different models. When a reply
+comes from a model other than the one you selected, the panel shows a
+**Last reply served by** line that names the model that answered.
+
+The models you reach through the picker are billed as AI usage, at the paying
+organization's billing tier rate:
+
+- On a machine, usage is billed to the organization that pays for the
+  machine's other usage.
+- On a fragment, usage is billed to the fragment's owner if you're a member of
+  that organization. Otherwise, such as on another organization's public
+  fragment, it is billed to your current organization.
+
+If you can open the paying organization's
+[billing page](/organization/billing/), the panel also shows **AI usage this
+month** next to the picker. The amount is that organization's AI usage cost for
+the current month, minus its billing tier's credit, and it updates after each
+reply. The same usage appears on the
+billing page as the **AI assistant** line under **Compute**, before the credit
+is applied.
 
 ## Run shell commands for diagnostics
 
