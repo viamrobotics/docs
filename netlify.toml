@@ -304,10 +304,11 @@
   to = "/"
   status = 301
 
-# force = true on the two API rules below: the pages under docs/reference/apis/ also list their old
-# /dev/ path in `aliases:`, so Hugo writes a meta-refresh stub file at that path. Netlify serves an
-# existing file before an unforced redirect, and tools that fetch pages without running a browser
-# (AI agents) get the empty stub instead of a redirect. Forcing the rule makes them get the 301.
+# Keep `aliases:` entries under /dev/reference/apis/ out of docs/reference/apis/ pages. Hugo writes a
+# meta-refresh stub file for each alias, and Netlify serves an existing file before an unforced
+# redirect, so tools that fetch pages without running a browser (AI agents) would get an empty
+# document instead of the 301 below. These rules also set force = true as a guard in case a stub is
+# added back.
 [[redirects]]
   from = "/dev/reference/apis/components/encode/*"
   to = "/reference/apis/components/encoder/:splat"
