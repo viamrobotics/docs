@@ -118,11 +118,14 @@ The starter cell is a world, a UR20 arm at the origin, and a camera that looks a
      "model": "viam-labs:isaac-sim:camera",
      "frame": {
        "parent": "world",
-       "translation": { "x": 2000, "y": 2000, "z": 2000 }
+       "translation": { "x": 2000, "y": 2000, "z": 2000 },
+       "orientation": {
+         "type": "ov_degrees",
+         "value": { "x": -0.625, "y": -0.625, "z": -0.469, "th": -90 }
+       }
      },
      "attributes": {
        "world": "sim-world",
-       "target": [0, 0, 0.5],
        "width": 1280,
        "height": 720
      }
@@ -130,7 +133,7 @@ The starter cell is a world, a UR20 arm at the origin, and a camera that looks a
    ```
 
    Each component's `frame` places it in the scene, in millimeters from the world origin.
-   The camera's `target` is the point it looks at, in meters.
+   The camera's frame orientation aims it at a point half a meter above the world origin.
 
 1. In the cloud, also add the module to the `modules` array.
    If you added it in step 1, skip this.

@@ -63,37 +63,41 @@ This example adds a UFactory Lite6 arm and its gripper.
 {{< tabs >}}
 {{% tab name="Viam app" %}}
 
-1. On the **CONFIGURE** tab, click **JSON**.
-2. Add these two objects to the `components` array, after `sim-world`:
+1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
+2. Search for `mujoco-sim` and select the `viam-labs:mujoco-sim:arm` model.
+3. Name the component `pick-arm` and click **Add to machine**.
+4. In the arm's attributes, enter:
 
    ```json
    {
-     "name": "pick-arm",
-     "api": "rdk:component:arm",
-     "model": "viam-labs:mujoco-sim:arm",
-     "frame": { "parent": "world" },
-     "attributes": {
-       "world": "sim-world",
-       "asset": "lite6",
-       "max_joint_deg_s": 30
-     }
-   },
-   {
-     "name": "pick-gripper",
-     "api": "rdk:component:gripper",
-     "model": "viam-labs:mujoco-sim:gripper",
-     "frame": {
-       "parent": "pick-arm",
-       "translation": { "x": 0, "y": 0, "z": 81.1 }
-     },
-     "attributes": {
-       "world": "sim-world",
-       "mount": "pick-arm"
-     }
+     "world": "sim-world",
+     "asset": "lite6",
+     "max_joint_deg_s": 30
    }
    ```
 
-3. Click **Save**.
+5. Find the **Frame** section on the arm's card and click **Set defaults**.
+   The default frame, with parent `world` and no translation or rotation, stands the arm at the world origin.
+6. Click **+**, select **Blocks**, and add the `viam-labs:mujoco-sim:gripper` model named `pick-gripper`.
+7. In the gripper's attributes, enter:
+
+   ```json
+   {
+     "world": "sim-world",
+     "mount": "pick-arm"
+   }
+   ```
+
+8. Find the **Frame** section on the gripper's card, click **Set defaults**, then edit the frame to:
+
+   ```json
+   {
+     "parent": "pick-arm",
+     "translation": { "x": 0, "y": 0, "z": 81.1 }
+   }
+   ```
+
+9. Click **Save**.
 
 {{% /tab %}}
 {{% tab name="MCP server" %}}
@@ -127,39 +131,49 @@ It's how you see the simulation in the Viam app, and it's what vision services a
 {{< tabs >}}
 {{% tab name="Viam app" %}}
 
-1. On the **CONFIGURE** tab, click **JSON**.
-2. Add this object to the `components` array:
+1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
+2. Search for `mujoco-sim` and select the `viam-labs:mujoco-sim:camera` model.
+3. Name the component `scene-cam` and click **Add to machine**.
+4. In the camera's attributes, enter:
 
    ```json
    {
-     "name": "scene-cam",
-     "api": "rdk:component:camera",
-     "model": "viam-labs:mujoco-sim:camera",
-     "frame": {
-       "parent": "world",
-       "translation": { "x": 1200, "y": 1200, "z": 1000 }
-     },
-     "attributes": {
-       "world": "sim-world",
-       "target": [0.3, 0, 0.15]
+     "world": "sim-world"
+   }
+   ```
+
+5. Click **Frame** on the camera's card, then edit the frame to:
+
+   ```json
+   {
+     "parent": "world",
+     "translation": { "x": 1200, "y": 1200, "z": 1000 },
+     "orientation": {
+       "type": "ov_degrees",
+       "value": { "x": -0.522, "y": -0.696, "z": -0.493, "th": -90 }
      }
    }
    ```
 
-3. Click **Save**.
+6. Click **Save**.
 
 {{% /tab %}}
 {{% tab name="MCP server" %}}
 
 Ask your MCP client something like:
 
-> On my machine `<machine-name>`, add a camera named `scene-cam` with the model `viam-labs:mujoco-sim:camera` from the `viam-labs:mujoco-sim` module, the attributes `{"world": "sim-world", "target": [0.3, 0, 0.15]}`, and a frame with parent `world` and translation `{"x": 1200, "y": 1200, "z": 1000}`.
+> On my machine `<machine-name>`, add a camera named `scene-cam` with the model `viam-labs:mujoco-sim:camera` from the `viam-labs:mujoco-sim` module, the attributes `{"world": "sim-world"}`, and a frame with parent `world`, translation `{"x": 1200, "y": 1200, "z": 1000}`, and orientation `{"type": "ov_degrees", "value": {"x": -0.522, "y": -0.696, "z": -0.493, "th": -90}}`.
 
 {{% /tab %}}
 {{< /tabs >}}
 
 `scene-cam` is a fixed camera 1.2 meters along both the x and y axes from the arm, and 1 meter up.
-`target` aims it at a point in meters, not millimeters, just above the arm's base.
+Its frame's orientation aims it at a point just above the arm's base.
+The module reads a camera's orientation as Viam cameras do, with +Z out of the lens and +Y down, so the orientation vector points from the camera toward that point, and a `th` of -90 keeps the image level.
+
+The module's `target` attribute also aims a camera, at a point in meters, but the frame system doesn't know about it.
+The camera's point clouds then appear rotated in the **3D SCENE** tab, and in anything else that places them by the camera's frame, such as obstacle detection.
+Aim a fixed camera with its frame's orientation instead.
 
 ## 4. Verify the cell {#verify-the-cell}
 
@@ -167,7 +181,10 @@ Check each simulated component from the Viam app, watching through the camera.
 
 1. On the **CONTROL** tab, open the camera's card and turn on its stream.
    The image shows your simulated hardware in the scene.
-   In the example, `scene-cam` shows the arm standing on the floor.
+   In the example, `scene-cam` shows the arm standing on the floor, with the gripper's fingers at its end:
+
+   {{<imgproc src="/simulate/mujoco-scene-cam.png" resize="640x" declaredimensions=true alt="The scene-cam stream on the camera's card: a white UFactory Lite6 arm with its two-finger gripper, standing on a gray floor and casting a shadow." style="max-width:500px" class="imgzoom shadow">}}
+
 2. Open the **3D SCENE** tab.
    Each component appears where its frame puts it.
    In the example, the arm is at the origin, with the gripper on its end.

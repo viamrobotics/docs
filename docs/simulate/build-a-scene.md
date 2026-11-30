@@ -153,18 +153,24 @@ A fixed camera watches the whole cell, and a wrist camera rides the arm to see w
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
 
-For a fixed camera, place it with its frame and aim it with `target`, a point in meters:
+For a fixed camera, place and aim it with its frame.
+The orientation is read as Viam cameras read it, with +Z out of the lens and +Y down, so the orientation vector points where the camera looks, and a `th` of -90 keeps the image level.
+This one looks from 1.2 meters out at a point just above the arm's base:
 
 ```json
 "frame": {
   "parent": "world",
-  "translation": { "x": 1200, "y": 1200, "z": 1000 }
+  "translation": { "x": 1200, "y": 1200, "z": 1000 },
+  "orientation": {
+    "type": "ov_degrees",
+    "value": { "x": -0.522, "y": -0.696, "z": -0.493, "th": -90 }
+  }
 },
-"attributes": {
-  "world": "sim-world",
-  "target": [0.3, 0, 0.15]
-}
+"attributes": { "world": "sim-world" }
 ```
+
+Don't aim a fixed camera with the module's `target` attribute.
+The frame system doesn't know about `target`, so the camera's point clouds appear rotated in the 3D scene and in obstacle detection.
 
 For a wrist camera, make the arm the frame's parent and leave out `target`, which the module rejects on a camera that moves.
 With no orientation, the camera looks along the tool axis:
@@ -183,18 +189,24 @@ See the [camera section of the README](https://github.com/viam-labs/viam-mujoco-
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-For a fixed camera, place it with its frame and aim it with `target`, a point in meters:
+For a fixed camera, place and aim it with its frame.
+The orientation is read as Viam cameras read it, with +Z out of the lens and +Y down, so the orientation vector points where the camera looks, and a `th` of -90 keeps the image level.
+This one looks from 2.2 meters out at a point just above the arm's base:
 
 ```json
 "frame": {
   "parent": "world",
-  "translation": { "x": 2200, "y": 2200, "z": 2000 }
+  "translation": { "x": 2200, "y": 2200, "z": 2000 },
+  "orientation": {
+    "type": "ov_degrees",
+    "value": { "x": -0.551, "y": -0.638, "z": -0.537, "th": -90 }
+  }
 },
-"attributes": {
-  "world": "sim-world",
-  "target": [0.3, 0, 0.15]
-}
+"attributes": { "world": "sim-world" }
 ```
+
+Don't aim a fixed camera with the module's `target` attribute.
+The frame system doesn't know about `target`, so the camera's point clouds appear rotated in the 3D scene and in obstacle detection.
 
 For a wrist camera, set `parent_prim` to the arm link the camera rides and `local_position` to its offset from that link, in meters.
 An arm's prim is `/World/` followed by its name with hyphens changed to underscores, so the last link of a UR arm named `pick-arm` is `/World/pick_arm/wrist_3_link`:
@@ -207,7 +219,7 @@ An arm's prim is `/World/` followed by its name with hyphens changed to undersco
 }
 ```
 
-Changing `target` or a fixed camera's frame applies when you save.
+Changing a fixed camera's frame applies when you save.
 Changing `parent_prim`, `width`, or `height` needs a [reload](#reload-the-scene-after-you-edit-it).
 See the README's [camera attributes](https://github.com/viam-modules/viam-isaac-sim#camera-attributes) for field of view, depth, and orientation.
 
