@@ -99,6 +99,7 @@ class PythonParser:
             self.staging = False
         self.python_methods = {}
         self.object_index = None
+        self.object_roles = {}
 
 
     ## Load the Sphinx object inventory (objects.inv) of the Python SDK docs site, mapping each documented
@@ -122,6 +123,7 @@ class PythonParser:
                 if match and match.group(2) in ('class', 'type', 'data', 'exception', 'attribute'):
                     name, uri = match.group(1), match.group(3)
                     self.object_index[name] = self.sdk_url + '/' + uri.replace('$', name)
+                    self.object_roles[name] = match.group(2)
         except Exception as err:
             ## Fail the run rather than continue: without the index, every link that comes from it silently
             ## disappears from the regenerated pages, and the script would still exit 0.
@@ -153,7 +155,13 @@ class PythonParser:
             return None
         package = '.'.join(segments[:class_start]) + '.' if class_start > 0 else ''
         tail = '.' + '.'.join(segments[class_start:])
-        candidates = [url for key, url in index.items() if key.startswith(package) and key.endswith(tail)]
+        ## A bare name (no package, like `Fragment`) is only matched against classes and exceptions, and only if it is
+        ## at least 3 characters, so a TypeVar like `T` is not linked to whatever module happens to define it:
+        bare = class_start == 0 and len(segments) == 1
+        if bare and len(name) < 3:
+            return None
+        candidates = [url for key, url in index.items() if key.startswith(package) and key.endswith(tail)
+                      and (not bare or self.object_roles.get(key) in ('class', 'exception'))]
         if len(candidates) == 1:
             return candidates[0]
 
