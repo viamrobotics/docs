@@ -13,6 +13,9 @@ aliases:
   - /manage/software/control-logic
   - /operate/modules/control-logic/
   - /operate/modules/write-a-logic-module/
+  - /build/configure/processes/
+  - /configure/processes/
+  - /manage/reference/processes/
 ---
 
 Your machine has resources -- sensors, motors, cameras -- that work individually.
