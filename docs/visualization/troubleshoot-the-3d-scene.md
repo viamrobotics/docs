@@ -23,8 +23,8 @@ Three signals tell you what the scene is receiving before you change anything:
   every component at its configured pose. Live poses, point clouds, and custom visuals
   need the machine online and connected.
 - **Refresh rates** control how often the scene fetches each data stream. Set them in
-  **Settings**: poses under **Frames**, point clouds under **Pointclouds**, and vision
-  results under **Vision**. A stream set to off explains a layer that never updates.
+  [**Settings**](/visualization/3d-scene/controls-and-settings/#settings): poses under
+  **Frames**, point clouds under **Pointclouds**, and vision results under **Vision**. A stream set to off explains a layer that never updates.
 - **Logs.** The scene logs the fetches that fail: frames, poses, point clouds, and world
   state store reads. A badge shows the error count; open the **Logs** panel to read them.
 
