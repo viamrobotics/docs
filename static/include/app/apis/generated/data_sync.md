@@ -2,6 +2,11 @@
 
 Upload binary data collected on your machine through a specific component and the relevant metadata to [Viam](https://app.viam.com).
 Uploaded binary data can be found under the **Images**, **Point clouds**, or **Files** subtab of the [**Data** tab](https://app.viam.com/data), depending on the type of data that you upload.
+
+{{< alert title="Capture times" color="note" >}}
+Viam requires both the time the data was requested and the time it was received (`data_request_times` in Python, `dataRequestTimes` in TypeScript and Flutter), and rejects the upload with an invalid argument error if the received time is more than 24 hours after the requested time.
+{{< /alert >}}
+
 {{< tabs >}}
 {{% tab name="Python" %}}
 
@@ -21,7 +26,7 @@ Uploaded binary data can be found under the **Images**, **Point clouds**, or **F
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The binary data ID of the uploaded data.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The binary data ID of the uploaded data.
 
 **Raises:**
 
@@ -166,7 +171,7 @@ Viam enforces a maximum size of 4MB for any single reading for tabular data.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The file ID of the uploaded data.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The file ID of the uploaded data.
 
 **Raises:**
 
@@ -328,7 +333,7 @@ All other types of uploaded files can be found under the **Files** subtab of the
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   Binary data ID of the new file.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): Binary data ID of the new file.
 
 **Raises:**
 
@@ -443,7 +448,7 @@ Uploaded files can be found under the **Files** subtab of the [**Data** tab](htt
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   Binary data ID of the new file.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): Binary data ID of the new file.
 
 **Raises:**
 
@@ -471,6 +476,10 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 Upload the contents of streaming binary data and the relevant metadata to [Viam](https://app.viam.com).
 Uploaded streaming data can be found under the [**Data** tab](https://app.viam.com/data).
 
+{{< alert title="Capture times" color="note" >}}
+Viam requires both the time the data was requested and the time it was received (`data_request_times` in Python, `dataRequestTimes` in TypeScript and Flutter), and rejects the upload with an invalid argument error if the received time is more than 24 hours after the requested time.
+{{< /alert >}}
+
 {{< tabs >}}
 {{% tab name="Python" %}}
 
@@ -490,7 +499,7 @@ Uploaded streaming data can be found under the [**Data** tab](https://app.viam.c
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The binary data ID of the uploaded data.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The binary data ID of the uploaded data.
 
 **Raises:**
 
