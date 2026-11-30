@@ -12,6 +12,7 @@ typescript_resource_overrides = {
     "input_controller": "InputController",
     "movement_sensor": "MovementSensor",
     "power_sensor": "PowerSensor",
+    "pose_tracker": "PoseTracker",
     "vision": "Vision",
     "robot": "",
     "data": "Data",
@@ -279,7 +280,7 @@ class TypeScriptParser:
 
         ## Skip resources not supported in TypeScript
         unsupported_resources = [
-            "base_remote_control", "pose_tracker", "mlmodel"
+            "base_remote_control", "mlmodel"
         ]
 
         ## update_sdk_methods.py calls parse() once per resource type, so build the model once per run.
