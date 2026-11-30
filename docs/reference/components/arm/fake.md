@@ -27,8 +27,7 @@ Configure a `fake` arm to test different models of robotic arms without any phys
   "model": "fake",
   "api": "rdk:component:arm",
   "attributes": {
-    "arm-model": "<your_arm_model>",
-    "model-path": "<path_to_arm_model>"
+    "arm-model": "<your_arm_model>"
   },
   "depends_on": []
 }
