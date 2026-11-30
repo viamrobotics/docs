@@ -158,7 +158,7 @@ where `N` is the number of components and services on your machine, followed by 
 
 If the script hangs or errors, the most common causes are:
 
-- **`Failed to connect via all methods`, or a hang with no output.** The WebRTC polyfill or the transport factory was not registered before `createRobotClient` ran, or the machine is offline. Register both before you call `createRobotClient`, and confirm the machine is online in the Viam app.
+- **`Failed to connect via all methods`, or a hang with no output.** The WebRTC polyfill or the transport factory was not registered before `createRobotClient` ran, or the machine is offline. The SDK retries in the background instead of throwing, so a missing polyfill shows up as repeated `Failed to connect, attempt N with backoff ReferenceError: RTCPeerConnection is not defined` lines. Register both before you call `createRobotClient`, and confirm the machine is online in the Viam app.
 - **`Top-level await is currently not supported with the "cjs" output format`.** The project is a CommonJS project. Run `npm pkg set type=module`.
 - **`.env` not loaded.** The `tsx --env-file=.env` flag loads the file. If you run the script a different way (`node`, `ts-node`, a bundler), use `dotenv` or your runtime's env loader instead.
 - **Wrong transport.** If you see `Unsupported HTTP version` or similar, confirm that `@connectrpc/connect-node` is installed and the transport factory is registered on `globalThis.VIAM`.
