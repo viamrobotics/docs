@@ -304,15 +304,27 @@
   to = "/"
   status = 301
 
+# force = true on the two API rules below: the pages under docs/reference/apis/ also list their old
+# /dev/ path in `aliases:`, so Hugo writes a meta-refresh stub file at that path. Netlify serves an
+# existing file before an unforced redirect, and tools that fetch pages without running a browser
+# (AI agents) get the empty stub instead of a redirect. Forcing the rule makes them get the 301.
 [[redirects]]
   from = "/dev/reference/apis/components/encode/*"
   to = "/reference/apis/components/encoder/:splat"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/dev/reference/apis/*"
   to = "/reference/apis/:splat"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/dev/tools/mcp/"
+  to = "/reference/mcp/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/dev/reference/sdks/*"

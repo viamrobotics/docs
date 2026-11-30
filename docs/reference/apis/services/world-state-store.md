@@ -11,8 +11,6 @@ icon: true
 images: ["/icons/components/generic.svg"]
 date: "2025-09-12"
 # updated: ""  # When the content was last entirely checked
-aliases:
-  - /dev/reference/apis/services/world-state-store/
 ---
 
 The world state store service API lets a client list, get, and stream the transforms a

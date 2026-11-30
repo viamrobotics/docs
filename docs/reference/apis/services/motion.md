@@ -10,7 +10,6 @@ icon: true
 images: ["/icons/components/arm.svg"]
 date: "2022-01-01"
 aliases:
-  - /dev/reference/apis/services/motion/
   - /appendix/apis/services/motion/
 # updated: ""  # When the content was last entirely checked
 ---
