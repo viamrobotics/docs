@@ -162,7 +162,7 @@ If the script hangs or errors, the most common causes are:
 - **`Top-level await is currently not supported with the "cjs" output format`.** The project is a CommonJS project. Run `npm pkg set type=module`.
 - **`.env` not loaded.** The `tsx --env-file=.env` flag loads the file. If you run the script a different way (`node`, `ts-node`, a bundler), use `dotenv` or your runtime's env loader instead.
 - **Wrong transport.** If you see `Unsupported HTTP version` or similar, confirm that `@connectrpc/connect-node` is installed and the transport factory is registered on `globalThis.VIAM`.
-- **Wrong `@connectrpc/connect-node` version.** The SDK depends on the Connect-ES v1 API. An unpinned install resolves to the incompatible v2 line and fails when the SDK tries to connect, in some cases with `TypeError: Cannot read properties of undefined (reading 'typeName')`. Pin it to `^1.7.0`, as in the install command above.
+- **Wrong `@connectrpc/connect-node` version.** The SDK depends on the Connect-ES v1 API. An unpinned install resolves to the incompatible v2 line and never connects. The SDK retries in the background and prints `Failed to connect, attempt N with backoff TypeError: Cannot read properties of undefined (reading 'typeName')` for each attempt, so the script looks like it is hanging instead of failing. Pin it to `^1.7.0`, as in the install command above.
 
 ## Next
 
