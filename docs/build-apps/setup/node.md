@@ -158,9 +158,8 @@ where `N` is the number of components and services on your machine, followed by 
 
 If the script hangs or errors, the most common causes are:
 
-- **`Failed to connect via all methods`, or a hang with no output.** The WebRTC polyfill or the transport factory is not registered before `createRobotClient` runs, or the machine is offline. Check the order in your script and confirm the machine is online in the Viam app.
+- **`Failed to connect via all methods`, or a hang with no output.** The WebRTC polyfill or the transport factory was not registered before `createRobotClient` ran, or the machine is offline. Register both before you call `createRobotClient`, and confirm the machine is online in the Viam app.
 - **`Top-level await is currently not supported with the "cjs" output format`.** The project is a CommonJS project. Run `npm pkg set type=module`.
-- **Polyfills registered too late.** The polyfill loop and transport factory must run before the first call into the SDK. If you split them into a separate module that is imported after the SDK, the SDK initializes without them.
 - **`.env` not loaded.** The `tsx --env-file=.env` flag loads the file. If you run the script a different way (`node`, `ts-node`, a bundler), use `dotenv` or your runtime's env loader instead.
 - **Wrong transport.** If you see `Unsupported HTTP version` or similar, confirm that `@connectrpc/connect-node` is installed and the transport factory is registered on `globalThis.VIAM`.
 - **Wrong `@connectrpc/connect-node` version.** The SDK depends on the Connect-ES v1 API. An unpinned install resolves to the incompatible v2 line and fails when the SDK tries to connect, in some cases with `TypeError: Cannot read properties of undefined (reading 'typeName')`. Pin it to `^1.7.0`, as in the install command above.
