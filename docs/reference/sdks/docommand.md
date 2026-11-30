@@ -169,6 +169,22 @@ You can use `DoCommand` in the web UI:
 
 1. Click **Execute**.
 
+### Save commands as favorites
+
+To reuse a command, save it as a favorite:
+
+1. Enter the command in the **Input** editor.
+1. Click **Add to favorites**.
+   The command is saved as **Favorite 1**, **Favorite 2**, and so on.
+   If the input matches an existing favorite, or is not valid JSON, it is not saved.
+
+Saved commands appear in the **Favorite Commands** list above the editor.
+Click a favorite to load its command into the editor, then click **Execute** to run it.
+Use the menu next to a favorite to **Rename** or **Delete** it, and drag a favorite by its handle to reorder the list.
+
+Favorites are saved for your user account, for each machine and resource.
+The same list appears in the resource's DoCommand section on the **CONTROL** tab, on the resource's test card on the **CONFIGURE** tab, and in the **Quick test** tray.
+
 ## More examples
 
 For an example that implements `DoCommand` in a generic API Python module, see [Add control logic to your module](/build-modules/write-a-logic-module/#5-implement-docommand).
