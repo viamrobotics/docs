@@ -93,23 +93,36 @@ func (s *visualizer) StreamTransformChanges(
     return worldstatestore.NewTransformChangeStreamFromChannel(ctx, ch), nil
 }
 
-// emit fans one change out to every stream subscriber.
+// emit fans one change out to every stream subscriber. A subscriber whose
+// buffer is full has fallen behind, so emit closes its channel, which ends
+// its stream, instead of skipping the change.
 func (s *visualizer) emit(
     tf *commonpb.Transform, kind pb.TransformChangeType, updated []string,
 ) {
     change := worldstatestore.TransformChange{
         ChangeType: kind, Transform: tf, UpdatedFields: updated,
     }
-    s.mu.RLock()
-    defer s.mu.RUnlock()
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    live := s.subscribers[:0]
     for _, ch := range s.subscribers {
         select {
         case ch <- change:
-        default: // skip a subscriber whose buffer is full
+            live = append(live, ch)
+        default:
+            close(ch)
         }
     }
+    s.subscribers = live
 }
 ```
+
+Never skip a change for a slow subscriber. A skipped change leaves that client's
+visuals stale, with no error, until the next change to the same visual happens
+to correct them. Ending the stream is safe: the 3D scene reopens it and reloads
+every transform from `ListUUIDs` and `GetTransform`. Closing full channels also
+cleans up subscribers whose stream has already ended, since they stop reading
+and fill up.
 
 ## Build transforms with the draw library
 
