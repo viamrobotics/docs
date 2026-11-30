@@ -232,6 +232,7 @@ Open the camera's card on the **CONTROL** tab and check that the image shows wha
 
 Load your own arm instead of a bundled one, and give it a home pose so it starts clear of the table and objects.
 Without a home pose, an arm starts with every joint at zero, which can put the tool inside the table.
+These examples load the arm's files from a registry package named `my-arm`; to find the files and package them, see [Add your own robot model to a simulation](/simulate/add-a-robot-model/).
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
@@ -244,7 +245,7 @@ Set the start pose with `home_joints`, one value per joint in radians:
 ```json
 "attributes": {
   "world": "sim-world",
-  "mjcf": "/path/to/my-arm.urdf",
+  "mjcf": "${packages.archive.my-arm}/my-arm.urdf",
   "home_joints": [0, -1.57, 1.57, 0, 1.57, 0]
 }
 ```
@@ -265,8 +266,8 @@ A custom arm also needs `joint_names`, in the same order:
 ```json
 "attributes": {
   "world": "sim-world",
-  "usd_path": "/path/to/my-arm.usd",
-  "kinematics_url": "file:///path/to/my-arm.json",
+  "usd_path": "${packages.archive.my-arm}/my-arm.usd",
+  "kinematics_url": "file://${packages.archive.my-arm}/my-arm.json",
   "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
   "initial_joint_positions_deg": [0, -90, 90, 0, 90, 0]
 }

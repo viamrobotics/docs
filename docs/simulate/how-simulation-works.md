@@ -111,7 +111,7 @@ They differ in what they're built for and what they need to run.
 | **Download and first start** | A module of a few tens of megabytes that starts quickly | An Isaac Sim download of over 10 GB; the world's first start takes minutes while Isaac Sim boots and builds its caches |
 | **Cameras** | OpenGL rendering, color and depth images | RTX rendering for realistic color images |
 | **Robots included** | UFactory Lite6 and Universal Robots UR5e arms, several grippers, mobile bases, LIDARs and other sensors, and conveyor and scale parts | Several Universal Robots arms, a Franka arm, and a Jetbot base |
-| **Your own robot** | An MJCF or URDF file | A USD file |
+| **Your own robot** | An MJCF or URDF file | A USD or URDF file |
 | **After a config change** | The module rebuilds the affected components right away | Changes to the world or to where a component spawns take effect after the module restarts |
 | **Choose it to** | Learn Viam, develop motion and pick-and-place code, and iterate quickly on a scene | Train or test a vision model on realistic images, or use a robot that's available as USD |
 

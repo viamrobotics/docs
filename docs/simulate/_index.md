@@ -39,7 +39,7 @@ Whether you need to set one up first depends on where the simulation runs:
 | Learn Viam, or develop motion and pick-and-place code, on the computer you have | [Run a MuJoCo simulation on your computer](/simulate/mujoco/) |
 | Train or test a vision model on realistic images, or simulate a robot you have as USD | [Run an Isaac Sim simulation](/simulate/isaac-sim/), on a Viam cloud GPU or your own RTX computer |
 | Test code for a machine you already have on Viam, with real hardware or fake components | [Simulate a machine you already have](/simulate/simulate-an-existing-machine/) |
-| Simulate a workcell that isn't on Viam yet | [Set it up on Viam](/set-up-a-machine/first-machine/) and then make a simulated copy, or start a new simulation and [use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model) |
+| Simulate a workcell that isn't on Viam yet | [Set it up on Viam](/set-up-a-machine/first-machine/) and then make a simulated copy, or start a new simulation and [add your own robot model](/simulate/add-a-robot-model/) |
 
 ## Build out the scene {#build-out-the-scene}
 
@@ -47,7 +47,7 @@ Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) cove
 
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
 - [Add objects](/simulate/build-a-scene/#add-objects) to pick up or avoid, and [add and aim a camera](/simulate/build-a-scene/#add-and-aim-a-camera).
-- [Use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model) when the simulator doesn't include your robot.
+- [Add your own robot model](/simulate/add-a-robot-model/) when the simulator doesn't include your robot, from model files you find online.
 - [Import a scene from Viam visualization](/simulate/build-a-scene/#import-a-scene-from-viam-visualization) (MuJoCo).
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 

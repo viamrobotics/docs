@@ -99,16 +99,16 @@ Every simulated component names the world in its `world` attribute, so add the w
 
 Each hardware component in the original maps to one simulated model:
 
-| In the original                                           | In a MuJoCo copy                                                                                  | In an Isaac Sim copy                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| (none)                                                    | World: `viam-labs:mujoco-sim:world`                                                               | World: `viam-labs:isaac-sim:world`                                           |
-| UFactory Lite6 arm                                        | `viam-labs:mujoco-sim:arm`, `asset` `lite6`                                                       | `viam-labs:isaac-sim:arm`, `asset` `lite6`                                   |
-| Universal Robots UR5e arm                                 | `viam-labs:mujoco-sim:arm`, `asset` `ur5e`                                                        | `viam-labs:isaac-sim:arm`, `asset` `ur5e`                                    |
-| Another Universal Robots arm, such as a UR20              | Your own model; see [Use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model) | `viam-labs:isaac-sim:arm`, `asset` such as `ur20`                            |
-| UFactory Lite6 gripper                                    | `viam-labs:mujoco-sim:gripper`, `asset` `lite6_gripper`, `mount` the arm's name                   | `viam-labs:isaac-sim:gripper`, `asset` `lite6_gripper`, `arm` the arm's name |
-| Robotiq 2F-85 gripper                                     | `viam-labs:mujoco-sim:gripper`, `asset` `robotiq_2f85`, `mount` the arm's name                    | `viam-labs:isaac-sim:gripper`, `asset` `robotiq_2f_85`, `arm` the arm's name |
-| Camera                                                    | `viam-labs:mujoco-sim:camera`                                                                     | `viam-labs:isaac-sim:camera`                                                 |
-| Any other hardware component, such as a motor or a sensor | `rdk:builtin:fake`, no attributes                                                                 | `rdk:builtin:fake`, no attributes                                            |
+| In the original                                           | In a MuJoCo copy                                                                | In an Isaac Sim copy                                                         |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| (none)                                                    | World: `viam-labs:mujoco-sim:world`                                             | World: `viam-labs:isaac-sim:world`                                           |
+| UFactory Lite6 arm                                        | `viam-labs:mujoco-sim:arm`, `asset` `lite6`                                     | `viam-labs:isaac-sim:arm`, `asset` `lite6`                                   |
+| Universal Robots UR5e arm                                 | `viam-labs:mujoco-sim:arm`, `asset` `ur5e`                                      | `viam-labs:isaac-sim:arm`, `asset` `ur5e`                                    |
+| Another Universal Robots arm, such as a UR20              | Your own model; see [Add your own robot model](/simulate/add-a-robot-model/)    | `viam-labs:isaac-sim:arm`, `asset` such as `ur20`                            |
+| UFactory Lite6 gripper                                    | `viam-labs:mujoco-sim:gripper`, `asset` `lite6_gripper`, `mount` the arm's name | `viam-labs:isaac-sim:gripper`, `asset` `lite6_gripper`, `arm` the arm's name |
+| Robotiq 2F-85 gripper                                     | `viam-labs:mujoco-sim:gripper`, `asset` `robotiq_2f85`, `mount` the arm's name  | `viam-labs:isaac-sim:gripper`, `asset` `robotiq_2f_85`, `arm` the arm's name |
+| Camera                                                    | `viam-labs:mujoco-sim:camera`                                                   | `viam-labs:isaac-sim:camera`                                                 |
+| Any other hardware component, such as a motor or a sensor | `rdk:builtin:fake`, no attributes                                               | `rdk:builtin:fake`, no attributes                                            |
 
 Carries over unchanged: every resource's `name` and `api`, frames (with the MuJoCo exceptions in step 3), obstacle components, and services that don't drive hardware, such as the motion service.
 
