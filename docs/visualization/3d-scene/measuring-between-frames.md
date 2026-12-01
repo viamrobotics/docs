@@ -55,7 +55,7 @@ Select a component and compare its coordinate axes in 3D to the physical compone
 - A camera's Z axis (blue) should point forward along the optical axis.
 - An arm's axes should follow the manufacturer's convention.
 
-If the axes are rotated relative to what you expect, adjust the orientation vector in the frame configuration. The Details panel displays it as (`x`, `y`, `z` as unit-vector components and `th` in degrees).
+If the axes are rotated relative to what you expect, adjust the orientation vector in the frame configuration. The Details panel shows the local orientation on the **Euler (deg)** tab by default; switch to **OV (deg)** to see it as an orientation vector (`X`, `Y`, `Z` unit-vector components and `Th` in degrees).
 
 ### 5. Verify with a point cloud
 
