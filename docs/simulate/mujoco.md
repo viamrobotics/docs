@@ -16,12 +16,15 @@ Run a simulated arm, gripper, and camera in MuJoCo on your own computer, and con
 MuJoCo runs on your computer's CPU, so the simulation costs nothing.
 To learn how a simulated machine works and how MuJoCo compares with Isaac Sim, see [How simulation works](/simulate/how-simulation-works/).
 
+To have Claude Code build a cell from a description instead, and run a pick-and-place task in it until the task works, install the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
+
 ## Prerequisites {#prerequisites}
 
 - An Apple Silicon Mac or a Linux x86_64 computer.
   The MuJoCo module is built for these two platforms only.
 - `viam-server` running on that computer as a Viam machine, online in the Viam app.
-  See [Set up your first machine](/set-up-a-machine/first-machine/).
+  See [Set up your first machine](/set-up-a-machine/first-machine/), or [Set up a machine with the CLI](/set-up-a-machine/with-cli/) from a shell.
+  A coding agent running on the same computer can follow the CLI page, but the install command needs `sudo`, so the agent may need to ask you to run it.
 - To configure the simulation from an AI client instead of the Viam app, the [Viam MCP server](/reference/mcp/) connected to that client.
 
 ## 1. Add the MuJoCo world {#add-the-mujoco-world}
@@ -177,7 +180,130 @@ The module's `target` attribute also aims a camera, at a point in meters, but th
 The camera's point clouds then appear rotated in the **3D SCENE** tab, and in anything else that places them by the camera's frame, such as obstacle detection.
 Aim a fixed camera with its frame's orientation instead.
 
+## The complete configuration {#the-complete-configuration}
+
+Steps 1 to 3 add these entries to the machine's config.
+To add them in one change instead, for example from a script or a coding agent, save this as `mujoco-cell.json`:
+
+```json
+{
+  "components": [
+    {
+      "name": "sim-world",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:world",
+      "attributes": {}
+    },
+    {
+      "name": "pick-arm",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": { "parent": "world" },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "lite6",
+        "max_joint_deg_s": 30
+      }
+    },
+    {
+      "name": "pick-gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "pick-arm",
+        "translation": { "x": 0, "y": 0, "z": 81.1 }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "pick-arm"
+      }
+    },
+    {
+      "name": "scene-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": { "x": 1200, "y": 1200, "z": 1000 },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": { "x": -0.522, "y": -0.696, "z": -0.493, "th": -90 }
+        }
+      },
+      "attributes": {
+        "world": "sim-world"
+      }
+    }
+  ],
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam-labs_mujoco-sim",
+      "module_id": "viam-labs:mujoco-sim",
+      "version": "latest"
+    }
+  ]
+}
+```
+
+Then add its entries to the part's existing `components` and `modules`:
+
+{{< tabs >}}
+{{% tab name="Viam app" %}}
+
+On the **CONFIGURE** tab, switch to **JSON** mode, add each entry to its array, and click **Save**.
+
+{{% /tab %}}
+{{% tab name="MCP server" %}}
+
+Ask your MCP client to read the part's config with `read_machine_config`, add the entries, and save it with `set_machine_config`.
+`set_machine_config` replaces the whole config, and refuses the change if the config changed since it was read.
+
+{{% /tab %}}
+{{% tab name="Python SDK" %}}
+
+```python
+import asyncio
+import json
+
+from viam.app.viam_client import ViamClient
+from viam.rpc.dial import DialOptions
+
+PART_ID = "<part-id>"
+
+
+async def main():
+    opts = DialOptions.with_api_key(api_key="<api-key>", api_key_id="<api-key-id>")
+    viam_client = await ViamClient.create_from_dial_options(opts)
+    app = viam_client.app_client
+
+    part = await app.get_robot_part(robot_part_id=PART_ID)
+    config = dict(part.robot_config or {})
+    with open("mujoco-cell.json") as f:
+        cell = json.load(f)
+    for key in ("components", "modules"):
+        config[key] = list(config.get(key, [])) + cell[key]
+
+    await app.update_robot_part(
+        robot_part_id=PART_ID, name=part.name, robot_config=config
+    )
+    viam_client.close()
+
+
+asyncio.run(main())
+```
+
+`update_robot_part` replaces the part's whole config, so the script reads the current config and adds the cell's entries to it.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+The CLI can't add these entries for you: `viam machines part add-resource` adds a component without its frame or the module that provides it, and `viam resource update` sets only attributes.
+
 ## 4. Verify the cell {#verify-the-cell}
+
+{{< tabs >}}
+{{% tab name="Viam app" %}}
 
 Check each simulated component from the Viam app, watching through the camera.
 
@@ -193,7 +319,42 @@ Check each simulated component from the Viam app, watching through the camera.
 3. On the **CONTROL** tab, move a component from its card, and watch it move in the camera stream.
    In the example, open the `pick-arm` card and change the first joint's position by 30 degrees; the arm turns about its base.
 
-If all three checks pass, the simulation is running and responds to the same component APIs as real hardware.
+{{% /tab %}}
+{{% tab name="CLI" %}}
+
+Check each simulated component by calling its API, with the part ID from `viam machines part list --machine=<machine-id>`.
+
+1. Read the arm's joint positions, in degrees:
+
+   ```sh {class="command-line" data-prompt="$"}
+   viam machines part run --part=<part-id> --component=pick-arm --method=GetJointPositions
+   ```
+
+   The Lite6 returns six values.
+
+2. Move the first joint 30 degrees.
+   Pass all six values from step 1, with 30 added to the first:
+
+   ```sh {class="command-line" data-prompt="$"}
+   viam machines part run --part=<part-id> --component=pick-arm --method=MoveToJointPositions \
+     --data='{"positions": {"values": [<j1 + 30>, <j2>, <j3>, <j4>, <j5>, <j6>]}}'
+   ```
+
+3. Read the joint positions again.
+   The first value is 30 degrees greater than in step 1.
+4. Get an image from the camera:
+
+   ```sh {class="command-line" data-prompt="$"}
+   viam machines part run --part=<part-id> --component=scene-cam --method=GetImages
+   ```
+
+   Each image's `image` field is base64-encoded.
+   Decode it to a file and open it: in the example, it shows the arm turned about its base, with the gripper on its end.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+If all the checks pass, the simulation is running and responds to the same component APIs as real hardware.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -218,6 +379,11 @@ This is normal.
 
 **Fix:** none needed.
 Wait for the log line `first run script succeeded`; the world and the other components start after it.
+To check for it from a shell:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine=<machine-id> --keyword="first run script succeeded"
+```
 
 {{% /expand %}}
 
@@ -226,4 +392,3 @@ Wait for the log line `first run script succeeded`; the world and the other comp
 - [Build a simulated scene](/simulate/build-a-scene/): add objects and cameras, use your own robot model, and reload the scene after you change it.
 - [Move your first arm](/motion-planning/quickstarts/first-arm/): plan arm moves with the motion service, which plans for `pick-arm` as it would for a real arm.
 - [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code you write against this simulation on a real robot.
-- [Build a cell with an agent](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent): use the module's Claude Code plugin to build and test a MuJoCo cell from a description.

@@ -58,6 +58,13 @@ When `viam-server` comes online, the machine shows as live.
 
 If a simulation is already running for the machine, the wizard offers **View running simulation** instead of starting a second one.
 
+Starting a cloud simulation commits your organization to per-minute charges, so decide on it yourself even when a coding agent does the rest of the setup:
+
+- **Without the Viam MCP server**, an agent can't start a cloud simulation, because the CLI and the SDKs have no command for it.
+  The agent can create the machine with `viam machines create`, ask you to start the simulation in the Viam app, and then wait for `viam-server` to come online with `viam machines status --machine=<machine-id>`.
+- **With the Viam MCP server**, an agent can start one with `start_simulation`, which doesn't ask for confirmation.
+  Approve the start before the agent calls it.
+
 {{% /tab %}}
 {{% tab name="Your own GPU" %}}
 
@@ -82,6 +89,7 @@ The Isaac Sim download is over 10GB, so give the first run more time than `viam-
 
 1. Click **Save**, and wait for the first run to finish in the machine's logs.
 1. If the first run installed an NVIDIA driver, reboot the computer before you go on.
+   If a coding agent on that computer is doing the setup, the reboot ends its session, so do this step yourself and restart the agent afterward.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -160,6 +168,12 @@ The first boot can take several minutes while Isaac Sim builds its caches.
 1. Open the machine's **LOGS** tab.
 1. Look for `booting isaac sim` from the module, followed by `isaac sim world ready`.
 
+To check from a shell instead:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine=<machine-id> --keyword="isaac sim world ready"
+```
+
 Until `isaac sim world ready` appears, the arm and camera aren't ready, and their cards on the **CONTROL** tab may show errors.
 
 ## 4. Connect your code {#connect-your-code}
@@ -219,6 +233,9 @@ The sample prints the machine's resources, including `my-arm` and `scene-cam`.
 
 The script prints the joint positions before and after the move, with the first joint 45 degrees further around, and the arm turns in the `scene-cam` image.
 
+To run the same check from a shell without writing code, call the arm and camera APIs with the CLI, as in [Verify the cell](/simulate/mujoco/#verify-the-cell) for MuJoCo: `GetJointPositions` and `MoveToJointPositions` on `my-arm`, then `GetImages` on `scene-cam`.
+The UR20 returns six joint values.
+
 ## Manage a cloud simulation {#manage-a-cloud-simulation}
 
 A cloud simulation keeps running, and billing, until you stop it or it sits idle for an hour.
@@ -241,6 +258,7 @@ Deleting the machine also ends its simulation.
 
 After a simulation stops, click **Restart sim** on the machine's page.
 The simulation starts again from the machine's saved configuration, billed per minute, and the status moves through **Simulation provisioning** to **Simulation started**.
+As with the first start, approve a restart yourself before a coding agent makes one with the MCP server's `start_simulation`.
 
 You can also check, start, and stop a simulation from the Config AI assistant or the Viam MCP server.
 See the simulation tools in [MCP server](/reference/mcp/#simulation-tools).

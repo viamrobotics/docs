@@ -75,10 +75,11 @@ If its config has a `fragments` array, remove each fragment that configures real
 {{% tab name="MuJoCo" %}}
 
 On the Mac or Linux computer that will run the simulation, install `viam-server` as the new machine.
-See [Set up your first machine](/set-up-a-machine/first-machine/).
+See [Set up your first machine](/set-up-a-machine/first-machine/), or [Set up a machine with the CLI](/set-up-a-machine/with-cli/#4-install-viam-agent-on-the-device) from a shell.
 This step runs on that computer, so the Viam MCP server can't do it.
+A coding agent running on that computer can, but the install command needs `sudo`, so the agent may need to ask you to run it.
 
-The machine shows as online in the Viam app, and `read_part_status` returns `online`.
+The machine shows as online in the Viam app, `viam machines status --machine=<machine-id>` reports it online, and `read_part_status` returns `online`.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
@@ -86,7 +87,8 @@ The machine shows as online in the Viam app, and `read_part_status` returns `onl
 Start the new machine in the Viam cloud or on your own GPU.
 See step 1 of [Run an Isaac Sim simulation](/simulate/isaac-sim/#start-the-machine).
 
-A cloud simulation is billed per minute to the machine's organization until it stops or goes idle.
+A cloud simulation is billed per minute to the machine's organization until it stops or goes idle, so decide on starting it yourself.
+The CLI and the SDKs can't start one; a coding agent without the Viam MCP server has to ask you to start it in the Viam app.
 With the Viam MCP server, ask your MCP client something like:
 
 > Start a cloud Isaac Sim simulation on my machine `<original-name>-sim`, and tell me when it's online.
@@ -243,12 +245,25 @@ Frames on an arm differ until both arms are in the same pose.
 `get_world_state` connects to each machine with its default API key, and creates the key if the machine has none.
 
 {{% /tab %}}
+{{% tab name="CLI" %}}
+
+Print the frame system config of each machine's main part, with each frame's parent and offset, and compare them:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines part motion print-config --part=<original-part-id>
+viam machines part motion print-config --part=<copy-part-id>
+```
+
+Each frame in the original appears in the copy with the same parent and offset.
+
+{{% /tab %}}
 {{< /tabs >}}
 
 Then run your code against the copy:
 
 1. On the new machine's **CONNECT** tab, select **SDK code sample**, and copy the machine address, API key, and API key ID.
-   The Viam MCP server doesn't return API keys, so this step uses the Viam app.
+   The Viam MCP server doesn't return API keys.
+   From a shell, `viam machines api-key create --machine-id=<machine-id>` creates a key for the copy instead; the address is still on the **CONNECT** tab.
 2. Replace the original machine's address and credentials in your code with these values, and run it.
 
 Your code runs against the simulated copy, and the moves it makes appear in the camera streams.
