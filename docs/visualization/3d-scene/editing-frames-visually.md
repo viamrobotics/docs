@@ -54,16 +54,6 @@ Edit the shapes in the Details panel, then [save your changes](#save-your-change
 The `obstacle` model requires `viam-server` v1.12.0 or later.
 To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
-### Preview obstacle edits on the machine
-
-Until you save, the running machine plans around the obstacle's saved shape, not the edits you see in the scene.
-To have the machine plan around your unsaved edits before you save, turn on **Preview on machine** in the **obstacle** section of the Details panel.
-The preview doesn't change your saved configuration.
-Turning the switch off, or leaving build mode, switches the machine back to the last saved shape.
-
-**Preview on machine** is off by default.
-It's available only while the scene is connected to the machine and the machine already reports the obstacle, so you can preview a new obstacle only after you save it once.
-
 ## Edit a frame's position and orientation
 
 1. Select the component in the **World** panel on the upper-left, or by clicking it in the 3D viewport.
