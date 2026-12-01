@@ -94,14 +94,14 @@ A leader arm with five joints can't copy its joint angles onto a follower with s
 Even arms with the same number of joints differ in link lengths and joint layout, so the same angles put their tools in different places.
 Mapping the tool's pose and solving for the follower's joints is what lets one arm drive another.
 
-|             | Joint mirroring                       | Pose mirroring                                      |
-| ----------- | ------------------------------------- | --------------------------------------------------- |
-| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller |
-| Arms        | Identical leader and follower         | Any leader or hand onto any follower with a frame   |
-| Path        | Straight to the follower's joints     | Motion service planning                             |
-| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                |
-| Latency     | Lowest                                | Planning adds some                                  |
-| Stops when  | 10 consecutive errors, or you stop it | Any pipeline error, lost tracking, or you stop it   |
+|             | Joint mirroring                       | Pose mirroring                                            |
+| ----------- | ------------------------------------- | --------------------------------------------------------- |
+| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller       |
+| Arms        | Identical leader and follower         | Any leader or hand onto a six-joint follower with a frame |
+| Path        | Straight to the follower's joints     | Motion service planning                                   |
+| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                      |
+| Latency     | Lowest                                | Planning adds some                                        |
+| Stops when  | 10 consecutive errors, or you stop it | Any pipeline error, lost tracking, or you stop it         |
 
 ## What keeps a session safe {#what-keeps-a-session-safe}
 
