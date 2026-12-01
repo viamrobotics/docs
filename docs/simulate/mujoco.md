@@ -16,6 +16,10 @@ Run a simulated arm, gripper, and camera in MuJoCo on your own computer, and con
 MuJoCo runs on your computer's CPU, so the simulation costs nothing.
 To learn how a simulated machine works and how MuJoCo compares with Isaac Sim, see [Simulate a machine](/simulate/).
 
+Steps 1 to 3 add each component in the Viam app.
+With the [Viam MCP server](/reference/mcp/), a coding agent, or a script, skip them and add the [complete configuration](#the-complete-configuration) in one change.
+To add components one at a time through the MCP server instead, use its `add_machine_config_item` tool, which also adds the `viam-labs:mujoco-sim` module.
+
 To have Claude Code build a cell from a description instead, and run a pick-and-place task in it until the task works, install the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
 
 ## Prerequisites {#prerequisites}
@@ -40,9 +44,6 @@ To have Claude Code build a cell from a description instead, and run a pick-and-
 The world component owns the MuJoCo scene and runs the simulation.
 Every other simulated component names it, so add it first.
 
-{{< tabs >}}
-{{% tab name="Viam app" %}}
-
 1. On your machine's **CONFIGURE** tab, click **+**, then select **Blocks**.
 2. Search for `mujoco-sim` and click the **mujoco-sim/world** result, by `viam-labs`.
    Click **Add to machine**.
@@ -51,18 +52,6 @@ Every other simulated component names it, so add it first.
 4. Leave the attributes empty.
    Every world attribute is optional; the defaults give you a floor and lighting.
 5. Click **Save**.
-
-{{% /tab %}}
-{{% tab name="MCP server" %}}
-
-With the [Viam MCP server](/reference/mcp/) connected, ask your MCP client something like:
-
-> On my machine `<machine-name>`, add a generic component named `sim-world` with the model `viam-labs:mujoco-sim:world` from the `viam-labs:mujoco-sim` module, with no attributes.
-
-The client calls the `add_machine_config_item` tool, which saves the change right away and adds the `viam-labs:mujoco-sim` module along with the component.
-
-{{% /tab %}}
-{{< /tabs >}}
 
 `viam-server` downloads the module and runs its first-run script, which installs MuJoCo and the module's other Python dependencies, about 250MB in all.
 On Linux, the script also installs `libegl1` if it's missing, so cameras can render on the GPU.
@@ -73,9 +62,6 @@ The first start takes longer than later ones.
 Add a simulated model for each piece of hardware your robot has.
 Each one names the world in its `world` attribute and is placed by its frame, in millimeters.
 This example adds a UFactory Lite6 arm and its gripper.
-
-{{< tabs >}}
-{{% tab name="Viam app" %}}
 
 1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
 2. Search for `mujoco-sim` and click the **mujoco-sim/arm** result, by `viam-labs`.
@@ -123,21 +109,6 @@ This example adds a UFactory Lite6 arm and its gripper.
 
 9. Click **Save**.
 
-{{% /tab %}}
-{{% tab name="MCP server" %}}
-
-Ask your MCP client something like:
-
-> On my machine `<machine-name>`, add two components from the `viam-labs:mujoco-sim` module:
->
-> - An arm named `pick-arm` with the model `viam-labs:mujoco-sim:arm`, the attributes `{"world": "sim-world", "asset": "lite6", "max_joint_deg_s": 30}`, and a frame with parent `world`.
-> - A gripper named `pick-gripper` with the model `viam-labs:mujoco-sim:gripper`, the attributes `{"world": "sim-world", "mount": "pick-arm"}`, and a frame with parent `pick-arm` and translation `{"x": 0, "y": 0, "z": 81.1}`.
-
-The client adds each component with `add_machine_config_item`, then sets its frame with `update_machine_config_item`.
-
-{{% /tab %}}
-{{< /tabs >}}
-
 This config sets:
 
 - **`pick-arm`**: the bundled UFactory Lite6 arm, standing at the world origin.
@@ -157,9 +128,6 @@ For other bundled arms, grippers, bases, and sensors, and every attribute of eac
 
 A simulated camera renders the MuJoCo scene from its own viewpoint.
 It's how you see the simulation in the Viam app, and it's what vision services and data capture read from, so add one whatever hardware your robot has.
-
-{{< tabs >}}
-{{% tab name="Viam app" %}}
 
 1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
 2. Search for `mujoco-sim` and click the **mujoco-sim/camera** result, by `viam-labs`.
@@ -188,16 +156,6 @@ It's how you see the simulation in the Viam app, and it's what vision services a
    ```
 
 6. Click **Save**.
-
-{{% /tab %}}
-{{% tab name="MCP server" %}}
-
-Ask your MCP client something like:
-
-> On my machine `<machine-name>`, add a camera named `scene-cam` with the model `viam-labs:mujoco-sim:camera` from the `viam-labs:mujoco-sim` module, the attributes `{"world": "sim-world"}`, and a frame with parent `world`, translation `{"x": 1200, "y": 1200, "z": 1000}`, and orientation `{"type": "ov_degrees", "value": {"x": -0.522, "y": -0.696, "z": -0.493, "th": -90}}`.
-
-{{% /tab %}}
-{{< /tabs >}}
 
 `scene-cam` is a fixed camera 1.2 meters along both the x and y axes from the arm, and 1 meter up, aimed at a point 300 mm in front of the arm and 150 mm up, where the arm works.
 To place a camera for your own cell, choose its frame values this way:
