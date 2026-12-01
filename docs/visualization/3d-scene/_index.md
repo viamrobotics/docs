@@ -60,7 +60,7 @@ settings, see [3D scene controls and settings](/visualization/3d-scene/controls-
 - **Check cameras and perception**
   - Check that a depth camera's point cloud lines up with the world: [Verify point cloud alignment](/visualization/perception/verify-point-cloud-alignment/)
   - Tune a 3D segmenter against the live view: [Vision services in the 3D scene](/visualization/perception/vision-services/)
-  - See what a camera or end effector sees from its mount: [Frame POV](/visualization/3d-scene/3d-scene-widgets/#frame-pov)
+  - See what a camera or end effector sees from its mount: [Frame POV](/visualization/3d-scene/controls-and-settings/#frame-pov)
 - **Draw your own visuals**
   - Put shapes in the scene from a script or another resource, with no module: [Built-in world state store](/reference/services/world-state-store/)
   - Draw your module's visuals in the scene: [Publish visuals from a module](/visualization/publish-visuals-from-a-module/)
