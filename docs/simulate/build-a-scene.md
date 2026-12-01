@@ -17,7 +17,7 @@ These tasks change what's in a running simulation so it matches your own workcel
 ## Prerequisites {#prerequisites}
 
 - A running simulation with a world component.
-  See [Run a MuJoCo simulation on your computer](/simulate/mujoco/), [Run an Isaac Sim simulation](/simulate/isaac-sim/), or [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
+  See [Set up a simulation](/simulate/set-up-a-simulation/) or [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
 - The simulator module's README, which lists every attribute and DoCommand these tasks use: [MuJoCo](https://github.com/viam-labs/viam-mujoco-sim#readme) or [Isaac Sim](https://github.com/viam-modules/viam-isaac-sim#readme).
 
 Most tasks edit a component's JSON on the **CONFIGURE** tab.

@@ -19,7 +19,7 @@ To learn why only the models change, see [How a simulated machine works](/simula
 ## Prerequisites {#prerequisites}
 
 - A simulated machine and code that works against it.
-  See [Run a MuJoCo simulation on your computer](/simulate/mujoco/) or [Run an Isaac Sim simulation](/simulate/isaac-sim/).
+  See [Set up a simulation](/simulate/set-up-a-simulation/).
 - The computer connected to your robot, running `viam-server` as its own Viam machine.
   Use a different machine from the simulated one, so the two configs stay separate.
   See [Set up your first machine](/set-up-a-machine/first-machine/).

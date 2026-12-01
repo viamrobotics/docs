@@ -42,8 +42,8 @@ Both implement the standard Viam component APIs, so the code you write doesn't d
 <!-- prettier-ignore -->
 | If you want to | Start here |
 | --- | --- |
-| Learn Viam, or develop motion and pick-and-place code, on the computer you have | [Run a MuJoCo simulation on your computer](/simulate/mujoco/) |
-| Train or test a vision model on realistic images, or simulate a robot you have as USD | [Run an Isaac Sim simulation](/simulate/isaac-sim/), on a Viam cloud GPU or your own RTX computer |
+| Learn Viam, or develop motion and pick-and-place code, on the computer you have | [Set up a simulation](/simulate/set-up-a-simulation/), with MuJoCo on your computer |
+| Train or test a vision model on realistic images, or simulate a robot you have as USD | [Set up a simulation](/simulate/set-up-a-simulation/), with Isaac Sim on a Viam cloud GPU |
 | Test code for a machine you already have on Viam, with real hardware or fake components | [Simulate a machine you already have](/simulate/simulate-an-existing-machine/) |
 | Simulate a workcell that isn't on Viam yet | [Set it up on Viam](/set-up-a-machine/first-machine/) and then make a simulated copy, or start a new simulation and [add your own robot model](/simulate/add-a-robot-model/) |
 
@@ -101,7 +101,7 @@ Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) cove
 ## Manage a cloud simulation {#manage-a-cloud-simulation}
 
 A cloud Isaac Sim simulation bills per minute while it runs.
-[Check its status, stop it, or restart it](/simulate/isaac-sim/#manage-a-cloud-simulation) from the Viam app, ask the [AI assistant](/hardware/ai-assistant/) on the machine's page, or use the [Viam MCP server's simulation tools](/reference/mcp/#simulation-tools).
+[Check its status, stop it, or restart it](/simulate/set-up-a-simulation/#manage-the-simulation) from the Viam app, ask the [AI assistant](/hardware/ai-assistant/) on the machine's page, or use the [Viam MCP server's simulation tools](/reference/mcp/#simulation-tools).
 
 ## Move to real hardware {#move-to-real-hardware}
 

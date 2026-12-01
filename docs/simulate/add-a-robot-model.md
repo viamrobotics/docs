@@ -16,7 +16,7 @@ You package the files once, upload them to the Viam registry, and load them on a
 ## Prerequisites {#prerequisites}
 
 - A running simulation with a world component.
-  See [Run a MuJoCo simulation on your computer](/simulate/mujoco/) or [Run an Isaac Sim simulation](/simulate/isaac-sim/).
+  See [Set up a simulation](/simulate/set-up-a-simulation/).
 - The Viam CLI, installed and logged in.
   See [Install](/cli/overview/#install) and [Authenticate](/cli/overview/#authenticate).
 - Your organization ID.

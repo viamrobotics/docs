@@ -24,9 +24,9 @@ For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's reposito
 - A computer or GPU to run the simulator:
   - For MuJoCo, an Apple Silicon Mac or a Linux x86_64 computer.
     Check with `uname -sm`, which prints `Darwin arm64` or `Linux x86_64`.
-    See the prerequisites in [Run a MuJoCo simulation on your computer](/simulate/mujoco/#prerequisites).
+    See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites).
   - For Isaac Sim, a Viam cloud GPU, billed per minute, or your own RTX Linux computer.
-    See the prerequisites in [Run an Isaac Sim simulation](/simulate/isaac-sim/#prerequisites).
+    See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites), or, for your own GPU, the Isaac Sim module README's [machine requirements](https://github.com/viam-modules/viam-isaac-sim#machine-requirements--automatic-setup).
 - If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
 
 ## How a simulated copy works {#how-a-simulated-copy-works}
@@ -85,8 +85,7 @@ The machine shows as online in the Viam app, `viam machines status --machine=<ma
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Start the new machine in the Viam cloud or on your own GPU.
-See step 1 of [Run an Isaac Sim simulation](/simulate/isaac-sim/#start-the-machine).
+Start the new machine in the Viam cloud, as in [Start the simulation](/simulate/set-up-a-simulation/#start-the-simulation), or on your own GPU, as the Isaac Sim module README's [machine requirements](https://github.com/viam-modules/viam-isaac-sim#machine-requirements--automatic-setup) describe.
 
 A cloud simulation is billed per minute to the machine's organization until it stops or goes idle, so decide on starting it yourself.
 The CLI and the SDKs can't start one.
@@ -177,8 +176,7 @@ Copy the config and change it:
 {{% tab name="Viam app" %}}
 
 1. Add the simulator's world component to the new machine, named `sim-world`, and save.
-   For MuJoCo, follow [Add the MuJoCo world](/simulate/mujoco/#add-the-mujoco-world).
-   For Isaac Sim, add only the world from step 2 of [Run an Isaac Sim simulation](/simulate/isaac-sim/#add-the-isaac-sim-world-and-a-starter-cell).
+   See [Add the simulator's world](/simulate/set-up-a-simulation/#add-the-world).
    Adding the world also adds the simulator's module to the config.
 2. On the original machine's **CONFIGURE** tab, click **JSON**, and copy the `components` and `services` arrays.
 3. On the new machine's **CONFIGURE** tab, click **JSON**.
@@ -191,7 +189,7 @@ Copy the config and change it:
    For a registry module, copy its entry from the original's `modules` array.
    For an inline module, open it in the code editor, click **Add to machine**, and select the new machine.
 7. If no camera sees the whole cell, add a simulated camera that does, so you can watch the copy.
-   For MuJoCo, see [Add a camera](/simulate/mujoco/#add-a-camera).
+   See [Add a scene camera](/simulate/set-up-a-simulation/#add-a-scene-camera).
 8. Click **Save**.
 
 {{% /tab %}}

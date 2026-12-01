@@ -72,8 +72,7 @@ sections:
     pages:
       - path: /set-up-a-machine/first-machine/
       - path: /simulate/
-      - path: /simulate/mujoco/
-      - path: /simulate/isaac-sim/
+      - path: /simulate/set-up-a-simulation/
       - path: /simulate/simulate-an-existing-machine/
       - path: /build-apps/overview/
       - path: /motion-planning/

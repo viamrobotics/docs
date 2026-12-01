@@ -65,11 +65,10 @@ Follow the guidance in the setup wizard to set up your machine on Viam.
 
 If you don't have your hardware yet, you can simulate your machine instead:
 
-- To run Isaac Sim on a Viam cloud GPU, choose **No hardware yet • Simulate it** in the setup wizard.
-  Viam runs `viam-server` for the machine in the cloud, so you skip the rest of this page.
-  Continue with [Run an Isaac Sim simulation](/simulate/isaac-sim/#start-the-machine).
+- To run Isaac Sim on a Viam cloud GPU, don't install anything: Viam runs `viam-server` for the machine in the cloud, so you skip the rest of this page.
+  Continue with [Set up a simulation](/simulate/set-up-a-simulation/), which adds the simulation's config before you start it, to save GPU time.
 - To run MuJoCo on your own Mac or Linux computer, don't choose **No hardware yet • Simulate it**.
-  Follow the wizard to install `viam-server` on that computer, then continue with [Run a MuJoCo simulation on your computer](/simulate/mujoco/).
+  Follow the wizard to install `viam-server` on that computer, then continue with [Set up a simulation](/simulate/set-up-a-simulation/).
 
 For how the two simulators compare, see [Simulate a machine](/simulate/).
 
