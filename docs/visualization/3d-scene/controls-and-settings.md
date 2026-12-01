@@ -31,7 +31,7 @@ Keyboard navigation pauses while you type in a field or hold `⌘` (or `Ctrl`).
 
 ## Details panel fields
 
-The Details panel shows the selected entity's pose and geometry on its **Details** tab, and how it draws on its **Appearance** tab. Fields that correspond to frame configuration are editable in [Build mode](/visualization/3d-scene/build-mode/) for configurable frames, and read-only otherwise. In [Move mode](/visualization/3d-scene/move-mode/), the panel becomes the move controls instead.
+The Details panel shows the selected entity's pose and geometry on its **Details** tab, and how it draws on its **Appearance** tab. A **POV** tab shows the scene from the entity's frame (see [Frame POV](/visualization/3d-scene/3d-scene-widgets/#frame-pov)), and a **Test** tab, shown for resources that have control widgets, holds the same controls as **Settings** > **Widgets**. Fields that correspond to frame configuration are editable in [Build mode](/visualization/3d-scene/build-mode/) for configurable frames, and read-only otherwise. In [Move mode](/visualization/3d-scene/move-mode/), the panel becomes the move controls instead.
 
 | Field                                                       | Meaning                                                                        | Frame configuration                                                                      |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
@@ -44,7 +44,7 @@ The Details panel shows the selected entity's pose and geometry on its **Details
 | **dimensions** (mm)                                         | `x`, `y`, `z` for a box; `r` for a sphere; `r` and `l` for a capsule           | `frame.geometry` `x`, `y`, `z`, `r`, `l`                                                 |
 | **Appearance** tab: color, opacity, visibility, axes helper | How the entity draws in the scene                                              | In Build mode, the component's `visualizer` field. Not saved in other modes              |
 
-The panel header can open a [frame POV widget](/visualization/3d-scene/3d-scene-widgets/#frame-pov) and copy the entity's pose and geometry as JSON. To center the camera on the selected entity, use the scene's focus control or its keyboard shortcut.
+The panel header can copy the entity's pose and geometry as JSON. To center the camera on the selected entity, use the scene's focus control or its keyboard shortcut.
 
 ## Settings
 
