@@ -433,6 +433,23 @@ viam machines logs --machine=<machine-id> --keyword="first run script succeeded"
 
 {{% /expand %}}
 
+{{% expand "The module fails to start when another machine runs on the same computer" %}}
+
+**Cause:** every `viam-server` on a computer keeps its modules in the same directory, `~/.viam/packages`, unless told otherwise.
+Each time a `viam-server` applies a config change, it deletes the modules its own config doesn't use, including ones another machine is running.
+It also deletes a module's files before installing it again.
+The **LOGS** tab shows `failed to unzip archive`, a Python `ModuleNotFoundError` from the module, or `not registered` errors for the simulated models.
+
+**Fix:** start each `viam-server` on the computer with its own [`VIAM_HOME`](/reference/viam-server/#environment-variables) directory, so each machine keeps its own copy of its modules:
+
+```sh {class="command-line" data-prompt="$"}
+VIAM_HOME=$HOME/.viam-<machine-name> viam-server -config <path-to-machine-config>.json
+```
+
+The first start downloads the module again into that directory.
+
+{{% /expand %}}
+
 ## What's next {#whats-next}
 
 - [Build a simulated scene](/simulate/build-a-scene/): add objects and cameras, use your own robot model, and reload the scene after you change it.
