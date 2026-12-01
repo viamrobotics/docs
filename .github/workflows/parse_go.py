@@ -144,14 +144,32 @@ class GoParser:
                     continue
 
                 ## Get a raw dump of all go methods by interface for each resource:
-                go_methods_raw = soup.find_all(
-                    lambda tag: tag.name == 'div'
-                    and tag.get('class') == ['Documentation-declaration']
-                    and tag.pre.text.startswith('type')
-                    and "interface {" in tag.pre.text)
+                def find_interfaces(page_soup):
+                    return page_soup.find_all(
+                        lambda tag: tag.name == 'div'
+                        and tag.get('class') == ['Documentation-declaration']
+                        and tag.pre.text.startswith('type')
+                        and "interface {" in tag.pre.text)
+
+                ## Each entry is (interface, page URL, page soup), so that method links and code samples
+                ## come from the page the interface is declared on:
+                go_interfaces = [(i, url, soup) for i in find_interfaces(soup)]
+
+                ## robot.Robot embeds framesystem.RobotFrameSystem, whose methods (GetPose, TransformPose,
+                ## FrameSystemConfig, TransformPointCloud) pkg.go.dev shows only on the framesystem package page,
+                ## not inline in robot.Robot. Scrape that one interface from there too:
+                if type == "robot" and resource == "robot":
+                    framesystem_url = f"{self.scrape_url}/go.viam.com/rdk/robot/framesystem"
+                    framesystem_soup = make_soup(framesystem_url)
+                    if framesystem_soup:
+                        for i in find_interfaces(framesystem_soup):
+                            if i.find('pre').text.startswith('type RobotFrameSystem interface {'):
+                                go_interfaces.append((i, framesystem_url, framesystem_soup))
+                    else:
+                        print(f"DEBUG: No soup for {framesystem_url}, skipping RobotFrameSystem methods for {resource}")
 
                 # some resources have more than one interface:
-                for resource_interface in go_methods_raw:
+                for resource_interface, interface_url, interface_soup in go_interfaces:
 
                     ## Determine the interface name, which we need for the method_link:
                     interface_name = resource_interface.find('pre').text.splitlines()[0].removeprefix('type ').removesuffix(' interface {')
@@ -218,12 +236,12 @@ class GoParser:
                                 ## Not possible to link to the specific functions, so we link to the parent resource instead.
                                 ## If we are scraping from a local staging instance, replace host and port with upstream link target URL:
                                 if self.staging:
-                                    this_method_dict["method_link"] = str(url + '#' + interface_name).replace(self.scrape_url, 'https://pkg.go.dev')
+                                    this_method_dict["method_link"] = str(interface_url + '#' + interface_name).replace(self.scrape_url, 'https://pkg.go.dev')
                                 else:
-                                    this_method_dict["method_link"] = url + '#' + interface_name
+                                    this_method_dict["method_link"] = interface_url + '#' + interface_name
 
                                 ## Check for code sample for this method.
-                                go_code_samples_raw = soup.find_all(
+                                go_code_samples_raw = interface_soup.find_all(
                                     lambda code_sample_tag: code_sample_tag.name == 'p'
                                     and code_sample_tag.text.startswith(method_name)
                                     and code_sample_tag.text.endswith(method_name + ' example:\n'))
@@ -253,6 +271,20 @@ class GoParser:
                                 ## describes (rdk services/worldstatestore/world_state_store.go, TransformChangeStream.Next):
                                 if resource == "world_state_store" and method_name == "StreamTransformChanges":
                                     this_method_dict["code_sample"] = 'changes, err := myWorldStateStoreService.StreamTransformChanges(ctx, nil)\nif err != nil {\n  logger.Fatal(err)\n}\nfor {\n  change, err := changes.Next()\n  if err == io.EOF {\n    break\n  }\n  if err != nil {\n    logger.Fatal(err)\n  }\n  fmt.Printf("Change: %v\\n", change)\n}\n'
+
+                                ## HACK: RDK's TransformPose doc comment example assigns spatialmath.NewZeroPose without calling it,
+                                ## so firstPose is a func, not a Pose, and the example does not compile. Add the call:
+                                if resource == "robot" and method_name == "TransformPose" and "code_sample" in this_method_dict:
+                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].replace("spatialmath.NewZeroPose\n", "spatialmath.NewZeroPose()\n")
+
+                                ## RDK's GetPose doc comment example starts with a stray space before its first comment:
+                                if resource == "robot" and method_name == "GetPose" and "code_sample" in this_method_dict:
+                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].lstrip(' ')
+
+                                ## HACK: RDK's TransformPointCloud doc comment example calls it on fsService (a framesystem.Service),
+                                ## but this page documents the machine client, which every other example here calls machine:
+                                if resource == "robot" and method_name == "TransformPointCloud" and "code_sample" in this_method_dict:
+                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].replace("fsService.TransformPointCloud(", "machine.TransformPointCloud(")
 
                                 self.go_methods[type][resource][method_name] = this_method_dict
 
