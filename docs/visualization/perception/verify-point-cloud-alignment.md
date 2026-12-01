@@ -31,11 +31,11 @@ Your machine must be online for live point cloud data.
 
 ### 2. Enable point cloud display
 
-Open the settings panel (gear icon) and go to the **Pointclouds** tab.
+Open the settings panel (gear icon) and go to the **Cameras** tab.
 
 Under **Enabled cameras**, you see a list of every camera on your machine. Cameras that report `supports_pcd=false` from `GetProperties` are auto-toggled off and cannot stream point clouds through this tab. If a camera you expect to stream is missing from the list, confirm its module supports PCD; if it is there but off, toggle it on.
 
-You can also configure:
+On the **Pointclouds** tab, you can also configure:
 
 - **Default point size**: how large each point renders in the scene. Increase this if points are hard to see; decrease it for denser clouds.
 - **Default point color**: the color used for points that do not have color data from the camera.

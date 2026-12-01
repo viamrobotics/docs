@@ -28,8 +28,8 @@ detection. These render the same way.
 Open the **Settings** panel (gear icon) in the 3D scene tab to control point-cloud rendering:
 
 - **Point size and color**: set the default size and color the scene draws points at.
-- **Enabled cameras**: turn each camera's point cloud on or off, so you can focus on one
-  camera at a time.
+- **Enabled cameras**, on the **Cameras** tab: turn each camera's point cloud on or off, so
+  you can focus on one camera at a time.
 - **Vision**: enable or disable vision-service point-cloud entities.
 
 ## Load and compare external point clouds

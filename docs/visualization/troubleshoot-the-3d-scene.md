@@ -24,7 +24,7 @@ Two signals tell you what the scene is receiving before you change anything:
   every component at its configured pose. Live poses, point clouds, and custom visuals
   need the machine online and connected.
 - **Refresh rates** control how often the scene fetches each data stream. Set them in
-  **Settings**: poses under **Frames**, point clouds under **Pointclouds**, and vision
+  **Settings**: poses under **Frames**, point clouds under **Cameras**, and vision
   results under **Vision**. A stream set to off explains a layer that never updates.
 
 ## A frame or geometry is in the wrong place
@@ -41,9 +41,11 @@ For the full checklist of frame and obstacle checks, see
 
 Work down the camera pipeline:
 
-1. The camera's toggle is on under **Settings** > **Pointclouds** > **Enabled cameras**.
+1. The camera's toggle is on under **Settings** > **Cameras** > **Enabled cameras**.
 2. The camera supports point clouds. A camera that reports `supports_pcd=false` is
-   auto-disabled in that list; check its module documentation.
+   auto-disabled in that list; check its module documentation. The scene saves that
+   toggle in your browser, so if the camera gains point cloud support later, for example
+   after you turn on its depth output, the toggle stays off until you turn it back on.
 
 A point cloud that renders in the wrong place, rather than missing, is a frame problem.
 A point cloud renders at its camera's frame. If the camera has no frame, the cloud renders
