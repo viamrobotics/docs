@@ -4,7 +4,7 @@ title: "Vision services in the 3D scene"
 weight: 30
 layout: "docs"
 type: "docs"
-description: "Render a vision service's segmented objects in the 3D scene and tune detection parameters against the live view."
+description: "Render a vision service's segmented objects in the 3D scene, read a detected object's position, and tune detection parameters against the live view."
 capabilities: ["scene-3d", "vision-service"]
 diataxis: how-to
 ---
@@ -44,6 +44,26 @@ this split tells you where to look:
   and [Verify point cloud alignment](/visualization/perception/verify-point-cloud-alignment/).
 - **One object is wrong or split in two**: the segmenter's parameters group the points
   incorrectly. Tune the service configuration.
+
+### Read an object's coordinates
+
+The service reports each object in the frame its response names as the reference frame,
+normally the camera's frame. The scene parents each object to that frame, so its local
+position is relative to the camera, not to the world.
+
+In the 3D scene:
+
+1. Select the object, in the viewport or in the **World** panel. Its entries are named
+   after the service, such as `<vision-service> pointcloud 1` for the points and
+   `<vision-service> pointcloud 1 geometry 1` for its bounding geometry.
+2. In the Details panel, read the **world position** for the object's coordinates in the
+   world frame, in millimeters. The **local position** is relative to the parent frame,
+   the camera.
+
+In code, call `GetObjectPointClouds` and read each object's geometry center, which is in
+the camera's frame. To get world coordinates, pass that pose to `TransformPose` with
+`world` as the destination frame. For a full example, see
+[Pick an object](/motion-planning/move-an-arm/pick-an-object/).
 
 ## Tune a detector against the live view
 
