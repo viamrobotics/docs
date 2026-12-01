@@ -28,7 +28,6 @@ Use Raspberry Pi Imager to install a 64-bit Raspberry Pi OS on a microSD card, w
 When you finish, you can SSH into the Pi and [install `viam-server`](/set-up-a-machine/first-machine/).
 
 We recommend using Viam on a 64-bit Linux distribution.
-Support for older Raspberry Pis running on 32-bit ARM v7 is in beta.
 
 If your {{< glossary_tooltip term_id="pi" text="Pi" >}} already runs a 64-bit Linux distribution and you can SSH into it, skip ahead to [install `viam-server`](/set-up-a-machine/first-machine/).
 
@@ -60,7 +59,6 @@ Raspberry Pi Imager walks you through a series of setup steps, listed in the lef
 
 1. Download [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and launch it.
    These steps use Imager 2.0.
-   If you have an older version with **CHOOSE DEVICE**, **CHOOSE OS**, and **CHOOSE STORAGE** buttons on one screen, download the latest version.
 
 1. On the **Device** step, select your model of Raspberry Pi, then click **NEXT**.
 
@@ -76,9 +74,6 @@ Raspberry Pi Imager walks you through a series of setup steps, listed in the lef
 
    {{< imgproc alt="Raspberry Pi Imager on the OS step, titled 'Choose operating system', listing Raspberry Pi OS (64-bit) as recommended, followed by Raspberry Pi OS (32-bit) and Raspberry Pi OS (Legacy, 32-bit)." src="/installation/rpi-setup/imager-choose-os.png" resize="700x" declaredimensions=true class="shadow" >}}
 
-   Only choose a 32-bit OS if your Pi doesn't support 64-bit, such as a Raspberry Pi 2 or earlier.
-   Viam support for 32-bit ARM v7 is in beta.
-
 1. On the **Storage** step, select the microSD card you intend to use in your Raspberry Pi, then click **NEXT**.
 
    If your microSD card isn't listed, check that it's connected to your computer correctly.
@@ -86,13 +81,8 @@ Raspberry Pi Imager walks you through a series of setup steps, listed in the lef
 1. On the **Customisation** steps, configure how you'll reach your Pi over the network.
    Click **NEXT** after each one.
 
-   {{% alert title="Important" color="note" %}}
-   Don't click **SKIP CUSTOMISATION**.
-   Without these settings, your Pi won't join Wi-Fi or accept SSH connections, and you'd need a monitor and keyboard to finish setting it up.
-   {{% /alert %}}
-
    1. **Hostname**: Enter the name you'll use to find your Pi on your network, such as `my-pi`.
-      Use only letters, numbers, and hyphens, and don't add `.local`.
+      Use only letters, numbers, and hyphens.
       You'll reach the Pi at `<hostname>.local`, for example `my-pi.local`.
 
       {{< imgproc alt="Raspberry Pi Imager on the Customisation: Choose hostname step, with the hostname set to my-pi." src="/installation/rpi-setup/imager-choose-hostname.png" resize="700x" declaredimensions=true class="shadow" >}}
@@ -103,8 +93,6 @@ Raspberry Pi Imager walks you through a series of setup steps, listed in the lef
 
    1. **User**: Enter a username and password that you'll use to log into the Pi.
       The username must be lowercase and contain only letters, numbers, underscores, and hyphens.
-
-      Don't use a widely known default like `pi` with a common password, which is a [security risk](https://www.zdnet.com/article/linux-malware-enslaves-raspberry-pi-to-mine-cryptocurrency/).
 
    1. **Wi-Fi**: Select **Secure network** and enter your Wi-Fi network name (SSID) and password.
       If your network doesn't broadcast its name, select **Hidden SSID**.
