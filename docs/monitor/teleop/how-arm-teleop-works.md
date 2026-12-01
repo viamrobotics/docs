@@ -53,6 +53,10 @@ A table or wall you add as an obstacle doesn't stop a teleoperated follower.
 The cable twist constraint is the exception: it applies to teleop planning when the request's `extra` sets `cable_constraint`.
 See [Cable twist constraint](/motion-planning/reference/motion-service/#cable-twist-constraint).
 
+The executor sends joint positions to every arm in the frame system, not only the follower.
+An arm in the frame system that something else is moving, such as a leader arm you're guiding by hand, gets commanded to hold its position, and the pipeline stops it when that command fails.
+Leave a leader arm out of the frame system.
+
 ## Mapping a hand onto the follower {#mapping-a-hand-onto-the-follower}
 
 The pipeline needs a target pose for the follower, so something has to turn the hand's pose into one.
