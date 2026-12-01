@@ -97,7 +97,8 @@ Set `capture_control_sensor` on the data management service, with the sensor's n
 Within a moment, the service starts applying the sensor's readings.
 
 The service finds the sensor without it being in `depends_on`.
-Add the sensor to the service's `depends_on` only if the service shouldn't start until the sensor is running, for example so that components with capture configured aren't captured at their own frequency while the module starts.
+Until it finds the sensor, it captures components that have capture configured at their own frequency.
+To keep the service from starting until the sensor is running, add the sensor to the service's `depends_on`.
 If you do, remove the sensor from `depends_on` before you disable it.
 Viam leaves disabled resources out of the machine's configuration, so the service can't start without that dependency, and all capture and sync stop.
 
@@ -182,7 +183,7 @@ A method with `disabled: true` isn't captured on its own.
 While the capture control sensor sets a frequency above `0` for it, the method is captured at that frequency, with its configured `additional_params`.
 A frequency of `0` stops it.
 An override that doesn't set a frequency leaves it disabled.
-The `capture-control` module always sets one: `frequency_hz` or `default_capture_frequency_hz` while recording, and `0` otherwise.
+The `capture-control` module sets one in every reading: `default_capture_frequency_hz` until the first `start_capture`, the recording's frequency while recording, and `0` after `stop_capture`.
 
 ## Troubleshooting
 
