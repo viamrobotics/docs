@@ -24,7 +24,7 @@ Three signals tell you what the scene is receiving before you change anything:
   need the machine online and connected.
 - **Refresh rates** control how often the scene fetches each data stream. Set them in
   [**Settings**](/visualization/3d-scene/controls-and-settings/#settings): poses under
-  **Frames**, point clouds under **Pointclouds**, and vision results under **Vision**. A stream set to off explains a layer that never updates.
+  **Frames**, point clouds under **Cameras**, and vision results under **Vision**. A stream set to off explains a layer that never updates.
 - **Logs.** The scene logs the fetches that fail: frames, poses, point clouds, and world
   state store reads. A badge shows the error count; open the **Logs** panel to read them.
 
@@ -42,7 +42,7 @@ For the full checklist of frame and obstacle checks, see
 
 Work down the camera pipeline:
 
-1. The camera's toggle is on under **Settings** > **Pointclouds** > **Enabled cameras**.
+1. The camera's toggle is on under **Settings** > **Cameras** > **Enabled cameras**.
 2. The camera supports point clouds. A camera that reports `supports_pcd=false` is
    auto-disabled in that list; check its module documentation.
 
