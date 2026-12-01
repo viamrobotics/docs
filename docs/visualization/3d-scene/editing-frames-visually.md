@@ -52,11 +52,12 @@ The obstacle's shapes are stored in the component's `geometries` attribute, posi
 
 Edit the shapes in the Details panel, then [save your changes](#save-your-changes).
 
+The `obstacle` model requires `viam-server` v1.12.0 or later.
+To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
+
 To copy an obstacle, select it and click **Duplicate** in the Details panel, or press Shift+D.
 The copy is named `<name>-copy` (or `<name>-copy-2`, and so on, if that name is taken) and is selected once it appears.
 For a Complex obstacle, select one or more of its shapes instead to duplicate just those shapes within the same obstacle.
-The `obstacle` model requires `viam-server` v1.12.0 or later.
-To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
 ## Edit a frame's position and orientation
 
@@ -92,10 +93,6 @@ All children of this frame move with it.
 
 To remove a geometry, click **None**.
 
-## Save your changes
-
-Edits are held locally until you save. The **Save** button in the machine's header shows unsaved changes and works from the 3D scene, so you do not have to leave the tab; `⌘/Ctrl+S` saves as well. If you navigate away first, the edits are lost.
-
 ## Edit several frames at once
 
 1. Select a frame, then Shift+click other objects in the 3D viewport to add them to the selection. Shift+click a selected object to remove it from the selection.
@@ -117,6 +114,10 @@ Select it in build mode, then in the Details panel:
 
 With several items selected, the buttons read, for example, **Delete 3 frames**.
 Deletions are unsaved edits like any other: [save your changes](#save-your-changes) to apply them.
+
+## Save your changes
+
+Edits are held locally until you save. The **Save** button in the machine's header shows unsaved changes and works from the 3D scene, so you do not have to leave the tab; `⌘/Ctrl+S` saves as well. If you navigate away first, the edits are lost.
 
 ## Edit frames with AI
 
