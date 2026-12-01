@@ -197,6 +197,9 @@ If the camera finds an apple or an orange, you can command the arm to move to th
 
 The frame system uses the supplemental transform to determine where the arm should move to pick up the fruit.
 
+A [pose tracker](/reference/apis/components/pose-tracker/) component is another source of these poses.
+Its `GetPoses` method returns the pose of each body it tracks, such as an AprilTag, in a reference frame like that of the camera that sees it.
+
 ### Transform usage
 
 - You can pass a detected object's frame information to the `supplemental_transforms` parameter in your calls to the machine client's [`GetPose`](/reference/apis/robot/#getpose) method.
