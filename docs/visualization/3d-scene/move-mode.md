@@ -47,6 +47,8 @@ You can plan and run a move in one step with **Move** on the **Move** tab, or pr
 
 **Move** always plans again and runs the new plan, even if you already previewed one.
 
+When the selected frame is an arm, a stop button (stop icon) sits beside **Move**, **Execute plan**, and a saved pose's **Move to pose**. While the arm is moving, click it to stop the move partway. It calls the arm's `Stop` method, which halts the arm and fails the move request in flight. The motion service has no way to cancel a running move, so the button stops the arm itself.
+
 A plan is a list of waypoints: joint positions the arm passes through. How many waypoints a plan has depends on the move. An unconstrained move often plans as just a start and an end. A move with a linear constraint can have hundreds of closely spaced waypoints.
 
 The preview can show each frame in one of two ways:
