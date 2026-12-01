@@ -34,7 +34,9 @@ All of these produce the same type of output in Viam: a point cloud or a depth m
 
 ### Point clouds
 
-A point cloud is a collection of 3D points, each with an (x, y, z) position measured in millimeters from a frame defined by the sensor (the optical center for most depth cameras; check your sensor's datasheet for LiDAR and ToF units). Some point clouds also include color information for each point.
+A point cloud is a collection of 3D points, each with an (x, y, z) position measured from a frame defined by the sensor (the optical center for most depth cameras; check your sensor's datasheet for LiDAR and ToF units). Some point clouds also include color information for each point.
+
+The units depend on how you read the point cloud. `GetPointCloud` returns PCD data, and positions in PCD data are in meters. If you parse those bytes yourself, as you do with the Python SDK, treat the values as meters. The Go SDK's `NextPointCloud` decodes the PCD data into a `pointcloud.PointCloud`, which converts positions to millimeters, the unit the frame system and the rest of the RDK use.
 
 The coordinate system typically follows this convention:
 
