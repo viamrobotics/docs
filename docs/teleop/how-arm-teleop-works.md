@@ -149,8 +149,8 @@ The SO-101 service stops after 10 consecutive errors and reports the last one in
 
 ## What's next {#whats-next}
 
-- [Drive any arm from a leader arm](/monitor/teleop/leader-follower/): set up pose mirroring with the `viam:teleop` module.
-- [Teleoperate an arm with your phone](/monitor/teleop/phone/): drive an arm with the Viam mobile app's arm controller.
-- [Teleoperate machines](/monitor/teleop/): choose a teleop method for your hardware.
+- [Drive any arm from a leader arm](/teleop/leader-follower/): set up pose mirroring with the `viam:teleop` module.
+- [Teleoperate an arm with your phone](/teleop/phone/): drive an arm with the Viam mobile app's arm controller.
+- [Teleoperate machines](/teleop/overview/): choose a teleop method for your hardware.
 - [Motion service configuration](/motion-planning/reference/motion-service/#configuration-attributes): `teleop_smooth_alpha`, `teleop_interpolate_override` and the cable twist constraint.
 - [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101): drive an SO-101 follower with a leader arm, step by step.
