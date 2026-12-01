@@ -14,18 +14,26 @@ aliases:
 
 Run a simulated arm, gripper, and camera in MuJoCo on your own computer, and control them from the Viam app and your code as you would real hardware.
 MuJoCo runs on your computer's CPU, so the simulation costs nothing.
-To learn how a simulated machine works and how MuJoCo compares with Isaac Sim, see [How simulation works](/simulate/how-simulation-works/).
+To learn how a simulated machine works and how MuJoCo compares with Isaac Sim, see [Simulate a machine](/simulate/).
 
 To have Claude Code build a cell from a description instead, and run a pick-and-place task in it until the task works, install the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
 
 ## Prerequisites {#prerequisites}
 
-- An Apple Silicon Mac or a Linux x86_64 computer.
+- An Apple Silicon Mac or a Linux x86_64 computer, with about 250MB of free disk.
   The MuJoCo module is built for these two platforms only.
-- `viam-server` running on that computer as a Viam machine, online in the Viam app.
+  The first time the module starts, it downloads MuJoCo and its other Python dependencies onto this computer, and installs the [uv](https://docs.astral.sh/uv/) Python package manager if it's missing.
+- `viam-server` installed on that computer as a Viam machine, online in the Viam app.
   See [Set up your first machine](/set-up-a-machine/first-machine/), or [Set up a machine with the CLI](/set-up-a-machine/with-cli/) from a shell.
   A coding agent running on the same computer can follow the CLI page, but the install command needs `sudo`, so the agent may need to ask you to run it.
-- To configure the simulation from an AI client instead of the Viam app, the [Viam MCP server](/reference/mcp/) connected to that client.
+
+  {{< alert title="Don't click Simulate it" color="note" >}}
+  MuJoCo runs on your own computer, not in the Viam cloud.
+  In the machine's setup wizard, don't choose **No hardware yet • Simulate it**: that option starts an Isaac Sim simulation on a Viam cloud GPU, billed per minute.
+  Follow the wizard's steps to install `viam-server` on your computer instead.
+  {{< /alert >}}
+
+- If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
 
 ## 1. Add the MuJoCo world {#add-the-mujoco-world}
 
@@ -36,7 +44,8 @@ Every other simulated component names it, so add it first.
 {{% tab name="Viam app" %}}
 
 1. On your machine's **CONFIGURE** tab, click **+**, then select **Blocks**.
-2. Search for `mujoco-sim` and select the `viam-labs:mujoco-sim:world` model.
+2. Search for `mujoco-sim` and click the **mujoco-sim/world** result, by `viam-labs`.
+   Click **Add to machine**.
 3. Name the component `sim-world` and click **Add to machine**.
    The Viam app also adds the `viam-labs:mujoco-sim` module to your machine's config.
 4. Leave the attributes empty.
@@ -55,7 +64,7 @@ The client calls the `add_machine_config_item` tool, which saves the change righ
 {{% /tab %}}
 {{< /tabs >}}
 
-`viam-server` downloads the module and runs its first-run script, which installs the module's Python environment.
+`viam-server` downloads the module and runs its first-run script, which installs MuJoCo and the module's other Python dependencies, about 250MB in all.
 On Linux, the script also installs `libegl1` if it's missing, so cameras can render on the GPU.
 The first start takes longer than later ones.
 
@@ -69,7 +78,8 @@ This example adds a UFactory Lite6 arm and its gripper.
 {{% tab name="Viam app" %}}
 
 1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
-2. Search for `mujoco-sim` and select the `viam-labs:mujoco-sim:arm` model.
+2. Search for `mujoco-sim` and click the **mujoco-sim/arm** result, by `viam-labs`.
+   Click **Add to machine**.
 3. Name the component `pick-arm` and click **Add to machine**.
 4. In the arm's attributes, enter:
 
@@ -83,7 +93,8 @@ This example adds a UFactory Lite6 arm and its gripper.
 
 5. Find the **Frame** section on the arm's card and click **Set defaults**.
    The default frame, with parent `world` and no translation or rotation, stands the arm at the world origin.
-6. Click **+**, select **Blocks**, and add the `viam-labs:mujoco-sim:gripper` model named `pick-gripper`.
+6. Click **+**, select **Blocks**, search for `mujoco-sim`, and click the **mujoco-sim/gripper** result.
+   Click **Add to machine**, name the component `pick-gripper`, and click **Add to machine** again.
 7. In the gripper's attributes, enter:
 
    ```json
@@ -93,14 +104,22 @@ This example adds a UFactory Lite6 arm and its gripper.
    }
    ```
 
-8. Find the **Frame** section on the gripper's card, click **Set defaults**, then edit the frame to:
+8. Find the **Frame** section on the gripper's card and click **Set defaults**.
+   The section opens in **Builder** mode; click **JSON** to switch to the JSON editor.
+   Replace the whole frame with:
 
    ```json
    {
      "parent": "pick-arm",
-     "translation": { "x": 0, "y": 0, "z": 81.1 }
+     "translation": { "x": 0, "y": 0, "z": 81.1 },
+     "orientation": {
+       "type": "ov_degrees",
+       "value": { "x": 0, "y": 0, "z": 1, "th": 0 }
+     }
    }
    ```
+
+   Only `parent` and `z` change from the defaults; the orientation stays as it is.
 
 9. Click **Save**.
 
@@ -124,7 +143,13 @@ This config sets:
 - **`pick-arm`**: the bundled UFactory Lite6 arm, standing at the world origin.
   `max_joint_deg_s` limits each joint to 30 degrees per second, so you can watch it move.
 - **`pick-gripper`**: the Lite6's own gripper, on `pick-arm`.
-  Its frame's `z` of 81.1 mm puts the motion planner's tool point at the fingertips.
+  Its frame's `z` of 81.1 mm puts the motion planner's tool point at the center of the fingertips: it's the distance from the arm's flange, where the gripper mounts, to that point.
+  For another gripper, use its value from the gripper table in the [module README](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simgripper): 155.8 mm for the Robotiq 2F-85 on a UR5e, or 130 mm for the Robotiq ePick.
+  For a gripper of your own, use the TCP (tool center point) offset from the vendor's datasheet, or measure from the mounting face to the fingertip center.
+
+The arm starts at its home pose, which comes from its model file: `[0, 0, 90, 0, 90, 0]` degrees for the Lite6, and `[-90, -90, 90, -90, -90, 0]` for the UR5e.
+It returns there whenever the module rebuilds it, which happens when you save a change to the arm or the world, and when you send the world the `{"command": "reset"}` DoCommand.
+A real arm stays wherever it last stopped instead, so start your programs by moving the arm to a known pose, such as these home joint positions, rather than relying on where it starts.
 
 For other bundled arms, grippers, bases, and sensors, and every attribute of each model, see the [MuJoCo module README](https://github.com/viam-labs/viam-mujoco-sim#models).
 
@@ -137,7 +162,8 @@ It's how you see the simulation in the Viam app, and it's what vision services a
 {{% tab name="Viam app" %}}
 
 1. On the **CONFIGURE** tab, click **+**, then select **Blocks**.
-2. Search for `mujoco-sim` and select the `viam-labs:mujoco-sim:camera` model.
+2. Search for `mujoco-sim` and click the **mujoco-sim/camera** result, by `viam-labs`.
+   Click **Add to machine**.
 3. Name the component `scene-cam` and click **Add to machine**.
 4. In the camera's attributes, enter:
 
@@ -147,7 +173,8 @@ It's how you see the simulation in the Viam app, and it's what vision services a
    }
    ```
 
-5. Click **Frame** on the camera's card, then edit the frame to:
+5. Find the **Frame** section on the camera's card and click **Set defaults**.
+   Click **JSON** to switch from the builder to the JSON editor, and replace the whole frame with:
 
    ```json
    {
@@ -172,9 +199,18 @@ Ask your MCP client something like:
 {{% /tab %}}
 {{< /tabs >}}
 
-`scene-cam` is a fixed camera 1.2 meters along both the x and y axes from the arm, and 1 meter up.
-Its frame's orientation aims it at a point just above the arm's base.
-The module reads a camera's orientation as Viam cameras do, with +Z out of the lens and +Y down, so the orientation vector points from the camera toward that point, and a `th` of -90 keeps the image level.
+`scene-cam` is a fixed camera 1.2 meters along both the x and y axes from the arm, and 1 meter up, aimed at a point 300 mm in front of the arm and 150 mm up, where the arm works.
+To place a camera for your own cell, choose its frame values this way:
+
+- **`translation`**: where the camera sits, in millimeters from the world origin, which is the arm's base here.
+  Put it far enough back to see the whole work area; at the default 60-degree vertical field of view, a camera 2 meters away sees an area about 2.3 meters tall.
+- **`orientation` `x`, `y`, `z`**: the direction the lens points.
+  The module reads a camera's orientation as Viam cameras do, with +Z out of the lens and +Y down, so this vector points from the camera toward what it looks at.
+  Subtract the camera's position from the point to look at, and divide by the result's length.
+  Here, the point (300, 0, 150) minus the position (1200, 1200, 1000) is (-900, -1200, -850), which divides by its length of about 1724 to give (-0.522, -0.696, -0.493).
+- **`orientation` `th`**: the camera's roll about that direction, in degrees.
+  A `th` of -90 keeps this camera's image level.
+  If your image comes out tilted or upside down, change `th` in steps of 90 until it's level.
 
 The module's `target` attribute also aims a camera, at a point in meters, but the frame system doesn't know about it.
 The camera's point clouds then appear rotated in the **3D SCENE** tab, and in anything else that places them by the camera's frame, such as obstacle detection.
@@ -315,9 +351,19 @@ Check each simulated component from the Viam app, watching through the camera.
 
 2. Open the **3D SCENE** tab.
    Each component appears where its frame puts it.
-   In the example, the arm is at the origin, with the gripper on its end.
+   In the example, the arm is at the origin, with the gripper on its end, and `scene-cam`'s frame is drawn where the camera sits.
+   Its point cloud covers the floor and the arm in the area the camera sees:
+
+   {{<imgproc src="/simulate/mujoco-3d-scene.png" resize="640x" declaredimensions=true alt="The 3D SCENE tab: the Lite6 arm at the origin of the grid, the scene-cam frustum drawn in blue from the camera's position, and the camera's point cloud covering the floor and the arm." style="max-width:500px" class="imgzoom shadow">}}
+
 3. On the **CONTROL** tab, move a component from its card, and watch it move in the camera stream.
    In the example, open the `pick-arm` card and change the first joint's position by 30 degrees; the arm turns about its base.
+
+{{< alert title="Tip" color="tip" >}}
+To keep the camera stream in view while you move the arm, click **Add to quick test** in the header of the camera card's **Control** section.
+The stream then stays in the **Quick test** tray at the bottom of the machine page, on every tab.
+For more, see [Configure hardware](/hardware/configure-hardware/).
+{{< /alert >}}
 
 {{% /tab %}}
 {{% tab name="CLI" %}}

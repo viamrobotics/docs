@@ -14,7 +14,7 @@ aliases:
 
 Run the code you wrote against a simulated machine on your real robot, without rewriting it.
 You copy the simulated machine's config to the real machine, swap each simulated model for its hardware model, and keep every resource name and frame your code depends on.
-To learn why only the models change, see [What's different from real hardware](/simulate/how-simulation-works/#whats-different-from-real-hardware).
+To learn why only the models change, see [How a simulated machine works](/simulate/#how-a-simulated-machine-works).
 
 ## Prerequisites {#prerequisites}
 
@@ -157,7 +157,6 @@ Once the moves are right, raise the speed in steps.
 
 ## What's next {#whats-next}
 
-- [How simulation works](/simulate/how-simulation-works/): what differs between a simulated machine and real hardware.
 - [Simulate a machine you already have](/simulate/simulate-an-existing-machine/): go the other way, and make a simulated copy of the real machine to test new code against.
 - [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/): add the rest of your cell's fixed geometry so the motion planner avoids it.
 - [Reuse configuration with fragments](/fleet/reuse-configuration/): keep the config the simulated and real machines share in one place.

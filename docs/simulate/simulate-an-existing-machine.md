@@ -27,12 +27,13 @@ For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's reposito
     See the prerequisites in [Run a MuJoCo simulation on your computer](/simulate/mujoco/#prerequisites).
   - For Isaac Sim, a Viam cloud GPU, billed per minute, or your own RTX Linux computer.
     See the prerequisites in [Run an Isaac Sim simulation](/simulate/isaac-sim/#prerequisites).
+- If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
 
 ## How a simulated copy works {#how-a-simulated-copy-works}
 
 The simulated copy is a separate machine whose config matches the original's, except for each hardware component's `model` and `attributes`.
 Every simulated component names a world component in its `world` attribute, and the world runs the simulator.
-To learn why only the models change, see [What's different from real hardware](/simulate/how-simulation-works/#whats-different-from-real-hardware).
+To learn why only the models change, see [How a simulated machine works](/simulate/#how-a-simulated-machine-works).
 
 ## 1. Create the simulated machine {#create-the-simulated-machine}
 
@@ -88,7 +89,7 @@ Start the new machine in the Viam cloud or on your own GPU.
 See step 1 of [Run an Isaac Sim simulation](/simulate/isaac-sim/#start-the-machine).
 
 A cloud simulation is billed per minute to the machine's organization until it stops or goes idle, so decide on starting it yourself.
-The CLI and the SDKs can't start one; a coding agent without the Viam MCP server has to ask you to start it in the Viam app.
+The CLI and the SDKs can't start one.
 With the Viam MCP server, ask your MCP client something like:
 
 > Start a cloud Isaac Sim simulation on my machine `<original-name>-sim`, and tell me when it's online.
@@ -293,4 +294,3 @@ Check the machine as step 4 of this page does, without the side-by-side comparis
 
 - [Build a simulated scene](/simulate/build-a-scene/): add the tables, objects, and camera angles of your real cell to the copy.
 - [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): take code you develop against the copy back to the real machine.
-- [How simulation works](/simulate/how-simulation-works/): what behaves the same in simulation as on real hardware, and what doesn't.

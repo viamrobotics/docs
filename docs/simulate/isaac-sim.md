@@ -1,7 +1,7 @@
 ---
 title: "Run an Isaac Sim simulation"
 linkTitle: "Isaac Sim"
-weight: 30
+weight: 22
 layout: "docs"
 type: "docs"
 description: "Start an Isaac Sim simulation on a Viam cloud GPU or your own RTX machine and connect your code to it."
@@ -27,6 +27,7 @@ You can run the simulation on a GPU in Viam's cloud, which is billed per minute,
     Newer branches crash Isaac Sim's renderer on startup.
   - `viam-server` installed and running as root, with the machine online in the Viam app.
     See [Set up your first machine](/set-up-a-machine/first-machine/).
+- **With a coding agent:** the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
 
 ## How Isaac Sim runs on a Viam machine {#how-isaac-sim-runs-on-a-viam-machine}
 
@@ -38,7 +39,7 @@ It's billed per minute after any monthly cloud credit your organization has, and
 On your own GPU, the module installs Isaac Sim the first time it runs.
 Either way, Isaac Sim takes minutes to boot the first time.
 
-For how simulation fits into Viam and how Isaac Sim compares to MuJoCo, see [How simulation works](/simulate/how-simulation-works/).
+For how simulation fits into Viam and how Isaac Sim compares to MuJoCo, see [Simulate a machine](/simulate/).
 
 ## 1. Start the machine {#start-the-machine}
 
@@ -58,15 +59,15 @@ When `viam-server` comes online, the machine shows as live.
 
 If a simulation is already running for the machine, the wizard offers **View running simulation** instead of starting a second one.
 
-Starting a cloud simulation commits your organization to per-minute charges, so decide on it yourself even when a coding agent does the rest of the setup:
-
-- **Without the Viam MCP server**, an agent can't start a cloud simulation, because the CLI and the SDKs have no command for it.
-  The agent can create the machine with `viam machines create`, ask you to start the simulation in the Viam app, and then wait for `viam-server` to come online with `viam machines status --machine=<machine-id>`.
-- **With the Viam MCP server**, an agent can start one with `start_simulation`, which doesn't ask for confirmation.
-  Approve the start before the agent calls it.
+Starting a cloud simulation commits your organization to per-minute charges, so decide on it yourself even when a coding agent does the rest of the setup.
+An agent starts one with the Viam MCP server's `start_simulation` tool, which doesn't ask for confirmation, so approve the start before the agent calls it.
+The CLI and the SDKs have no command to start one.
 
 {{% /tab %}}
 {{% tab name="Your own GPU" %}}
+
+On your own GPU, don't choose **No hardware yet • Simulate it** in the machine's setup wizard: that option starts a simulation on a Viam cloud GPU, billed per minute.
+Follow the wizard's steps to install `viam-server` on your computer instead, as in the prerequisites.
 
 The module's first run installs the system libraries Isaac Sim needs, an NVIDIA driver if none is present, and Isaac Sim itself.
 The Isaac Sim download is over 10GB, so give the first run more time than `viam-server`'s default of 1 hour.
@@ -141,7 +142,6 @@ The starter cell is a world, a UR20 arm at the origin, and a camera that looks a
    ```
 
    Each component's `frame` places it in the scene, in millimeters from the world origin.
-   The camera's frame orientation aims it at a point half a meter above the world origin.
 
 1. In the cloud, also add the module to the `modules` array.
    If you added it in step 1, skip this.
@@ -156,6 +156,17 @@ The starter cell is a world, a UR20 arm at the origin, and a camera that looks a
    ```
 
 1. Click **Save**.
+
+The arm spawns with every joint at 0 degrees.
+To start a bundled arm such as the UR20 in another pose, set `initial_joint_positions_deg` on the arm to its joint positions in degrees.
+The world's `{"command": "reset"}` DoCommand returns the arm to that pose.
+A real arm stays wherever it last stopped instead, so start your programs by moving the arm to a known pose rather than relying on where it starts.
+
+`scene-cam` is 2 meters out along the x and y axes and 2 meters up, aimed at a point half a meter above the arm's base.
+The module reads a fixed camera's orientation as Viam cameras do, with +Z out of the lens and +Y down, so the orientation's `x`, `y`, and `z` point from the camera toward what it looks at.
+Here, the point (0, 0, 500) minus the position (2000, 2000, 2000) is (-2000, -2000, -1500), which divides by its length of about 3202 to give (-0.625, -0.625, -0.469).
+A `th` of -90 keeps the image level.
+For how to choose each value for your own camera, see [Add a camera](/simulate/mujoco/#add-a-camera) for MuJoCo, which reads camera frames the same way.
 
 For every attribute and the other models, such as grippers, depth cameras, and bases, see the [Isaac Sim module README](https://github.com/viam-modules/viam-isaac-sim#readme).
 To change the scene, see [Build a simulated scene](/simulate/build-a-scene/).
@@ -192,6 +203,14 @@ The sample prints the machine's resources, including `my-arm` and `scene-cam`.
 
 1. On the machine's **CONTROL** tab, open the `scene-cam` card.
    The camera shows the UR20 arm on the ground plane.
+
+   {{< alert title="Tip" color="tip" >}}
+   To keep the camera stream in view while you work on other tabs, click **Add to quick test** in the header of the camera card's **Control** section.
+   The stream then stays in the **Quick test** tray at the bottom of the machine page, on every tab.
+   {{< /alert >}}
+
+1. Open the **3D SCENE** tab.
+   The arm appears at the origin, and `scene-cam`'s frame appears where the camera sits.
 1. On your laptop, save this script as `move_arm.py`.
    Replace `<machine-address>`, `<api-key>`, and `<api-key-id>` with the values from the **CONNECT** tab.
 
@@ -322,5 +341,4 @@ If the computer has more than one network interface, set `livestream_public_ip` 
 ## What's next {#whats-next}
 
 - [Build a simulated scene](/simulate/build-a-scene/): add objects and cameras, use your own robot, and reload the scene after edits.
-- [How simulation works](/simulate/how-simulation-works/): understand what changes between a simulated machine and a real one.
 - [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code you wrote here on your real robot.

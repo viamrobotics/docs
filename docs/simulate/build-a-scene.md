@@ -21,7 +21,7 @@ These tasks change what's in a running simulation so it matches your own workcel
 - The simulator module's README, which lists every attribute and DoCommand these tasks use: [MuJoCo](https://github.com/viam-labs/viam-mujoco-sim#readme) or [Isaac Sim](https://github.com/viam-modules/viam-isaac-sim#readme).
 
 Most tasks edit a component's JSON on the **CONFIGURE** tab.
-To learn how the world component and the other simulated components fit together, see [How simulation works](/simulate/how-simulation-works/).
+To learn how the world component and the other simulated components fit together, see [How a simulated machine works](/simulate/#how-a-simulated-machine-works).
 
 ## Place a component {#place-a-component}
 
@@ -436,5 +436,5 @@ Move the prop that's in the way first, with `set_prop_pose` or `park_props`, and
 ## What's next {#whats-next}
 
 - [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code that works against your scene on the real robot.
-- [How simulation works](/simulate/how-simulation-works/): learn how the world, props, and frame system fit together, and how MuJoCo and Isaac Sim differ.
+- [Simulate a machine](/simulate/): learn how the world and frame system fit together, and how MuJoCo and Isaac Sim differ.
 - [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/): add obstacles the motion planner avoids on a real machine.
