@@ -50,6 +50,27 @@ The panel header can open a [frame POV widget](/visualization/3d-scene/3d-scene-
 
 **Settings** controls how the scene fetches and draws data, such as refresh rates, point cloud display, and which vision services render. Its **Widgets** tab opens [control widgets](/visualization/3d-scene/3d-scene-widgets/#open-a-control-widget) for the machine's resources. Pages that rely on a particular setting name it where it matters. Toggle the rest to see what they do.
 
+## Camera coverage
+
+The scene draws each camera's view frustum as a wireframe pinned to the camera's frame, so
+you can see what a camera reaches without opening its feed: whether a bin is in view at the
+current arm pose, or whether two cameras leave a blind spot between them. The frustum's shape
+comes from the intrinsics the camera reports through `GetProperties`; nothing is rendered or
+ray-traced from the camera's point of view. A camera that reports no intrinsics, or that has
+no frame, draws no frustum.
+
+Coverage is on by default. To change it, open **Settings** > **Sensors**:
+
+- **Camera coverage** turns every frustum on or off.
+- **Range (m)** sets how far out each frustum is drawn, 2 m by default. Cameras report no
+  depth range, so this is a display choice, not a sensing limit.
+- Under **Cameras**, a switch per camera on the machine shows or hides that camera's frustum.
+  A camera whose frustum can't be drawn says why: **No intrinsics reported** or **Couldn't
+  read camera properties**.
+
+To show or hide one camera's frustum from the scene instead, select the camera's frame and
+use the **show coverage** switch on the Details panel's **Appearance** tab.
+
 ## Import files
 
 Drag a file onto the viewport to add it to the scene:
