@@ -316,6 +316,9 @@ Check each simulated component from the Viam app, watching through the camera.
 
 3. On the **CONTROL** tab, move a component from its card, and watch it move in the camera stream.
    In the example, open the `pick-arm` card and change the first joint's position by 30 degrees; the arm turns about its base.
+4. Open the gripper's card, click **Grab** to close the fingers, then click **Open** to open them.
+   In the example, the `pick-gripper` fingers are only a few pixels wide in `scene-cam`'s stream, so check that each click completes without an error rather than watching the fingers.
+   The simulated gripper's grab reports success even when the fingers close on nothing, so don't use it to check for an object.
 
 {{< alert title="Tip" color="tip" >}}
 To keep the camera stream in view while you move the arm, click **Add to quick test** in the header of the camera card's **Control** section.
@@ -346,7 +349,17 @@ Check each simulated component by calling its API, with the part ID from `viam m
 
 3. Read the joint positions again.
    The first value is 30 degrees greater than in step 1.
-4. Get an image from the camera:
+4. Close the gripper, then open it:
+
+   ```sh {class="command-line" data-prompt="$"}
+   viam machines part run --part=<part-id> --component=pick-gripper --method=Grab
+   viam machines part run --part=<part-id> --component=pick-gripper --method=Open
+   ```
+
+   `Grab` returns `"success": true`, and `Open` returns an empty response.
+   The simulated gripper's `Grab` returns `"success": true` even when the fingers close on nothing, so don't use it to check for an object.
+
+5. Get an image from the camera:
 
    ```sh {class="command-line" data-prompt="$"}
    viam machines part run --part=<part-id> --component=scene-cam --method=GetImages
