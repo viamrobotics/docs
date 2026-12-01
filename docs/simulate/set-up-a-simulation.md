@@ -548,6 +548,15 @@ The cell is the same in both simulators, so these checks work for either.
 
    {{<imgproc src="/simulate/mujoco-3d-scene.png" resize="640x" declaredimensions=true alt="The 3D SCENE tab: the Lite6 arm at the origin of the grid, the scene-cam frustum drawn in blue from the camera's position, and the camera's point cloud covering the floor and the arm." style="max-width:500px" class="imgzoom shadow">}}
 
+   In Isaac Sim, the camera serves a point cloud only with depth turned on.
+   To see one:
+
+   1. On the **CONFIGURE** tab, add `"depth": true` to `scene-cam`'s attributes, and click **Save**.
+   1. Restart the module: find the Isaac Sim module, open its **...** menu, and click **Restart**.
+      The camera can't turn on depth while the module runs, so until you restart it, `scene-cam` reports `requires a module restart to change: depth` and serves no images.
+   1. When the module is running again, on the **3D SCENE** tab, open **Settings**, select **Cameras**, and check that `scene-cam` is turned on under **Enabled cameras**.
+      If you opened the scene while the camera had no depth, the scene turned its point cloud off, and it keeps that setting in your browser after a reload.
+
 3. On the **CONTROL** tab, open the `pick-arm` card and change the first joint's position by 30 degrees.
    The arm turns about its base in the camera stream.
 4. Open the `pick-gripper` card, click **Grab** to close the fingers, then click **Open** to open them.
