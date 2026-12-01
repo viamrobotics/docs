@@ -92,6 +92,8 @@ A machine has one world, and every other simulated component names it, so add it
    Click **Add to machine**.
 3. Name the component `sim-world` and click **Add to machine**.
    The Viam app also adds the simulator's module to your machine's config.
+   **Isaac Sim only:** this page needs version `0.0.7-rc4` or later of the Isaac Sim module, and `latest` installs 0.0.6 until 0.0.7 is released.
+   Find the `viam-labs_isaac-sim` module on the **CONFIGURE** tab and set its version to `0.0.7-rc4`.
 4. Leave the attributes empty.
    Every world attribute is optional; the defaults give you a floor and lighting.
 5. Click **Save**.
@@ -274,6 +276,7 @@ If your real robot has cameras, add a simulated camera for each of them as well,
 ### Aim the camera {#aim-the-camera}
 
 Both simulators read a fixed camera's frame as Viam cameras do, with +Z out of the lens and +Y down.
+Isaac Sim module versions before 0.0.7 read it in Isaac's camera axes instead, with +X out of the lens and +Z up, so on those versions this frame points the camera away from the arm.
 To place a camera for your own cell, choose its frame values this way:
 
 - **`translation`**: where the camera sits, in millimeters from the world origin, which is the arm's base here.
@@ -420,7 +423,7 @@ To add them in one change instead, for example from a script or a coding agent, 
       "type": "registry",
       "name": "viam-labs_isaac-sim",
       "module_id": "viam-labs:isaac-sim",
-      "version": "latest"
+      "version": "0.0.7-rc4"
     }
   ]
 }
@@ -534,6 +537,10 @@ The cell is the same in both simulators, so these checks work for either.
    The image shows the arm standing on the ground, with the gripper's fingers at its end.
 
    {{<imgproc src="/simulate/mujoco-scene-cam.png" resize="640x" declaredimensions=true alt="The scene-cam stream on the camera's card in MuJoCo: a white UFactory Lite6 arm with its two-finger gripper, standing on a gray floor and casting a shadow." style="max-width:500px" class="imgzoom shadow">}}
+
+   In Isaac Sim, the same view shows the arm on a blue grid floor:
+
+   {{<imgproc src="/simulate/isaac-scene-cam.png" resize="640x" declaredimensions=true alt="The scene-cam image in Isaac Sim: the same white UFactory Lite6 arm with its gripper, from the same viewpoint, standing on a blue floor with a white grid." style="max-width:500px" class="imgzoom shadow">}}
 
 2. Open the **3D SCENE** tab.
    The arm appears at the origin, with the gripper on its end, and `scene-cam`'s frame appears where the camera sits.
