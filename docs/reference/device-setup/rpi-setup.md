@@ -163,26 +163,18 @@ The first time you connect, type `yes` to trust the Pi's host key, then enter yo
 
 {{% /expand %}}
 
-## Change Wi-Fi networks
+When you see a prompt like `robota@my-pi:~ $`, your Pi is set up and online.
+Keep this SSH session open.
 
-Raspberry Pi OS uses NetworkManager to manage Wi-Fi.
-Older guides tell you to add a `wpa_supplicant.conf` file to the boot partition, but current Raspberry Pi OS ignores that file.
+## Install viam-server
 
-To connect your Pi to a different Wi-Fi network, SSH into it while it's still on a network you can reach, then run:
+Next, install `viam-server` on your Pi from the setup wizard in the Viam app.
+Run the commands the setup wizard gives you in your SSH session on the Pi.
 
-```sh {class="command-line" data-prompt="$"}
-sudo nmcli device wifi connect "<SSID>" password "<password>"
-```
+- **If you came here from the setup wizard**, go back to it and continue to the next step.
+- **Otherwise**, in [the Viam app](https://app.viam.com/), create a machine, then click **Install** in the **Set up your machine** banner to open the setup wizard.
 
-NetworkManager saves the new network and reconnects to it automatically on later boots.
-Your SSH session disconnects if the Pi switches away from the network your computer is on.
-
-If you can't reach the Pi on any network, re-flash the microSD card with Raspberry Pi Imager and enter the new network on the **Wi-Fi** step.
-Re-flashing erases everything on the card.
-
-## Next steps
-
-Continue setting up `viam-server` on your Raspberry Pi in [the Viam app](https://app.viam.com/):
+For the full walkthrough, see [Set up your first machine](/set-up-a-machine/first-machine/):
 
 {{< cards >}}
 {{% card link="/set-up-a-machine/first-machine/" %}}
