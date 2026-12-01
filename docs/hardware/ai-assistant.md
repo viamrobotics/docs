@@ -51,7 +51,9 @@ configuration change that you review before it takes effect.
   example, ask it to add a
   [MuJoCo simulation](/simulate/mujoco/) to a machine
   running on your own computer, and it proposes the world, arm, gripper, and
-  camera for you to review and save. For a cloud
+  camera for you to review and save. Saving is what starts a MuJoCo
+  simulation: `viam-server` on your computer starts the MuJoCo module and runs
+  the scene, so there's no separate start step. For a cloud
   [Isaac Sim simulation](/simulate/isaac-sim/), it can also
   check whether a machine part has one running, and start or stop one when you
   ask. Before it starts one, the panel shows an **Approve** button that notes

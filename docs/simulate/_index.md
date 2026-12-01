@@ -9,6 +9,8 @@ description: "Run a simulated robot on Viam with MuJoCo on your own computer or 
 capabilities: ["simulation", "section-index"]
 diataxis: overview
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/"
 ---
 
 A simulated machine is a Viam machine whose arm, gripper, and cameras run in a physics simulator instead of on hardware.
@@ -59,3 +61,4 @@ A cloud Isaac Sim simulation bills per minute while it runs.
 ## Move to real hardware {#move-to-real-hardware}
 
 [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/) when your code works in simulation: copy the config, swap each simulated model for a real one, replace the world with obstacles, measure frames, and point your code at the real machine.
+[Simulated and hardware models](/simulate/simulated-models/) lists which model replaces which, in either direction.

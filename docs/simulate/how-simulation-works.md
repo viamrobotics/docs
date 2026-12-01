@@ -8,6 +8,8 @@ description: "How a simulator module stands in for hardware on a Viam machine, a
 capabilities: ["simulation", "motion-planning", "viam-server"]
 diataxis: explanation
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/how-simulation-works/"
 ---
 
 A simulated Viam machine is an ordinary machine whose hardware layer is replaced by a simulator module.

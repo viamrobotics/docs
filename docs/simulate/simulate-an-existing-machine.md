@@ -8,6 +8,8 @@ description: "Make a simulated copy of a Viam machine that keeps its resource na
 capabilities: ["simulation", "machine-config", "frame-system"]
 diataxis: how-to
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/simulate-an-existing-machine/"
 ---
 
 Make a second machine that runs a simulation of one you already have, with the same resource names and frames as the original.
@@ -53,7 +55,11 @@ viam machines create --name=<original-name>-sim --location=<location-id>
 {{% /tab %}}
 {{% tab name="MCP" %}}
 
-`create_machine`.
+Ask your MCP client something like:
+
+> Create a new machine named `<original-name>-sim` in the same location as my machine `<original-name>`.
+
+The client calls `create_machine`.
 It takes the original's `location_id`, which `read_machine_config` returns for the original, and a `name` that's unique in the location, such as `<original-name>-sim`.
 The new machine imports your organization's default fragments, if it has any.
 
@@ -81,7 +87,11 @@ Start the new machine in the Viam cloud or on your own GPU.
 See step 1 of [Run an Isaac Sim simulation](/simulate/isaac-sim/#start-the-machine).
 
 A cloud simulation is billed per minute to the machine's organization until it stops or goes idle.
-With the Viam MCP server, `start_simulation` starts it with no confirmation prompt.
+With the Viam MCP server, ask your MCP client something like:
+
+> Start a cloud Isaac Sim simulation on my machine `<original-name>-sim`, and tell me when it's online.
+
+The client calls `start_simulation`, which starts it with no confirmation prompt.
 It takes the new machine's `machine_id` and uses the main part if you leave out `part_name`.
 If a simulation is already starting or running, it returns that one with `created` set to `false`.
 
@@ -94,21 +104,11 @@ Then `read_part_status` returns `online`.
 
 ## 3. Copy the config and replace each hardware model with a simulated one {#copy-the-config-and-replace-each-hardware-model-with-a-simulated-one}
 
-Your code finds each component and service by its name, so keep every `name`, `api`, and `frame` from the original, and change only each hardware component's `model` and `attributes`, as the table below shows.
+Your code finds each component and service by its name, so keep every `name`, `api`, and `frame` from the original, and change only each hardware component's `model` and `attributes`.
 Every simulated component names the world in its `world` attribute, so add the world first, named `sim-world`.
 
-Each hardware component in the original maps to one simulated model:
-
-| In the original                                           | In a MuJoCo copy                                                                | In an Isaac Sim copy                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| (none)                                                    | World: `viam-labs:mujoco-sim:world`                                             | World: `viam-labs:isaac-sim:world`                                           |
-| UFactory Lite6 arm                                        | `viam-labs:mujoco-sim:arm`, `asset` `lite6`                                     | `viam-labs:isaac-sim:arm`, `asset` `lite6`                                   |
-| Universal Robots UR5e arm                                 | `viam-labs:mujoco-sim:arm`, `asset` `ur5e`                                      | `viam-labs:isaac-sim:arm`, `asset` `ur5e`                                    |
-| Another Universal Robots arm, such as a UR20              | Your own model; see [Add your own robot model](/simulate/add-a-robot-model/)    | `viam-labs:isaac-sim:arm`, `asset` such as `ur20`                            |
-| UFactory Lite6 gripper                                    | `viam-labs:mujoco-sim:gripper`, `asset` `lite6_gripper`, `mount` the arm's name | `viam-labs:isaac-sim:gripper`, `asset` `lite6_gripper`, `arm` the arm's name |
-| Robotiq 2F-85 gripper                                     | `viam-labs:mujoco-sim:gripper`, `asset` `robotiq_2f85`, `mount` the arm's name  | `viam-labs:isaac-sim:gripper`, `asset` `robotiq_2f_85`, `arm` the arm's name |
-| Camera                                                    | `viam-labs:mujoco-sim:camera`                                                   | `viam-labs:isaac-sim:camera`                                                 |
-| Any other hardware component, such as a motor or a sensor | `rdk:builtin:fake`, no attributes                                               | `rdk:builtin:fake`, no attributes                                            |
+Each hardware component in the original maps to one simulated model.
+For the model and attributes that replace each one, see [Simulated and hardware models](/simulate/simulated-models/).
 
 Carries over unchanged: every resource's `name` and `api`, frames (with the MuJoCo exceptions in step 3), obstacle components, and services that don't drive hardware, such as the motion service.
 
@@ -183,17 +183,28 @@ Copy the config and change it:
 4. If the original's JSON has a `fragments` array, copy the resources from each fragment's own **JSON** view, and replace any fragment variables with their values.
    If it has a `fragment_mods` array, apply each override to the resources you copied.
    Don't copy the `fragments` or `fragment_mods` arrays.
-5. Change each resource as the table above shows, and remove what doesn't carry over.
-6. If no camera sees the whole cell, add a simulated camera that does, so you can watch the copy.
+5. Change each hardware component's model as [Simulated and hardware models](/simulate/simulated-models/) shows, and remove what doesn't carry over.
+6. If a copied service comes from a module that runs your control logic, add that module to the new machine.
+   For a registry module, copy its entry from the original's `modules` array.
+   For an inline module, open it in the code editor, click **Add to machine**, and select the new machine.
+7. If no camera sees the whole cell, add a simulated camera that does, so you can watch the copy.
    For MuJoCo, see [Add a camera](/simulate/mujoco/#add-a-camera).
-7. Click **Save**.
+8. Click **Save**.
 
 {{% /tab %}}
 {{% tab name="MCP" %}}
 
+Ask your MCP client something like:
+
+> Copy the components and services of my machine `<original-name>` to `<original-name>-sim`.
+> Keep every name, API, and frame.
+> Add a `<simulator>` world named `sim-world` first, replace each hardware model with its simulated model from the Viam docs page "Simulated and hardware models", and leave out fragments, the data manager, and any secrets.
+
+Replace `<simulator>` with `MuJoCo` or `Isaac Sim`.
+
 `read_machine_config` on the original returns `rendered_config`, the config the machine runs, with fragments already resolved and robot credentials removed.
 Copy its components and services from there, not from `config`, which holds only fragment references.
-Module `env` values and attributes can still hold secrets, so remove them as the table says.
+Module `env` values and attributes can still hold secrets, so remove them as the list above says.
 
 Write the copy with `add_machine_config_item`, one call per resource, starting with `sim-world`.
 Each call saves at once, validates registry models and resource references, and adds a missing module with its component.
@@ -222,7 +233,11 @@ The arm, gripper, and objects appear where that camera sees them on the original
 {{% /tab %}}
 {{% tab name="MCP" %}}
 
-Call `get_world_state` on both machines.
+Ask your MCP client something like:
+
+> Compare the frames of my machines `<original-name>` and `<original-name>-sim`, and list any frame whose parent or pose differs.
+
+The client calls `get_world_state` on both machines.
 Each frame in the original appears in the copy with the same `parent`, and each frame whose `movable` is `false` has the same `pose_in_world`.
 Frames on an arm differ until both arms are in the same pose.
 `get_world_state` connects to each machine with its default API key, and creates the key if the machine has none.
@@ -246,11 +261,15 @@ The machine must run the simulator: for MuJoCo, it's a Mac or Linux computer, an
 
 1. On the machine's **CONFIGURE** tab, add the simulator's world component, named `sim-world`, as step 3 of this page does for a copy.
 2. Click **JSON**.
-3. For each fake arm, gripper, and camera, change `model` from `rdk:builtin:fake` to the simulated model in the table in [step 3](#copy-the-config-and-replace-each-hardware-model-with-a-simulated-one), and replace `attributes` with the simulated attributes.
+3. For each fake arm, gripper, and camera, change `model` from `rdk:builtin:fake` to the simulated model in [Simulated and hardware models](/simulate/simulated-models/), and replace `attributes` with the simulated attributes.
    Keep each `name` and `frame`.
 4. Click **Save**.
 
-With the Viam MCP server, make the change with `set_machine_config`, which replaces the whole config.
+With the Viam MCP server, ask your MCP client something like:
+
+> On my machine `<machine-name>`, add a `<simulator>` world named `sim-world`, and replace each fake arm, gripper, and camera with its simulated model, keeping each name and frame.
+
+The client makes the change with `set_machine_config`, which replaces the whole config.
 `update_machine_config_item` can't change a component's `model`.
 
 Check the machine as step 4 of this page does, without the side-by-side comparison.

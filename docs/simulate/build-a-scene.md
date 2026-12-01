@@ -8,6 +8,8 @@ description: "Place robots, objects, and cameras in a MuJoCo or Isaac Sim scene 
 capabilities: ["simulation", "motion-planning", "scene-3d"]
 diataxis: how-to
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/build-a-scene/"
 ---
 
 These tasks change what's in a running simulation so it matches your own workcell: where the robots stand, which objects are on the table, where the cameras look, and which robot model you use.

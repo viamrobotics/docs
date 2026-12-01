@@ -8,6 +8,8 @@ description: "Run the MuJoCo simulator module on your own Mac or Linux computer 
 capabilities: ["simulation", "machine-config"]
 diataxis: how-to
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/mujoco/"
 ---
 
 Run a simulated arm, gripper, and camera in MuJoCo on your own computer, and control them from the Viam app and your code as you would real hardware.

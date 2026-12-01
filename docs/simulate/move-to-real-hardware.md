@@ -8,6 +8,8 @@ description: "Swap a simulated machine's components for real hardware while keep
 capabilities: ["simulation", "machine-config", "frame-system"]
 diataxis: how-to
 date: "2026-11-24"
+aliases:
+  - "/set-up-a-machine/simulate/move-to-real-hardware/"
 ---
 
 Run the code you wrote against a simulated machine on your real robot, without rewriting it.
@@ -42,15 +44,8 @@ See [Reuse configuration with fragments](/fleet/reuse-configuration/).
 For each simulated component, change its `model` and `attributes` to the hardware model's.
 Keep its `name`, `api`, and `frame`.
 
-| Simulated as                                   | Hardware model from                                                                                                                                                                       |
-| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A UFactory Lite6 arm (`asset` `lite6`)         | The `viam:ufactory` module. See [Add an arm](/hardware/common-components/add-an-arm/).                                                                                                    |
-| A Universal Robots arm, such as `asset` `ur5e` | The `viam:universal-robots` module. See [Add an arm](/hardware/common-components/add-an-arm/).                                                                                            |
-| The Lite6's gripper (`asset` `lite6_gripper`)  | The `viam:ufactory` module's xArm Lite gripper. See [Add a gripper](/hardware/common-components/add-a-gripper/).                                                                          |
-| A Robotiq 2F-85 gripper                        | The `viam:robotiq` module. See [Add a gripper](/hardware/common-components/add-a-gripper/).                                                                                               |
-| A camera                                       | Your camera's model, such as `webcam` for a USB camera or the `viam:realsense` module for an Intel RealSense depth camera. See [Add a camera](/hardware/common-components/add-a-camera/). |
-
-For any other component, find its hardware model under [Common components](/hardware/common-components/).
+For the hardware model that replaces each simulated one, see [Simulated and hardware models](/simulate/simulated-models/).
+For a component that page doesn't list, find its hardware model under [Common components](/hardware/common-components/).
 
 1. In the real machine's JSON, set each component's `model` to its hardware model.
 2. Replace its `attributes` with the hardware model's attributes, as the page for that component describes.
@@ -125,13 +120,26 @@ Save the config, then open the **3D SCENE** tab and check that each component an
 
 ## 5. Point your code at the real machine {#point-your-code-at-the-real-machine}
 
-Your code connects to a machine by its address and an API key, so these are the only values to change.
+How you move your control code depends on where it runs.
+
+**Code that runs on your computer**, such as an SDK script, connects to a machine by its address and an API key, so these are the only values to change.
 
 1. On the real machine's **CONNECT** tab, select **SDK code sample**.
 2. Copy the machine address and the API key and API key ID from the sample.
 3. Replace the simulated machine's address and credentials in your code with these values.
 
 If your code reads the address and credentials from environment variables, set the variables instead and leave the code unchanged.
+
+**Code that runs on the machine as a module** finds components by name, like your other code, so it needs no changes.
+Its service's config came across with the `services` array in step 1, but its module entry didn't, because you didn't copy the `modules` array.
+Add the module to the real machine:
+
+- For a registry module, add the same entry to the real machine's `modules` array, as in [step 2](#replace-each-simulated-model-with-its-hardware-model).
+- For an inline module, open it in the code editor, click **Add to machine**, and select the real machine.
+  See [Write an inline module](/build-modules/write-an-inline-module/#add-the-module-to-a-machine).
+
+If a scheduled job calls the module, copy the simulated machine's `jobs` array to the real machine too.
+See [Schedule jobs](/fleet/schedule-jobs/).
 
 ## 6. Test your code on the real machine {#test-your-code-on-the-real-machine}
 
@@ -140,7 +148,7 @@ A real arm can damage itself, the cell, or people if a frame or obstacle is wron
 1. Clear the workspace of people and anything you don't want the arm to touch, and keep the robot's emergency stop within reach.
 2. Set the arm's speed attribute low, such as `speed_degs_per_sec` of 15 to 30 for the UFactory module.
    See [Add an arm](/hardware/common-components/add-an-arm/) for your arm's attributes.
-3. On the **CONTROL** tab, move one joint of the arm a few degrees from its card, and check that the real arm moves the same way it moves on the **3D SCENE** tab.
+3. On the real machine's **CONTROL** tab, move one joint of the arm a few degrees from its card, and check that the real arm moves the same way it moves on the **3D SCENE** tab.
 4. Run your code.
 
 The real arm makes the same moves it made in simulation.

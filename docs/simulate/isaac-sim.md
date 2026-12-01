@@ -9,6 +9,7 @@ capabilities: ["simulation", "billing"]
 diataxis: how-to
 date: "2026-11-24"
 aliases:
+  - "/set-up-a-machine/simulate/isaac-sim/"
   - "/set-up-a-machine/simulate-a-machine/"
 ---
 
@@ -20,7 +21,6 @@ You can run the simulation on a GPU in Viam's cloud, which is billed per minute,
 - **For both:** Python 3 and the Viam Python SDK on your laptop, for step 4.
   See [Install the Python SDK](/reference/sdks/python/python-venv/).
 - **In the cloud:** a Viam account and an organization you can create machines in.
-  If you don't see the simulate option, simulation isn't turned on for your organization yet.
 - **On your own GPU:** a computer with Ubuntu 22.04 or 24.04 on x86_64, an RTX-capable NVIDIA GPU with 8GB or more of VRAM, 32GB or more of RAM, and about 60GB of free disk.
   See NVIDIA's [Isaac Sim requirements](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/requirements.html).
   - An NVIDIA driver from the 580 branch, or no driver yet, in which case the module installs one.
@@ -256,13 +256,6 @@ Common reasons:
   Click **Try again** in a few minutes.
 - Your organization has reached its limit of active simulations.
   Stop a simulation on another machine, then try again.
-
-{{% /expand %}}
-
-{{% expand "\"Simulation environments are not enabled for this organization\"" %}}
-
-The Config AI assistant or the MCP server returns this when cloud simulation isn't available to the machine's organization.
-If you don't see the simulate option, simulation isn't turned on for your organization yet.
 
 {{% /expand %}}
 
