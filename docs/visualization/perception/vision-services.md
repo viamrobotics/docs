@@ -51,7 +51,7 @@ The scene gives you a visual feedback loop for segmenter parameters:
 
 1. Place representative objects in the camera's view.
 2. Watch the rendered objects in the 3D scene next to the raw point cloud (enable the
-   camera under **Settings** > **Pointclouds**).
+   camera under **Settings** > **Cameras**).
 3. Adjust the vision service's configuration, for example the minimum points per object
    or the plane-removal threshold, and save.
 4. Compare the new segmentation against the physical objects, then repeat.
