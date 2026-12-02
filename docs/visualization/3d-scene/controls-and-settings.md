@@ -4,7 +4,7 @@ title: "3D scene controls and settings"
 weight: 90
 layout: "docs"
 type: "docs"
-description: "Navigation, where to find keyboard shortcuts, Details panel fields and the configuration they map to, and importable files for the 3D scene."
+description: "Navigation, where to find keyboard shortcuts, Details panel fields and the configuration they map to, scene export, and importable files for the 3D scene."
 capabilities: ["scene-3d"]
 diataxis: reference
 ---
@@ -57,7 +57,8 @@ Each data stream has its own refresh rate: **Pose refresh rate** on the **Frames
 To load the scene into a simulator such as Gazebo, Isaac Sim, or MuJoCo, click **Export scene
 as URDF and MJCF** (download icon) in the scene toolbar. The browser downloads
 <file>scene-urdf-mjcf.zip</file>, with the scene as URDF and as MJCF, arms articulated from
-their kinematics with joints at their current positions. Point clouds, lines, arrows, and
+their kinematics with joints at their current positions, except arms with Denavit-Hartenberg
+kinematics, whose links the export welds in place. Point clouds, lines, arrows, and
 hidden objects are left out. For the archive's contents and what the export approximates,
 see [Export a scene for simulation](/visualization/viam-visualization/#export-a-scene-for-simulation).
 
