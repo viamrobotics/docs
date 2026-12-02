@@ -26,11 +26,10 @@ To follow the whole path from capture to exported training files, see the [seque
 A sequence is a saved filter over data you already captured, not a copy of it.
 When you read a sequence, Viam returns the images and readings that match its part, resources, and time window.
 Each sequence belongs to exactly one machine part, though it can include resources on that part's remotes.
-This has four consequences:
+This has three consequences:
 
 - **Data must be captured during the window.** A sequence only selects data that [data capture](/data/capture-sync/capture-and-sync-data/) recorded and synced. If capture wasn't running on a resource while the sequence was open, the sequence has nothing from that resource.
-- **Deleting data removes it from the sequence, not the sequence itself.** If you [delete](/data/delete-data/) images or readings inside the window, they no longer appear in the sequence, but the sequence stays, even if no data is left in it.
-- **Deleting a sequence keeps its data.** Deleting a sequence removes only the sequence. The images and readings it selected stay in Viam.
+- **Deleting data and deleting sequences are separate.** Deleting a sequence keeps its images and readings, and deleting data inside a sequence's window leaves the sequence in place. See [Delete sequences](/data/delete-data/#delete-sequences).
 - **Editing the window changes the contents.** If you change a sequence's start time, end time, or resources, it selects a different set of data.
 
 A sequence can hold two kinds of data:
@@ -225,17 +224,15 @@ See the [data client API](/reference/apis/data-client/).
 
 ## Edit and delete sequences
 
-To delete a sequence in the Viam app, open the **SEQUENCES** list, click the **Sequence actions** menu on its row, and select **Delete**.
-Deleting a sequence doesn't delete the images and readings in its window.
+To delete a sequence, see [Delete sequences](/data/delete-data/#delete-sequences).
+
 The Viam app can't edit a sequence. To edit one, use the CLI or the Python, TypeScript, or Go SDK.
 
 - **Edit from the CLI:** `viam data sequence update --sequence-id=<sequence-id>` changes only the fields whose flags you pass: `--resources`, `--tags`, `--start`, or `--end`. Pass at least one.
   `--resources` and `--tags` replace the whole list. Pass `--tags=""` to clear a sequence's tags.
-- **Delete from the CLI:** `viam data sequence delete --sequence-ids=<id1>,<id2>` tries every ID, and reports the ones that failed together at the end.
 - **Edit from code:** `UpdateSequence` changes a sequence's `resources`, `sequence_tags`, `start_time`, or `end_time`. Only the fields you list in its field mask change, and the field mask is required.
   The Python SDK's `update_sequence` builds the field mask for you from the arguments you pass, and raises an error if you pass none of them. Pass `sequence_tags=[]` to clear a sequence's tags.
   To add a task tag to a sequence you've already recorded, see [Tag sequences](/train/annotate-data/#tag-sequences).
-- **Delete from code:** `DeleteSequence` deletes a sequence by its ID. The images and readings in its window aren't deleted.
 
 See the [CLI reference](/cli/reference/#data-sequence-update) for each command's flags, and the [data client API](/reference/apis/data-client/) for each method's parameters.
 
