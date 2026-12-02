@@ -54,6 +54,10 @@ are the most commonly used:
 | **Point**    | `"point"`    | (none, position only)                  | Single points in space.                                                                                                                          |
 | **Mesh**     | `"mesh"`     | `mesh_data`, `mesh_content_type`       | Complex shapes from STL/PLY files when no primitive fits. More expensive to collision-check; use a primitive bounding shape if accuracy permits. |
 
+Cylinders need `viam-server` v1.18.0 or later.
+Earlier versions can't send a cylinder over the API, so a cylinder in a frame or obstacle breaks `GetGeometries`, config delivery from the cloud, and the configs of modules on the machine.
+A module that sends cylinders, or reads them from a kinematic model, needs to be built with RDK v1.18.0 or later too: an older `viam-server` can't decode a cylinder from a newer module and plans without it.
+
 For irregular objects, use a Box that fully encloses the object (over-approximation is safer than under-approximation, even though it shrinks the planner's solution space).
 
 Each geometry has a center point (pose) relative to a reference frame, typically the world frame. Geometry configs also support `translation` and `orientation` offsets to shift the shape relative to the frame origin. Capsule length must be at least twice the radius; a capsule whose length equals exactly twice the radius becomes a sphere.
