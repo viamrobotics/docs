@@ -103,6 +103,10 @@ Mapping the tool's pose and solving for the follower's joints is what lets one a
 | Latency     | Lowest                                | Planning adds some                                        |
 | Stops when  | 10 consecutive errors, or you stop it | Any pipeline error, lost tracking, or you stop it         |
 
+Pose mirroring needs a follower with six or more joints.
+A five-joint follower such as the SO-101 can reach a point from only a few orientations, so most poses a leader or hand produces have no inverse kinematics solution, and the session stops with a `zero IK solutions produced` error.
+To drive an SO-101 from an SO-101 leader, use joint mirroring with `devrel:so101:teleop`.
+
 ## What keeps a session safe {#what-keeps-a-session-safe}
 
 **The leader is released, so you hold it.**

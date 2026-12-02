@@ -37,6 +37,9 @@ For how the mapping, planning and speed caps work, see [How arm teleoperation wo
 Some arm models can be paired with a leader arm built to match them.
 The SO-101 module's own teleop service copies the leader's joint angles straight onto an identical SO-101 follower, with no pose mapping or planning in between.
 It responds faster and needs less setup, but it works only for that matched pair.
+Pose mirroring usually can't drive a follower with fewer than six joints, such as the SO-101: the motion service fails to find joint positions that reach the leader's pose.
+For a matched pair like that, mirror joint positions instead.
+To learn more, see [Pose mirroring versus joint mirroring](/teleop/how-arm-teleop-works/#pose-mirroring-versus-joint-mirroring).
 To set it up, see the [`devrel:so101-arm` module](https://app.viam.com/module/devrel/so101-arm) or the [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) course.
 
 ## After teleop {#after-teleop}
