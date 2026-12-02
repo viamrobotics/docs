@@ -22,6 +22,14 @@ worldstatestore = WorldStateStoreClient.from_robot(robot=machine, name="builtin"
 uuids = await worldstatestore.list_uuids()
 ```
 
+The world state store client lives in the `viam.services.worldstatestore` module, with no underscores, even though the service and API are named `world_state_store`. Import it before you create the client, and pass the name you gave the service in your machine configuration instead of `builtin` in the sample above. The default name is `world_state_store`:
+
+```python {class="line-numbers linkable-line-numbers"}
+from viam.services.worldstatestore import WorldStateStoreClient
+
+worldstatestore = WorldStateStoreClient.from_robot(robot=machine, name="world_state_store")
+```
+
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/services/worldstatestore/index.html#viam.services.worldstatestore.WorldStateStore.list_uuids).
 
 {{% /tab %}}
@@ -175,7 +183,7 @@ Stream changes to world state transforms.
 
 **Returns:**
 
-- ([AsyncGenerator[viam.proto.service.worldstatestore.StreamTransformChangesResponse, None]](https://python.viam.dev/autoapi/viam/proto/service/worldstatestore/index.html#viam.proto.service.worldstatestore.StreamTransformChangesResponse))
+- (AsyncGenerator[[viam.proto.service.worldstatestore.StreamTransformChangesResponse](https://python.viam.dev/autoapi/viam/proto/service/worldstatestore/index.html#viam.proto.service.worldstatestore.StreamTransformChangesResponse), None])
 
 **Example:**
 
@@ -283,12 +291,12 @@ If you are implementing your own vision service and want to add features that ha
 
 **Parameters:**
 
-- `command` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), ValueTypes]) (required): The command to execute.
+- `command` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (required): The command to execute.
 - `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
 
 **Returns:**
 
-- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), viam.utils.ValueTypes])
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)])
 
 **Example:**
 
@@ -374,7 +382,7 @@ Get the current status of the world state store service as a map of key-value pa
 
 **Returns:**
 
-- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), viam.utils.ValueTypes]): :   The status of the service.
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]): The status of the service.
 
 **Example:**
 
@@ -435,7 +443,7 @@ Get the ResourceName for this Resource with the given name.
 
 **Returns:**
 
-- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): :   The ResourceName of this Resource.
+- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): The ResourceName of this Resource.
 
 **Example:**
 
