@@ -287,7 +287,7 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 
 ### GetBatteryPercent
 
-Return the remaining charge of the battery the power sensor monitors, as a percentage from 0 to 100, and whether the battery is charging.
+Return the remaining charge of the battery the power sensor monitors, as a percentage from 0 to 100. The response also says whether the battery is charging, when `GetProperties` reports that the sensor supports it; not every SDK returns this yet.
 
 {{< tabs >}}
 {{% tab name="Go" %}}
