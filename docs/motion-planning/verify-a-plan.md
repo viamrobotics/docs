@@ -153,6 +153,29 @@ to 180 degrees, with a goal value of about 200.5 degrees.
 Only goals are checked against the limits, not the start state, so you can
 still plan for an arm that is parked outside them.
 
+### Follow a frame through the plan
+
+A trajectory holds joint values. To see where a particular frame goes, such as a
+gripper or a tool frame mounted on the arm, convert each step to that frame's
+pose. `motionplan.GetFramePosesFromTrajectory` returns the frame's pose in the
+world frame at each step. It works for any frame in the frame system, including
+static frames such as a tool tip that have no joints of their own.
+
+To measure how far the frame travels, pass those poses to
+`spatialmath.PathLengthMm`. It sums the straight-line distances between
+consecutive poses, in millimeters, and ignores orientation. It returns 0 for
+fewer than two poses.
+
+```go
+poses, err := motionplan.GetFramePosesFromTrajectory(traj, fs, "my-gripper")
+if err != nil {
+    logger.Fatal(err)
+}
+logger.Infof("gripper ends at %v after %.1f mm", poses[len(poses)-1].Point(), spatialmath.PathLengthMm(poses))
+```
+
+Both helpers are available in RDK v1.18.0 and later.
+
 ## Plan from a remote client
 
 The examples above use `PlanMotion` through the armplanning Go library. A remote client
