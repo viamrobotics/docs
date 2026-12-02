@@ -29,7 +29,7 @@ To change the version strategy, navigate to the machine's **CONFIGURE** tab, fin
 
 A maintenance window tells `viam-server` when it is safe to apply configuration updates. Without a maintenance window, configuration changes (including module version updates) take effect immediately on sync. With a maintenance window, changes are held until the window opens.
 
-Maintenance windows use a sensor-based approach: you configure a sensor that returns a boolean value indicating whether maintenance is allowed. When the sensor returns `true`, `viam-server` applies pending configuration changes. When it returns `false`, changes are deferred.
+Maintenance windows use a sensor-based approach: you configure a sensor that returns a boolean value indicating whether maintenance is allowed, or you have the part [follow another part's window](#follow-another-parts-maintenance-window). When the sensor returns `true`, `viam-server` applies pending configuration changes. When it returns `false`, changes are deferred.
 
 ### Configure a maintenance window
 

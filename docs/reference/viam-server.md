@@ -118,7 +118,8 @@ To configure a maintenance window, add the following configuration to your machi
 // services: [ ... ],
 maintenance : {
    "sensor_name" : string,
-   "maintenance_allowed_key" : string
+   "maintenance_allowed_key" : string,
+   "follow_part" : object // optional; replaces the two fields above
 }
 ```
 
@@ -128,8 +129,8 @@ maintenance : {
 <!-- prettier-ignore -->
 | Attribute | Type | Required? | Description |
 | --------- | ---- | --------- | ----------- |
-| `sensor_name` | string | **Required** | The full name of the sensor that provides the information if it is safe to update a machine's configuration. For example `rdk:component:sensor/sensor1`. Ignored when `follow_part` is set. |
-| `maintenance_allowed_key` | string | **Required** | The key of the key value pair for the reading returned by the sensor. |
+| `sensor_name` | string | Required unless `follow_part` is set | The full name of the sensor that provides the information if it is safe to update a machine's configuration. For example `rdk:component:sensor/sensor1`. Ignored when `follow_part` is set. |
+| `maintenance_allowed_key` | string | Required unless `follow_part` is set | The key of the key value pair for the reading returned by the sensor. |
 | `follow_part` | object | Optional | Instead of `sensor_name` and `maintenance_allowed_key`, follow another part's maintenance window: an object with the part's `address` and `auth`, in the same form as a remote part's. Requires `viam-server` v1.18.0 or later. See [Follow another part's maintenance window](/fleet/manage-versions/#follow-another-parts-maintenance-window). |
 
 ### Shutdown
