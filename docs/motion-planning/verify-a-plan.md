@@ -49,6 +49,7 @@ you want to plan from, and give the goal as a pose for a named frame.
 import (
     "github.com/golang/geo/r3"
     "go.viam.com/rdk/components/arm"
+    "go.viam.com/rdk/motionplan"
     "go.viam.com/rdk/motionplan/armplanning"
     "go.viam.com/rdk/referenceframe"
     "go.viam.com/rdk/spatialmath"
