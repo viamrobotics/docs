@@ -44,6 +44,39 @@ While the maintenance window is closed (sensor returns `false`), `viam-server` c
 
 On machines running `viam-server` v1.17.0 or later, a closed window also blocks module restarts that you request from the CLI. `viam module restart` and hot reloads that restart a module already on the machine, such as `viam module reload-local`, fail right away with an error like `rpc error: code = FailedPrecondition desc = maintenance window blocking module restart`, instead of waiting. The first reload of a module onto a machine doesn't restart anything, so it isn't refused: the CLI waits for the machine to apply the new configuration, which the closed window holds back, and times out after 5 minutes. Earlier versions of `viam-server` didn't check the window for these requests: `viam module restart` restarted the module anyway, and a hot reload reported the restart as successful, then timed out after 5 minutes waiting for the machine to apply the new configuration. To hot-reload a module on a development machine, open the window or remove the maintenance window from the machine's configuration.
 
+### Follow another part's maintenance window
+
+On machines running `viam-server` v1.18.0 or later, a part can follow another part's maintenance window instead of reading a sensor of its own.
+Use this when several machines must reconfigure together, such as the machines on one production line: configure the maintenance window once on a main part, and point the other parts at it.
+
+The app's maintenance card doesn't show this option, so add it in the follower part's JSON configuration.
+`follow_part` takes the followed part's address and an `auth` object in the same form as a [remote part's](/hardware/multi-machine/add-a-remote-part/):
+
+```json
+"maintenance": {
+  "follow_part": {
+    "address": "line-main.abc123.viam.cloud",
+    "auth": {
+      "credentials": {
+        "type": "api-key",
+        "payload": "<api-key-payload>"
+      },
+      "entity": "<api-key-id>"
+    }
+  }
+}
+```
+
+Each time the follower has a configuration change to apply, it asks the followed part for its maintenance status through [`GetMachineStatus`](/reference/apis/robot/#getmachinestatus), which on `viam-server` v1.18.0 and later reports a `maintenance_status` with `allowed` and a `reason`:
+
+- If the followed part allows maintenance, the follower applies its changes.
+- If the followed part doesn't allow maintenance, or the follower can't reach it within 10 seconds, the follower holds its changes and checks again on the next config poll.
+- If the followed part runs a `viam-server` older than v1.18.0, it reports no maintenance status. The follower treats that as allowed and logs an error asking you to upgrade the followed part.
+
+If you set `follow_part` together with `sensor_name` and `maintenance_allowed_key`, `follow_part` wins and the follower logs a warning.
+Follow chains aren't supported: point every follower at the part whose window decides, not at another follower.
+A part that itself follows another part reports maintenance as allowed, and its followers log an error naming the part to follow instead.
+
 ## Staged rollouts with fragment tags
 
 For fleets where you want to test changes before deploying to all machines, use the fragment tag workflow. This is the closest equivalent to a canary deployment in Viam: instead of allocating a percentage of devices automatically, you assign tags to fragment revisions and re-tag to promote.
