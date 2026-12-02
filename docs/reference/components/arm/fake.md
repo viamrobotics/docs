@@ -51,6 +51,9 @@ Configure a `fake` arm to test different models of robotic arms without any phys
 {{% /tab %}}
 {{< /tabs >}}
 
+A `fake` arm jumps straight to each new position.
+To test code that depends on how long a move takes, such as waiting for a move to finish or calling `Stop` partway through one, use the [`simulated`](../simulated/) arm instead.
+
 The following attributes are available for `fake` arms:
 
 <!-- prettier-ignore -->
