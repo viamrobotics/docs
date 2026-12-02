@@ -56,7 +56,9 @@ are the most commonly used:
 
 Cylinders need `viam-server` v1.18.0 or later.
 Earlier versions can't send a cylinder over the API, so a cylinder in a frame or obstacle breaks `GetGeometries`, config delivery from the cloud, and the configs of modules on the machine.
-A module that sends cylinders, or reads them from a kinematic model, needs to be built with RDK v1.18.0 or later too: an older `viam-server` can't decode a cylinder from a newer module and plans without it.
+If a module built with RDK v1.18.0 or later reports a cylinder to an older `viam-server`, the server leaves the geometry out of planning.
+If the cylinder is in an arm's or gantry's kinematic model, the server leaves the whole component out of the frame system.
+A module built with an earlier RDK fails to read kinematics that contain a cylinder.
 
 For irregular objects, use a Box that fully encloses the object (over-approximation is safer than under-approximation, even though it shrinks the planner's solution space).
 
