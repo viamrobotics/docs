@@ -35,7 +35,7 @@ Open the settings panel (gear icon) and go to the **Cameras** tab.
 
 Under **Enabled cameras**, you see a list of every camera on your machine. Cameras that report `supports_pcd=false` from `GetProperties` are auto-toggled off and cannot stream point clouds through this tab. If a camera you expect to stream is missing from the list, confirm its module supports PCD; if it is there but off, toggle it on.
 
-The **Cameras** tab also sets the point cloud **Refresh rate**. How points draw is on the **Pointclouds** tab:
+The **Pointclouds** tab controls how points draw:
 
 - **Default point size (mm)**: how large each point renders in the scene. Increase this if points are hard to see; decrease it for denser clouds.
 - **Default point color**: the color used for points that do not have color data from the camera.

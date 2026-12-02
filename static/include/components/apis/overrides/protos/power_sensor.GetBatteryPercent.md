@@ -1,0 +1,1 @@
+Return the remaining charge of the battery the power sensor monitors, as a percentage from 0 to 100. The response also says whether the battery is charging, when `GetProperties` reports that the sensor supports it; not every SDK returns this yet.

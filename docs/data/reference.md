@@ -215,12 +215,12 @@ The sensor named in `capture_control_sensor` returns a map from its `Readings` m
 
 **Overrides list** (the key you choose):
 
-| Name                   | Type             | Required? | Description                                                                                                                                                           |
-| ---------------------- | ---------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `resource_name`        | string           | Required  | Name of the resource. For a resource on a remote, use its name without the remote prefix, for example `cam`, not `my-remote:cam`.                                     |
-| `method`               | string           | Required  | Capture method, for example `GetImages`.                                                                                                                              |
-| `capture_frequency_hz` | float            | Optional  | Overrides the configured frequency. `0` disables capture. Required to capture a resource that has no data capture configured. If omitted, the frequency is unchanged. |
-| `tags`                 | array of strings | Optional  | Replaces the data management service's `tags` for this resource and method. The two lists aren't merged. If omitted, the service's `tags` apply.                      |
+| Name                   | Type             | Required? | Description                                                                                                                                                                                                                                                          |
+| ---------------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resource_name`        | string           | Required  | Name of the resource. For a resource on a remote, use its name without the remote prefix, for example `cam`, not `my-remote:cam`.                                                                                                                                    |
+| `method`               | string           | Required  | Capture method, for example `GetImages`.                                                                                                                                                                                                                             |
+| `capture_frequency_hz` | float            | Optional  | Overrides the configured frequency. `0` disables capture. Required to capture a resource that has no data capture configured, and to capture a method configured with `disabled: true`. If omitted, the frequency is unchanged and a disabled method stays disabled. |
+| `tags`                 | array of strings | Optional  | Replaces the data management service's `tags` for this resource and method. The two lists aren't merged. If omitted, the service's `tags` apply.                                                                                                                     |
 
 **`sequences` list:**
 

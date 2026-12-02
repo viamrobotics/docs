@@ -22,7 +22,7 @@ sdks_supported = ["go", "python", "flutter", "typescript"]
 ## You can use the target_resources positional parameter to refine this
 ## at runtime if desired:
 components = ["arm", "base", "board", "button", "camera", "encoder", "gantry", "generic_component", "gripper",
-              "input_controller", "motor", "movement_sensor", "power_sensor", "sensor", "servo", "switch", "audio_in", "audio_out"]
+              "input_controller", "motor", "movement_sensor", "pose_tracker", "power_sensor", "sensor", "servo", "switch", "audio_in", "audio_out"]
 services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "slam", "vision", "world_state_store"]
 app_apis = ["app", "billing", "data", "dataset", "data_sync", "mltraining"]
 robot_apis = ["robot"]
@@ -237,6 +237,11 @@ proto_map = {
     "movement_sensor": {
         "url": "https://raw.githubusercontent.com/viamrobotics/api/main/component/movementsensor/v1/movementsensor_grpc.pb.go",
         "name": "MovementSensorServiceClient",
+        "methods": []
+    },
+    "pose_tracker": {
+        "url": "https://raw.githubusercontent.com/viamrobotics/api/main/component/posetracker/v1/pose_tracker_grpc.pb.go",
+        "name": "PoseTrackerServiceClient",
         "methods": []
     },
     "power_sensor": {

@@ -60,10 +60,10 @@ Your application code, your camera wiring, your trigger configuration, and your 
 
 ## When to reach for a different vision service model
 
-The `mlmodel` service covers most ML-backed tasks, but two other built-in models exist for specific jobs:
+The `mlmodel` service covers most ML-backed tasks, but two other models exist for specific jobs:
 
-- **[`color_detector`](/reference/services/vision/color_detector/)** runs entirely on heuristic hue matching. No model, no training data, no ML model service required. Use it for tasks where the target stands out by color.
-- **[`viam:vision:detections-to-segments`](/reference/services/vision/detections-to-segments/)** projects 2D detections from another vision service into 3D point cloud objects using depth-camera intrinsics. Use it when a robot needs physical 3D positions of detected objects.
+- **[`color_detector`](/reference/services/vision/color_detector/)**, also built in, runs entirely on heuristic hue matching. No model, no training data, no ML model service required. Use it for tasks where the target stands out by color.
+- **[`viam:vision:detections-to-segments`](/reference/services/vision/detections-to-segments/)** projects 2D detections from another vision service into 3D point cloud objects using depth-camera intrinsics. It is not built in: it ships as a Viam-maintained registry module. Use it when a robot needs physical 3D positions of detected objects.
 
 For anything else (face recognition, pose estimation, specialized detectors), browse the [registry](https://app.viam.com/registry).
 

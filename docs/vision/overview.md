@@ -10,7 +10,7 @@ diataxis: explanation
 date: "2026-04-14"
 ---
 
-Computer vision on Viam turns camera frames into structured results your code can act on: bounding boxes, class labels, or 3D point cloud objects. Three built-in vision service models cover the common tasks, and the [registry](https://app.viam.com/registry) has more for specialized cases.
+Computer vision on Viam turns camera frames into structured results your code can act on: bounding boxes, class labels, or 3D point cloud objects. Two built-in vision service models and one Viam-maintained module cover the common tasks, and the [registry](https://app.viam.com/registry) has more for specialized cases.
 
 {{< course id="viam-103" eyebrow="New to computer vision? Start with a free course" >}}
 
@@ -27,9 +27,9 @@ Available methods:
 - [`CaptureAllFromCamera`](/reference/apis/services/vision/#captureallfromcamera) returns an image, its detections, classifications, and point clouds in a single round trip. Use this when you need more than one kind of result.
 - [`GetProperties`](/reference/apis/services/vision/#getproperties) reports which result types the service supports at runtime.
 
-## Pick a built-in model
+## Pick a model
 
-Most vision tasks fall into one of three goals. Pick the matching model:
+Most vision tasks fall into one of three goals. Pick the matching model. `mlmodel` and `color_detector` are built into `viam-server`; `viam:vision:detections-to-segments` comes from a registry module that `viam-server` downloads when you add it:
 
 | Goal                                               | Model                                                                                      | When to use it                                                                                                  |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |

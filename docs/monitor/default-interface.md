@@ -37,7 +37,7 @@ Each configured component and service appears as a card. What you can do depends
 | Input controller   | View button and axis states                              |
 | Motor              | Set power, set RPM, go to position, read position        |
 | Movement sensor    | Read position, orientation, velocity                     |
-| Power sensor       | Read voltage, current, power                             |
+| Power sensor       | Read voltage, current, power, battery percent            |
 | Sensor             | Read current values                                      |
 | Servo              | Set angle, read current angle                            |
 | Switch             | Toggle position                                          |
