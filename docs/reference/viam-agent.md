@@ -33,7 +33,9 @@ sudo /bin/sh -c "VIAM_API_KEY_ID=<KEYID> VIAM_API_KEY=<KEY> VIAM_PART_ID=<PARTID
 ```
 
 When setting up a Linux machine from the Viam app, copy the pre-filled command from your machine's setup page.
-For scripted or CLI-based setup, pass your own API key and part ID and include `FORCE=1` to skip interactive confirmation prompts; see [Set up machines with the CLI](/set-up-a-machine/with-cli/).
+For scripted or CLI-based setup, either pass your own API key and part ID, or put a `viam.json` downloaded with your CLI session at `/etc/viam.json` and omit the `VIAM_*` variables.
+Include `FORCE=1` to skip interactive confirmation prompts.
+See [Set up machines with the CLI](/set-up-a-machine/with-cli/).
 
 On macOS, the Viam app recommends installing `viam-server` with Homebrew instead of `viam-agent`.
 `viam-agent` supports Apple Silicon Macs only, not Intel Macs.

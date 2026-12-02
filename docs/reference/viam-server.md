@@ -322,10 +322,19 @@ For a guided walkthrough using the Viam app, see [Set up your first machine](/se
 For a complete command-line workflow starting from creating the machine, see [Set up machines with the CLI](/set-up-a-machine/with-cli/).
 {{% /alert %}}
 
-To connect `viam-server` to Viam Cloud without the web UI, you need an [API key](/organization/api-keys/) (`<KEY_ID>` and `<KEY>`) that can access your machine and the machine part's ID (`<PART_ID>`).
+To connect `viam-server` to Viam Cloud without the web UI, you need the machine part's ID (`<PART_ID>`) and the part's cloud credentials file (`viam.json`).
 You can find `<PART_ID>` with `viam machines part list --machine=<machine-id>`.
 
-If you run `viam-server` directly instead of installing `viam-agent`, download the part's cloud credentials file (`viam.json`) with `curl`:
+If you're signed in to the [Viam CLI](/cli/overview/#authenticate) with `viam login`, download `viam.json` with your CLI session:
+
+```sh {class="command-line" data-prompt="$"}
+curl -fsSL \
+  -H "Authorization: Bearer $(viam login print-access-token)" \
+  "https://app.viam.com/api/json1/config?id=<PART_ID>&client=true" \
+  -o viam.json
+```
+
+Otherwise, use an [API key](/organization/api-keys/) (`<KEY_ID>` and `<KEY>`) that can access your machine:
 
 ```sh {class="command-line" data-prompt="$"}
 curl -fsSL \
@@ -334,6 +343,9 @@ curl -fsSL \
   "https://app.viam.com/api/json1/config?id=<PART_ID>&client=true" \
   -o viam.json
 ```
+
+The `viam-agent` install commands below can download `viam.json` for you from an API key.
+If you already downloaded it, copy it to <FILE>/etc/viam.json</FILE> and omit the `VIAM_*` variables.
 
 `viam machines part config` prints the part's component and service configuration, not the cloud credentials file (`viam.json`) that `viam-server -config` expects.
 

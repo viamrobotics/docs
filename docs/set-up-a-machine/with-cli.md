@@ -12,22 +12,40 @@ aliases:
 ---
 
 Create and connect a machine to the Viam platform from the command line, instead of clicking through the Viam app.
+Once you're signed in to the Viam CLI, every step on this page runs without further input, so an AI agent or a script can follow it end to end.
 
 You'll need:
 
 - An organization and a location in the Viam app. New to Viam? Use [Set up your first machine](/set-up-a-machine/first-machine/) to create them, then come back.
-- An API key with access to your organization, location, or machine. See [Manage API keys](/cli/administer-your-organization/#manage-api-keys). If you authenticate the CLI interactively with `viam login`, you can create a machine-scoped API key after step 2.
 - A Linux, macOS, or Windows compute device. For ESP32, use [Set up your first machine](/set-up-a-machine/first-machine/).
 
-## 1. Install and authenticate the CLI
+## 1. Install the CLI and sign in
 
 {{< readfile "/static/include/how-to/install-cli.md" >}}
 
-In a script, authenticate with an API key:
+Check whether you're already signed in:
 
 ```sh {class="command-line" data-prompt="$"}
-viam login api-key --key-id=<key-id> --key=<key>
+viam whoami
 ```
+
+If this prints your email address, you're signed in; go to step 2.
+If it warns that you're not logged in, sign in with your Viam account:
+
+```sh {class="command-line" data-prompt="$"}
+viam login
+```
+
+The CLI prints a URL and waits until you approve the sign-in in a browser.
+It opens the browser for you when it can; on a computer without one, open the URL on any other device.
+After that, the CLI refreshes its session on its own.
+
+{{% alert title="For AI agents" color="note" %}}
+`viam login` waits for a person to approve the sign-in, so don't run it yourself.
+If `viam whoami` warns that you're not logged in, ask the user to run `viam login`, then continue.
+{{% /alert %}}
+
+To sign in from a script or CI/CD pipeline with an API key instead, see [Authenticate in scripts and CI/CD](/cli/overview/#authenticate-in-scripts-and-cicd).
 
 ## 2. Create the machine
 
@@ -55,20 +73,45 @@ Every machine has at least one part, and each part is one computer running `viam
 viam machines part list --machine=<machine-id>
 ```
 
-If you authenticated the CLI interactively with `viam login` and do not already have an API key ID and key value, create a machine-scoped API key now:
+## 4. Download the machine's credentials file
+
+`viam-server` connects to Viam using the part's cloud credentials file, `viam.json`.
+Download it with your CLI session:
 
 ```sh {class="command-line" data-prompt="$"}
-viam machines api-key create --machine-id=<machine-id>
+curl -fsSL \
+  -H "Authorization: Bearer $(viam login print-access-token)" \
+  "https://app.viam.com/api/json1/config?id=<part-id>&client=true" \
+  -o viam.json
+chmod 600 viam.json
 ```
 
-Save the returned `<key-id>` and `<key>` for the next step.
+`viam.json` holds the part's secret and an API key with full access to the machine, so keep it private.
+If the compute device isn't the computer you ran the CLI on, copy `viam.json` to the device, for example with `scp viam.json <user>@<device>:~/viam.json`.
 
-## 4. Install and start Viam on the device
+`viam login print-access-token` only works when you signed in with `viam login`.
+If you signed in with an API key, pass the key in headers instead:
 
-Choose whether to download the part's credentials file (`viam.json`) and run `viam-server` directly, or install `viam-agent` as a system service.
+```sh {class="command-line" data-prompt="$"}
+curl -fsSL \
+  -H "key_id:<key-id>" \
+  -H "key:<key>" \
+  "https://app.viam.com/api/json1/config?id=<part-id>&client=true" \
+  -o viam.json
+```
 
-- **Run `viam-server` directly** (recommended on macOS, Intel Macs, containers, WSL, or whenever you do not want `sudo` or a root daemon).
-- **Install `viam-agent`** (recommended on deployed 64-bit Linux devices; also supported on Apple Silicon Macs when you want cloud-managed version updates). For native Windows, see [Install `viam-server` without the web UI](/reference/viam-server/#install-viam-server-without-the-web-ui).
+{{% alert title="Note" color="note" %}}
+`viam machines part config` prints the part's component and service configuration, not the cloud credentials file (`viam.json`) that `viam-server -config` expects.
+{{% /alert %}}
+
+## 5. Install and start Viam on the device
+
+Choose whether to run `viam-server` directly or install `viam-agent` as a system service:
+
+- **Run `viam-server` directly**: recommended on macOS, in containers, on WSL, or whenever you don't want `sudo` or a root daemon.
+- **Install `viam-agent`**: recommended on deployed 64-bit Linux devices; also supported on Apple Silicon Macs when you want cloud-managed version updates.
+
+For native Windows, see [Install `viam-server` without the web UI](/reference/viam-server/#install-viam-server-without-the-web-ui).
 
 {{< tabs >}}
 {{% tab name="Run viam-server directly" %}}
@@ -93,21 +136,7 @@ Choose whether to download the part's credentials file (`viam.json`) and run `vi
      curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-stable-aarch64 -o viam-server && chmod 755 viam-server
      ```
 
-2. Download the part's machine cloud credentials file (`viam.json`):
-
-   ```sh {class="command-line" data-prompt="$"}
-   curl -fsSL \
-     -H "key_id:<key-id>" \
-     -H "key:<key>" \
-     "https://app.viam.com/api/json1/config?id=<part-id>&client=true" \
-     -o viam.json
-   ```
-
-   {{% alert title="Note" color="note" %}}
-   `viam machines part config` prints the part's component and service configuration, not the cloud credentials file (`viam.json`) that `viam-server -config` expects. Use the `curl` command above to fetch `viam.json`.
-   {{% /alert %}}
-
-3. Start `viam-server` with the downloaded credentials file.
+2. Start `viam-server` with the credentials file from step 4.
 
    - To run in the foreground (macOS or Linux):
 
@@ -129,19 +158,20 @@ Choose whether to download the part's credentials file (`viam.json`) and run `vi
 
 Supported on 64-bit Linux (`aarch64` or `x86_64`) with systemd and on Apple Silicon Macs (Intel Macs are not supported).
 
-On the compute device that will run the machine, run:
+On the compute device, move the credentials file from step 4 into place, then run the install script:
 
 ```sh {class="command-line" data-prompt="$"}
-sudo /bin/sh -c "FORCE=1 VIAM_API_KEY_ID=<key-id> VIAM_API_KEY=<key> VIAM_PART_ID=<part-id>; $(curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-agent/install.sh)"
+sudo install -m 600 viam.json /etc/viam.json
+sudo /bin/sh -c "FORCE=1; $(curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-agent/install.sh)"
 ```
 
-The install script downloads `viam-agent`, fetches the machine's cloud credentials to `/etc/viam.json`, installs the system service (`systemd` on Linux, `launchd` on Apple Silicon macOS), and starts `viam-agent` and `viam-server`.
-`FORCE=1` skips interactive confirmation prompts if `/etc/viam.json` or `viam-agent` already exists, which keeps scripted and automated runs from blocking.
+The install script downloads `viam-agent`, uses the credentials in `/etc/viam.json`, installs the system service (`systemd` on Linux, `launchd` on Apple Silicon macOS), and starts `viam-agent` and `viam-server`.
+`FORCE=1` skips the confirmation prompts the script shows when `viam-agent` is already installed, which keeps scripted and automated runs from blocking.
 
 {{% /tab %}}
 {{< /tabs >}}
 
-## 5. Verify the machine is online
+## 6. Verify the machine is online
 
 ```sh {class="command-line" data-prompt="$"}
 viam machines status --machine=<machine-id>
@@ -149,7 +179,7 @@ viam machines status --machine=<machine-id>
 
 If the machine is connected, the CLI prints its part list and status. If not, see [Troubleshoot problems](/monitor/troubleshoot/).
 
-## 6. Apply a baseline configuration (optional)
+## 7. Apply a baseline configuration (optional)
 
 If you have a fragment defining your standard component setup, attach it to the machine's main part:
 
@@ -161,7 +191,7 @@ See [Reuse machine configuration](/fleet/reuse-configuration/) for the fragment 
 
 ## Set up multiple machines
 
-The pattern above handles one machine. To do this for many machines, wrap steps 2-6 in a script. See [Automate with scripts](/cli/automate-with-scripts/#provisioning-create-and-configure-a-machine) for a complete provisioning script.
+The pattern above handles one machine. To do this for many machines, wrap steps 2-7 in a script. See [Automate with scripts](/cli/automate-with-scripts/#provisioning-create-and-configure-a-machine) for a provisioning script that creates machines and applies a fragment; add the step 4 download to connect each device.
 
 ## What's next
 

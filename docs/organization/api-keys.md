@@ -304,7 +304,7 @@ For `RobotClient`, your script reads the variables itself, as above.
 #### Use a viam.json file instead
 
 Each machine part has a `viam.json` file that holds the part's cloud credentials under the `cloud` key: the part ID, a part `secret`, and an `api_key` block with a key ID and key.
-To get the file on another computer, copy the machine's **Machine cloud credentials** from the machine's status menu in the Viam app and save them as `viam.json`, or download it from the command line using an API key and part ID (see [Set up machines with the CLI](/set-up-a-machine/with-cli/)).
+To get the file on another computer, copy the machine's **Machine cloud credentials** from the machine's status menu in the Viam app and save them as `viam.json`, or download it from the command line (see [Set up machines with the CLI](/set-up-a-machine/with-cli/)).
 A script can read the `api_key` block and authenticate with it the same way as in the previous section:
 
 ```python
