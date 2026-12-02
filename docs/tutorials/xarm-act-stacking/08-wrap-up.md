@@ -37,7 +37,7 @@ This workshop touched most of the moving parts of the Viam data and machine lear
 
 Everything above is a foundation you can build on. A few directions:
 
-- **Try language-conditioned policies.** [SmolVLA](https://github.com/viam-labs/smolvla-so101-training) trains a single policy for multiple tasks that you steer with a text instruction.
+- **Try language-conditioned policies.** The same training script trains SmolVLA with `policy=smolvla`. SmolVLA learns a single policy for multiple tasks that you steer with a text instruction, so record a few tasks, train once, and pick the task with the controller's `task`.
 - **Try end-effector actions.** The `delta-ee` action space in [vla-inference-service](https://github.com/viam-labs/vla-inference-service) runs policies that output end-effector pose changes instead of joint angles.
 - **Use the same pipeline on other robots.** Any arm with teleop and cameras records the same way.
 - **Deploy to a fleet.** Add the `vla` module and your model package to the fragment you started from in Phase 2, and [roll the policy out to many machines](/fleet/reuse-configuration/).

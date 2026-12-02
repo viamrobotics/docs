@@ -136,7 +136,7 @@ Under **Robot setup**, the app lists `teleop` as the teleop service, and pressin
 
 Add the task `stack the red block on the blue block` as task 1. The number keys 1 to 9 pick the task for the next episode.
 
-Each episode is tagged `task:<task>`, `session:<id>`, and `fps:<fps>`. The `<task>` is whichever task was active when the episode started. Training reads the `task:` tag as the instruction the policy learns to follow.
+Each episode is tagged `task:<task>`, `session:<id>`, and `fps:<fps>`. The `<task>` is whichever task was active when the episode started. Training copies the `task:` tag into the dataset as the episode's instruction. ACT ignores the instruction and learns one behavior from every episode, so record only this one task for an ACT policy. Language-conditioned policies, such as SmolVLA, learn to follow the instruction, so one dataset can hold several tasks.
 
 ## Practice before you record
 

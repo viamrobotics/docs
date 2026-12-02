@@ -50,13 +50,13 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
      "type": "registry",
      "name": "viam-labs_vla",
      "module_id": "viam-labs:vla",
-     "version": "0.2.1"
+     "version": "0.5.0"
    }
    ```
 
-   Pin the version rather than using `latest`. The policy loads a LeRobot checkpoint, and the module's LeRobot version has to match the one that trained your model. Version 0.2.1 matches the training container from Phase 5.
+   Pin the version rather than using `latest`. The policy loads a LeRobot checkpoint, and the module's LeRobot version has to match the one that trained your model. Version 0.5.0 runs LeRobot 02655292c, the same as the training container from Phase 5.
 
-   The module installs its Python dependencies the first time it starts, so this step takes several minutes. That setup needs `git` and `curl` on the machine. Without them, the setup fails, and `viam-server` keeps running your previous configuration until you install them.
+   The module itself installs only a few small Python packages. That setup needs `git` and `curl` on the machine. Without them, the setup fails, and `viam-server` keeps running your previous configuration until you install them.
 
 2. Add the model as a package, pinned to the version your training job produced. In your machine's JSON config, add a `packages` entry:
 
@@ -91,7 +91,7 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
 
    viam-server replaces `${packages.ml_model.xarm-stacking}` with the real path to the downloaded model before the module sees the config. `device` defaults to `auto`, which tries `cuda`, then `mps`, then `cpu`. Set it to `cuda`, `mps`, or `cpu` only to force one.
 
-4. Save. The model downloads and loads in the background. In the `act-policy` DoCommand test panel, send this until `state` is `ready`:
+4. Save. The model downloads and loads in the background. The first time the policy loads, it also installs PyTorch and LeRobot, which takes several minutes and needs network access. Later loads skip the install. In the `act-policy` DoCommand test panel, send this until `state` is `ready`:
 
    ```json
    { "command": "status" }
@@ -101,7 +101,7 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
    { "state": "ready", "error": "" }
    ```
 
-   `state` is one of `idle`, `loading`, `ready`, or `failed`. If it's `failed`, `error` says why.
+   `state` is one of `idle`, `loading`, `ready`, or `failed`. It stays `loading` through the first install. If it's `failed`, `error` says why.
 
 ## Ask what the policy needs
 
@@ -122,7 +122,7 @@ The response is long. These fields matter for the controller:
     "observation.images.scene_cam",
     "observation.images.wrist_cam"
   ],
-  "n_action_steps": 100
+  "n_action_steps": 20
 }
 ```
 
@@ -131,10 +131,11 @@ Illustrative output; your values come from your checkpoint.
 - `image_feature_keys` lists the cameras the policy expects. You have two: the scene camera and the wrist camera. The controller refuses to start unless you map every key.
 - `state_dim` is the length of the state the policy reads. For this workshop it's 7: six joints plus the gripper.
 - `action_dim` is the length of the action the policy emits. It's 7 as well.
+- `n_action_steps` is the number of actions in each chunk, the 20 you set with `extra` in Phase 5.
 
 <!-- TODO(dep): confirm state_dim 7 and action_dim 7 on an xarm-stacking checkpoint (verified as 6 and 6 on a 5-joint SO-101 checkpoint) -->
 
-Each key is `observation.images.` plus the camera's component name, with hyphens replaced by underscores. Match the names you see in `specs`.
+Each key is `observation.images.` plus the camera's component name, with hyphens and periods replaced by underscores. Match the names you see in `specs`.
 
 ## Add the controller
 
@@ -162,10 +163,8 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
       "open_value": 840.0,
       "closed_value": 2.0
     },
-    "task": "stack the red block on the blue block",
     "fps": 10.0,
-    "mode": "async",
-    "actions_per_chunk": 12,
+    "rpc_timeout_s": 12.0,
     "state_units": "degrees",
     "action_units": "degrees",
     "safety": {
@@ -182,36 +181,25 @@ What each field does:
 - `policy_service` and `arm` name the policy and the xArm.
 - `cameras` maps each image feature key from `specs` to a camera. Every key must be covered.
 - `state_joint_indices` maps the arm's joints, base to wrist, onto the state positions the checkpoint expects. These are indices, not names. The six xArm joints are `0` to `5`.
-- `gripper` adds the seventh channel. `read_key`, `open_value`, and `closed_value` must match what you used in training. The controller turns the reading into a value from `0.0` (open) to `1.0` (closed), the same scale training used. Use the `gripper_open` and `gripper_closed` values you passed in Phase 5.
-- `task` is the instruction. It must match the `task:` tag you recorded, exactly. You can override it per run with `{"command": "start", "task": "..."}`.
+- `gripper` adds the seventh channel. `read_key`, `open_value`, and `closed_value` must match the `gripper_key`, `gripper_open`, and `gripper_closed` you passed in Phase 5. The controller turns the reading into a value from `0.0` (open) to `1.0` (closed), the same scale training used.
 - `fps` is the loop rate. Keep it at `10.0` to match training.
-- `mode` and `actions_per_chunk` are covered in the next section.
+- `rpc_timeout_s` bounds each arm and gripper call. The xArm gripper's `set` blocks until the jaw stops moving, which can take several seconds. A gripper write that times out stops the run, so this is raised above the 5-second default for a `do_command` gripper.
 - `state_units` and `action_units` are the units the checkpoint was trained in. Viam arms always report and accept degrees. This checkpoint trained on the xArm's joint values in degrees, so `"degrees"` is right. Both default to `"degrees"`, so they're shown here to make the choice visible. Set them to `"radians"` only if your training data was in radians.
 - `safety.max_vel_degs_per_sec` and `max_start_delta_degs` use conservative starting values from the [module README](https://github.com/viam-labs/vla-inference-service)'s example: 60 and 15. `max_vel_degs_per_sec` caps joint speed. The controller derives a per-tick limit from it: `60.0 / 10.0 = 6` degrees per tick. `max_start_delta_degs` makes `start` refuse if the policy's first action is more than 15 degrees from where the arm is now. `stop_on_error` halts the loop if a camera read or the policy call fails.
+
+There's no `task` attribute. ACT ignores the task text, so the controller doesn't need one. A language-conditioned policy, such as SmolVLA, reads it, and there you set `task` to the instruction you recorded, or pass it per run with `{"command": "start", "task": "..."}`.
 
 <!-- TODO(dep): per-joint safety.joint_limits_degs values for the xArm6 -->
 
 `safety.joint_limits_degs` is optional. Without it, the controller logs a warning at start and relies on the xArm driver for joint limits.
 
-## Why `actions_per_chunk` matters
+## How the controller paces the chunks
 
-ACT predicts 100 actions per chunk by default. At 10 Hz, that's about 10 seconds of motion with no new camera input. The arm would execute a long plan blind, and the end of the chunk is the least accurate part.
+The policy returns 20 actions at a time, 2 seconds of motion at 10 Hz. The controller places each action on a timeline: action 1 is due one tick after the camera frame it came from, action 2 two ticks after, and so on. Each tick, the arm moves to whichever action is due.
 
-`actions_per_chunk` executes only the first few actions of each chunk, then asks again. The arm reacts to what the cameras see every second or so instead of every 10 seconds. Some points to know:
+The controller asks for the next chunk before the current one runs out. It measures how long inference takes and fires the next request early enough that the new chunk lands while the arm is still moving, then blends it in over two ticks. Actions whose moment has passed are skipped, never run late. This is the `overlap` regime, and you don't tune it.
 
-- It only works under `mode: "async"`. In `async` mode, the next chunk is inferred while the current one runs. Under `sequential` mode, the arm stops and waits for every inference.
-- Its floor is `ceil(avg_latency_s × fps)`. If inference takes 1 second at 10 Hz, the floor is 10. On an Intel NUC's CPU, one ACT inference took about 0.22 seconds, so the floor there is 3. Below the floor, the queue empties before the next chunk arrives and the arm holds still.
-- The training script saves `n_action_steps` equal to the chunk size, 100. The controller executes at most `n_action_steps` actions per chunk, so without `actions_per_chunk` it runs the whole chunk.
-- Leave `queue_threshold` unset. The controller derives it from `actions_per_chunk`.
-
-To tune it:
-
-1. Start with `12`.
-2. Run for a minute and read `avg_latency_s` and `starved_ticks` from `status`.
-3. If `starved_ticks` keeps rising, raise `actions_per_chunk` toward `ceil(avg_latency_s × fps)` or above, or lower the latency.
-4. If the arm seems to act on old information, lower it, but not below the floor.
-
-<!-- TODO(dep): recommended actions_per_chunk for ACT on the workshop GPU, measured -->
+If inference takes too long, the next chunk can't land in time. When twice the inference time, plus four ticks, reaches the 2-second chunk, the controller switches to the `sequential` regime: the arm finishes each chunk, stops, waits for the next one, then moves again. On an Intel NUC's CPU, one ACT inference took about 0.22 seconds, well inside the `overlap` budget.
 
 ## Run it
 
@@ -233,7 +221,7 @@ Now run it.
    { "command": "start" }
    ```
 
-   `start` returns immediately. It doesn't wait for the arm to move, so watch the arm and poll `status` to see what happened.
+   `start` returns immediately. It doesn't wait for the arm to move, so watch the arm and poll `status` to see what happened. Before the arm moves, the controller runs one throwaway inference to warm up the cameras and the policy.
 
 4. Watch the arm. Keep a hand near the emergency stop.
 5. When the stack is complete or the arm goes idle, send `{"command": "stop"}` to `act-controller`. The loop keeps running until it gets `stop`. Then home the arm: on the `follower-home` switch, set the position to 2 ("go to").
@@ -245,10 +233,11 @@ While the loop runs, send `{"command": "status"}` to `act-controller`. These fie
 | Field           | What it tells you                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `state`         | `idle`, `waiting_for_policy`, `running`, `stopped`, or `error`.                                                                |
-| `measured_fps`  | The actual loop rate. It should track `fps`. Well below it means inference isn't keeping up.                                   |
-| `avg_latency_s` | How long one policy call takes. Use it to set the floor for `actions_per_chunk`.                                               |
+| `regime`        | `overlap` or `sequential`. You want `overlap`. `sequential` means inference is too slow, and the arm pauses between chunks.    |
+| `measured_fps`  | The actual loop rate. It should track `fps`. Well below it means each tick takes too long, for example a slow gripper write.   |
+| `avg_latency_s` | How long one policy call takes, from camera frame to landed chunk.                                                             |
 | `clamp_counts`  | How many times the safety limits trimmed an action, split into `delta`, `limit`, and `gripper`. Non-zero counts mean trimming. |
-| `starved_ticks` | Ticks where the arm held still with an empty queue. A steadily rising value means the next chunk isn't arriving in time.       |
+| `starved_ticks` | Ticks where the arm held still waiting for a chunk. Under `overlap` it should stay near zero.                                  |
 | `last_error`    | The last failed tick's error. It stays set even if the loop kept going.                                                        |
 
 Check `clamp_counts` first. It should stay near zero. A count that keeps climbing almost always means wrong units or wrong joint order, not a safety margin doing its job. One exception: if your demonstrations moved faster than `max_vel_degs_per_sec`, `clamp_counts.delta` climbs even with correct units. Work through it in this order:
@@ -263,14 +252,15 @@ From a fresh block layout, send `{"command": "start"}` to `act-controller`. The 
 
 ## Troubleshooting
 
-<!-- TODO(dep): remove or reword when the ufactory gripper gets non-blocking writes. The milestone depends on that fix -->
+| Symptom                                            | Likely cause                                                                                                                                                                                                      | Fix                                                                                                                                                    |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The arm moves the wrong way or by the wrong amount | Wrong units. A mismatch usually shows up as a climbing `clamp_counts.delta`.                                                                                                                                      | Set `state_units` and `action_units` to match the training data, then check `state_joint_indices`.                                                     |
+| The gripper never closes                           | `open_value` and `closed_value` are reversed, or don't match training. Reversed values invert the gripper but stay within 0 to 1, so `clamp_counts.gripper` won't show it.                                        | Set them to the `gripper_open` and `gripper_closed` values from Phase 5. A reading more than 0.25 outside 0 to 1 is refused and shows in `last_error`. |
+| The arm moves, stops, and moves again              | `regime` is `sequential`, so inference is too slow for the 2-second chunk.                                                                                                                                        | Check `avg_latency_s`, and confirm `device` isn't `cpu` on a machine with a GPU.                                                                       |
+| The arm freezes for seconds at a gripper change    | The xArm gripper's `set` blocks until the jaw settles. The [module README](https://github.com/viam-labs/vla-inference-service) calls this impractical in a 10 Hz loop, so the arm pauses at every gripper change. | No fix from the config. Expect pauses for now.                                                                                                         |
+| The run stops at a gripper change                  | A gripper write took longer than `rpc_timeout_s`. `last_error` names the timeout.                                                                                                                                 | Raise `rpc_timeout_s`.                                                                                                                                 |
+| It works only from one start zone                  | The demonstrations didn't vary enough.                                                                                                                                                                            | Record more varied starts in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/).                                                            |
 
-| Symptom                                            | Likely cause                                                                                                                                                                                                                                                             | Fix                                                                                                                                                    |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The arm moves the wrong way or by the wrong amount | Wrong units. A mismatch usually shows up as a climbing `clamp_counts.delta`.                                                                                                                                                                                             | Set `state_units` and `action_units` to match the training data, then check `state_joint_indices`.                                                     |
-| The gripper never closes                           | `open_value` and `closed_value` are reversed, or don't match training. Reversed values invert the gripper but stay within 0 to 1, so `clamp_counts.gripper` won't show it.                                                                                               | Set them to the `gripper_open` and `gripper_closed` values from Phase 5. A reading more than 0.25 outside 0 to 1 is refused and shows in `last_error`. |
-| Jerky motion                                       | `measured_fps` is below `fps`, so inference or image handling is too slow.                                                                                                                                                                                               | Check `measured_fps` and `avg_latency_s`. Confirm `mode` is `async`, `device` isn't `cpu`, and `actions_per_chunk` isn't below its floor.              |
-| The arm freezes for seconds at a gripper change    | The xArm gripper's `set` blocks until the jaw settles, up to about 10 seconds. The [module README](https://github.com/viam-labs/vla-inference-service) calls this config impractical in a 10 Hz loop, so the loop can stall at every gripper change, not only the grasp. | No fix from the config. Expect pauses for now.                                                                                                         |
-| It works only from one start zone                  | The demonstrations didn't vary enough.                                                                                                                                                                                                                                   | Record more varied starts in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/).                                                            |
+<!-- TODO(dep): the xArm gripper's non-blocking set (viam-ufactory-xarm#145) was closed unmerged; revisit the two gripper rows if a replacement lands -->
 
 {{< workshop-nav >}}

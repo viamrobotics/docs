@@ -188,9 +188,7 @@ These values are an example. Use your own measurements. For the full config shap
 
 ## Review the Cartesian teleop service
 
-The `teleop` service reads the leader's tool pose, maps it into the follower's frame, and hands it to the motion service, which plans the xArm's joints. Review its config:
-
-<!-- TODO(dep): module ID, model name, and attribute names from the extracted teleop module -->
+The `teleop` service reads the leader's tool pose, maps it into the follower's frame, and hands it to the motion service, which plans the xArm's joints. It's the `viam:teleop` module's `viam:teleop:leader-follower` model, a generic service. Review its config:
 
 ```json
 {
@@ -198,18 +196,40 @@ The `teleop` service reads the leader's tool pose, maps it into the follower's f
   "leader_gripper": "leader-gripper",
   "follower_component": "xarm-gripper",
   "follower_gripper": "xarm-gripper",
-  "gripper_invert": true,
-  "leader_tool_offset_mm": { "z": 96 }
+  "leader_tool_offset_mm": { "x": 0, "y": 0, "z": 96 },
+  "leader_hold": "manual",
+  "leader_gripper_commands": {
+    "on_start": [{ "command": "set_torque", "enable": false }]
+  },
+  "leader_gripper_read_command": { "command": "get_position" },
+  "leader_gripper_read_key": "position_percentage",
+  "follower_gripper_mode": "command",
+  "follower_gripper_command": { "set": "$steps" },
+  "gripper_range": 850,
+  "gripper_invert": false
 }
 ```
 
 `follower_component` is the frame the motion service positions, so it's the gripper. `follower_gripper` is the gripper that mirrors the leader's jaw. Both point to `xarm-gripper`.
 
-`gripper_invert: true` makes squeezing the leader's jaw close the follower. Without it, the follower sits closed and squeezing opens it. `leader_tool_offset_mm` moves the mirrored point out to the tip of the stock SO-ARM101 leader handle. Without it, leader rotations pivot the follower off its tip.
+`leader_tool_offset_mm` moves the mirrored point out to the tip of the stock SO-ARM101 leader handle. Without it, leader rotations pivot the follower off its tip.
+
+`leader_hold: "manual"` puts the leader in manual mode while teleop runs, so you can move it by hand. The `set_torque` command frees the leader's gripper trigger at the same time.
+
+The gripper attributes mirror the jaw proportionally:
+
+- Every tick, the service sends `leader_gripper_read_command` to the leader gripper and reads its opening, from 0 to 100, at `leader_gripper_read_key`.
+- `follower_gripper_mode: "command"` sends `follower_gripper_command` to the xArm gripper, with `$steps` replaced by the opening scaled to `gripper_range`. The xArm gripper's range is 0 to 850.
+- Without `"command"` mode, the default `open_close` mode only opens or closes the follower, at 60 and 40 percent. Proportional mirroring gives the policy a smoother gripper signal to learn from.
+- If squeezing the leader's trigger opens the xArm gripper instead of closing it, set `gripper_invert` to `true`.
+
+<!-- TODO(dep): confirm gripper_invert on hardware; the module's so101-to-xarm example uses false, an earlier draft of this page used true -->
+
+The service caps how fast the follower moves, at 250 mm per second and 180 degrees per second by default (`max_speed_mm_per_s` and `max_rotation_deg_per_s`). You can't turn the caps off. If you move the leader faster, the xArm lags behind it.
 
 ## Edit the teleop mapping
 
-Two more attributes, `gripper_invert` and `leader_tool_offset_mm`, are already set in the previous step. Three attributes place the leader relative to the xArm. They depend on where you put the leader in **Set up the cell**.
+`gripper_invert` and `leader_tool_offset_mm` are already set in the previous step. Three attributes place the leader relative to the xArm. They depend on where you put the leader in **Set up the cell**.
 
 - `scale` multiplies the leader's translation about its base, so a desktop arm can span the follower's larger workspace. The default is `1`.
 - `origin_translation_mm` is the position of the leader's base in the follower's world frame, in millimeters, as `{x, y, z}`.
@@ -234,16 +254,14 @@ To tune these, set `align_on_start` to `true`:
 }
 ```
 
-On `start`, the leader drives itself to match the follower's pose. If the mapping is wrong, you see the offset as a visible mismatch between the two arms. For every attribute and its default, see the Cartesian teleop module's documentation.
-
-<!-- TODO(dep): link the extracted teleop module's docs -->
+On `start`, the leader drives itself to match the follower's pose. If the mapping is wrong, you see the offset as a visible mismatch between the two arms. Without `align_on_start`, nothing moves on `start`: the service absorbs any offset between the arms, which hides a wrong mapping. For every attribute and its default, see the [teleop module's documentation](https://github.com/viam-modules/teleop#model-viamteleopleader-follower).
 
 Tune in a short loop:
 
 1. Send `start`.
 2. Move the leader along one axis.
 3. Compare the directions of the leader and the xArm.
-4. If the arms are offset, adjust `origin_translation_mm`.
+4. If the arms are offset, adjust `origin_translation_mm`. The SO-ARM101 can't reach every pose the xArm can, so pick an origin that puts the xArm's home pose in the middle of the leader's reach: `origin_translation_mm` is the xArm's home position minus `scale` times the leader's tip position.
 5. If an axis is reversed or swapped, fix the sign or rotation in `origin_orientation`. If the arm covers too much or too little distance, adjust `scale`.
 6. Send `stop`, save, and repeat.
 
@@ -263,11 +281,13 @@ Open the `teleop` service's DoCommand test panel and send `{"command": "start"}`
 
 ## If it doesn't move
 
-Send `{"command": "status"}` to the `teleop` service. Each pair of arms reports these fields:
+Send `{"command": "status"}` to the `teleop` service. The response has a top-level `running` and one entry under `pairs` for each leader and follower pair. Without a `pairs` attribute, your one pair is named `main`. These fields of `pairs.main` matter:
 
-- `last_error` is the most recent error. Start here. It also carries planner and collision failures, for example a target that collides with the table.
-  <!-- TODO(dep): define what rejected counts -->
-- `rejected` is reported alongside it. If it climbs as you move, check `last_error` and the table obstacle.
-- `align_position_error_mm` is how far the leader ended up from the follower's mapped pose after `align_on_start`. A large value means the mapping or the leader's reach is off.
+- `stopped_reason` says why the last session ended: `stopped`, `session_lost`, `pipeline_error`, or `max_errors`. Start here.
+- `pipeline_error` is the motion service's error, for example a planner failure or a target that collides with the table. Any pipeline error ends the session, and `start` refuses until it clears.
+- `last_error` is the most recent error in the teleop loop itself, such as a failed leader read.
+- `rejected` counts leader readings thrown out as outliers because they jumped too far, too fast. A climbing count usually means a loose leader cable or a noisy servo.
+- `speed_limited` counts ticks where the speed caps held the xArm back. It climbs when you move the leader quickly, which is expected.
+- `align_position_error_mm` is how far the leader ended up from the follower's mapped pose after `align_on_start`. A large value means the mapping or the leader's reach is off. To make `start` refuse a large gap, set `align_max_position_error_mm`.
 
 {{< workshop-nav >}}

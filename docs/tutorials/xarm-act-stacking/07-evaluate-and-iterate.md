@@ -93,9 +93,11 @@ Ten trials is a small sample. A difference of one trial can be noise. Look at wh
 
 If more demonstrations don't help, or you want to tune something else, these are the settings to try.
 
-- **`actions_per_chunk`:** Change it when the arm stalls between chunks (`starved_ticks` rising) or acts on stale information. It's a controller setting, so it needs no retraining. See [Why `actions_per_chunk` matters](/tutorials/xarm-act-stacking/deploy-the-policy/#why-actions_per_chunk-matters).
-- **Training `steps`:** The default is 50,000. Raise it when the loss curve is still falling at the end of the job, which means the model is underfit. Each extra 10,000 steps adds about 14 minutes on an NVIDIA A100.
-- **`image_size`:** The default, `0`, trains on each camera's own size. Set it, for example to `320`, to downscale the images and shorten training, at the cost of detail such as the block edges.
+- **Chunk size:** The `extra` flags in Phase 5 set a 20-action chunk, 2 seconds at 10 Hz. A shorter chunk reacts to the cameras more often, but needs faster inference to stay in the `overlap` regime. A longer one runs longer without new camera input. Change both `--policy.chunk_size` and `--policy.n_action_steps`, then retrain. See [How the controller paces the chunks](/tutorials/xarm-act-stacking/deploy-the-policy/#how-the-controller-paces-the-chunks).
+- **Training `steps`:** Phase 5 uses 20,000. Raise it when `eval_loss` is still falling at the end of the job, which means the model is underfit. Each extra 10,000 steps adds about 14 minutes on an NVIDIA A100. To stop a long run once `eval_loss` stops improving, set `early_stop_patience`, for example to `5`, which stops after five evaluations in a row without improvement.
+- **`state_noise_std` and `state_dropout`:** These perturb the joint state during training, so the policy relies more on the cameras. Try them when the policy replays a memorized path instead of reacting to where the blocks are. Start with `state_noise_std=0.2` or `state_dropout=0.25`.
+- **`image_size`:** Without it, each camera trains at its own size. Set it, for example to `224`, to downscale the images and shorten training, at the cost of detail such as the block edges.
+- **Fine-tune instead of starting over:** `pretrained=viam:<org-id>/xarm-stacking@<model-version>` starts the retrain from an earlier model version instead of from scratch. Comparisons stay fairest when every version trains from scratch, so use this when training time matters more than a clean comparison.
 
 - **More demonstrations or more steps:** When failures cluster by situation, more demonstrations usually beat more steps. More steps on the same data can't teach the policy situations it never saw.
 

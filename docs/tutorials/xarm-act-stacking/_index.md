@@ -80,17 +80,16 @@ When you finish, the **[wrap-up](/tutorials/xarm-act-stacking/wrap-up/)** review
 | 2. Configure the cell              | 75 minutes                                     |
 | 3. Record demonstrations           | 90 minutes                                     |
 | 4. Review and build a dataset      | 30 minutes                                     |
-| 5. Train a policy                  | 20 minutes plus a 60 to 90 minute training job |
+| 5. Train a policy                  | 20 minutes plus a 30 to 45 minute training job |
 | 6. Deploy the policy               | 60 minutes                                     |
 | 7. Evaluate and iterate (optional) | 90 minutes plus a retrain                      |
 
-The Phase 5 training job runs for 60 to 90 minutes, so submit it before lunch and use the wait for a break.
+The Phase 5 training job runs for 30 to 45 minutes, so submit it before a break.
 
 ## Companion code
 
-All supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
+The training script is [`devrel:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
 
-- `training/`: the ACT (Action Chunking with Transformers) training script, already published to the registry, so you don't write it.
 - `config/`: the machine fragment and the policy and controller configuration.
 - `printables/`: the mat.
 
