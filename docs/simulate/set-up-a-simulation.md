@@ -29,6 +29,7 @@ This page builds the same cell in both, a UFactory Lite6 arm with its gripper an
 With a coding agent or a script, you can skip the Viam app steps:
 
 - Add the [complete configuration](#the-complete-configuration) in one change, or add components one at a time with the Viam MCP server's `add_machine_config_item` tool, which also adds the simulator's module.
+  `add_machine_config_item` takes no frame, so set each component's frame after adding it, with `set_machine_config_properties` and the path `components.<name>.frame`.
 - For MuJoCo, the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim) builds a cell from a description, then runs a pick-and-place task in it until the task works.
 
 To run Isaac Sim on your own NVIDIA GPU instead of in the cloud, see the machine requirements and automatic setup in the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
@@ -63,6 +64,9 @@ See [Set up your first machine](/set-up-a-machine/first-machine/) for the Viam a
 The install command needs `sudo`, so a coding agent following these steps may need to ask you to run it.
 
 In the machine's setup wizard, don't choose **No hardware yet • Simulate it**: that option starts an Isaac Sim simulation on a Viam cloud GPU, billed per minute.
+
+If `viam-server` already runs another machine on this computer, don't run the `viam-agent` install command: it writes its credentials to `/etc/viam.json`, which holds one machine per computer, and offers to overwrite the other machine's.
+Instead, run a second `viam-server` for the new machine, as **MuJoCo: the module fails to start when another machine runs on the same computer** in [Troubleshooting](#troubleshooting) describes.
 
 **Done when:** the machine shows as live in the Viam app.
 
@@ -506,7 +510,11 @@ When `viam-server` comes online, the machine shows as live.
 If a simulation is already running for the machine, the wizard offers **View running simulation** instead of starting a second one.
 
 A coding agent starts a simulation with the Viam MCP server's `start_simulation` tool, which doesn't ask for confirmation, so approve the start before the agent calls it.
+The per-minute rate appears only in the Viam app's start dialog: the MCP server's simulation tools don't return it, so check it there before you approve.
 The CLI and the SDKs have no command to start one.
+
+Before the first start, `read_machine_config` can show `failed to parse platform ""` in the Isaac Sim module's status, because no computer runs the part yet.
+It clears when the simulation starts.
 
 ### Wait for the world {#wait-for-the-world}
 
@@ -517,14 +525,18 @@ On the machine's **LOGS** tab, look for:
 - **MuJoCo:** `first run script succeeded`, the first time the module starts.
   The world and the other components start right after it, and later starts take seconds.
   While the script runs, `viam-server` logs each line of its install progress as a warning that says `got stderr`; this is normal.
-- **Isaac Sim:** `booting isaac sim` from the module, followed by `isaac sim world ready`.
+- **Isaac Sim:** `booting isaac sim` from the module.
+  While Isaac Sim boots, `viam-server` logs `Waiting for resource to complete (re)configuration` warnings for `sim-world`; this is normal.
+  The world is ready when an `rdk.activity` line shows `"activity": "resource_construct"` and `"event": "complete"` for `sim-world`.
   The first boot can take several minutes while Isaac Sim builds its caches.
 
-To check from a shell instead, search the logs for the same line:
+To check from a shell instead, search the logs for `first run script succeeded` (MuJoCo) or `sim-world` (Isaac Sim):
 
 ```sh {class="command-line" data-prompt="$"}
 viam machines logs --machine=<machine-id> --keyword="<log-line>"
 ```
+
+You can also check that the world is ready by calling a component, as in [Verify the cell](#verify-the-cell): once the arm returns its joint positions, the world is running.
 
 ## 6. Verify the cell {#verify-the-cell}
 
@@ -606,6 +618,21 @@ Call each component's API, with the part ID from `viam machines part list --mach
 
    Each image's `image` field is base64-encoded.
    Decode it to a file and open it: it shows the arm turned about its base.
+
+{{% /tab %}}
+{{% tab name="MCP server" %}}
+
+Ask your MCP client something like:
+
+> On my machine `<machine-name>`, read `pick-arm`'s joint positions, move its first joint 30 degrees, read them again, close and open `pick-gripper`, and show me an image from `scene-cam`.
+
+The client reads with `read_machine_api` and changes the machine with `call_machine_api`, naming each component in `resource_name`:
+
+1. `GetJointPositions` on `pick-arm` returns six values, in degrees.
+2. `MoveToJointPositions` on `pick-arm`, with `{"positions": {"values": [...]}}` holding all six values and 30 added to the first, moves the arm.
+   A second `GetJointPositions` returns a first value 30 degrees greater.
+3. `Grab`, then `Open`, on `pick-gripper` close and open the fingers.
+4. `GetImages` on `scene-cam` returns the camera's image attached to the result, showing the arm turned about its base.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -721,6 +748,18 @@ VIAM_HOME=$HOME/.viam-<machine-name> viam-server -config <path-to-machine-config
 ```
 
 The first start downloads the module again into that directory.
+
+To get the machine config file for a new machine:
+
+- **In the Viam app:** follow the macOS steps in the machine's setup wizard, which download the file to `~/Downloads`.
+- **From a shell:** create an API key for the machine with `viam machines api-key create --machine-id=<machine-id>`, then download the file with it:
+
+  ```sh {class="command-line" data-prompt="$"}
+  curl -fsSL -H "key_id:<key-id>" -H "key:<key>" "https://app.viam.com/api/json1/config?id=<part-id>&client=true" -o <path-to-machine-config>.json
+  ```
+
+Only one `viam-server` on a computer can serve on the default port, 8080.
+If the new one exits with `listen tcp :8080: bind: address already in use`, add a free port to the top level of the new machine's JSON config, such as `"network": { "bind_address": ":8081" }`, and save.
 
 {{% /expand %}}
 

@@ -52,8 +52,9 @@ Every simulation runs on a Viam machine, and where `viam-server` runs depends on
 - **MuJoCo, or Isaac Sim on your own GPU:** install `viam-server` on the computer that runs the simulation, and get the machine online first.
   See [Set up your first machine](/set-up-a-machine/first-machine/).
   Don't choose **No hardware yet • Simulate it** in the machine's setup wizard: that option starts an Isaac Sim simulation in the Viam cloud.
-- **Isaac Sim on a Viam cloud GPU:** no setup needed.
-  Create a machine in the Viam app and choose **No hardware yet • Simulate it** in its setup wizard.
+- **Isaac Sim on a Viam cloud GPU:** nothing to install.
+  Create a machine in the Viam app, add the simulation's config, and then start the simulation, as [Set up a simulation](/simulate/set-up-a-simulation/) describes.
+  Starting it before the config is done bills you while you configure.
   Viam starts a container with a GPU, Isaac Sim, and `viam-server`, which runs as one of your machine's parts.
   It's billed per minute while it runs, after any monthly cloud credit your organization has is used, and it stops after 60 minutes in which the machine doesn't actuate.
 

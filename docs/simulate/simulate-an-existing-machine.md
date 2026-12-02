@@ -444,6 +444,7 @@ Check the machine as [step 6](#verify-the-copy) does, without the side-by-side c
 
 **Fix:** don't run the `viam-agent` install command for the copy.
 On a Mac, follow the macOS steps in the new machine's setup wizard instead: they download the copy's credentials file and run `viam-server -config ~/Downloads/<file>`.
+To get the file from a shell instead, and to keep the two machines' modules apart, see **MuJoCo: the module fails to start when another machine runs on the same computer** in [Set up a simulation](/simulate/set-up-a-simulation/#troubleshooting).
 Then add a free port to the top level of the copy's JSON config, such as `"network": { "bind_address": ":8081" }`, and save.
 
 {{% /expand %}}
