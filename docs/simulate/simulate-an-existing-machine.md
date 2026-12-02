@@ -10,6 +10,7 @@ diataxis: how-to
 date: "2026-11-24"
 aliases:
   - "/set-up-a-machine/simulate/simulate-an-existing-machine/"
+  - "/simulate/simulated-models/"
 ---
 
 Make a second machine that runs a simulation of one you already have, with the same resource names and frames as the original.
