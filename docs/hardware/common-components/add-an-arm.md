@@ -38,7 +38,7 @@ Arm models almost always come from **modules in the registry** because each arm 
 See the Registry modules list below for Viam-maintained arm modules.
 
 The `fake` built-in model is useful for testing code without physical hardware.
-It supports kinematics for several arm models (ur5e, ur20, xarm6, xarm7, lite6).
+It supports kinematics for several arm models (ur5e, ur7e, ur20, xarm6, xarm7, lite6, dofbot).
 
 ### Built-in models
 
