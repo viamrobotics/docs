@@ -277,14 +277,16 @@ class GoParser:
                                 if resource == "robot" and method_name == "TransformPose" and "code_sample" in this_method_dict:
                                     this_method_dict["code_sample"] = this_method_dict["code_sample"].replace("spatialmath.NewZeroPose\n", "spatialmath.NewZeroPose()\n")
 
-                                ## RDK's GetPose doc comment example starts with a stray space before its first comment:
-                                if resource == "robot" and method_name == "GetPose" and "code_sample" in this_method_dict:
-                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].lstrip(' ')
+                                ## HACK: RDK's GetPose doc comment example passes gripperName, which it never defines, and starts
+                                ## with a stray space. Replace it with the component name as a literal, matching the Python tab:
+                                if resource == "robot" and method_name == "GetPose":
+                                    this_method_dict["code_sample"] = '// Get the pose of a gripper relative to the world frame\nmyGripperPose, err := machine.GetPose(context.Background(), "my_gripper", referenceframe.World, nil, nil)\n'
 
                                 ## HACK: RDK's TransformPointCloud doc comment example calls it on fsService (a framesystem.Service),
-                                ## but this page documents the machine client, which every other example here calls machine:
-                                if resource == "robot" and method_name == "TransformPointCloud" and "code_sample" in this_method_dict:
-                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].replace("fsService.TransformPointCloud(", "machine.TransformPointCloud(")
+                                ## indexes an empty slice (a runtime panic), and passes World as the source frame. Replace it with
+                                ## a point cloud from a camera, transformed from the camera's frame to the world frame:
+                                if resource == "robot" and method_name == "TransformPointCloud":
+                                    this_method_dict["code_sample"] = 'myCamera, err := camera.FromProvider(machine, "my_camera")\n\n// Get a point cloud in the camera\'s reference frame\npointCloud, err := myCamera.NextPointCloud(context.Background(), nil)\n\n// Transform it from the camera\'s frame to the world frame\ntransformed, err := machine.TransformPointCloud(context.Background(), pointCloud, "my_camera", referenceframe.World)\n'
 
                                 self.go_methods[type][resource][method_name] = this_method_dict
 

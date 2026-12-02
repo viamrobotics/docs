@@ -557,8 +557,8 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 **Example:**
 
 ```go {class="line-numbers linkable-line-numbers"}
-// Assume that a gripper is correctly configured with a frame on your machine
-myGripperPose, err := machine.GetPose(context.Background(), gripperName, referenceframe.World, nil, nil)
+// Get the pose of a gripper relative to the world frame
+myGripperPose, err := machine.GetPose(context.Background(), "my_gripper", referenceframe.World, nil, nil)
 ```
 
 For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
@@ -651,11 +651,13 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 **Example:**
 
 ```go {class="line-numbers linkable-line-numbers"}
-// Create an empty slice to store point cloud data.
-pointClouds := make([]pointcloud.PointCloud, 0)
+myCamera, err := camera.FromProvider(machine, "my_camera")
 
-// Transform the first point cloud in the list from its reference frame to the frame of 'myArm'.
-transformed, err := machine.TransformPointCloud(context.Background(), pointClouds[0], referenceframe.World, "myArm")
+// Get a point cloud in the camera's reference frame
+pointCloud, err := myCamera.NextPointCloud(context.Background(), nil)
+
+// Transform it from the camera's frame to the world frame
+transformed, err := machine.TransformPointCloud(context.Background(), pointCloud, "my_camera", referenceframe.World)
 ```
 
 For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
