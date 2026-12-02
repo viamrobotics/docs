@@ -86,7 +86,7 @@ Moving to real hardware is a config change, not a code change: swap each simulat
 Objects that exist only in the simulated scene don't carry over, so configure anything the motion planner must avoid as an obstacle on the real machine.
 Simulated sensor data is also cleaner than real data: depth images have no noise or holes, so code that works in simulation can still need tuning.
 
-For each model's attributes, see the [MuJoCo module README](https://github.com/viam-labs/viam-mujoco-sim#readme) and the [Isaac Sim module README](https://github.com/viam-modules/viam-isaac-sim#readme).
+For each model's attributes, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) and the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
 ## Build out the scene {#build-out-the-scene}
 

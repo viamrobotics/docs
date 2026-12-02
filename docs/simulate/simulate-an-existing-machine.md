@@ -15,7 +15,7 @@ aliases:
 Make a second machine that runs a simulation of one you already have, with the same resource names and frames as the original.
 Your code then connects to the simulated copy by changing only the address and credentials, so you can test it without risk to the real hardware.
 
-For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent) can make the copy and check its resource names, frames, and arm kinematics against the original's.
+For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) can make the copy and check its resource names, frames, and arm kinematics against the original's.
 
 ## Prerequisites {#prerequisites}
 
@@ -26,7 +26,7 @@ For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's reposito
     Check with `uname -sm`, which prints `Darwin arm64` or `Linux x86_64`.
     See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites).
   - For Isaac Sim, a Viam cloud GPU, billed per minute, or your own RTX Linux computer.
-    See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites), or, for your own GPU, the Isaac Sim module README's [machine requirements](https://github.com/viam-modules/viam-isaac-sim#machine-requirements--automatic-setup).
+    See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites), or, for your own GPU, the machine requirements in the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 - If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
 
 ## How a simulated copy works {#how-a-simulated-copy-works}
@@ -85,7 +85,7 @@ The machine shows as online in the Viam app, `viam machines status --machine=<ma
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Start the new machine in the Viam cloud, as in [Start the simulation](/simulate/set-up-a-simulation/#start-the-simulation), or on your own GPU, as the Isaac Sim module README's [machine requirements](https://github.com/viam-modules/viam-isaac-sim#machine-requirements--automatic-setup) describe.
+Start the new machine in the Viam cloud, as in [Start the simulation](/simulate/set-up-a-simulation/#start-the-simulation), or on your own GPU, as the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) describes.
 
 A cloud simulation is billed per minute to the machine's organization until it stops or goes idle, so decide on starting it yourself.
 The CLI and the SDKs can't start one.
@@ -122,7 +122,7 @@ Doesn't carry over:
 - API keys, tokens, passwords, and webhook URLs in module `env` values or attributes.
 - The arm's current pose: a simulated arm starts in its home pose.
 
-For every attribute of each simulated model, see the [MuJoCo module README](https://github.com/viam-labs/viam-mujoco-sim#models) or the [Isaac Sim module README](https://github.com/viam-modules/viam-isaac-sim#readme).
+For every attribute of each simulated model, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
 Each simulator has its own limits on frames and cameras:
 

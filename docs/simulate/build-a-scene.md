@@ -18,7 +18,7 @@ These tasks change what's in a running simulation so it matches your own workcel
 
 - A running simulation with a world component.
   See [Set up a simulation](/simulate/set-up-a-simulation/) or [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
-- The simulator module's README, which lists every attribute and DoCommand these tasks use: [MuJoCo](https://github.com/viam-labs/viam-mujoco-sim#readme) or [Isaac Sim](https://github.com/viam-modules/viam-isaac-sim#readme).
+- The simulator module's repository, which lists every attribute and DoCommand these tasks use: [MuJoCo](https://github.com/viam-labs/viam-mujoco-sim) or [Isaac Sim](https://github.com/viam-modules/viam-isaac-sim).
 
 Most tasks edit a component's JSON on the **CONFIGURE** tab.
 To learn how the world component and the other simulated components fit together, see [How a simulated machine works](/simulate/#how-a-simulated-machine-works).
@@ -111,7 +111,7 @@ Its shape is the frame's `geometry` or a `mesh` file, and the motion planner avo
 Save the config.
 Obstacles appear on the **3D SCENE** tab right away.
 Props appear in camera images, and on the **3D SCENE** tab only if the machine has a `viam-labs:mujoco-sim:world_state` service.
-See the [world](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simworld) and [obstacle](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simobstacle) sections of the README for every prop and obstacle attribute.
+See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for every prop and obstacle attribute.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
@@ -143,7 +143,7 @@ Positions are in meters; a prop is a `cube` or a `usd` file, and `"fixed": true`
 Isaac Sim spawns props when the world starts, so [reload the scene](#reload-the-scene-after-you-edit-it) after you save.
 Props, fixed or not, aren't in the frame system, so the motion planner doesn't avoid them.
 For an object the arm must plan around, also add it as an obstacle; see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
-To see props on the **3D SCENE** tab, add the builtin world state store service, as the README's [World state store](https://github.com/viam-modules/viam-isaac-sim#world-state-store) section shows.
+To see props on the **3D SCENE** tab, add the builtin world state store service, as the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) shows.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -186,7 +186,7 @@ With no orientation, the camera looks along the tool axis:
 ```
 
 Mount the camera on the arm, not the gripper.
-See the [camera section of the README](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simcamera) for field of view, resolution, and depth.
+See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for field of view, resolution, and depth.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
@@ -223,7 +223,7 @@ An arm's prim is `/World/` followed by its name with hyphens changed to undersco
 
 Changing a fixed camera's frame applies when you save.
 Changing `parent_prim`, `width`, or `height` needs a [reload](#reload-the-scene-after-you-edit-it).
-See the README's [camera attributes](https://github.com/viam-modules/viam-isaac-sim#camera-attributes) for field of view, depth, and orientation.
+See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for field of view, depth, and orientation.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -253,7 +253,7 @@ Set the start pose with `home_joints`, one value per joint in radians:
 ```
 
 An MJCF arm can instead use a keyframe from its file, named by `home_keyframe` (default `home`).
-To convert a ROS xacro to URDF and fix masses and visuals, see the README's [Bring your own robot](https://github.com/viam-labs/viam-mujoco-sim#bring-your-own-robot) and [Your own arm](https://github.com/viam-labs/viam-mujoco-sim#your-own-arm) sections.
+To convert a ROS xacro to URDF and fix masses and visuals, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim).
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
@@ -275,7 +275,7 @@ A custom arm also needs `joint_names`, in the same order:
 }
 ```
 
-See the README's [arm attributes](https://github.com/viam-modules/viam-isaac-sim#arm-attributes) for URDF import settings, derived kinematics, and arms that share one articulation.
+See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for URDF import settings, derived kinematics, and arms that share one articulation.
 A new robot model replaces a prim that's already in the scene, so [reload the scene](#reload-the-scene-after-you-edit-it) after you save.
 
 {{% /tab %}}
@@ -314,7 +314,7 @@ Viam visualization can [export a scene](/visualization/viam-visualization/#expor
 
 Cameras and physics see the whole scene, and the motion planner sees its fixed geometry.
 Free bodies in the file become props named `cell/<body>`, which the world's prop commands move.
-A scene file can't have actuators, so a robot with motors in it fails to load; read <file>export-notes.txt</file> and the [scene section of the README](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simscene) if it does.
+A scene file can't have actuators, so a robot with motors in it fails to load; read <file>export-notes.txt</file> and the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) if it does.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}

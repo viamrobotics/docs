@@ -35,7 +35,7 @@ Use this table to swap them in either direction: when you [simulate a machine yo
 - A simulated gripper names the arm it's mounted on: `mount` in MuJoCo, `arm` in Isaac Sim.
 - None of these attributes apply to hardware. A hardware model takes the attributes its own page lists.
 
-For every simulated model and attribute, see the [MuJoCo module README](https://github.com/viam-labs/viam-mujoco-sim#models) and the [Isaac Sim module README](https://github.com/viam-modules/viam-isaac-sim#readme).
+For every simulated model and attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) and the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
 ## Modules {#modules}
 

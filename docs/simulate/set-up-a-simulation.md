@@ -29,9 +29,9 @@ This page builds the same cell in both, a UFactory Lite6 arm with its gripper an
 With a coding agent or a script, you can skip the Viam app steps:
 
 - Add the [complete configuration](#the-complete-configuration) in one change, or add components one at a time with the Viam MCP server's `add_machine_config_item` tool, which also adds the simulator's module.
-- For MuJoCo, the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent) builds a cell from a description, then runs a pick-and-place task in it until the task works.
+- For MuJoCo, the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim) builds a cell from a description, then runs a pick-and-place task in it until the task works.
 
-To run Isaac Sim on your own NVIDIA GPU instead of in the cloud, see the Isaac Sim module README's [machine requirements and automatic setup](https://github.com/viam-modules/viam-isaac-sim#machine-requirements--automatic-setup).
+To run Isaac Sim on your own NVIDIA GPU instead of in the cloud, see the machine requirements and automatic setup in the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
 ## Prerequisites {#prerequisites}
 
@@ -114,7 +114,7 @@ Each simulator module includes models for common component types, such as arms, 
 A model's `asset` attribute picks which bundled robot it loads.
 
 - To list a module's models, search for `mujoco-sim` or `isaac-sim` in **+** > **Blocks** on the **CONFIGURE** tab.
-- To list the robots each model bundles, and every attribute, see the model's section in the [MuJoCo module README](https://github.com/viam-labs/viam-mujoco-sim#models) or the [Isaac Sim module README](https://github.com/viam-modules/viam-isaac-sim#models).
+- To list the robots each model bundles, and every attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 - To find the simulated model that stands in for a specific piece of real hardware, see [Simulated and hardware models](/simulate/simulated-models/).
 
 If your hardware isn't bundled:
@@ -233,7 +233,7 @@ This config sets:
 - **`pick-gripper`**: the Lite6's own gripper, on `pick-arm`.
   `sensorless` makes it report whether it's holding something the way the real Lite6 gripper does, from its last command rather than from contact.
   Its frame's `z` puts the motion planner's tool point at the center of the fingertips: it's the distance from the arm's flange, where the gripper mounts, to that point, which differs slightly between the two simulators' gripper models.
-  For another bundled gripper, use its value from the module README: in MuJoCo, 155.8 mm for the Robotiq 2F-85 on a UR5e, or 130 mm for the Robotiq ePick; see the [gripper table](https://github.com/viam-labs/viam-mujoco-sim#model-viam-labsmujoco-simgripper).
+  For another bundled gripper, use its value from the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim): 155.8 mm for the Robotiq 2F-85 on a UR5e, or 130 mm for the Robotiq ePick.
   For a gripper of your own, use the TCP (tool center point) offset from the vendor's datasheet, or measure from the mounting face to the fingertip center.
 
 The arm starts in a pose set by the simulator, and returns there when you send the world the `{"command": "reset"}` DoCommand.
