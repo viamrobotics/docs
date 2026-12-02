@@ -1,7 +1,8 @@
 ---
 title: "Teach an xArm6 to Stack Blocks"
-linkTitle: "xArm6 Robot Learning Workshop"
+linkTitle: "xArm6 robot learning workshop"
 type: "docs"
+layout: "docs"
 weight: 70
 date: "2026-11-03"
 description: "Teleoperate an xArm6 with an SO-ARM101 leader, record demonstrations, train an ACT policy in the cloud, and deploy it so the arm stacks blocks on its own."
@@ -25,7 +26,7 @@ platformarea: ["ml", "data", "mobility"]
 tags: ["tutorial", "workshop", "arm", "ml", "imitation-learning", "teleop"]
 workshop: "xarm-act-stacking"
 workshop_overview: true
-time_estimate: "Full day"
+time_estimate: "385 minutes"
 hardware:
   - "uFactory xArm6 with gripper"
   - "SO-ARM101 leader arm with gripper"
@@ -44,13 +45,13 @@ The hardware is mixed on purpose. The leader and follower have different kinemat
 
 <!-- ASSET hero-cell (PHOTO): xArm6 over the mat holding a block above another, SO-ARM101 leader beside it, both cameras visible -->
 
-## This is a workshop
+## This is a workshop {#this-is-a-workshop}
 
 This is a multi-phase workshop, not a single page. Each phase ends with a checkpoint that confirms it worked before you move on, so finish the phases in order.
 
 Milestone one is a trained model version (Phase 5). Milestone two is the arm stacking a block on its own (Phase 6). Phase 7 is optional, and it's where hackathon teams branch off.
 
-## Required hardware
+## Required hardware {#required-hardware}
 
 - **A uFactory xArm6 with its gripper**, the follower arm that does the stacking.
 - **An SO-ARM101 leader arm with its gripper**, which you move by hand to demonstrate the task.
@@ -60,7 +61,7 @@ Milestone one is a trained model version (Phase 5). Milestone two is the arm sta
 - **A printable mat** from the companion repo, which marks where the blocks start.
 - **An x86 Linux computer** that runs `viam-server` and inference. An NVIDIA GPU is recommended for inference.
 
-## Phases
+## Phases {#phases}
 
 1. **[Platform mental model](/tutorials/xarm-act-stacking/platform-mental-model/)**
 2. **[Configure the cell](/tutorials/xarm-act-stacking/configure-the-cell/)**
@@ -72,7 +73,7 @@ Milestone one is a trained model version (Phase 5). Milestone two is the arm sta
 
 When you finish, the **[wrap-up](/tutorials/xarm-act-stacking/wrap-up/)** reviews what you built and points to next steps.
 
-## Plan your day
+## Plan your day {#plan-your-day}
 
 | Phase                              | Time estimate                                  |
 | ---------------------------------- | ---------------------------------------------- |
@@ -86,14 +87,14 @@ When you finish, the **[wrap-up](/tutorials/xarm-act-stacking/wrap-up/)** review
 
 The Phase 5 training job runs for 30 to 45 minutes, so submit it before a break.
 
-## Companion code
+## Companion code {#companion-code}
 
 The training script is [`devrel:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
 
-- `config/`: the machine fragment and the policy and controller configuration.
+- `config/`: the cell config and the policy and controller configuration.
 - `printables/`: the mat.
 
-## Prerequisites
+## Prerequisites {#prerequisites}
 
 This is a self-serve workshop, so confirm each of the following before you start:
 
@@ -107,7 +108,7 @@ This is a self-serve workshop, so confirm each of the following before you start
 - **Python 3 with pip**, to run the dataset script in Phase 4.
 - **Optional: the [pick-and-place workshop](/tutorials/pick-and-place/)**, a gentler introduction to the xArm6.
 
-### Where to start
+### Where to start {#where-to-start}
 
 - **Hardware ready and machine online (`viam-server` running):** start at [Phase 1](/tutorials/xarm-act-stacking/platform-mental-model/).
 - **Still building your SO-ARM101 leader:** complete the [SO-ARM101 setup](https://app.viam.com/module/devrel/so101-arm) first, then return here for [Phase 1](/tutorials/xarm-act-stacking/platform-mental-model/).

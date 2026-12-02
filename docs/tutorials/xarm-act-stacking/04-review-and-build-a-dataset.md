@@ -2,6 +2,8 @@
 title: "Phase 4: Review and build a dataset"
 linkTitle: "4. Review and build a dataset"
 type: "docs"
+layout: "docs"
+date: "2026-12-02"
 slug: "review-and-build-a-dataset"
 weight: 40
 description: "Review your recorded episodes, tag the keepers, and collect them into a sequence dataset for training."
@@ -12,19 +14,18 @@ phase_total: 7
 time_estimate: "30 minutes"
 prev: "/tutorials/xarm-act-stacking/record-demonstrations/"
 next: "/tutorials/xarm-act-stacking/train-a-policy/"
-languages: ["python"]
 capabilities: ["sequences", "datasets", "viam-apps", "docs"]
-diataxis: tutorial
+diataxis: workshop
 draft: true
 ---
 
 You recorded about 50 episodes. Now you decide which ones the policy learns from. You watch each episode in the capture-control webapp and tag it as a keeper or a discard. Then you collect the keepers into a sequence dataset named `xarm-stacking-v1`.
 
-## Why review
+## Why review {#why-review}
 
 A few bad episodes cost more than they add. A dropped block, a long pause, or a camera dropout all become training data. ACT (Action Chunking with Transformers) learns hesitation as readily as skill, so a policy trained on a pause will pause. A smaller clean set beats a larger mixed one.
 
-## Review in the webapp
+## Review in the webapp {#review-in-the-webapp}
 
 Open the capture-control webapp and use one of these:
 
@@ -47,7 +48,7 @@ A sequence can appear before all its frames have synced. **K** and **D** unlock 
 
 <!-- ASSET webapp-review (SCREENSHOT): the capture-control webapp's review player showing an episode, the playback controls, and the keep and discard buttons -->
 
-## What to discard
+## What to discard {#what-to-discard}
 
 Discard an episode if any of these happened:
 
@@ -59,7 +60,7 @@ Discard an episode if any of these happened:
 
 When in doubt, discard it. You can always record more.
 
-## Create the sequence dataset
+## Create the sequence dataset {#create-the-sequence-dataset}
 
 Collect every sequence tagged `review:keep` into a new sequence dataset named `xarm-stacking-v1`. Dataset names must be unique in your organization.
 
@@ -174,7 +175,7 @@ For more on sequence datasets, see [Create a dataset](/train/create-a-dataset/).
 The dataset `xarm-stacking-v1` exists, and its sequence count matches your keep count. Aim for at least 40 sequences.
 {{< /checkpoint >}}
 
-## Sanity-check the export (optional)
+## Sanity-check the export (optional) {#sanity-check-the-export-optional}
 
 Export the dataset to a local folder and confirm that it holds one sequence per kept episode. Use the dataset ID from the dataset page or the script:
 
