@@ -37,6 +37,12 @@ See [What the planner checks](/teleop/how-arm-teleop-works/#what-the-planner-che
 
 The status at the top of the screen reads **Initializing**.
 
+{{< alert title="Caution" color="caution" >}}
+When you choose a gripper, the app moves that gripper, not the arm you chose, and falls back to the arm only if the gripper has no frame.
+**Select Gripper** lists every gripper on the machine, including grippers on other arms, so if you choose one mounted on a different arm, that other arm moves.
+Choose the gripper mounted on the arm you chose.
+{{< /alert >}}
+
 ## 2. Hold your phone in line with the arm {#hold-your-phone-in-line-with-the-arm}
 
 Point the top of your phone along the arm's X axis.
