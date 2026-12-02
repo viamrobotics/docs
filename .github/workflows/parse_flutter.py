@@ -8,6 +8,7 @@ flutter_resource_overrides = {
     "generic_service": "GenericServiceClient",
     "movement_sensor": "MovementSensor",
     "power_sensor": "PowerSensor",
+    "pose_tracker": "PoseTracker",
     "vision": "VisionClient",
     "motion": "MotionClient",
     "robot": "RobotClient",
