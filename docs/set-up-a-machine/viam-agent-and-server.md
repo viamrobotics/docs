@@ -28,7 +28,7 @@ It runs as a system service (systemd on Linux, a Windows service on Windows, or 
 
 - **viam-server**: launches it, restarts it on unexpected exit, and applies version updates from the cloud.
 - **networking**: helps with connectivity when the machine boots, including Wi-Fi provisioning on Linux.
-- **syscfg**: applies machine-level system configuration on Linux and Windows.
+- **syscfg**: applies machine-level system configuration on Linux, and manages OS updates on Windows.
 
 `viam-agent` is the always-on layer. If the machine reboots, `viam-agent` comes up first and starts `viam-server`. If `viam-server` crashes, `viam-agent` restarts it.
 

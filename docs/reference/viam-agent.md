@@ -19,7 +19,7 @@ aliases:
 
 - **Managing `viam-server`**: downloading, installing, starting, and restarting `viam-server` as versions change (all supported platforms).
 - **Provisioning**: creating a WiFi hotspot or Bluetooth service on first boot so end users can provide network credentials and connect the machine to Viam Cloud (Linux only).
-- **System configuration**: managing OS-level settings like automatic package updates and log forwarding (Linux and Windows).
+- **System configuration**: managing OS-level settings like automatic package updates and log forwarding (Linux; on Windows, OS updates only).
 - **Network management**: configuring WiFi networks, monitoring connectivity, and re-entering provisioning mode when connectivity is lost (Linux only).
 
 `viam-agent` polls Viam Cloud on a regular interval (minimum 5 seconds, configurable by the cloud) for configuration updates. When the cloud sends new settings, `viam-agent` applies them locally.
