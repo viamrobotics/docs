@@ -53,12 +53,15 @@ position is relative to the camera, not to the world.
 
 In the 3D scene:
 
-1. Select the object, in the viewport or in the **World** panel. Its entries are named
-   after the service, such as `<vision-service> pointcloud 1` for the points and
-   `<vision-service> pointcloud 1 geometry 1` for its bounding geometry.
+1. Select the object's geometry, in the viewport or in the **World** panel. It is named
+   after the service, such as `<vision-service> pointcloud 1 geometry 1`. Select the
+   geometry, not the `<vision-service> pointcloud 1` points entry: the points entry sits at
+   the camera's origin, so its position is the camera's.
 2. In the Details panel, read the **world position** for the object's coordinates in the
    world frame, in millimeters. The **local position** is relative to the parent frame,
    the camera.
+
+An object the service returns without a geometry has no position to read in the panel.
 
 In code, call `GetObjectPointClouds` and read each object's geometry center, which is in
 the camera's frame. To get world coordinates, pass that pose to `TransformPose` with
