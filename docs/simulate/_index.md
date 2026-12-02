@@ -32,7 +32,7 @@ Both implement the standard Viam component APIs, so the code you write doesn't d
 | **Cost** | Free | Free on your own GPU; billed per minute in the cloud |
 | **Download and first start** | About 250MB, installed the first time the module starts | An Isaac Sim download of over 10 GB; the world's first start takes minutes while Isaac Sim boots and builds its caches |
 | **Cameras** | OpenGL rendering, color and depth images | RTX rendering for realistic color images |
-| **Robots included** | UFactory Lite6 and Universal Robots UR5e arms, several grippers, mobile bases, LIDARs and other sensors, and conveyor and scale parts | Several Universal Robots arms, a Franka arm, and a Jetbot base |
+| **Robots included** | UFactory Lite6 and Universal Robots UR5e arms, several grippers, mobile bases, LIDARs and other sensors, and conveyor and scale parts; see the [README's models table](https://github.com/viam-labs/viam-mujoco-sim#models) | Several Universal Robots arms, a Franka arm, and a Jetbot base; see the [README's models table](https://github.com/viam-modules/viam-isaac-sim#models) |
 | **Your own robot** | An MJCF or URDF file | A USD or URDF file |
 | **After a config change** | The module rebuilds the affected components right away | Changes to the world or to where a component spawns take effect after the module restarts |
 | **Choose it to** | Learn Viam, develop motion and pick-and-place code, and iterate quickly on a scene | Train or test a vision model on realistic images, or use a robot that's available as USD |
@@ -86,7 +86,7 @@ Moving to real hardware is a config change, not a code change: swap each simulat
 Objects that exist only in the simulated scene don't carry over, so configure anything the motion planner must avoid as an obstacle on the real machine.
 Simulated sensor data is also cleaner than real data: depth images have no noise or holes, so code that works in simulation can still need tuning.
 
-For each model's attributes, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) and the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
+For each model, the robots it includes, and its attributes, see the [MuJoCo module's README](https://github.com/viam-labs/viam-mujoco-sim#models) and the [Isaac Sim module's README](https://github.com/viam-modules/viam-isaac-sim#models).
 
 ## Build out the scene {#build-out-the-scene}
 
@@ -106,4 +106,3 @@ A cloud Isaac Sim simulation bills per minute while it runs.
 ## Move to real hardware {#move-to-real-hardware}
 
 [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/) when your code works in simulation: copy the config, swap each simulated model for a real one, replace the world with obstacles, measure frames, and point your code at the real machine.
-[Simulated and hardware models](/simulate/simulated-models/) lists which model replaces which, in either direction.

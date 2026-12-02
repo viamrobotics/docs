@@ -44,8 +44,8 @@ See [Reuse configuration with fragments](/fleet/reuse-configuration/).
 For each simulated component, change its `model` and `attributes` to the hardware model's.
 Keep its `name`, `api`, and `frame`.
 
-For the hardware model that replaces each simulated one, see [Simulated and hardware models](/simulate/simulated-models/).
-For a component that page doesn't list, find its hardware model under [Common components](/hardware/common-components/).
+Find the hardware model for each component under [Common components](/hardware/common-components/), such as [Add an arm](/hardware/common-components/add-an-arm/) or [Add a camera](/hardware/common-components/add-a-camera/).
+A simulated arm or gripper's `asset` attribute names the robot it stands in for; for the robots each simulator bundles, see the [MuJoCo module's README](https://github.com/viam-labs/viam-mujoco-sim#models) or the [Isaac Sim module's README](https://github.com/viam-modules/viam-isaac-sim#models).
 
 1. In the real machine's JSON, set each component's `model` to its hardware model.
 2. Replace its `attributes` with the hardware model's attributes, as the page for that component describes.

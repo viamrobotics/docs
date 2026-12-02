@@ -115,7 +115,7 @@ A model's `asset` attribute picks which bundled robot it loads.
 
 - To list a module's models, search for `mujoco-sim` or `isaac-sim` in **+** > **Blocks** on the **CONFIGURE** tab.
 - To list the robots each model bundles, and every attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
-- To find the simulated model that stands in for a specific piece of real hardware, see [Simulated and hardware models](/simulate/simulated-models/).
+- To simulate hardware you already have on a Viam machine, see [Choose a simulated model for each piece of hardware](/simulate/simulate-an-existing-machine/#choose-a-simulated-model-for-each-piece-of-hardware).
 
 If your hardware isn't bundled:
 
