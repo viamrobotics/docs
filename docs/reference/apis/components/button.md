@@ -12,7 +12,6 @@ date: "2025-02-20"
 # updated: ""  # When the content was last entirely checked
 aliases:
   - /operate/modules/component-apis/button/
-  - /dev/reference/apis/components/button/
 ---
 
 The button API allows you to get button presses from your [button components](/reference/components/button/).
