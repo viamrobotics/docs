@@ -15,24 +15,29 @@ aliases:
   - /dev/reference/glossary/viam-agent/
 ---
 
-`viam-agent` is the on-device service manager for Viam. It runs as a systemd service on Linux machines and handles four responsibilities:
+`viam-agent` is the on-device service manager for Viam. It runs as a system service on 64-bit Linux (`systemd`), Windows (Windows service), and Apple Silicon macOS (`launchd`), and handles up to four responsibilities:
 
-- **Managing `viam-server`**: downloading, installing, starting, and restarting `viam-server` as versions change.
-- **Provisioning**: creating a WiFi hotspot or Bluetooth service on first boot so end users can provide network credentials and connect the machine to Viam Cloud.
-- **System configuration**: managing OS-level settings like automatic package updates and log forwarding.
-- **Network management**: configuring WiFi networks, monitoring connectivity, and re-entering provisioning mode when connectivity is lost.
+- **Managing `viam-server`**: downloading, installing, starting, and restarting `viam-server` as versions change (all supported platforms).
+- **Provisioning**: creating a WiFi hotspot or Bluetooth service on first boot so end users can provide network credentials and connect the machine to Viam Cloud (Linux only).
+- **System configuration**: managing OS-level settings like automatic package updates and log forwarding (Linux and Windows).
+- **Network management**: configuring WiFi networks, monitoring connectivity, and re-entering provisioning mode when connectivity is lost (Linux only).
 
 `viam-agent` polls Viam Cloud on a regular interval (minimum 5 seconds, configurable by the cloud) for configuration updates. When the cloud sends new settings, `viam-agent` applies them locally.
 
 ## Installation
 
-The Viam app generates a machine-specific install command on each machine's setup page. The command downloads `viam-agent`, registers the machine with Viam Cloud, and configures the systemd service:
+On 64-bit Linux (`aarch64` or `x86_64`) and Apple Silicon macOS (`arm64`), the install script downloads `viam-agent`, fetches the machine's cloud credentials to `/etc/viam.json`, and configures the system service (`systemd` on Linux, `launchd` on macOS):
 
 ```sh {class="command-line" data-prompt="$"}
 sudo /bin/sh -c "VIAM_API_KEY_ID=<KEYID> VIAM_API_KEY=<KEY> VIAM_PART_ID=<PARTID>; $(curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-agent/install.sh)"
 ```
 
-Copy this command from the **CONNECT** tab on your machine's page in the Viam app. Do not construct it by hand.
+When setting up a Linux machine from the Viam app, copy the pre-filled command from your machine's setup page.
+For scripted or CLI-based setup, pass your own API key and part ID and include `FORCE=1` to skip interactive confirmation prompts; see [Set up machines with the CLI](/set-up-a-machine/with-cli/).
+
+On macOS, the Viam app recommends installing `viam-server` with Homebrew instead of `viam-agent`.
+`viam-agent` supports Apple Silicon Macs only, not Intel Macs.
+For Homebrew and Windows installation commands, see [Install `viam-server` without the web UI](/reference/viam-server/#install-viam-server-without-the-web-ui).
 
 For manufacturing and fleet provisioning (installing onto device images before first boot), use the preinstall script instead. See [Provision devices](/fleet/provision-devices/) for the full workflow.
 
@@ -171,21 +176,50 @@ For provisioning-time network setup, add networks to the `additional_networks` s
 
 After changing the `viam-agent` version or modifying settings that require a restart, restart the service:
 
+{{< tabs >}}
+{{% tab name="Linux" %}}
+
+Restart the service:
+
 ```sh {class="command-line" data-prompt="$"}
 sudo systemctl restart viam-agent
 ```
 
-To check whether `viam-agent` is running:
+Check whether `viam-agent` is running:
 
 ```sh {class="command-line" data-prompt="$"}
 sudo systemctl status viam-agent
 ```
 
-To view `viam-agent` logs:
+View `viam-agent` logs:
 
 ```sh {class="command-line" data-prompt="$"}
 sudo journalctl -u viam-agent -f
 ```
+
+{{% /tab %}}
+{{% tab name="macOS (Apple Silicon)" %}}
+
+Restart the `launchd` daemon:
+
+```sh {class="command-line" data-prompt="$"}
+sudo launchctl kickstart -k system/com.viam.agent
+```
+
+Check whether `viam-agent` is running:
+
+```sh {class="command-line" data-prompt="$"}
+sudo launchctl print system/com.viam.agent
+```
+
+View `viam-agent` logs:
+
+```sh {class="command-line" data-prompt="$"}
+tail -f /var/log/viam-agent.log
+```
+
+{{% /tab %}}
+{{< /tabs >}}
 
 When you restart `viam-agent`, `viam-server` also restarts. Rebooting the machine has the same effect.
 

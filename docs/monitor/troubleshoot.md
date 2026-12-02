@@ -34,10 +34,16 @@ If you see a `viam-agent` process, you used `viam-agent` to install.
 {{< tabs >}}
 {{% tab name="Installed with viam-agent" %}}
 
-Query logs with `journalctl`:
+On Linux, query logs with `journalctl`:
 
 ```sh {class="command-line" data-prompt="$"}
 sudo journalctl --unit=viam-agent
+```
+
+On Apple Silicon macOS, read the agent log file at <FILE>/var/log/viam-agent.log</FILE>:
+
+```sh {class="command-line" data-prompt="$"}
+tail -n 100 /var/log/viam-agent.log
 ```
 
 Or restart `viam-server` manually with debug logging to a file:
@@ -51,9 +57,17 @@ Or restart `viam-server` manually with debug logging to a file:
 
 1. Stop `viam-agent`:
 
-   ```sh {class="command-line" data-prompt="$"}
-   sudo systemctl stop viam-agent
-   ```
+   - Linux:
+
+     ```sh {class="command-line" data-prompt="$"}
+     sudo systemctl stop viam-agent
+     ```
+
+   - macOS (Apple Silicon):
+
+     ```sh {class="command-line" data-prompt="$"}
+     sudo launchctl bootout system/com.viam.agent
+     ```
 
 1. Run `viam-server` with debug logging:
 
@@ -89,12 +103,14 @@ Or restart with debug logging:
 1. Check the log file for errors.
 
 {{% /tab %}}
-{{% tab name="Manual install (macOS)" %}}
+{{% tab name="Homebrew or manual install (macOS)" %}}
 
-By default, `viam-server` writes logs to STDOUT.
-To capture logs to a file:
+If you started `viam-server` as a Homebrew service (`brew services start viam-server`), check its logs at <FILE>$(brew --prefix)/var/log/viam-server.log</FILE>.
+When started directly in a terminal, `viam-server` writes logs to STDOUT.
 
-1. Stop the running `viam-server` instance.
+To capture debug logs to a file:
+
+1. Stop the running `viam-server` instance (run `brew services stop viam-server` if it is running as a Homebrew service).
 1. Restart with debug logging:
 
    ```sh {class="command-line" data-prompt="$"}

@@ -11,7 +11,7 @@ date: "2026-04-17"
 ---
 
 When you install Viam on a Linux or Windows computer, two programs land on the machine: `viam-agent` and `viam-server`. They have distinct jobs.
-On macOS you install `viam-server` on its own, as `viam-agent` does not support macOS.
+On macOS, the standard installation installs `viam-server` on its own with Homebrew, though `viam-agent` is also available on Apple Silicon Macs.
 
 ## viam-server
 
@@ -24,15 +24,15 @@ Most of what people mean by "Viam running on my robot" is `viam-server`. When yo
 ## viam-agent
 
 `viam-agent` is a process manager that sits above `viam-server`.
-It runs as a system service (systemd on Linux, a Windows service on Windows) and manages three subsystems:
+It runs as a system service (systemd on Linux, a Windows service on Windows, or launchd on Apple Silicon macOS) and manages up to three subsystems:
 
 - **viam-server**: launches it, restarts it on unexpected exit, and applies version updates from the cloud.
-- **networking**: helps with connectivity when the machine boots, including Wi-Fi provisioning on supported platforms.
-- **syscfg**: applies machine-level system configuration.
+- **networking**: helps with connectivity when the machine boots, including Wi-Fi provisioning on Linux.
+- **syscfg**: applies machine-level system configuration on Linux and Windows.
 
 `viam-agent` is the always-on layer. If the machine reboots, `viam-agent` comes up first and starts `viam-server`. If `viam-server` crashes, `viam-agent` restarts it.
 
-`viam-agent` supports Linux and Windows. On macOS, [install `viam-server` with brew](/reference/viam-server/) and run it as a brew service; nothing manages its version for you.
+`viam-agent` supports 64-bit Linux (systemd), Windows, and Apple Silicon macOS. On macOS, `viam-agent` manages `viam-server` and version updates only; networking and system configuration do not run. The standard macOS path shown in the Viam app is to [install `viam-server` with Homebrew](/reference/viam-server/#install-viam-server-without-the-web-ui), which works on both Apple Silicon and Intel Macs without a root daemon; with Homebrew, you upgrade `viam-server` yourself using `brew upgrade viam-server`.
 
 ## How they work together
 

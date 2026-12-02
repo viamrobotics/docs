@@ -16,8 +16,8 @@ Create and connect a machine to the Viam platform from the command line, instead
 You'll need:
 
 - An organization and a location in the Viam app. New to Viam? Use [Set up your first machine](/set-up-a-machine/first-machine/) to create them, then come back.
-- An API key for the CLI. See [Manage API keys](/cli/administer-your-organization/#manage-api-keys).
-- A Linux or macOS device to run `viam-agent`. For Windows or ESP32, use [Set up your first machine](/set-up-a-machine/first-machine/).
+- An API key with access to your organization, location, or machine. See [Manage API keys](/cli/administer-your-organization/#manage-api-keys). If you authenticate the CLI interactively with `viam login`, you can create a machine-scoped API key after step 2.
+- A Linux, macOS, or Windows compute device. For ESP32, use [Set up your first machine](/set-up-a-machine/first-machine/).
 
 ## 1. Install and authenticate the CLI
 
@@ -49,21 +49,97 @@ viam locations list
 
 ## 3. Get the part ID
 
-Every machine has at least one part, and each part is one computer running `viam-server`. The part ID identifies the device you're about to set up. To install `viam-agent` on the device, you need the part ID:
+Every machine has at least one part, and each part is one computer running `viam-server`. The part ID identifies the device you're about to set up:
 
 ```sh {class="command-line" data-prompt="$"}
 viam machines part list --machine=<machine-id>
 ```
 
-## 4. Install viam-agent on the device
+If you authenticated the CLI interactively with `viam login` and do not already have an API key ID and key value, create a machine-scoped API key now:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines api-key create --machine-id=<machine-id>
+```
+
+Save the returned `<key-id>` and `<key>` for the next step.
+
+## 4. Install and start Viam on the device
+
+Choose whether to download the part's credentials file (`viam.json`) and run `viam-server` directly, or install `viam-agent` as a system service.
+
+- **Run `viam-server` directly** (recommended on macOS, Intel Macs, containers, WSL, or whenever you do not want `sudo` or a root daemon).
+- **Install `viam-agent`** (recommended on deployed 64-bit Linux devices; also supported on Apple Silicon Macs when you want cloud-managed version updates). For native Windows, see [Install `viam-server` without the web UI](/reference/viam-server/#install-viam-server-without-the-web-ui).
+
+{{< tabs >}}
+{{% tab name="Run viam-server directly" %}}
+
+1. Install `viam-server` on the compute device if it is not already installed.
+
+   - **macOS (Apple Silicon or Intel)**:
+
+     ```sh {class="command-line" data-prompt="$"}
+     brew trust viamrobotics/brews && brew tap viamrobotics/brews && brew install viam-server
+     ```
+
+   - **Linux (`x86_64`) or WSL**:
+
+     ```sh {class="command-line" data-prompt="$"}
+     curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-stable-x86_64 -o viam-server && chmod 755 viam-server
+     ```
+
+   - **Linux (`aarch64`)**:
+
+     ```sh {class="command-line" data-prompt="$"}
+     curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-server/viam-server-stable-aarch64 -o viam-server && chmod 755 viam-server
+     ```
+
+2. Download the part's machine cloud credentials file (`viam.json`):
+
+   ```sh {class="command-line" data-prompt="$"}
+   curl -fsSL \
+     -H "key_id:<key-id>" \
+     -H "key:<key>" \
+     "https://app.viam.com/api/json1/config?id=<part-id>&client=true" \
+     -o viam.json
+   ```
+
+   {{% alert title="Note" color="note" %}}
+   `viam machines part config` prints the part's component and service configuration, not the cloud credentials file (`viam.json`) that `viam-server -config` expects. Use the `curl` command above to fetch `viam.json`.
+   {{% /alert %}}
+
+3. Start `viam-server` with the downloaded credentials file.
+
+   - To run in the foreground (macOS or Linux):
+
+     ```sh {class="command-line" data-prompt="$"}
+     viam-server -config viam.json
+     ```
+
+     If you downloaded a standalone Linux binary into the current directory, run `./viam-server -config viam.json`.
+
+   - To run in the background on macOS as a Homebrew service:
+
+     ```sh {class="command-line" data-prompt="$"}
+     cp viam.json "$(brew --prefix)/etc/viam.json"
+     brew services start viam-server
+     ```
+
+{{% /tab %}}
+{{% tab name="Install viam-agent" %}}
+
+Supported on 64-bit Linux (`aarch64` or `x86_64`) with systemd and on Apple Silicon Macs (Intel Macs are not supported).
 
 On the compute device that will run the machine, run:
 
 ```sh {class="command-line" data-prompt="$"}
-sudo /bin/sh -c "VIAM_API_KEY_ID=<key-id> VIAM_API_KEY=<key> VIAM_PART_ID=<part-id>; $(curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-agent/install.sh)"
+sudo /bin/sh -c "FORCE=1 VIAM_API_KEY_ID=<key-id> VIAM_API_KEY=<key> VIAM_PART_ID=<part-id>; $(curl -fsSL https://storage.googleapis.com/packages.viam.com/apps/viam-agent/install.sh)"
 ```
 
-The install script downloads `viam-agent`, fetches the machine's cloud config to `/etc/viam.json` using the credentials above, and starts the agent service.
+The install script downloads `viam-agent`, fetches the machine's cloud credentials to `/etc/viam.json`, installs the system service (`systemd` on Linux, `launchd` on Apple Silicon macOS), and starts `viam-agent` and `viam-server`.
+`FORCE=1` skips interactive confirmation prompts if `/etc/viam.json` or `viam-agent` already exists, which keeps scripted and automated runs from blocking.
+
+{{% /tab %}}
+{{< /tabs >}}
 
 ## 5. Verify the machine is online
 
