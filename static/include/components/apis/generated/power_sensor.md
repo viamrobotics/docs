@@ -290,6 +290,29 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 Return the remaining charge of the battery the power sensor monitors, as a percentage from 0 to 100, and whether the battery is charging.
 
 {{< tabs >}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(float64)](https://pkg.go.dev/builtin#float64)
+- [(bool)](https://pkg.go.dev/builtin#bool)
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Get the remaining battery charge as a percentage from 0 to 100.
+percent, isCharging, err := myPowerSensor.BatteryPercent(context.Background(), nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/powersensor#PowerSensor).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
@@ -337,6 +360,28 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 Return whether the power sensor supports `GetBatteryPercent`, and whether its `GetBatteryPercent` reports a meaningful charging state.
 
 {{< tabs >}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(*Properties)](https://pkg.go.dev/go.viam.com/rdk/components/powersensor#Properties)
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Check whether the power sensor supports BatteryPercent.
+properties, err := myPowerSensor.Properties(context.Background(), nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/powersensor#PowerSensor).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
