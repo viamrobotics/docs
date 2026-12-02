@@ -56,7 +56,7 @@ For how custom training works in general, see [Custom training scripts](/train/c
    | `cameras`        | `"'scene-cam wrist-cam'"`                               | The camera components, separated by a space and quoted. The first one sets the frame clock |
    | `policy`         | `act`                                                   | The policy type. `act` is the default, so this only makes the choice visible               |
    | `steps`          | `20000`                                                 | The number of training steps                                                               |
-   | `extra`          | `"'--policy.chunk_size=20 --policy.n_action_steps=20'"` | Raw `lerobot-train` flags. These set a 2-second action chunk                               |
+   | `extra`          | `"'--policy.chunk_size 20 --policy.n_action_steps 20'"` | Raw `lerobot-train` flags. These set a 2-second action chunk                               |
 
    <!-- TODO(dep): gripper_open/gripper_closed are on the unpushed gripper-normalize branch of viam-lerobot-training; merge and publish before this page publishes -->
    <!-- TODO(dep): xArm gripper open/closed native values (about 840 open, 2 closed) are unverified; confirm on hardware -->
@@ -89,7 +89,7 @@ viam train submit custom from-registry --dataset-id=<dataset-id> \
   --model-version=1 --version=<script-version> \
   --script-name=devrel:lerobot-training \
   --container-id=<container-id> \
-  --args=arm=xarm,grippers=xarm-gripper,gripper_key=pos,gripper_open=840,gripper_closed=2,cameras="'scene-cam wrist-cam'",policy=act,steps=20000,extra="'--policy.chunk_size=20 --policy.n_action_steps=20'"
+  --args=arm=xarm,grippers=xarm-gripper,gripper_key=pos,gripper_open=840,gripper_closed=2,cameras="'scene-cam wrist-cam'",policy=act,steps=20000,extra="'--policy.chunk_size 20 --policy.n_action_steps 20'"
 ```
 
 A few things to know:
@@ -97,6 +97,7 @@ A few things to know:
 - `--version` is the version of the training script, not of the model.
 - Every `--model-version` must be new. To retrain, increase it.
 - Viam splits `--args` on commas, so a value with a space needs its own quotes, as `cameras` and `extra` have. The script removes the inner quotes.
+- The CLI refuses an `--args` value that contains `=`, so `extra` gives each `lerobot-train` flag and its value separated by a space: `--policy.chunk_size 20`, not `--policy.chunk_size=20`.
 - The first camera in `cameras` sets the frame clock. Keep `scene-cam` first.
 - The script rejects an argument it doesn't know, so a typo fails the job right away instead of being ignored.
 
