@@ -151,6 +151,7 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
   "attributes": {
     "policy_service": "act-policy",
     "arm": "xarm",
+    "task": "stack the red block on the blue block",
     "cameras": {
       "observation.images.scene_cam": "scene-cam",
       "observation.images.wrist_cam": "wrist-cam"
@@ -187,7 +188,7 @@ What each field does:
 - `state_units` and `action_units` are the units the checkpoint was trained in. Viam arms always report and accept degrees. This checkpoint trained on the xArm's joint values in degrees, so `"degrees"` is right. Both default to `"degrees"`, so they're shown here to make the choice visible. Set them to `"radians"` only if your training data was in radians.
 - `safety.max_vel_degs_per_sec` and `max_start_delta_degs` use conservative starting values from the [module README](https://github.com/viam-labs/vla-inference-service)'s example: 60 and 15. `max_vel_degs_per_sec` caps joint speed. The controller derives a per-tick limit from it: `60.0 / 10.0 = 6` degrees per tick. `max_start_delta_degs` makes `start` refuse if the policy's first action is more than 15 degrees from where the arm is now. `stop_on_error` halts the loop if a camera read or the policy call fails.
 
-There's no `task` attribute. ACT ignores the task text, so the controller doesn't need one. A language-conditioned policy, such as SmolVLA, reads it, and there you set `task` to the instruction you recorded, or pass it per run with `{"command": "start", "task": "..."}`.
+`task` is the instruction the policy receives. ACT ignores it, but the controller refuses to `start` without one, so set it to the task you recorded in Phase 3. A language-conditioned policy, such as SmolVLA, follows it. There you can also pass a different instruction for one run with `{"command": "start", "task": "..."}`.
 
 <!-- TODO(dep): per-joint safety.joint_limits_degs values for the xArm6 -->
 
