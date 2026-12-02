@@ -59,6 +59,7 @@ Both include the SO-101's gripper.
 
 Put the model file and every mesh it uses in one folder, with the mesh paths in the model file relative to that folder.
 Archive the files, not the folder that holds them, so the model file sits at the top level of the package.
+On macOS, `COPYFILE_DISABLE=1` keeps `tar` from adding hidden `._` metadata files to the archive, which macOS's own `tar -t` doesn't list.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
@@ -67,7 +68,7 @@ Menagerie's `robotstudio_so101` folder already has this layout: `so101.xml` find
 Archive the model file, its meshes, and the license:
 
 ```sh {class="command-line" data-prompt="$"}
-tar -czf so101-mjcf.tar.gz -C mujoco_menagerie/robotstudio_so101 so101.xml assets LICENSE
+COPYFILE_DISABLE=1 tar -czf so101-mjcf.tar.gz -C mujoco_menagerie/robotstudio_so101 so101.xml assets LICENSE
 ```
 
 With this layout, the MJCF's path in the package is `${packages.archive.so101-mjcf}/so101.xml`.
@@ -80,7 +81,7 @@ Copy the repository's license into the folder, and archive the folder's contents
 
 ```sh {class="command-line" data-prompt="$"}
 cp SO-ARM100/LICENSE SO-ARM100/Simulation/SO101/
-tar -czf so101-urdf.tar.gz -C SO-ARM100/Simulation/SO101 .
+COPYFILE_DISABLE=1 tar -czf so101-urdf.tar.gz -C SO-ARM100/Simulation/SO101 .
 ```
 
 With this layout, the URDF's path in the package is `${packages.archive.so101-urdf}/so101_new_calib.urdf`.

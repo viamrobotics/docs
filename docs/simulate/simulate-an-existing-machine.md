@@ -134,6 +134,11 @@ Each simulator has its own limits on frames and cameras:
 - **Arm frames:** a MuJoCo arm's frame parent must be `world` or a simulated base.
   For an arm mounted on another component, set its parent to `world` and its pose relative to the world.
 - **Home pose:** if the arm's home pose puts the gripper into a table, set `home_joints` to the real arm's stow pose, as [Use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model) shows.
+- **End effector:** an arm from your own model file ends at its `flange_site`, which may not be where the real arm's driver ends it.
+  For example, the SO-101's `gripperframe` site is at the tip of the jaw, but `devrel:so101:arm` ends 99 mm back, at the wrist's gripper mount.
+  If step 4 shows the copy's arm frame offset from the original's, set `flange_offset` to move the end effector to where the original's is.
+- **Gripper TCP:** some real grippers, such as `devrel:so101:gripper`, put their tool center point in their own kinematics, so the original's gripper frame has no translation.
+  A simulated gripper has no kinematics, so give the copy's gripper frame a `translation` to the same point, such as `{ "x": 6.835, "y": 0, "z": 99.9 }` for the SO-101.
 - **Camera frames:** a MuJoCo camera can ride an arm but not a gripper.
   For a camera whose frame parent is a gripper, change the parent to the arm and add the gripper's offset to the camera's translation.
 - **Camera settings:** set `width`, `height`, and `fov_deg` (the vertical field of view) to match the real camera, and `depth` to `true` for a depth camera.
@@ -208,6 +213,7 @@ Copy its components and services from there, not from `config`, which holds only
 Module `env` values and attributes can still hold secrets, so remove them as the list above says.
 
 Write the copy with `add_machine_config_item`, one call per resource, starting with `sim-world`.
+It doesn't take a `frame`, so set each resource's frame afterward with `update_machine_config_item` and a patch such as `{"frame": {"parent": "world"}}`.
 Each call saves at once, validates registry models and resource references, and adds a missing module with its component.
 Alternatively, `set_machine_config` replaces the new machine's whole config in one call, using the `revision` that `read_machine_config` returns for the new machine; it's experimental.
 
@@ -241,6 +247,8 @@ Ask your MCP client something like:
 The client calls `get_world_state` on both machines.
 Each frame in the original appears in the copy with the same `parent`, and each frame whose `movable` is `false` has the same `pose_in_world`.
 Frames on an arm differ until both arms are in the same pose.
+To compare them, read the original arm's joint positions and move the copy's arm to the same ones, then compare the arm's and the gripper's `pose_in_world` on both machines.
+If they differ, see **End effector** and **Gripper TCP** in step 3.
 `get_world_state` connects to each machine with its default API key, and creates the key if the machine has none.
 
 {{% /tab %}}
@@ -287,6 +295,21 @@ The client makes the change with `set_machine_config`, which replaces the whole 
 `update_machine_config_item` can't change a component's `model`.
 
 Check the machine as step 4 of this page does, without the side-by-side comparison.
+
+## Troubleshooting {#troubleshooting}
+
+{{% expand "The copy won't start on the computer that runs the original machine" %}}
+
+**Cause:** the copy and the original share one computer, as they often do for an arm on USB, and two things clash:
+
+- The `viam-agent` install command writes the machine's credentials to `/etc/viam.json`, which holds one machine per computer, and offers to overwrite the original's.
+- A machine whose config sets no `network` serves on port 8080, and only one machine on a computer can.
+
+**Fix:** don't run the `viam-agent` install command for the copy.
+On a Mac, follow the macOS steps in the new machine's setup wizard instead: they download the copy's credentials file and run `viam-server -config ~/Downloads/<file>`.
+Then add a free port to the top level of the copy's JSON config, such as `"network": { "bind_address": ":8081" }`, and save.
+
+{{% /expand %}}
 
 ## What's next {#whats-next}
 
