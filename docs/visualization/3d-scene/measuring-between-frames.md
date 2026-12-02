@@ -59,7 +59,7 @@ If the axes are rotated relative to what you expect, adjust the orientation vect
 
 ### 5. Verify with a point cloud
 
-If the component is a depth camera, enable its point cloud at **Settings → Pointclouds → Enabled cameras**.
+If the component is a depth camera, enable its point cloud at **Settings → Cameras → Enabled cameras**.
 The point cloud should align with the physical objects in your workspace.
 
 If the point cloud appears shifted or rotated relative to where objects actually are, the camera's frame offset or orientation is wrong.
