@@ -81,7 +81,7 @@ Codes are not case-sensitive.
 1. Click **Apply**.
 
 A confirmation shows the amount of credit added.
-If the code was already applied to this organization, or does not exist, an error appears under the field instead.
+If the code was already applied to this organization, has expired, or does not exist, an error appears under the field instead.
 
 Viam takes the one-time credit off each monthly invoice until the balance runs out.
 The credit applies after any recurring credit and before sales tax.
