@@ -1,0 +1,63 @@
+# Newly supported hardware drivers, modules, and ML models from the Viam Registry.
+#
+# AUTOMATION CONTRACT:
+# Can be refreshed weekly alongside `.github/workflows/get_modular_resources.py`
+# using `ViamClient.app_client.list_modules()` and `ListRegistryItems`, filtering
+# for newly published or marketing-featured items while preserving editorial copy.
+
+registry_url: "https://app.viam.com/registry"
+title: "New in the Registry"
+description: "Newly supported robot arms, depth cameras, vision models, and community modules ready to drop into any machine."
+
+items:
+  - name: "SO-ARM101"
+    module_id: "viam:so-arm101"
+    category: "Arm"
+    status: "Featured"
+    added: "2026-11"
+    description: "Full arm driver and kinematics support for the open-source SO-ARM101 desktop manipulator, including hand-guided pose teaching."
+    url: "https://app.viam.com/registry"
+    docs_path: "/tutorials/so-arm101-palletizing"
+
+  - name: "uFactory xArm & Lite 6"
+    module_id: "viam:ufactory"
+    category: "Arm"
+    status: "Updated"
+    added: "2026-11"
+    description: "Updated motion streaming, gripper integration, and collision geometry support for xArm6, xArm7, and Lite 6 industrial arms."
+    url: "https://app.viam.com/registry"
+    docs_path: "/tutorials/pick-and-place"
+
+  - name: "Intel RealSense Depth Cameras"
+    module_id: "viam:realsense"
+    category: "Camera"
+    status: "Updated"
+    added: "2026-11"
+    description: "Aligned RGB-D streams and 3D point clouds for D435/D455 cameras with simplified hardware auto-discovery."
+    url: "https://app.viam.com/module/viam/realsense/"
+
+  - name: "Luxonis OAK Cameras"
+    module_id: "viam:oak"
+    category: "Camera"
+    status: "Updated"
+    added: "2026-10"
+    description: "On-camera stereo depth and hardware-accelerated vision pipelines for OAK-D modules."
+    url: "https://app.viam.com/module/viam/oak/"
+
+  - name: "Ultralytics YOLO Vision Service"
+    module_id: "viam:ultralytics"
+    category: "AI / ML"
+    status: "Featured"
+    added: "2026-10"
+    description: "Run object detection, segmentation, and pose estimation models on edge GPUs or CPUs with zero boilerplate."
+    url: "https://app.viam.com/registry"
+    docs_path: "/vision"
+
+  - name: "Video Store Camera Module"
+    module_id: "viam:video-store"
+    category: "Data & Vision"
+    status: "Updated"
+    added: "2026-10"
+    description: "Ring-buffer continuous video recording on the edge and upload event clips on demand to Viam Cloud."
+    url: "https://app.viam.com/registry"
+    docs_path: "/data/capture-sync"

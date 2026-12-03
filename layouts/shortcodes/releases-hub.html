@@ -1,0 +1,380 @@
+{{- /* Release Notes Hub (/releases/), built from data/releases_highlights.yaml,
+     data/releases_versions.yaml, and data/releases_registry.yaml.
+     The Markdown mirror (/releases.md) renders releases-hub.md from the same data. */ -}}
+{{- $h := site.Data.releases_highlights -}}
+{{- $v := site.Data.releases_versions -}}
+{{- $r := site.Data.releases_registry -}}
+{{- $ext := `<i class="fas fa-external-link-alt fa-sm" aria-hidden="true"></i><span class="sr-only"> (opens in a new tab)</span>` | safeHTML -}}
+{{- $arrow := `<span aria-hidden="true">&rarr;</span>` | safeHTML -}}
+
+<div class="vr">
+
+  {{- /* Hero */}}
+  {{- with $h.hero }}
+  <section class="vr-hero" aria-labelledby="vr-hero-title">
+    <div class="vr-hero__copy">
+      <p class="vr-eyebrow">{{ .eyebrow }}</p>
+      <h1 id="vr-hero-title" class="vr-hero__title">{{ .title }}</h1>
+      <p class="vr-hero__desc">{{ .description }}</p>
+    </div>
+    <div class="vr-hero__actions">
+      {{- with .primary_cta }}
+      <a class="vr-btn vr-btn--lime" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} {{ $ext }}</a>
+      {{- end }}
+      {{- with .secondary_cta }}
+      <a class="vr-btn vr-btn--ghost" href="{{ .href }}">{{ .label }}</a>
+      {{- end }}
+      <a class="vr-btn vr-btn--ghost" href="#registry-updates">New hardware &amp; models</a>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* Spotlight launch */}}
+  {{- with $h.spotlight }}
+  {{- $s := . }}
+  {{- $docsPage := site.GetPage .docs_path }}
+  {{- if not $docsPage }}{{ errorf "data/releases_highlights.yaml: no page at %q" .docs_path }}{{ end }}
+  <section class="vr-section vr-spotlight" id="{{ .id }}" aria-labelledby="vr-spotlight-title">
+    <div class="vr-spotlight__card">
+      <div class="vr-spotlight__body">
+        <div class="vr-meta-row">
+          <span class="vr-pill vr-pill--lime">{{ .badge }}</span>
+          <span class="vr-pill">{{ .area_label }}</span>
+          <time class="vr-date" datetime="{{ .date }}">{{ .date | time.Format "Jan 2, 2006" }}</time>
+        </div>
+        <h2 id="vr-spotlight-title" class="vr-spotlight__title">{{ .title }}</h2>
+        <p class="vr-spotlight__summary">{{ .summary }}</p>
+        {{- with .bullets }}
+        <ul class="vr-spotlight__bullets">
+          {{- range . }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+        {{- end }}
+        <div class="vr-spotlight__actions">
+          <a class="vr-btn vr-btn--ink" href="{{ $docsPage.RelPermalink }}">{{ .docs_label }} {{ $arrow }}</a>
+          {{- with .secondary_url }}
+          <a class="vr-btn vr-btn--ghost" href="{{ . }}" target="_blank" rel="noopener">{{ $s.secondary_label }} {{ $ext }}</a>
+          {{- end }}
+          <button type="button" class="vr-copy-link" data-copy-anchor="#{{ .id }}" aria-label="Copy link to {{ .title }}">
+            <i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span>
+          </button>
+        </div>
+      </div>
+      {{- with .image }}
+      {{- with resources.Get . }}
+      {{- $sm := .Resize "640x" }}
+      {{- $lg := .Resize "960x" }}
+      <div class="vr-spotlight__media">
+        <img src="{{ $sm.RelPermalink }}" srcset="{{ $sm.RelPermalink }} 640w, {{ $lg.RelPermalink }} 960w" sizes="(min-width: 960px) 420px, 100vw" width="{{ $sm.Width }}" height="{{ $sm.Height }}" alt="{{ $s.image_alt }}" loading="eager">
+      </div>
+      {{- else }}
+      {{- errorf "data/releases_highlights.yaml: no image at assets/%s" . }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- /* Product & platform highlights */}}
+  <section class="vr-section" id="product-updates" aria-labelledby="vr-updates-title">
+    <div class="vr-section__head">
+      <div>
+        <p class="vr-eyebrow">Platform, App &amp; Ecosystem</p>
+        <h2 id="vr-updates-title" class="vr-section__title">Product highlights</h2>
+      </div>
+      <div class="vr-search-wrap">
+        <label class="sr-only" for="vr-filter-search">Search release highlights</label>
+        <i class="fas fa-search vr-search-icon" aria-hidden="true"></i>
+        <input id="vr-filter-search" class="vr-search" type="search" placeholder="Filter updates (e.g. Python, OTLP, GPU)..." autocomplete="off">
+      </div>
+    </div>
+
+    <div class="vr-filters" role="group" aria-label="Filter updates by area">
+      {{- range $i, $f := $h.filters }}
+      <button type="button" class="vr-chip{{ if eq $i 0 }} is-active{{ end }}" data-filter-area="{{ $f.id }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}">{{ $f.label }}</button>
+      {{- end }}
+    </div>
+
+    <div class="vr-timeline" id="vr-highlights-list">
+      {{- $prevMonth := "" }}
+      {{- range $h.highlights }}
+      {{- $item := . }}
+      {{- $docsPage := site.GetPage .docs_path }}
+      {{- if not $docsPage }}{{ errorf "data/releases_highlights.yaml: no page at %q" .docs_path }}{{ end }}
+      {{- if ne .month $prevMonth }}
+      <div class="vr-month-divider" data-month-heading="{{ .month }}">
+        <span>{{ .month }}</span>
+      </div>
+      {{- $prevMonth = .month }}
+      {{- end }}
+      <article class="vr-card vr-update" id="{{ .id }}" data-area="{{ .area }}" data-month="{{ .month }}" data-search="{{ lower (printf "%s %s %s %s %s" .title .summary .area_label .surface (.impact | default "")) }}">
+        <div class="vr-update__main">
+          <div class="vr-meta-row">
+            <span class="vr-pill vr-pill--{{ lower .badge }}">{{ .badge }}</span>
+            <span class="vr-pill">{{ .area_label }}</span>
+            {{- with .surface }}<span class="vr-surface">{{ . }}</span>{{ end }}
+            <time class="vr-date" datetime="{{ .date }}">{{ .date | time.Format "Jan 2, 2006" }}</time>
+          </div>
+          <h3 class="vr-update__title">{{ .title }}</h3>
+          <p class="vr-update__summary">{{ .summary }}</p>
+          {{- with .impact }}
+          <p class="vr-impact"><strong>Customer value:</strong> {{ . }}</p>
+          {{- end }}
+          <div class="vr-update__footer">
+            <a class="vr-link-cta" href="{{ $docsPage.RelPermalink }}">{{ .docs_label }} {{ $arrow }}</a>
+            {{- with .secondary_path }}
+            {{- $secPage := site.GetPage . }}
+            {{- if not $secPage }}{{ errorf "data/releases_highlights.yaml: no page at %q" . }}{{ end }}
+            <a class="vr-link-secondary" href="{{ $secPage.RelPermalink }}">{{ $item.secondary_label }} {{ $arrow }}</a>
+            {{- end }}
+            <button type="button" class="vr-copy-link" data-copy-anchor="#{{ .id }}" aria-label="Copy link to {{ .title }}">
+              <i class="fas fa-link" aria-hidden="true"></i> <span>Copy link</span>
+            </button>
+          </div>
+        </div>
+        {{- with .image }}
+        {{- with resources.Get . }}
+        {{- $thumb := .Resize "480x" }}
+        <div class="vr-update__media">
+          <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $item.image_alt }}" loading="lazy">
+        </div>
+        {{- else }}
+        {{- errorf "data/releases_highlights.yaml: no image at assets/%s" . }}
+        {{- end }}
+        {{- end }}
+      </article>
+      {{- end }}
+    </div>
+    <p id="vr-empty-state" class="vr-empty" hidden>No release highlights match that filter. Try clearing the search or choosing "All updates".</p>
+  </section>
+
+  {{- /* Automated latest releases matrix */}}
+  <section class="vr-section" id="latest-versions" aria-labelledby="vr-versions-title">
+    <div class="vr-section__head">
+      <div>
+        <p class="vr-eyebrow">Public repositories &amp; packages</p>
+        <h2 id="vr-versions-title" class="vr-section__title">Latest releases</h2>
+      </div>
+      <div class="vr-sync-badge" title="{{ $v.sync_source }}">
+        <span class="vr-sync-dot" aria-hidden="true"></span>
+        <span>Auto-synced · {{ $v.last_synced | time.Format "Jan 2, 2006" }}</span>
+      </div>
+    </div>
+
+    <div class="vr-version-groups">
+      {{- range $v.groups }}
+      <div class="vr-version-group">
+        <div class="vr-version-group__head">
+          <h3 class="vr-version-group__title">{{ .title }}</h3>
+          <p class="vr-version-group__desc">{{ .description }}</p>
+        </div>
+        <div class="vr-version-grid">
+          {{- range .items }}
+          {{- $item := . }}
+          {{- $docsPage := site.GetPage .docs_path }}
+          {{- if not $docsPage }}{{ errorf "data/releases_versions.yaml: no page at %q" .docs_path }}{{ end }}
+          <div class="vr-vrow">
+            <div class="vr-vrow__top">
+              <div>
+                <div class="vr-vrow__name">{{ .name }}</div>
+                <div class="vr-vrow__repo">{{ .repo }}</div>
+              </div>
+              <a class="vr-version-tag" href="{{ .release_url }}" target="_blank" rel="noopener" title="View {{ .name }} release notes on GitHub">
+                <span>{{ .version }}</span> {{ $ext }}
+              </a>
+            </div>
+            <p class="vr-vrow__summary">{{ .summary }}</p>
+            {{- with .upgrade_cmd }}
+            <div class="vr-cmd-bar">
+              <code>{{ . }}</code>
+              <button type="button" class="vr-cmd-copy" data-copy-text="{{ . }}" aria-label="Copy upgrade command for {{ $item.name }}">
+                <i class="far fa-copy" aria-hidden="true"></i>
+              </button>
+            </div>
+            {{- end }}
+            <div class="vr-vrow__foot">
+              <span class="vr-vrow__date">Released {{ .released | time.Format "Jan 2, 2006" }}</span>
+              <div class="vr-vrow__links">
+                <a href="{{ $docsPage.RelPermalink }}">Docs</a>
+                {{- with .registry_url }}
+                <a href="{{ . }}" target="_blank" rel="noopener">{{ $item.registry_label }} {{ $ext }}</a>
+                {{- end }}
+                <a href="{{ .release_url }}" target="_blank" rel="noopener">Changelog {{ $ext }}</a>
+              </div>
+            </div>
+          </div>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- /* New in the Registry */}}
+  {{- with $r }}
+  <section class="vr-section" id="registry-updates" aria-labelledby="vr-registry-title">
+    <div class="vr-section__head">
+      <div>
+        <p class="vr-eyebrow">Hardware drivers &amp; ML models</p>
+        <h2 id="vr-registry-title" class="vr-section__title">{{ .title }}</h2>
+        <p class="vr-section__desc">{{ .description }}</p>
+      </div>
+      <a class="vr-btn vr-btn--ghost" href="{{ .registry_url }}" target="_blank" rel="noopener">Browse Registry {{ $ext }}</a>
+    </div>
+
+    <ul class="vr-grid vr-grid--3">
+      {{- range .items }}
+      {{- $m := . }}
+      <li>
+        <div class="vr-card vr-registry-card">
+          <div class="vr-meta-row">
+            <span class="vr-pill">{{ .category }}</span>
+            <span class="vr-pill vr-pill--subtle">{{ .status }}</span>
+          </div>
+          <h3 class="vr-registry-card__title">{{ .name }}</h3>
+          <code class="vr-module-id">{{ .module_id }}</code>
+          <p class="vr-registry-card__desc">{{ .description }}</p>
+          <div class="vr-registry-card__links">
+            <a class="vr-link-cta" href="{{ .url }}" target="_blank" rel="noopener">View in Registry {{ $ext }}</a>
+            {{- with .docs_path }}
+            {{- $dp := site.GetPage . }}
+            {{- if not $dp }}{{ errorf "data/releases_registry.yaml: no page at %q" . }}{{ end }}
+            <a class="vr-link-secondary" href="{{ $dp.RelPermalink }}">Guide {{ $arrow }}</a>
+            {{- end }}
+          </div>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- /* Also new: workshops & courses */}}
+  {{- with $h.learn_new }}
+  <section class="vr-section" id="learn-new" aria-labelledby="vr-learn-title">
+    <div class="vr-section__head">
+      <div>
+        <p class="vr-eyebrow">Hands-on activation</p>
+        <h2 id="vr-learn-title" class="vr-section__title">{{ .title }}</h2>
+        <p class="vr-section__desc">{{ .description }}</p>
+      </div>
+    </div>
+    <ul class="vr-grid vr-grid--3">
+      {{- range .items }}
+      {{- $isExt := isset . "url" }}
+      {{- $href := .url }}
+      {{- if not $isExt }}
+        {{- $p := site.GetPage .docs_path }}
+        {{- if not $p }}{{ errorf "data/releases_highlights.yaml: no page at %q" .docs_path }}{{ end }}
+        {{- $href = $p.RelPermalink }}
+      {{- end }}
+      <li>
+        <a class="vr-card vr-learn-card" href="{{ $href }}"{{ if $isExt }} target="_blank" rel="noopener"{{ end }}>
+          <span class="vr-eyebrow">{{ .kind }}</span>
+          <span class="vr-learn-card__title">{{ .title }}</span>
+          <span class="vr-learn-card__desc">{{ .description }}</span>
+          <span class="vr-learn-card__cta">{{ .cta }} {{ if $isExt }}{{ $ext }}{{ else }}{{ $arrow }}{{ end }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  {{- /* Stay in the loop marketing CTA */}}
+  <aside class="vr-cta-banner" aria-label="Stay updated with Viam">
+    <div class="vr-cta-banner__copy">
+      <p class="vr-eyebrow vr-eyebrow--light">Build with Viam</p>
+      <h2 class="vr-cta-banner__title">Ready to try what's new?</h2>
+      <p class="vr-cta-banner__desc">Start free in the Viam app, follow releases on GitHub and Discord, or read deep dives on the Viam blog.</p>
+    </div>
+    <div class="vr-cta-banner__actions">
+      <a class="vr-btn vr-btn--lime" href="https://app.viam.com" target="_blank" rel="noopener">Start building free {{ $ext }}</a>
+      <a class="vr-btn vr-btn--dark-ghost" href="https://discord.gg/viam" target="_blank" rel="noopener"><i class="fab fa-discord" aria-hidden="true"></i> Discord</a>
+      <a class="vr-btn vr-btn--dark-ghost" href="https://www.viam.com/blog" target="_blank" rel="noopener">Blog {{ $ext }}</a>
+      <a class="vr-btn vr-btn--dark-ghost" href="{{ "releases.md" | relURL }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Markdown feed</a>
+    </div>
+  </aside>
+
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.vr-chip[data-filter-area]');
+  var search = document.getElementById('vr-filter-search');
+  var cards = document.querySelectorAll('#vr-highlights-list .vr-update');
+  var dividers = document.querySelectorAll('#vr-highlights-list .vr-month-divider');
+  var empty = document.getElementById('vr-empty-state');
+  var activeArea = 'all';
+
+  function applyFilters() {
+    var q = (search ? search.value : '').trim().toLowerCase();
+    var visibleMonths = {};
+    var shown = 0;
+
+    cards.forEach(function (card) {
+      var areaMatch = activeArea === 'all' || card.getAttribute('data-area') === activeArea;
+      var textMatch = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+      var show = areaMatch && textMatch;
+      card.hidden = !show;
+      if (show) {
+        shown += 1;
+        visibleMonths[card.getAttribute('data-month')] = true;
+      }
+    });
+
+    dividers.forEach(function (div) {
+      div.hidden = !visibleMonths[div.getAttribute('data-month-heading')];
+    });
+
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      activeArea = chip.getAttribute('data-filter-area');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.classList.toggle('is-active', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      applyFilters();
+    });
+  });
+
+  if (search) {
+    search.addEventListener('input', applyFilters);
+  }
+
+  function flashButton(btn, text) {
+    var span = btn.querySelector('span');
+    if (span) {
+      var prev = span.textContent;
+      span.textContent = text;
+      setTimeout(function () { span.textContent = prev; }, 1600);
+    } else {
+      btn.classList.add('is-copied');
+      setTimeout(function () { btn.classList.remove('is-copied'); }, 1600);
+    }
+  }
+
+  document.querySelectorAll('[data-copy-anchor]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var url = window.location.origin + window.location.pathname + btn.getAttribute('data-copy-anchor');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { flashButton(btn, 'Copied!'); });
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-copy-text]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var txt = btn.getAttribute('data-copy-text');
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(function () { flashButton(btn, 'Copied'); });
+      }
+    });
+  });
+})();
+</script>

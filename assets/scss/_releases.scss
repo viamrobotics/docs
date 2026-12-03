@@ -1,0 +1,855 @@
+// Release Notes Hub (layouts/shortcodes/releases-hub.html).
+// Shares visual tokens and container-query approach with _homepage.scss.
+
+$vr-ink: #1c1c1f;
+$vr-muted: #4e4f52;
+$vr-line: #e4e4e6;
+$vr-wash: #f6f6f7;
+$vr-lime: #c4f400;
+$vr-radius: 10px;
+$vr-tap: 40px;
+
+.vr {
+  container-type: inline-size;
+  color: $vr-ink;
+  max-width: 1060px;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .anchor-link {
+    display: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid $vr-ink;
+    outline-offset: 2px;
+  }
+}
+
+.vr-eyebrow {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $vr-muted;
+}
+
+.vr-eyebrow--light {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+// Hero
+.vr-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0.5rem 0 1.75rem;
+  border-bottom: 1px solid $vr-line;
+}
+
+.vr-hero__title {
+  margin: 0 0 0.625rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 2rem;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.vr-hero__desc {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: $vr-muted;
+}
+
+.vr-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+// Buttons
+.vr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: $vr-tap;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    filter 0.15s ease;
+
+  &:hover,
+  &:focus {
+    text-decoration: none;
+  }
+}
+
+.vr-btn--lime {
+  background: $vr-lime;
+  color: $vr-ink;
+
+  &:hover,
+  &:focus {
+    color: $vr-ink;
+    filter: brightness(0.94);
+  }
+}
+
+.vr-btn--ink {
+  background: $vr-ink;
+  color: #fff;
+
+  &:hover,
+  &:focus {
+    background: #303036;
+    color: #fff;
+  }
+}
+
+.vr-btn--ghost {
+  background: #fff;
+  border-color: $vr-line;
+  color: $vr-ink;
+
+  &:hover,
+  &:focus {
+    border-color: $vr-ink;
+    color: $vr-ink;
+  }
+}
+
+.vr-btn--dark-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+
+  &:hover,
+  &:focus {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #fff;
+  }
+}
+
+// Sections
+.vr-section {
+  margin-top: 2.75rem;
+}
+
+.vr-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.vr-section__title {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.vr-section__desc {
+  margin: 0.35rem 0 0;
+  color: $vr-muted;
+  font-size: 0.95rem;
+}
+
+// Pills & meta
+.vr-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.625rem;
+}
+
+.vr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  background: $vr-wash;
+  color: $vr-ink;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vr-pill--lime,
+.vr-pill--major {
+  background: $vr-lime;
+  color: $vr-ink;
+}
+
+.vr-pill--new {
+  background: $vr-ink;
+  color: #fff;
+}
+
+.vr-pill--improved {
+  background: #e8f1ff;
+  color: #164b9a;
+}
+
+.vr-pill--subtle {
+  background: transparent;
+  border: 1px solid $vr-line;
+  color: $vr-muted;
+}
+
+.vr-surface {
+  font-size: 0.8125rem;
+  color: $vr-muted;
+}
+
+.vr-date {
+  margin-left: auto;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: $vr-muted;
+}
+
+// Spotlight launch card
+.vr-spotlight {
+  margin-top: 1.75rem;
+}
+
+.vr-spotlight__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid $vr-ink;
+  border-radius: $vr-radius;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9f5 100%);
+  box-shadow: 0 12px 30px -22px rgba(20, 20, 25, 0.4);
+}
+
+.vr-spotlight__title {
+  margin: 0 0 0.75rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.vr-spotlight__summary {
+  margin: 0 0 1rem;
+  color: $vr-muted;
+  font-size: 0.975rem;
+  line-height: 1.6;
+}
+
+.vr-spotlight__bullets {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem !important;
+
+  li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: 0.925rem;
+    color: $vr-ink;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $vr-ink;
+    }
+  }
+}
+
+.vr-spotlight__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.vr-spotlight__media {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid $vr-line;
+  background: $vr-wash;
+  align-self: stretch;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    object-fit: cover;
+  }
+}
+
+// Filters & search
+.vr-search-wrap {
+  position: relative;
+  flex: 1 1 16rem;
+  max-width: 22rem;
+}
+
+.vr-search-icon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $vr-muted;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.vr-search {
+  width: 100%;
+  min-height: $vr-tap;
+  padding: 0.45rem 0.75rem 0.45rem 2.25rem;
+  border: 1px solid $vr-line;
+  border-radius: 7px;
+  background: #fff;
+  color: $vr-ink;
+  font-size: 0.9rem;
+
+  &:focus {
+    border-color: $vr-ink;
+  }
+}
+
+.vr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.vr-chip {
+  min-height: 34px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid $vr-line;
+  border-radius: 999px;
+  background: #fff;
+  color: $vr-muted;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: $vr-ink;
+    color: $vr-ink;
+  }
+
+  &.is-active {
+    background: $vr-ink;
+    border-color: $vr-ink;
+    color: #fff;
+  }
+}
+
+// Timeline & update cards
+.vr-timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.vr-month-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $vr-muted;
+
+  &::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: $vr-line;
+  }
+}
+
+.vr-card {
+  border: 1px solid $vr-line;
+  border-radius: $vr-radius;
+  background: #fff;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #b7b8bd;
+    box-shadow: 0 8px 24px -18px rgba(20, 20, 25, 0.35);
+  }
+}
+
+.vr-update {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem 1.35rem;
+}
+
+.vr-update__title {
+  margin: 0 0 0.5rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.vr-update__summary {
+  margin: 0 0 0.75rem;
+  color: $vr-muted;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.vr-impact {
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid $vr-lime;
+  border-radius: 0 6px 6px 0;
+  background: $vr-wash;
+  font-size: 0.875rem;
+  color: $vr-ink;
+}
+
+.vr-update__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.vr-update__media {
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid $vr-line;
+  background: $vr-wash;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 200px;
+    object-fit: cover;
+  }
+}
+
+.vr-link-cta {
+  font-weight: 700;
+  font-size: 0.925rem;
+  color: $vr-ink;
+  text-decoration: none;
+
+  &:hover {
+    color: $vr-ink;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.vr-link-secondary {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: $vr-muted;
+  text-decoration: none;
+
+  &:hover {
+    color: $vr-ink;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.vr-copy-link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: $vr-muted;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $vr-line;
+    background: $vr-wash;
+    color: $vr-ink;
+  }
+}
+
+.vr-empty {
+  padding: 2rem;
+  text-align: center;
+  border: 1px dashed $vr-line;
+  border-radius: $vr-radius;
+  color: $vr-muted;
+}
+
+// Latest versions matrix
+.vr-sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid $vr-line;
+  border-radius: 999px;
+  background: $vr-wash;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: $vr-muted;
+}
+
+.vr-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a06b;
+}
+
+.vr-version-groups {
+  display: grid;
+  gap: 2rem;
+}
+
+.vr-version-group__head {
+  margin-bottom: 0.85rem;
+}
+
+.vr-version-group__title {
+  margin: 0 0 0.2rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.vr-version-group__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: $vr-muted;
+}
+
+.vr-version-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+.vr-vrow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid $vr-line;
+  border-radius: $vr-radius;
+  background: #fff;
+}
+
+.vr-vrow__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vr-vrow__name {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.vr-vrow__repo {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: $vr-muted;
+}
+
+.vr-version-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid $vr-ink;
+  border-radius: 5px;
+  background: $vr-wash;
+  color: $vr-ink;
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:hover {
+    background: $vr-lime;
+    color: $vr-ink;
+    text-decoration: none;
+  }
+}
+
+.vr-vrow__summary {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: $vr-muted;
+}
+
+.vr-cmd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 6px;
+  background: $vr-wash;
+  border: 1px solid $vr-line;
+
+  code {
+    font-size: 0.78rem;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+.vr-cmd-copy {
+  border: 0;
+  background: transparent;
+  color: $vr-muted;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+
+  &:hover,
+  &.is-copied {
+    color: $vr-ink;
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
+
+.vr-vrow__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid $vr-line;
+  font-size: 0.8rem;
+}
+
+.vr-vrow__date {
+  color: $vr-muted;
+}
+
+.vr-vrow__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  a {
+    color: $vr-ink;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Grids (Registry + Learn)
+.vr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+
+  > li {
+    display: flex;
+  }
+}
+
+.vr-registry-card,
+.vr-learn-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 1.15rem 1.2rem;
+}
+
+.vr-registry-card__title {
+  margin: 0 0 0.25rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.075rem;
+  font-weight: 700;
+}
+
+.vr-module-id {
+  align-self: flex-start;
+  margin-bottom: 0.65rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: $vr-wash;
+  font-size: 0.78rem;
+}
+
+.vr-registry-card__desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: $vr-muted;
+}
+
+.vr-registry-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid $vr-line;
+}
+
+.vr-learn-card {
+  gap: 0.35rem;
+  color: $vr-ink;
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    border-color: $vr-ink;
+    color: $vr-ink;
+    text-decoration: none;
+  }
+}
+
+.vr-learn-card__title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.vr-learn-card__desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: $vr-muted;
+}
+
+.vr-learn-card__cta {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+// Bottom CTA banner
+.vr-cta-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: 1.75rem;
+  border-radius: $vr-radius;
+  background: $vr-ink;
+  color: #fff;
+}
+
+.vr-cta-banner__title {
+  margin: 0 0 0.4rem;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.vr-cta-banner__desc {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.95rem;
+}
+
+.vr-cta-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+// Container breakpoints
+@container (min-width: 640px) {
+  .vr-hero__title {
+    font-size: 2.4rem;
+  }
+
+  .vr-version-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vr-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vr-update:has(.vr-update__media) {
+    grid-template-columns: minmax(0, 1.6fr) minmax(200px, 0.9fr);
+    align-items: center;
+  }
+}
+
+@container (min-width: 860px) {
+  .vr-spotlight__card {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    padding: 1.85rem;
+  }
+
+  .vr-version-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vr-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vr-cta-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
