@@ -36,7 +36,6 @@ hardware:
   - "x86 Linux computer"
 companion_repo: "https://github.com/viam-devrel/xarm-act-stacking"
 no_list: true
-draft: true
 ---
 
 You'll teach a robot arm a skill by showing it rather than programming it. You hand-guide an SO-ARM101 leader arm, the xArm6 follows, Viam records each demonstration, and a policy trained on those recordings stacks blocks on its own.

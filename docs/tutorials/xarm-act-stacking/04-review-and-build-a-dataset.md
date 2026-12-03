@@ -15,8 +15,7 @@ time_estimate: "30 minutes"
 prev: "/tutorials/xarm-act-stacking/record-demonstrations/"
 next: "/tutorials/xarm-act-stacking/train-a-policy/"
 capabilities: ["sequences", "datasets", "viam-apps", "docs"]
-diataxis: workshop
-draft: true
+diataxis: tutorial
 ---
 
 Of the 50 or so episodes you recorded, you now decide which ones the policy learns from. Watch each one in the capture-control webapp, tag it as a keeper or a discard, then collect the keepers into a sequence dataset named `xarm-stacking-v1`.

@@ -15,8 +15,7 @@ time_estimate: "20 minutes"
 prev: "/tutorials/xarm-act-stacking/"
 next: "/tutorials/xarm-act-stacking/configure-the-cell/"
 capabilities: ["teleop", "sequences", "ml-training", "ml-models", "docs"]
-diataxis: workshop
-draft: true
+diataxis: tutorial
 ---
 
 Before you touch any hardware, get the mental model for the whole workshop: how teaching by demonstration works, which Viam piece handles each stage, and what the policy sees and does. Every later phase builds one stage of that loop.

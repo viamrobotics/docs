@@ -15,8 +15,7 @@ time_estimate: "20 minutes"
 prev: "/tutorials/xarm-act-stacking/review-and-build-a-dataset/"
 next: "/tutorials/xarm-act-stacking/deploy-the-policy/"
 capabilities: ["ml-training", "sequences", "docs"]
-diataxis: workshop
-draft: true
+diataxis: tutorial
 ---
 
 Next you train an ACT (Action Chunking with Transformers) policy on your dataset of reviewed demonstrations. You submit one custom training job, wait for it to finish, and check that the model learned something. That gets you the first milestone: a trained `xarm-stacking` model in your registry.
