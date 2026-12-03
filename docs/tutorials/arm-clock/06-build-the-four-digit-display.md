@@ -1,27 +1,26 @@
 ---
-title: "Phase 5: Build the four-digit display"
-linkTitle: "5. Build the four-digit display"
-weight: 50
+title: "Phase 6: Build the four-digit display"
+linkTitle: "6. Build the four-digit display"
+weight: 60
 type: "docs"
 layout: "docs"
 slug: "build-the-four-digit-display"
-description: "Have AI add 18 more arms and the clock's colon, then show a time across four digits without changing any code."
+description: "Have AI add 18 more arms and the clock's colon, then generate the four digits' entries with a function and show a time across them."
 capabilities: ["machine-config", "mcp", "hw-arm"]
 diataxis: workshop
 date: "2026-12-01"
-draft: true
 workshop: "arm-clock"
-phase: 5
-phase_total: 6
+phase: 6
+phase_total: 7
 time_estimate: "20 minutes"
-prev: "/tutorials/arm-clock/draw-digits-from-python/"
+prev: "/tutorials/arm-clock/draw-any-digit/"
 next: "/tutorials/arm-clock/tell-the-time/"
 toc_hide: true
 ---
 
 At the end of this phase, the wall holds a full clock: four digits of six arms each and a colon of two white blocks, showing `12:34`.
-You have AI copy the first digit three times in the [Viam app](https://app.viam.com), then list the new digits in the `clock` service's configuration.
-The code from [Phase 4](/tutorials/arm-clock/draw-digits-from-python/) reads its digits from that configuration, so it draws four digits without a single change.
+You have AI copy the first digit three times in the [Viam app](https://app.viam.com), then add the new digits to the `DIGITS` list in `clock.py`.
+The rest of the code from [Phase 5](/tutorials/arm-clock/draw-any-digit/) works for any number of digits, so `DIGITS` is the only part you change.
 
 ## Ask AI to add three more digits {#ask-ai-to-add-three-more-digits}
 
@@ -90,76 +89,44 @@ If something's off, see [Troubleshooting](#troubleshooting).
 
 ## Show a time {#show-a-time}
 
-The `clock` service draws one character per digit listed in its configuration, so it needs the three new digits added to its `digits` list.
+`show` draws one character per digit in `DIGITS`, so the list needs the three new digits.
+Typing out three more entries like the one from [Phase 5](/tutorials/arm-clock/draw-any-digit/#draw-any-digit) means 18 more arm names, and a typo in any of them breaks a digit.
+The names follow a pattern instead: digit 2's arms are `d2-arm-1` to `d2-arm-6`, and its fill bar is `d2-fill`.
+A function, `digit(n)`, can build a digit's entry from its number, with f-strings putting `n` into each name.
+The fill bars' x positions don't follow a pattern, because of the wider gap for the colon, so `FILL_X` lists each one, from the table above.
 `show` ignores a colon in the text, because the colon blocks never move.
 
-1. In the `clock` card, replace its attributes with:
+1. In `clock.py`, replace the `DIGITS` list and the comment above it, from `# The digits on the wall` down to the list's closing `]`, with:
 
-   ```json
-   {
-     "world": "sim-world",
-     "digits": [
-       {
-         "arms": [
-           "d1-arm-1",
-           "d1-arm-2",
-           "d1-arm-3",
-           "d1-arm-4",
-           "d1-arm-5",
-           "d1-arm-6"
-         ],
-         "fill": "d1-fill",
-         "fill_position": [-2.125, -0.03, 1.253]
-       },
-       {
-         "arms": [
-           "d2-arm-1",
-           "d2-arm-2",
-           "d2-arm-3",
-           "d2-arm-4",
-           "d2-arm-5",
-           "d2-arm-6"
-         ],
-         "fill": "d2-fill",
-         "fill_position": [-0.875, -0.03, 1.253]
-       },
-       {
-         "arms": [
-           "d3-arm-1",
-           "d3-arm-2",
-           "d3-arm-3",
-           "d3-arm-4",
-           "d3-arm-5",
-           "d3-arm-6"
-         ],
-         "fill": "d3-fill",
-         "fill_position": [0.875, -0.03, 1.253]
-       },
-       {
-         "arms": [
-           "d4-arm-1",
-           "d4-arm-2",
-           "d4-arm-3",
-           "d4-arm-4",
-           "d4-arm-5",
-           "d4-arm-6"
-         ],
-         "fill": "d4-fill",
-         "fill_position": [2.125, -0.03, 1.253]
+   ```python
+   # Where each digit's fill bar goes for an 8: x in meters, halfway between the
+   # digit's two columns of arms, from the table in Phase 6.
+   FILL_X = {1: -2.125, 2: -0.875, 3: 0.875, 4: 2.125}
+
+
+   def digit(n):
+       """Digit n's six arms in order, its fill bar, and where the bar goes for an 8."""
+       return {
+           "arms": [f"d{n}-arm-{i}" for i in range(1, 7)],
+           "fill": f"d{n}-fill",
+           "fill_position": [FILL_X[n], -0.03, 1.253],
        }
-     ]
-   }
+
+
+   # The digits on the wall, from left to right.
+   DIGITS = [digit(1), digit(2), digit(3), digit(4)]
    ```
 
-1. Click **Save**.
-1. In the `clock` card, expand the **DoCommand** section.
-1. Enter `{"show": "12:34"}` and click **Execute**.
+1. In the `robot-arm-clock` folder you set up in [Phase 4](/tutorials/arm-clock/draw-a-four/#set-up-the-project), run:
+
+   ```sh {class="command-line" data-prompt="$"}
+   uv run clock.py 12:34
+   ```
 
 All 24 arms move together, so the whole display takes no longer to draw than one digit.
 
 {{< checkpoint >}}
-The command returns `"showing": "12:34"`, and the camera image shows `12:34`.
-`arms_moved` is at least 18, because every arm in the three new digits starts in its home position.
+The script prints `Showing '12:34'.`, and the camera image shows `12:34`.
 If something's off, see [Troubleshooting](#troubleshooting).
 {{< /checkpoint >}}
 
@@ -170,9 +137,9 @@ Compare its position in the JSON with the table and fix it.
 Props use meters and arms use millimeters, so a prop at x = 1250 instead of 1.25 is far off the side of the wall.
 {{% /expand %}}
 
-{{% expand "The command returns an error that it can't show the text" %}}
-The text needs one character for each digit in the `digits` list, not counting the colon.
-Check that the `clock` attributes list four digits, and send four characters, such as `12:34`, or a space followed by `9:41`.
+{{% expand "The script stops with ValueError: Can't show" %}}
+The text needs one character for each digit in `DIGITS`, not counting the colon.
+Check that `DIGITS` lists four digits, and send four characters, such as `12:34`, or a space followed by `9:41` in quotes: `uv run clock.py " 9:41"`.
 {{% /expand %}}
 
 {{% expand "The arms move more slowly than before" %}}

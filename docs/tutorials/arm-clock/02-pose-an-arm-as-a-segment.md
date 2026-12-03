@@ -9,10 +9,9 @@ description: "Find the joint positions that lay a wall-mounted arm flat in each 
 capabilities: ["hw-arm"]
 diataxis: workshop
 date: "2026-12-01"
-draft: true
 workshop: "arm-clock"
 phase: 2
-phase_total: 6
+phase_total: 7
 time_estimate: "15 minutes"
 prev: "/tutorials/arm-clock/put-an-arm-on-the-wall/"
 next: "/tutorials/arm-clock/build-a-digit-with-ai/"
@@ -21,7 +20,7 @@ toc_hide: true
 
 At the end of this phase, you know the five joint positions every arm in the clock uses: laid flat to the left, down, right or up, and pointing straight out at the camera.
 A laid-flat arm is one segment of a seven-segment digit, and an arm pointing at the camera is a segment that's off.
-You also see why an arm has to stand up before it turns, which is the rule the code in [Phase 4](/tutorials/arm-clock/draw-digits-from-python/) follows.
+You also see why an arm has to stand up before it turns, which is the rule the code in [Phase 4](/tutorials/arm-clock/draw-a-four/) follows.
 
 ## Lay the arm in each direction {#lay-the-arm-in-each-direction}
 
@@ -34,23 +33,23 @@ A digit is six arms in a grid of two columns and three rows, numbered like this:
 ```
 
 Each arm draws a segment by lying flat toward one of its neighbors: arm 1 lying right draws the top of the digit, and arm 3 lying up draws its upper-left side.
-Laying an arm flat takes two joints: joint 1 at `100.35` and joint 2 at `169.94` fold the arm along the wall.
+Laying an arm flat takes two joints: joint 1 at `100` and joint 2 at `170` fold the arm along the wall.
 Joint 0 then picks the direction, because it turns the whole arm about its mount.
-Joints 3 to 5 stay near 0.
+Joints 3 to 5 stay at 0.
 
-| Pose                            | Joint positions, joints 0 to 5        |
-| ------------------------------- | ------------------------------------- |
-| Laid left                       | `0, 100.35, 169.94, -0.10, 0.05, 0`   |
-| Laid down                       | `90, 100.35, 169.94, -0.10, 0.05, 0`  |
-| Laid right                      | `180, 100.35, 169.94, -0.10, 0.05, 0` |
-| Laid up                         | `-90, 100.35, 169.94, -0.10, 0.05, 0` |
-| Upright, pointing at the camera | `0, 0, 169.96, 0, -0.05, 0`           |
+| Pose                            | Joint positions, joints 0 to 5 |
+| ------------------------------- | ------------------------------ |
+| Laid left                       | `[0, 100, 170, 0, 0, 0]`       |
+| Laid down                       | `[90, 100, 170, 0, 0, 0]`      |
+| Laid right                      | `[180, 100, 170, 0, 0, 0]`     |
+| Laid up                         | `[-90, 100, 170, 0, 0, 0]`     |
+| Upright, pointing at the camera | `[0, 0, 170, 0, 0, 0]`         |
 
 Move the arm to upright between poses so it doesn't sweep across the wall; the next section shows why.
 
 1. On the **CONFIGURE** tab, open the `d1-arm-1` card's **TEST** section.
 1. Under **MoveToJointPositions**, click **Joint Positions**.
-1. Enter the upright position, `0, 0, 169.96, 0, -0.05, 0`, as joints 0 to 5, and click **Execute**.
+1. Enter the upright position, `[0, 0, 170, 0, 0, 0]`, as joints 0 to 5, and click **Execute**.
 1. Enter the laid-left position and click **Execute**.
 1. Go back to upright, then enter the laid-down position and click **Execute**.
 1. Repeat for laid right and laid up, going back to upright before each one.
@@ -75,8 +74,8 @@ An arm standing upright turns in place instead, because it points away from the 
 Every change of direction in this clock takes three moves: raise the arm to upright, turn joint 0, then lay it down.
 
 1. In the `d1-arm-1` card, enter the laid-left position and click **Execute**.
-1. Enter the laid-right position, `180, 100.35, 169.94, -0.10, 0.05, 0`, and click **Execute**, while you watch the camera image.
-1. Enter the upright position and click **Execute**, then turn joint 0 by entering `180, 0, 169.96, 0, -0.05, 0`.
+1. Enter the laid-right position, `[180, 100, 170, 0, 0, 0]`, and click **Execute**, while you watch the camera image.
+1. Enter the upright position and click **Execute**, then turn joint 0 by entering `[180, 0, 170, 0, 0, 0]`.
 1. Enter the laid-right position again and click **Execute**.
 
 {{< checkpoint >}}
@@ -89,7 +88,7 @@ If something's off, see [Troubleshooting](#troubleshooting).
 
 {{% expand "The arm stops before it reaches the position, with an error that it didn't reach the target" %}}
 A move fails if the arm doesn't arrive within 30 seconds, which happens when something blocks it.
-With one arm on the wall, check that the position has six values in the order shown, and that joint 2 is `169.94` or `169.96`.
+With one arm on the wall, check that the position has six values in the order shown, and that joint 2 is `170`.
 Move the arm to upright, then try the position again.
 {{% /expand %}}
 

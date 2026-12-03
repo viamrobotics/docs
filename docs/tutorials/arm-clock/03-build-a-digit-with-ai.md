@@ -9,20 +9,19 @@ description: "Describe a grid of five more arms to the Viam AI assistant or Clau
 capabilities: ["machine-config", "mcp", "hw-arm"]
 diataxis: workshop
 date: "2026-12-01"
-draft: true
 workshop: "arm-clock"
 phase: 3
-phase_total: 6
+phase_total: 7
 time_estimate: "20 minutes"
 prev: "/tutorials/arm-clock/pose-an-arm-as-a-segment/"
-next: "/tutorials/arm-clock/draw-digits-from-python/"
+next: "/tutorials/arm-clock/draw-a-four/"
 toc_hide: true
 ---
 
 At the end of this phase, the first digit has all six of its arms on the wall.
 The five new arms have the same configuration as `d1-arm-1` except for their names and positions, which is exactly the kind of repetitive work AI does well.
 You describe the grid in a sentence, AI writes the configuration in the [Viam app](https://app.viam.com), and you check it against the positions the clock needs.
-[Phase 5](/tutorials/arm-clock/build-the-four-digit-display/) does the same thing for 18 more arms.
+[Phase 6](/tutorials/arm-clock/build-the-four-digit-display/) does the same thing for 18 more arms.
 
 ## Ask AI to add five arms {#ask-ai-to-add-five-arms}
 
@@ -78,7 +77,18 @@ If something's off, see [Troubleshooting](#troubleshooting).
 ## Check the arms' positions {#check-the-arms-positions}
 
 AI can get a sign or a row wrong, and an arm in the wrong place breaks a digit in a way that's hard to spot later.
-Check the frames now against the positions the code in [Phase 4](/tutorials/arm-clock/draw-digits-from-python/) expects.
+
+You can visually check using the **3D SCENE** tab by clicking on the arms and making sure the follow the pattern:
+
+```text
+1  2
+3  4
+5  6
+```
+
+{{< imgproc src="/tutorials/arm-clock/order-arms.png" resize="1200x" declaredimensions=true alt="A simulated wall with 6 arms on it and arm number 2 being highlighted." >}}
+
+Check the frames now against the positions the code in [Phase 4](/tutorials/arm-clock/draw-a-four/) expects.
 
 | Arm        | x (mm) | z (mm) |
 | ---------- | ------ | ------ |
@@ -89,8 +99,7 @@ Check the frames now against the positions the code in [Phase 4](/tutorials/arm-
 | `d1-arm-5` | -2500  | 500    |
 | `d1-arm-6` | -1750  | 500    |
 
-1. On the **CONFIGURE** tab, click **JSON** in the left-hand menu.
-1. For each arm, check that its frame's `translation` matches the table, with `y` at 0.
+1. On the **CONFIGURE** tab, for each arm, check that its frame's `translation` matches the table, with `y` at 0.
 1. Check that each arm's orientation is `"x": 0, "y": -1, "z": 0, "th": -90`, and that its attributes match `d1-arm-1`'s.
 1. Fix any value that doesn't match, either by editing it or by telling the AI what's wrong, then save.
 1. Open the `front-camera` card's **TEST** section.
@@ -98,7 +107,7 @@ Check the frames now against the positions the code in [Phase 4](/tutorials/arm-
 The new arms start in their home position, bent out from the wall.
 Leave them there for now.
 An arm in its home position sticks out into its neighbors' segments, so laying another arm toward it from its card's **TEST** section can jam the two together.
-The code in [Phase 4](/tutorials/arm-clock/draw-digits-from-python/) raises every arm before it lays any of them down.
+The code in [Phase 4](/tutorials/arm-clock/draw-a-four/) raises every arm before it lays any of them down.
 
 {{< checkpoint >}}
 The camera image shows six arms on the left part of the wall in two columns and three rows, with even gaps between them.
@@ -114,7 +123,7 @@ A common mistake is a row that steps up in z instead of down, which puts arms ab
 
 {{% expand "An arm stops partway with an error that it didn't reach the target" %}}
 Another arm is in the way, usually one still in its home position.
-Move both arms to upright from their cards' **TEST** sections, `0, 0, 169.96, 0, -0.05, 0`, then try the move again.
+Move both arms to upright from their cards' **TEST** sections, `[0, 0, 170, 0, 0, 0]`, then try the move again.
 {{% /expand %}}
 
 {{% expand "Claude Code doesn't list the viam server, or a tool call fails with an authorization error" %}}
