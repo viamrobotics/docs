@@ -222,6 +222,8 @@ Embed these in your resource struct to get default implementations:
 These functions build and use [composite models](/build-modules/composite-models/), which serve more than one API.
 They need `go.viam.com/rdk` v1.17.0 or later.
 
+Use these in a module to build a composite:
+
 <!-- prettier-ignore -->
 | Function | Description |
 | -------- | ----------- |
@@ -229,6 +231,12 @@ They need `go.viam.com/rdk` v1.17.0 or later.
 | `resource.ExpandModel(model)` | Return one `resource.APIModel` for each API the model is registered under, for `module.ModularMain`. |
 | `resource.Compose(subs...)` | Combine one part per API into one composite resource. Errors if no parts are given, two share an API, or their names differ. |
 | `<api>.AsSub(res)` | Tag `res` as the part that serves that API (for example, `camera.AsSub(d)`), checking at compile time that it implements the API. |
+
+Use these in client or module code to work with a composite:
+
+<!-- prettier-ignore -->
+| Function | Description |
+| -------- | ----------- |
 | `resource.NamedFromProvider(provider, name)` | Look up a resource by name alone. For a composite, returns one handle that serves every API. |
 | `resource.APIsOf(res)` | Return the APIs a resource serves. |
 | `resource.AsType[T]` | Called on a resource, return the part of it that serves the API with interface `T`, or a `TypeError` if it doesn't serve that API. |

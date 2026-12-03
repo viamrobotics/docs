@@ -33,6 +33,7 @@ parent, and Viam computes the transforms between any two frames automatically.
 Once the tree is configured, a single API call answers questions like "where is
 this point in my camera frame, expressed in world coordinates?"
 A [composite model](/build-modules/composite-models/) that serves several APIs is one component with one frame.
+It serves at most one kinematic API, such as an arm, and can't offset one of its APIs from another; see [What composites don't do](/build-modules/composite-models/#what-composites-dont-do).
 
 Getting the frame system right is a prerequisite for motion planning and
 obstacle avoidance, and for any task where components must agree on where

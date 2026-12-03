@@ -108,6 +108,7 @@ If the struct is missing a method of one of the APIs, the module doesn't compile
 `DoCommand` and `Status` belong to every API.
 Because both parts are the same struct, a call through either API, or on the composite's own handle, reaches the same method.
 When the composite closes, `Close` runs once on each distinct object you passed to `Compose`.
+For a complete module built this way, with a client that calls both APIs, see [`simplecombomodule`](https://github.com/viamrobotics/rdk/tree/main/examples/customresources/demos/simplecombomodule) in the RDK repository.
 
 ## 3. Add a facade for each colliding method {#add-a-facade-for-each-colliding-method}
 
@@ -149,6 +150,11 @@ return resource.Compose(
 ```
 
 Every other method stays on `myDevice`, and both facades share its state.
+Keep `DoCommand` and `Status` on `myDevice` too, not on a facade, so every API reaches the same implementation.
+
+Each facade is a distinct object, so when the composite closes, `Close` runs once per facade, and each call reaches `myDevice`'s `Close`.
+Make that `Close` idempotent, so a second call does nothing and returns no error.
+
 For a complete module with a colliding pair and a custom API, see [`complexcombomodule`](https://github.com/viamrobotics/rdk/tree/main/examples/customresources/demos/complexcombomodule) in the RDK repository.
 
 ## 4. Declare the APIs in meta.json {#declare-the-apis-in-meta-json}

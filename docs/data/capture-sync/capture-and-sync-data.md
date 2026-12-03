@@ -151,10 +151,11 @@ Configure capture on that one entry, with every method you want from any of its 
 
 Each captured method is tagged with the API that owns it, so one device's data appears under more than one component type:
 
-- A method only one of its APIs captures, such as `GetImages` (camera) or `Readings` (sensor), is tagged with that API, whichever API the config entry names.
-- A method more than one of its APIs captures, such as `DoCommand`, is tagged with the API in the config entry.
+- A method only one of its APIs captures, such as `GetImages` on a camera, is tagged with that API, even if the resource's config entry names another of its APIs.
+- A method more than one of its APIs captures, such as `DoCommand`, is tagged with the API in the resource's config entry.
 
-To capture a shared method under a different API, set the capture method's `name` to that API and the resource name.
+In the capture method's `name`, the resource name alone, such as `my-device`, is enough.
+To capture a shared method under a different API, set `name` to that API and the resource name.
 This captures `DoCommand` under the movement sensor API from a composite named `my-device`:
 
 ```json

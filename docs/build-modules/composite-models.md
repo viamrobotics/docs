@@ -52,15 +52,24 @@ Other SDKs don't have these helpers yet, and composite models can only be writte
 
 ## Which API handles shared methods {#which-api-handles-shared-methods}
 
-Some methods belong to every API, such as `DoCommand` and `Status`.
-A call through one API, such as `DoCommand` on the composite's movement sensor client, goes to the part that serves that API.
-A call on the composite's own handle, such as the one `resource.NamedFromProvider` returns, goes to its canonical API, the API that sorts first alphabetically.
-For a model serving `rdk:component:camera` and `rdk:component:movement_sensor`, that's the camera.
-When every part is built from one struct, as in most composites, each of these calls reaches the same method.
+A call through one API's client goes to the part that serves that API.
+For example, `GetImages` on the composite's camera client goes to the camera part.
 
-Data capture assigns each captured method to the API that owns it.
-A method only one of the composite's APIs captures, such as `Readings` on a sensor, is tagged with that API, whichever API the config entry names.
-A method that several of its APIs capture, such as `DoCommand`, is captured under the API in the config entry, unless the capture config names a different one.
+`DoCommand`, `Status`, and `Close` belong to every API, so every part has them.
+Whether a composite is one struct or a base struct behind per-API facades, every part's `DoCommand` and `Status` are that one struct's methods.
+A call reaches the same implementation whether it goes through an API's client or through the composite's own handle, such as the one `resource.NamedFromProvider` returns.
+Don't define `DoCommand` or `Status` on a facade.
+The handle sends these calls to the part for its canonical API, the API that sorts first alphabetically, so a facade's own version would answer some calls and not others.
+For a model serving `rdk:component:camera` and `rdk:component:movement_sensor`, the canonical API is the camera.
+
+The handle exposes only these shared methods, not any one API's own methods.
+To call an API's own methods, get its part with that API's getter or `resource.AsType`.
+Closing the handle closes each distinct part once.
+Facades that embed one base struct each close that struct, so its `Close` must be idempotent.
+
+Data capture tags each captured method with the API that owns it.
+A method only one of the composite's APIs captures, such as `GetImages` on a camera, is tagged with that API, even if the resource's config entry names another of its APIs.
+A method that several of its APIs capture, such as `DoCommand`, is tagged with the API in the resource's config entry, unless the capture config names a different one.
 See [Capture from a composite](/data/capture-sync/capture-and-sync-data/#capture-from-a-composite).
 
 ## Why one resource instead of several {#why-one-resource-instead-of-several}
