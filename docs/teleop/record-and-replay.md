@@ -27,7 +27,8 @@ Keep the arm's workspace clear, and keep its emergency stop within reach.
 
 The recorder samples the arm's joint positions 10 times a second while you record, and saves them as a named session on the machine.
 When you play a session, the recorder first moves the arm to the session's first position, then moves it through the rest in one smooth motion, and finally sends it to your home pose.
-The velocity and acceleration limits you set apply to the whole playback, including the first move, which can sweep across the workspace from wherever the arm was left.
+The velocity and acceleration limits you set apply to the first move and the recorded motion, and the first move can sweep across the workspace from wherever the arm was left.
+The return home runs at the home switch's own speed.
 Because playback runs at those limits, it takes a different time from the recording.
 
 ## 1. Save a home pose {#save-a-home-pose}
@@ -64,7 +65,7 @@ Add a `sensor` component with the model `devrel:arm-recorder:recorder`, named `r
 
 - `arm` is the arm to record and replay: the follower, if you teleoperate it from a leader arm.
 - `home_pose` is the switch from step 1; the arm returns there after each playback.
-- `max_velocity_rads_per_sec` and `max_acceleration_rads_per_sec` limit every joint during playback.
+- `max_velocity_rads_per_sec` and `max_acceleration_rads_per_sec` limit every joint during playback, but not on the return home.
   Without them, the arm moves at its driver's default speed.
   Start slow, and raise them once playback looks right.
 

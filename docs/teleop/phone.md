@@ -31,21 +31,22 @@ See [What the planner checks](/teleop/how-arm-teleop-works/#what-the-planner-che
 
 1. In the Viam mobile app, open the machine.
 1. Point the top of your phone along the arm's X axis, as in [step 2](#face-the-arms-x-axis), then tap **...**, then **Arm controller**.
-1. If the machine has more than one arm or gripper, choose the arm on **Select Arm** and the gripper on **Select Gripper**, or **Arm only (no gripper)**.
+1. If the machine has more than one arm ready, choose the arm on **Select Arm**.
+   If it has more than one gripper ready, choose the gripper you want on **Select Gripper**, or **Arm only (no gripper)**.
+   The list includes every ready component that uses the gripper API, such as obstacles and grippers on other arms.
 1. Allow camera access when the app asks.
    The app uses the camera to track how your phone moves.
 
 {{< alert title="Caution" color="caution" >}}
-When you choose a gripper, the app moves that gripper, not the arm you chose, and falls back to the arm only if the gripper has no frame.
-**Select Gripper** lists every gripper on the machine, including grippers on other arms, so if you choose one mounted on a different arm, that other arm moves.
-Choose the gripper mounted on the arm you chose.
+The app moves the gripper it uses, not the arm you chose, and with only one gripper ready, it uses that gripper without asking.
+Make sure that gripper is mounted on the arm you chose, or the other arm moves.
 {{< /alert >}}
 
 ## 2. Face the arm's X axis {#face-the-arms-x-axis}
 
 The arm controller sets its directions when it opens: the direction your phone faces then becomes the arm's forward (X), with left as Y and up as Z.
 Open it while pointing the top of your phone along the arm's X axis.
-After that, how you hold the phone doesn't matter; the arm moves and turns by as much as the phone does, along those directions.
+After that, how you hold the phone doesn't matter; the arm follows the phone's movements and turns along those directions.
 If the arm moves in the wrong direction, close the arm controller, face the arm's X axis, and open it again.
 Tap the help icon on the arm controller for a reminder.
 
@@ -77,6 +78,7 @@ The status reads **Controlling**, and the arm, or its gripper, moves up and then
 
 - **Change how far the arm moves:** set **Movement scale** in the arm controller's settings.
   At 2.00, moving your phone 1 centimeter moves the arm 2 centimeters.
+  Turning isn't scaled: the arm turns as much as the phone does.
   Scale up for an arm bigger than your reach, down for a smaller one.
 - **Undo a movement:** tap **Return to last position** to move the arm back to where it was when you last pressed the control area.
   Tap it again to step back through earlier holds.
@@ -94,24 +96,9 @@ The machine's arm isn't ready.
 Check the arm's status and logs on the machine, and fix any configuration error.
 {{% /expand %}}
 
-{{% expand "Install Google Play Services for AR, then try again" %}}
-On Android, AR tracking needs Google Play Services for AR.
-Install or update it from Google Play, then open the arm controller again.
-{{% /expand %}}
-
-{{% expand "The control area stays gray and reads Move your phone slowly to start tracking" %}}
-AR tracking hasn't started yet.
-Move your phone slowly around a well-lit area with visible texture, not a blank wall or a dark room.
-{{% /expand %}}
-
-{{% expand "Control released: tracking lost" %}}
-The app lost AR tracking for more than half a second, so it released control and stopped the arm.
-Move your phone more slowly, keep the camera uncovered, and improve the lighting, then press the control area again.
-{{% /expand %}}
-
-{{% expand "Control released: app left the foreground" %}}
-The app released control and stopped the arm because it was no longer on screen, for example because a call or notification took over.
-Return to the app and press the control area again.
+{{% expand "AR tracking won't start or keeps dropping" %}}
+AR tracking needs light and a view with visible texture, not a blank wall or a dark room.
+Improve the lighting, keep the camera uncovered, and move your phone slowly.
 {{% /expand %}}
 
 {{% expand "Teleop session ended on the machine" %}}
@@ -119,16 +106,10 @@ The machine's teleop pipeline is no longer running, for example because the mach
 Check that the machine is online, then let go and press the control area again.
 {{% /expand %}}
 
-{{% expand "An error such as zero IK solutions produced, and the arm stops following" %}}
-The motion service couldn't plan a move to where your phone is pointing, usually because that pose is out of the arm's reach.
-The session keeps running, and the arm follows again once your phone points somewhere it can reach.
-Move your phone back toward where you started, or let go and tap **Return to last position**.
-See [When teleop fails](/teleop/how-arm-teleop-works/#when-teleop-fails).
-{{% /expand %}}
-
 {{% expand "Failed to set reference: Could not get world pose" %}}
 Neither the arm nor its gripper has a frame in the frame system, so the app can't find where the arm is.
-Add a frame to the arm. See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-a-frame-in-the-viam-app).
+Add a frame to the arm.
+See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-a-frame-in-the-viam-app).
 {{% /expand %}}
 
 ## What's next {#whats-next}

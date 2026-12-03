@@ -126,11 +126,15 @@ The leader's base doesn't face the same way as the world frame.
 Turn the leader so its base faces the same way as the follower's, then engage again.
 {{% /expand %}}
 
-{{% expand "Engaging does nothing" %}}
-Send `status` and check `pipeline_error`.
+{{% expand "Engaging fails with the teleop pipeline reports an error" %}}
 The service won't engage while the motion service's teleop pipeline reports an error, such as an arm fault or an emergency stop.
+The text after `not starting:` says what's wrong.
 Clear the fault on the follower, then engage again.
-Engaging again while the clutch is already engaged also does nothing: the stroke continues from where it started.
+{{% /expand %}}
+
+{{% expand "Engaging again doesn't re-center the stroke" %}}
+Engaging while the clutch is already engaged does nothing: the stroke continues from where it started.
+Release the clutch, then engage again to start a new stroke from where the hand is now.
 {{% /expand %}}
 
 {{% expand "The clutch releases on its own" %}}
@@ -145,7 +149,7 @@ Set `leader_hold` to `manual`; for an SO-101, also set `"manual_mode": {"release
 {{% /expand %}}
 
 {{% expand "The follower lags behind the leader or skips small movements" %}}
-The service smooths the leader's movement over 200 ms, skips movements smaller than 3 mm or 3°, and caps the follower's speed at 250 mm/s and 180°/s by default.
+The service smooths the leader's movement over 200 ms, skips movements smaller than both 3 mm and 3°, and caps the follower's speed at 250 mm/s and 180°/s by default.
 Lower `smooth_tau_ms`, `pos_deadzone_mm` and `rot_deadzone_deg` for a quicker, twitchier follower, or raise `max_speed_mm_per_s` and `max_rotation_deg_per_s` if your follower can safely go faster.
 {{% /expand %}}
 

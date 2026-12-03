@@ -24,7 +24,7 @@ They call four DoCommands on the builtin motion service: `teleop_start`, `teleop
 
 <img src="/teleop-pipeline.svg" alt="The teleop pipeline: a hand source (a phone, a leader arm, or a pose tracker) passes through a mapping of scale, offsets and rotation mode that produces a target pose. Inside the motion service, teleop_move stores only the latest target, the planner solves inverse kinematics from the last plan to that target and checks only self-collision, and the executor smooths the joint positions and sends them to the follower arm. teleop_status reports the pipeline's state, timings and last error back to whatever is doing the mapping." style="width:100%;max-width:720px;height:auto;display:block">
 
-`teleop_start` registers the follower at its current pose, so nothing moves when a session begins.
+A session starts from the follower's current pose, so nothing moves until you move the leader or your phone.
 Each `teleop_move` only stores the newest target pose and returns at once.
 A planner runs in the background: when a new target arrives, it solves for joint positions that reach it, starting from where the last plan ended.
 An executor sends each planned trajectory to the arm.
@@ -53,9 +53,7 @@ A table or wall you add as an obstacle doesn't stop a teleoperated follower.
 The cable twist constraint is the exception: it applies to teleop planning when the request's `extra` sets `cable_constraint`.
 See [Cable twist constraint](/motion-planning/reference/motion-service/#cable-twist-constraint).
 
-The executor sends joint positions to every arm in the frame system, not only the follower.
-An arm in the frame system that something else is moving, such as a leader arm you're guiding by hand, gets commanded to hold its position, and the pipeline stops it when that command fails.
-Leave a leader arm out of the frame system.
+Teleop sends commands to every arm in the frame system, so leave the leader arm out of the frame system.
 
 ## Mapping a hand onto the follower {#mapping-a-hand-onto-the-follower}
 
@@ -77,7 +75,7 @@ It reads the leader's joint positions and sends them to the follower as joint po
 There's no target pose, no inverse kinematics and no planning.
 
 This works only when the leader and follower are the same arm, joint for joint.
-It's also the lowest-latency option, and it's what [Viam Education's SO-101 courses](https://learn.viam.com) use.
+It's also the lowest-latency option, and it's what [Viam Education's SO-101 courses](https://www.viam.com/education) use.
 
 When a session starts, the follower may be far from the leader.
 The service first moves the follower with the arm's own speed-limited moves.
@@ -90,14 +88,14 @@ A leader arm with five joints can't copy its joint angles onto a follower with s
 Even arms with the same number of joints differ in link lengths and joint layout, so the same angles put their tools in different places.
 Mapping the tool's pose and solving for the follower's joints is what lets one arm drive another.
 
-|             | Joint mirroring                       | Pose mirroring                                            |
-| ----------- | ------------------------------------- | --------------------------------------------------------- |
-| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller       |
-| Arms        | Identical leader and follower         | Any leader or hand onto a six-joint follower with a frame |
-| Path        | Straight to the follower's joints     | Motion service planning                                   |
-| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                      |
-| Latency     | Lowest                                | Planning adds some                                        |
-| Stops when  | 10 consecutive errors, or you stop it | Any pipeline error, lost tracking, or you stop it         |
+|             | Joint mirroring                       | Pose mirroring                                                                          |
+| ----------- | ------------------------------------- | --------------------------------------------------------------------------------------- |
+| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller                                     |
+| Arms        | Identical leader and follower         | Any leader or hand onto a six-joint follower with a frame                               |
+| Path        | Straight to the follower's joints     | Motion service planning                                                                 |
+| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                                                    |
+| Latency     | Lowest                                | Planning adds some                                                                      |
+| Stops when  | 10 consecutive errors, or you stop it | `viam:teleop`: see [When teleop fails](#when-teleop-fails). Mobile app: when you let go |
 
 Pose mirroring needs a follower with six or more joints.
 A five-joint follower such as the SO-101 can reach a point from only a few orientations, so most poses a leader or hand produces have no inverse kinematics solution, and the session stops with a `zero IK solutions produced` error.
@@ -133,12 +131,6 @@ It refuses to start again while the pipeline still reports an error.
 
 A `viam:teleop` session ends when the motion service's pipeline reports an error, when the motion service no longer knows the follower (for example, after it's reconfigured), when 10 reads or sends in a row fail, when a tracked hand loses tracking in the clutch model, or when you send `stop`.
 The module's `status` command reports which in `stopped_reason`; for each value, see the [`viam:teleop` module README](https://github.com/viam-modules/teleop).
-
-The Viam mobile app's arm controller releases control and tells you why:
-
-- "Control released: tracking lost": your phone lost AR tracking for more than half a second.
-- "Control released: app left the foreground": you switched apps or locked your phone.
-- "Teleop session ended on the machine": the motion service's session stopped, so the app could no longer send to it.
 
 The SO-101 service stops after 10 consecutive errors and reports the last one in `last_error` from its `status` command.
 

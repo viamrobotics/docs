@@ -42,7 +42,7 @@ For how sequences work, see [Sequences](/data/sequences/).
 The app doesn't talk to arms directly, so it works with any arm and any number of cameras.
 It looks for:
 
-- **A teleop service:** a generic service that answers a `status` command with `running`, such as a `viam:teleop` service.
+- **A teleop service:** a generic service that answers a `status` command with a `running` field, such as a `viam:teleop` service.
   **T** needs exactly one, so to teleoperate two arms, drive both from one service, as in [Drive two followers](/teleop/leader-follower/#advanced-drive-two-followers).
 - **Home pose savers:** switches whose positions are named `idle`, `update config` and `go to`, such as `erh:vmodutils:arm-position-saver` switches.
 - **Capture control sensors:** the app shows a camera feed for each camera in the chosen sensor's `resources`.
@@ -87,11 +87,8 @@ Either way, the machine and your browser need internet access.
 
 In the app, choose the home set (the arm-position-saver switches that **H** sends home) and your capture control sensor as the **Controller**.
 Then set the session's FPS, number of episodes, episode length and reset time, and add a task for each thing you'll demonstrate, such as "put the block in the box".
-Leave FPS at its default, 10, and use the same FPS for every session you'll train on together: training rejects sequences recorded at mixed rates.
-
+Use the same FPS for every session you'll train on together: some model training frameworks reject sequences recorded at different FPS.
 Each episode's task becomes its instruction in the dataset.
-An ACT policy ignores the instruction and learns one behavior from every episode, so record one task per dataset for ACT.
-A language-conditioned policy such as SmolVLA follows the instruction, so one dataset can hold several tasks.
 
 ## 4. Record episodes {#record-episodes}
 
@@ -119,6 +116,7 @@ A policy does worst where its demonstrations were thinnest.
 Keep people and extra objects out of the cameras' view.
 
 Pressing **T** during an episode turns teleop off and ends the episode.
+If teleop stops on its own during an episode, press **Space** to end it, discard it in review, and see [When teleop fails](/teleop/how-arm-teleop-works/#when-teleop-fails).
 
 ## 5. Review episodes {#review-episodes}
 
@@ -137,16 +135,10 @@ See [View sequences](/data/sequences/#view-sequences).
 
 ## Troubleshooting {#troubleshooting}
 
-{{% expand "T is disabled, with No devrel:so101:teleop service found or teleop services found; T needs exactly one" %}}
-The app uses a teleop service only when it finds exactly one generic service that answers a `status` command with `running`.
-With none, check that the teleop service is configured and running.
-With more than one, remove the others, or record without **T** and **H** by turning teleop on and off yourself.
-{{% /expand %}}
-
-{{% expand "Teleop stopped itself, with an error banner" %}}
-The teleop service stopped during an episode and reported why.
-Press **Space** to end the episode, fix the cause, and discard the episode in review.
-For teleop errors, see [When teleop fails](/teleop/how-arm-teleop-works/#when-teleop-fails).
+{{% expand "T is disabled" %}}
+The app turns teleop on and off only when it finds exactly one generic service that answers a `status` command with a `running` field, within 3 seconds.
+With none, check that the teleop service is configured and the machine is connected.
+With more than one, remove the others, or record without **T** by turning teleop on and off yourself.
 {{% /expand %}}
 
 {{% expand "Keep and Discard are unavailable" %}}
