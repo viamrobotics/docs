@@ -15,7 +15,7 @@ aliases:
 These tasks change what's in a running simulation so it matches your own workcell: where the hardware stands, the obstacles the arm must avoid and the objects it handles, where the cameras look, and how the cell looks to them.
 
 To add hardware components, such as an arm, a gripper, a base, or a camera, see [Add simulated hardware](/simulate/set-up-a-simulation/#add-simulated-hardware).
-To copy the hardware of a machine you already have, see [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
+To copy the hardware of a machine you already have, see [Simulate a machine you already have](/simulate/simulate-an-existing-machine/), which also covers [matching its real cell](/simulate/simulate-an-existing-machine/#match-the-real-cell).
 This page covers placing that hardware and building the rest of the cell around it.
 
 ## Prerequisites {#prerequisites}
@@ -27,10 +27,20 @@ This page covers placing that hardware and building the rest of the cell around 
 Most tasks edit a component's JSON on the **CONFIGURE** tab.
 To learn how the world component and the other simulated components fit together, see [How a simulated machine works](/simulate/#how-a-simulated-machine-works).
 
+## Start from an example cell {#start-from-an-example-cell}
+
+Instead of building a cell from an empty scene, you can start from a complete one and change it:
+
+- The [MuJoCo module's examples](https://github.com/viam-labs/viam-mujoco-sim/tree/main/examples) include a cell for each kind of task, such as vision picking, conveyor picking, palletizing, and mobile manipulation, each with its config and a task script.
+- The MuJoCo module also has a Claude Code plugin that [builds a cell from a description](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
+- The Isaac Sim module includes a [pick-and-place fragment](https://github.com/viam-modules/viam-isaac-sim#pick-and-place-fragment).
+
 ## Place a component {#place-a-component}
 
 Place each simulated component with its standard frame, the same way you'd place real hardware.
 Translations are in millimeters, and the simulator spawns the component where the frame system puts it, so the motion planner agrees with the simulation.
+Measure every position in the cell from one world origin, such as the arm's base.
+In MuJoCo, if that origin isn't on the floor, lower the floor with the world's `floor_z` attribute.
 For more about frames, see [the frame system](/motion-planning/frame-system/).
 
 {{< tabs >}}
@@ -91,6 +101,7 @@ If the arm must plan around something, make it an obstacle, not a fixed prop.
 ## Add obstacles {#add-obstacles}
 
 Add each table, wall, bin, and fixture the arm can reach so that it appears in both views of the cell, the camera images and the **3D SCENE** tab, in the same place.
+Prefer boxes and capsules to detailed meshes: they load and plan faster.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
@@ -352,29 +363,32 @@ See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isa
 
 Open each camera's card on the **CONTROL** tab and check that the image shows what you aimed it at.
 
-## Make the scene match your cell {#make-the-scene-match-your-cell}
+## Set lighting and textures {#set-lighting-and-textures}
 
-Code that works in a scene that differs from the real cell, in where things stand or in how they look to the cameras, can fail on the real machine.
-To keep the two close:
+Lighting, colors, and textures change what a vision service detects in camera images.
 
-- **Measure, don't guess.**
-  Choose a world origin you can measure from in the real cell, such as the arm's base, and measure each component, obstacle, and object from it.
-  The same frames carry over when you [move to real hardware](/simulate/move-to-real-hardware/).
-  In MuJoCo, if the origin sits on a table rather than the floor, lower the floor with the world's `floor_z` attribute.
-- **Add everything the arm can hit.**
-  Add each table, wall, bin, and fixture in reach as an [obstacle](#add-obstacles) at its real size.
-  Prefer boxes and capsules to detailed meshes: they load and plan faster.
-- **Match the objects.**
-  Make props the size of the real objects, and start them where the real ones start.
-  Between runs, move them to different starting poses from your code with `set_prop_pose`, so your code doesn't work for only one layout.
-- **Match what the cameras see.**
-  Lighting, colors, and textures change what a vision service detects.
-  In MuJoCo, the world's `lighting` attribute sets the lights and the sky, `floor_texture` tiles an image across the floor, and a prop's `texture` puts an image on it.
-  In Isaac Sim, the world's `dome_light` attribute adds even lighting, `usd_stage` opens your own USD stage of the cell, and `usd` props bring objects with real materials.
-- **Start from an example cell.**
-  The [MuJoCo module's examples](https://github.com/viam-labs/viam-mujoco-sim/tree/main/examples) include a complete cell for each kind of task, such as vision picking, conveyor picking, palletizing, and mobile manipulation, each with its config and a task script.
-  The Isaac Sim module includes a [pick-and-place fragment](https://github.com/viam-modules/viam-isaac-sim#pick-and-place-fragment).
-  The MuJoCo module also has a Claude Code plugin that [builds a cell from a description](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
+{{< tabs >}}
+{{% tab name="MuJoCo" %}}
+
+- The world's `lighting` attribute sets the lights and the sky.
+- The world's `floor_texture` attribute tiles an image across the floor.
+- A prop's or an obstacle's `texture` attribute puts an image on it.
+  Cameras see the texture; the **3D SCENE** tab shows the `color`.
+
+See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for each attribute.
+
+{{% /tab %}}
+{{% tab name="Isaac Sim" %}}
+
+- The world's `dome_light` attribute adds even lighting.
+- The world's `usd_stage` attribute opens your own USD stage of the cell.
+- A `usd` prop brings an object with real materials.
+
+Changes to the world and its props apply after you [reload the scene](#reload-the-scene-after-you-edit-it).
+See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for each attribute.
+
+{{% /tab %}}
+{{< /tabs >}}
 
 ## Set an arm's start pose {#set-an-arms-start-pose}
 
@@ -421,7 +435,7 @@ The arm appears on the **3D SCENE** tab in its home pose.
 ## Use your own robot model {#use-your-own-robot-model}
 
 If the simulator doesn't include your robot, load it from its own model files, such as a URDF, MJCF, or USD file.
-[Add your own robot model to a simulation](/simulate/add-a-robot-model/) covers finding the files, packaging them, and adding the robot to your machine.
+[Simulate hardware the simulator doesn't include](/simulate/add-a-robot-model/) covers finding the files, packaging them, and adding the hardware to your machine.
 Then [set its start pose](#set-an-arms-start-pose) so it starts clear of the scene.
 
 ## Import a scene from the 3D SCENE tab {#import-a-scene-from-the-3d-scene-tab}
@@ -511,6 +525,7 @@ When the module is running again, check the change in a camera image or on the *
 ## Move objects back to their starting poses {#move-objects-back-to-their-starting-poses}
 
 Between test runs, put the cell back where it started, or move one object, without reloading the scene.
+Moving props to different starting poses between runs keeps your code from working for only one layout.
 Send these commands to the world component from the DoCommand box on its card on the **CONTROL** tab, or with `do_command` from your code.
 
 To return to the starting poses:
@@ -578,5 +593,4 @@ Move the prop that's in the way first, with `set_prop_pose` or `park_props`, and
 
 ## What's next {#whats-next}
 
-- [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code that works against your scene on the real robot.
 - [Simulate a machine](/simulate/): learn how the world and frame system fit together, and how MuJoCo and Isaac Sim differ.

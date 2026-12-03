@@ -1,17 +1,20 @@
 ---
-title: "Add your own robot model to a simulation"
-linkTitle: "Add your own robot model"
+title: "Simulate hardware the simulator doesn't include"
+linkTitle: "Add your own hardware"
 weight: 55
 type: "docs"
 layout: "docs"
-description: "Package a robot's model files, upload them to the Viam registry, and load the robot and its gripper in a MuJoCo or Isaac Sim simulation."
+description: "Load an arm, gripper, mobile base, or other hardware that MuJoCo and Isaac Sim don't bundle from its own model files, packaged in the Viam registry."
 capabilities: ["simulation"]
 diataxis: how-to
 date: "2026-11-30"
 ---
 
-Simulate a robot that the MuJoCo and Isaac Sim modules don't bundle, such as an SO-101 or an xArm6, from model files you find online.
+Simulate hardware that the MuJoCo and Isaac Sim modules don't bundle, such as an arm, a gripper, a mobile base, or a robot with several limbs, from model files you find online.
 You package the files once, upload them to the Viam registry, and load them on any machine in your organization, including a cloud Isaac Sim machine you can't copy files to.
+
+The steps are the same for any hardware.
+This page's examples load an SO-101 arm and its gripper.
 
 ## Prerequisites {#prerequisites}
 
@@ -22,21 +25,39 @@ You package the files once, upload them to the Viam registry, and load them on a
 - Your organization ID.
   See [Find your IDs](/cli/manage-your-fleet/#find-your-ids).
 
-## How robot model packages work {#how-robot-model-packages-work}
+## How model packages work {#how-model-packages-work}
 
-A robot model is a model file, which describes the robot's links and joints, plus the mesh files it points to.
+A hardware model is a model file, which describes the hardware's links and joints, plus the mesh files it points to.
 You upload them together as an archive package: a versioned `.tar.gz` file stored in your organization in the Viam registry.
 
 When a machine's config lists the package, `viam-server` downloads it and unpacks it on the machine.
 Component attributes refer to the unpacked folder as `${packages.archive.<package-name>}`, and `viam-server` replaces that placeholder with the folder's path on that machine.
 The same config therefore works on your laptop, on your own GPU computer, and on a cloud simulation.
 
+## Hardware you can load from a model file {#hardware-you-can-load-from-a-model-file}
+
+Each simulator loads model files into some of its component models.
+Set the attribute in this table to a model file instead of setting `asset` to a bundled one:
+
+<!-- prettier-ignore -->
+| Hardware | MuJoCo | Isaac Sim |
+| --- | --- | --- |
+| Arm | `arm` model, `mjcf`: an MJCF or URDF file | `arm` model, `usd_path`: a USD or URDF file |
+| Gripper | `gripper` model, `mjcf`: an MJCF or URDF file, or the jaw in the arm's MJCF | `gripper` model: the jaw joints in the arm's file, named in `joint_names` |
+| Mobile base | `base` model, `mjcf`: an MJCF or URDF file | `base` model, `usd_path`: a USD or URDF file, with `wheel_joints`, `wheel_radius`, and `wheel_base` |
+| Robot with several limbs, such as a bimanual cell or a torso with arms | `robot` model, `mjcf`: an MJCF file, with each limb an `arm` that names the robot | One `arm` that loads the file with `usd_path`, and an `arm` for each other limb that attaches to it with `prim_path` |
+| Fixture or object | `obstacle` mesh, `mesh` prop, or `scene` MJCF | `usd` prop, or the world's `usd_stage` |
+
+Cameras, LIDARs, and sensors don't need a model file: use the simulator's own model and set its attributes, such as resolution and field of view, to match the real device.
+Hardware that isn't in this table, such as a gantry or a conveyor in MuJoCo, comes only from the simulator's own models.
+For every model and attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim#models) and the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim#models).
+
 ## 1. Find a model {#find-a-model}
 
-Look for a model file in a format your simulator reads:
+Look for a model file of your hardware in a format your simulator reads:
 
 - **URDF** (`.urdf`): both simulators.
-  Most robot vendors publish one in a description repository, often on GitHub.
+  Most hardware vendors publish one in a description repository, often on GitHub.
   The SO-101's is in the `Simulation/SO101` folder of [TheRobotStudio/SO-ARM100](https://github.com/TheRobotStudio/SO-ARM100).
 - **xacro** (`.urdf.xacro`): many ROS description packages, such as UFactory's for the xArm6, publish a xacro instead of a URDF.
   Expand it to a URDF with [`viam xacro convert`](/cli/reference/#xacro), which runs xacro in Docker; see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for how.
@@ -44,7 +65,8 @@ Look for a model file in a format your simulator reads:
   [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) has MJCF files tuned for MuJoCo, such as `robotstudio_so101`.
 - **USD** (`.usd`): Isaac Sim only.
 
-If your robot has a gripper, pick a file that includes it:
+If your hardware has parts that move together, such as an arm and its gripper, decide whether to load them from one file or from separate ones.
+For an arm with a gripper:
 
 - **MuJoCo:** use an MJCF that includes the gripper's actuator.
   MuJoCo loads a URDF arm only as far as its flange, so a URDF gives you the arm but not its gripper.
@@ -53,7 +75,7 @@ If your robot has a gripper, pick a file that includes it:
 
 Check the license of the repository you take the files from, and keep a copy of it with the files.
 
-This page uses the SO-101: Menagerie's `robotstudio_so101` MJCF in MuJoCo, and the SO-ARM100 repository's `so101_new_calib.urdf` in Isaac Sim.
+This page's examples use the SO-101: Menagerie's `robotstudio_so101` MJCF in MuJoCo, and the SO-ARM100 repository's `so101_new_calib.urdf` in Isaac Sim.
 Both include the SO-101's gripper.
 
 ## 2. Package the files {#package-the-files}
@@ -126,14 +148,21 @@ For every flag, see [`packages upload`](/cli/reference/#packages-upload).
 1. Click **Save**.
 
 `name` is the name the placeholder uses on this machine, and `package` is the package's ID in the registry.
-Pin a version, as here, so the robot doesn't change under your code when you upload a new one.
+Pin a version, as here, so the model doesn't change under your code when you upload a new one.
 
-## 5. Add the arm and gripper {#add-the-arm-and-gripper}
+## 5. Add the component {#add-the-component}
 
-Set the arm's model file attribute to a path in the package, instead of `asset`.
-Write the placeholder with its `archive` type, as `${packages.archive.so101-mjcf}`.
+Add the simulator's component model for your hardware, and set its model file attribute from the [table above](#hardware-you-can-load-from-a-model-file) to a path in the package, instead of `asset`.
+Write the placeholder with its `archive` type, as `${packages.archive.<package-name>}/<model-file>`.
 Without the type, `viam-server` looks for an ML model package and fails.
-Then add a gripper that drives the jaw in the arm's model file.
+
+Each model also needs to know which parts of the file it drives, such as an arm's joints, a base's wheels, or the link where an arm ends, when it can't work that out from the file.
+The attributes differ by model; the SO-101 example shows them for an arm and a gripper.
+For a mobile base, the MuJoCo `base` model reads the chassis and driven wheels from the file unless you set `chassis` and `wheels`, and the Isaac Sim `base` model needs `wheel_joints`, `wheel_radius`, and `wheel_base`.
+
+### Example: an arm and its gripper {#example-an-arm-and-its-gripper}
+
+This example adds the SO-101 arm from its model file, and then a gripper that drives the jaw in the same file.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
@@ -238,7 +267,7 @@ Then add a gripper that drives the jaw in the arm's model file.
    `joint_names` names the jaw joint in the arm's URDF, which the arm's own `joint_names` leaves out.
    `open_position` and `closed_position` are the joint's positions when open and closed, from its `<limit>` in the URDF, in the unit `position_unit` sets.
 
-A new robot model applies only after you [restart the module](/simulate/build-a-scene/#reload-the-scene-after-you-edit-it).
+A new model file applies only after you [restart the module](/simulate/build-a-scene/#reload-the-scene-after-you-edit-it).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -246,42 +275,44 @@ A new robot model applies only after you [restart the module](/simulate/build-a-
 Save the config.
 
 The SO-101 starts with every joint at zero, its arm straight out.
-To start it in another pose, set a home pose; see [Set an arm's start pose](/simulate/build-a-scene/#set-an-arms-start-pose).
-For every arm and gripper attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
+To start an arm in another pose, set a home pose; see [Set an arm's start pose](/simulate/build-a-scene/#set-an-arms-start-pose).
 
-The same placeholder works in any attribute that takes a file path, such as a gripper's or base's `mjcf`, an obstacle's `mesh`, or a scene's `mjcf` in MuJoCo, so you can package those files the same way.
-To set where the robot stands, see [Place a component](/simulate/build-a-scene/#place-a-component).
+The same placeholder works in any attribute that takes a file path, so you can package an obstacle's mesh, a prop's file, or a MuJoCo scene the same way.
+To set where the hardware stands, see [Place a component](/simulate/build-a-scene/#place-a-component).
 
-## 6. Verify the arm and gripper {#verify-the-arm-and-gripper}
+## 6. Verify the hardware {#verify-the-hardware}
 
-1. On the **LOGS** tab, check that there are no errors for `so101-arm` or `so101-gripper`.
+1. On the **LOGS** tab, check that there are no errors for the components you added.
 1. Open the **3D SCENE** tab.
-   The SO-101 stands where its frame puts it.
-1. On the **CONTROL** tab, open the `so101-arm` card and change the first joint's position by 30 degrees.
-   The arm turns about its base, on the **3D SCENE** tab and in any camera that sees it.
-1. Open the `so101-gripper` card, click **Grab**, then click **Open**.
-   In a camera stream, the jaw closes on **Grab** and opens on **Open**.
-   Check the stream rather than the result: with nothing in the jaw, **Grab** reports success in MuJoCo and failure in Isaac Sim.
+   The hardware stands where its frame puts it.
+1. On the **CONTROL** tab, open each component's card and move it a little, watching a camera stream that sees it:
+   - **Arm:** change the first joint's position by 30 degrees.
+     The arm turns about its base, on the **3D SCENE** tab and in the camera stream.
+   - **Gripper:** click **Grab**, then **Open**.
+     The jaw closes on **Grab** and opens on **Open**.
+     Check the stream rather than the result: with nothing in the jaw, **Grab** reports success in MuJoCo and failure in Isaac Sim.
+   - **Mobile base:** drive it forward a short distance.
+     The base moves forward, not backward or in a circle, which would mean its wheels are swapped or reversed.
 
-## Manage robot models {#manage-robot-models}
+## Manage model packages {#manage-model-packages}
 
-### Update a robot model {#update-a-robot-model}
+### Update a model package {#update-a-model-package}
 
 1. Change the files, and archive them again as in [Package the files](#package-the-files).
 1. Upload the archive with the same `--name` and a new `--version`, such as `1.0.1`.
 1. Change the package's `version` in each machine's config to the new version, and save.
 
-The **LOGS** tab shows the arm reconfiguring with no errors.
+The **LOGS** tab shows each component that uses the package reconfiguring with no errors.
 In Isaac Sim, restart the module to load the new version.
 The module imports a URDF again only when the URDF file itself changes, so if you changed only meshes, also change the URDF, for example with a comment.
 
-### Reuse a robot model on other machines {#reuse-a-robot-model-on-other-machines}
+### Reuse a model package on other machines {#reuse-a-model-package-on-other-machines}
 
-Add the `packages` entry, the arm, and the gripper to a fragment, and add the fragment to each machine that simulates the robot.
-Each machine then downloads the package and configures the robot with one change to its config, and updating the fragment's package version updates every machine.
+Add the `packages` entry and the components that use it to a fragment, and add the fragment to each machine that simulates the hardware.
+Each machine then downloads the package and configures the hardware with one change to its config, and updating the fragment's package version updates every machine.
 See [Reuse configuration with fragments](/fleet/reuse-configuration/).
 
-The robot appears on the **3D SCENE** tab of each machine you added the fragment to.
+The hardware appears on the **3D SCENE** tab of each machine you added the fragment to.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -315,7 +346,7 @@ Or give the gripper its own model file in its `mjcf` attribute.
 
 **Cause:** the module takes the low end of the jaw actuator's `ctrlrange` as open, and this jaw opens toward the high end.
 
-**Fix:** set the gripper's `open` and `closed` attributes to the actuator's targets, as in [Add the arm and gripper](#add-the-arm-and-gripper).
+**Fix:** set the gripper's `open` and `closed` attributes to the actuator's targets, as in [Example: an arm and its gripper](#example-an-arm-and-its-gripper).
 
 {{% /expand %}}
 
@@ -365,6 +396,5 @@ Balancing is safe for a link that never moves, such as a fixed base, but changes
 
 ## What's next {#whats-next}
 
-- [Build a simulated scene](/simulate/build-a-scene/): set the arm's start pose, and add objects and cameras around it.
-- [Simulate a machine you already have](/simulate/simulate-an-existing-machine/): use your packaged robot in a simulated copy of a real machine.
-- [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code you tested against the simulated robot on the real one.
+- [Build a simulated scene](/simulate/build-a-scene/): place the hardware, and add obstacles, props, and cameras around it.
+- [Simulate a machine you already have](/simulate/simulate-an-existing-machine/): use your packaged hardware in a simulated copy of a real machine.

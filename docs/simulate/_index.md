@@ -45,7 +45,7 @@ Both implement the standard Viam component APIs, so the code you write doesn't d
 | Learn Viam, or develop motion and pick-and-place code, on the computer you have | [Set up a simulation](/simulate/set-up-a-simulation/), with MuJoCo on your computer |
 | Train or test a vision model on realistic images, or simulate a robot you have as USD | [Set up a simulation](/simulate/set-up-a-simulation/), with Isaac Sim on a Viam cloud GPU |
 | Test code for a machine you already have on Viam, with real hardware or fake components | [Simulate a machine you already have](/simulate/simulate-an-existing-machine/) |
-| Simulate a workcell that isn't on Viam yet | [Set it up on Viam](/set-up-a-machine/first-machine/) and then make a simulated copy, or start a new simulation and [add your own robot model](/simulate/add-a-robot-model/) |
+| Simulate a workcell that isn't on Viam yet | [Set it up on Viam](/set-up-a-machine/first-machine/) and then make a simulated copy, or start a new simulation and [add your own hardware](/simulate/add-a-robot-model/) |
 
 Every simulation runs on a Viam machine, and where `viam-server` runs depends on the simulator:
 
@@ -95,8 +95,9 @@ Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) cove
 
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
 - [Add obstacles](/simulate/build-a-scene/#add-obstacles) for the arm to avoid, [add props](/simulate/build-a-scene/#add-props) for it to pick up, and [add cameras](/simulate/build-a-scene/#add-cameras).
-- [Make the scene match your cell](/simulate/build-a-scene/#make-the-scene-match-your-cell): measurements, lighting, textures, and example cells.
-- [Add your own robot model](/simulate/add-a-robot-model/) when the simulator doesn't include your robot, from model files you find online.
+- [Set lighting and textures](/simulate/build-a-scene/#set-lighting-and-textures), or [start from an example cell](/simulate/build-a-scene/#start-from-an-example-cell).
+- [Match the real cell](/simulate/simulate-an-existing-machine/#match-the-real-cell) when the simulation is a copy of a machine you already have.
+- [Add your own hardware](/simulate/add-a-robot-model/) when the simulator doesn't include it, from model files you find online.
 - [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab) (MuJoCo).
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 
@@ -104,7 +105,3 @@ Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) cove
 
 A cloud Isaac Sim simulation bills per minute while it runs.
 [Check its status, stop it, or restart it](/simulate/set-up-a-simulation/#manage-the-simulation) from the Viam app, ask the [AI assistant](/hardware/ai-assistant/) on the machine's page, or use the [Viam MCP server's simulation tools](/reference/mcp/#simulation-tools).
-
-## Move to real hardware {#move-to-real-hardware}
-
-[Move a simulated machine to real hardware](/simulate/move-to-real-hardware/) when your code works in simulation: copy the config, swap each simulated model for a real one, replace the world with obstacles, measure frames, and point your code at the real machine.

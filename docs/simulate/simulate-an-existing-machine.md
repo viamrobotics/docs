@@ -21,7 +21,7 @@ For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's reposito
 ## Prerequisites {#prerequisites}
 
 - A configured Viam machine to copy, with real hardware or with fake components.
-  The checks in steps 4 and 6 need it online: check its status in the Viam app, or check that `read_part_status` returns `online`.
+  The checks in steps 4 and 7 need it online: check its status in the Viam app, or check that `read_part_status` returns `online`.
 - A computer or GPU to run the simulator:
   - For MuJoCo, an Apple Silicon Mac or a Linux x86_64 computer.
     Check with `uname -sm`, which prints `Darwin arm64` or `Linux x86_64`.
@@ -242,7 +242,7 @@ You find a model file that describes the same hardware, load it from a registry 
    For the formats each simulator reads, and what a gripper needs, see [Find a model](/simulate/add-a-robot-model/#find-a-model).
 
 3. **Load it on the new machine.**
-   Package the files, upload them to the registry, add the package to the new machine, and add the arm and gripper, as steps 2 through 5 of [Add your own robot model](/simulate/add-a-robot-model/#package-the-files) describe.
+   Package the files, upload them to the registry, add the package to the new machine, and add the components, as steps 2 through 5 of [Simulate hardware the simulator doesn't include](/simulate/add-a-robot-model/#package-the-files) describe.
    Keep the original's component names.
    Then point the simulated arm at the real arm's kinematics, so the motion planner plans for the copy with the same kinematics it uses for the original:
 
@@ -293,7 +293,7 @@ You find a model file that describes the same hardware, load it from a registry 
 5. **Check the gripper.**
    On the copy's **CONTROL** tab, open the gripper's card, click **Grab**, then **Open**, and watch it in a camera stream.
    The jaws close and open as the real ones do.
-   If **Grab** opens the jaws, set the gripper's open and closed positions, as [Add the arm and gripper](/simulate/add-a-robot-model/#add-the-arm-and-gripper) describes.
+   If **Grab** opens the jaws, set the gripper's open and closed positions, as [Example: an arm and its gripper](/simulate/add-a-robot-model/#example-an-arm-and-its-gripper) describes.
 
 For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) can find model files from trusted sources and compare the copy's arm kinematics with the original's.
 
@@ -379,9 +379,30 @@ A component that reports no geometry is imported from the `geometry` in its fram
 The world's `reimport` command lists what it imported, with `missing` empty when it found every component.
 See [Importing geometry from other modules](https://github.com/viam-labs/viam-mujoco-sim/blob/main/docs/models/world.md#importing-geometry-from-other-modules).
 
-To add tables and objects the original's config doesn't describe, see [Build a simulated scene](/simulate/build-a-scene/).
+Step 6 adds the tables and objects the original's config doesn't describe.
 
-## 6. Verify the copy {#verify-the-copy}
+## 6. Match the real cell {#match-the-real-cell}
+
+The copy has the original's hardware and obstacle components, but not the rest of the real cell: the objects your code handles, fixtures the config doesn't describe, and how the cell looks to the cameras.
+Code that works in a scene that differs from the real cell, in where things stand or in how they look to the cameras, can fail when you run it on the original.
+To keep the two close:
+
+- **Measure from the original's world origin.**
+  The copy has the original's frames, so measure each table, fixture, and object from the same origin, such as the arm's base.
+  The same measurements then hold on both machines.
+- **Add everything the arm can hit.**
+  Add each table, wall, bin, and fixture in reach that the original's config doesn't have, at its real size, so the cameras and the motion planner both see it.
+  See [Add obstacles](/simulate/build-a-scene/#add-obstacles).
+  In MuJoCo, you can instead export the cell from the original's **3D SCENE** tab and [import it](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab).
+- **Match the objects.**
+  Add a prop for each object your code handles, the size of the real one, and start it where the real one starts.
+  See [Add props](/simulate/build-a-scene/#add-props).
+  Between runs, move the props to different starting poses with `set_prop_pose`, so your code doesn't work for only one layout; see [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses).
+- **Match what the cameras see.**
+  Set the lighting, colors, and textures to look like the real cell's, so a vision service detects the same things in both.
+  See [Set lighting and textures](/simulate/build-a-scene/#set-lighting-and-textures).
+
+## 7. Verify the copy {#verify-the-copy}
 
 Compare the frames on both machines:
 
@@ -450,7 +471,7 @@ With the Viam MCP server, ask your MCP client something like:
 The client makes the change with `set_machine_config`, which replaces the whole config.
 `update_machine_config_item` can't change a component's `model`.
 
-Check the machine as [step 6](#verify-the-copy) does, without the side-by-side comparison.
+Check the machine as [step 7](#verify-the-copy) does, without the side-by-side comparison.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -471,4 +492,3 @@ Then add a free port to the top level of the copy's JSON config, such as `"netwo
 ## What's next {#whats-next}
 
 - [Build a simulated scene](/simulate/build-a-scene/): add the tables, objects, and camera angles of your real cell to the copy.
-- [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): take code you develop against the copy back to the real machine.

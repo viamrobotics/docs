@@ -119,8 +119,8 @@ A model's `asset` attribute picks which bundled robot it loads.
 
 If your hardware isn't bundled:
 
-- **An arm, gripper, or other robot with a model file**, such as a URDF from its vendor: package the file and point the simulated model at it.
-  See [Add your own robot model](/simulate/add-a-robot-model/).
+- **Hardware with a model file**, such as an arm, a gripper, or a mobile base with a URDF from its vendor: package the file and point the simulated model at it.
+  See [Simulate hardware the simulator doesn't include](/simulate/add-a-robot-model/).
 - **Hardware with no simulated model**, such as a motor or a sensor the simulator doesn't model: add it as a `rdk:builtin:fake` component with no attributes, so your code can still call it.
   Each component API has a fake model, such as the [fake motor](/reference/components/motor/fake/) and the [fake sensor](/reference/components/sensor/fake/).
 
@@ -650,7 +650,7 @@ To make it match your real workcell, add what isn't hardware:
   The motion planner avoids only what's in the frame system, and props aren't, so each of these needs an obstacle there too.
   In MuJoCo, add it as an `obstacle` component, which the simulation and the planner both use.
   In Isaac Sim, add it as a fixed prop so the simulation has it, and also as an obstacle in the frame system so the planner avoids it.
-  A real machine needs these obstacles too: when you [move to real hardware](/simulate/move-to-real-hardware/#remove-the-world-and-turn-props-you-plan-around-into-obstacles), you turn each one into an obstacle component on the real machine.
+  A real machine needs these obstacles too, as [obstacle components](/motion-planning/obstacles/configure-workspace-obstacles/) in its config.
 
 Props don't appear on the **3D SCENE** tab on their own.
 To see them there, [add a world state store service](/simulate/build-a-scene/#show-props-on-the-3d-scene-tab).
@@ -665,7 +665,7 @@ See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-sce
 - [Add obstacles](/simulate/build-a-scene/#add-obstacles) to avoid and [props](/simulate/build-a-scene/#add-props) to pick up.
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
 - [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab) (MuJoCo).
-- [Make the scene match your cell](/simulate/build-a-scene/#make-the-scene-match-your-cell), from measurements to lighting.
+- [Set lighting and textures](/simulate/build-a-scene/#set-lighting-and-textures), or [start from an example cell](/simulate/build-a-scene/#start-from-an-example-cell).
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 
 ## 9. Manage the simulation {#manage-the-simulation}
@@ -773,4 +773,3 @@ With the simulation running, build on it as you would on a real machine:
 - [Manage data](/data/): capture images and readings from the simulated components and sync them to the cloud.
 - [Train and deploy ML models](/train/): train a model on the images you capture from the simulation.
 - [Build and deploy modules](/build-modules/): write the logic that runs your robot's task, and test it against the simulation.
-- [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code you write against this simulation on a real robot.
