@@ -244,7 +244,7 @@ Check `clamp_counts` first. It should stay near zero. A count that keeps climbin
 
 1. Rule out units and joint order first. Wrong units clamp on every tick from the first one. A speed limit clamps only during fast moves.
 2. If it's really speed, raise `max_vel_degs_per_sec` in small steps, for example 10 degrees per second at a time. Keep it well below the xArm's rated joint speed, because this clamp is the only velocity bound on the arm. Keep the physical emergency stop within reach.
-3. Some clamping is an acceptable cost of a slower arm.
+3. If the count still climbs only during the fastest moves, you can leave it. The clamp only makes the arm move a little slower than your demonstrations did.
 
 {{< checkpoint >}}
 From a fresh block layout, send `{"command": "start"}` to `act-controller`. The xArm stacks the red block on the green one with no human input.

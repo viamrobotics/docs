@@ -25,7 +25,7 @@ Before you touch any hardware, get the mental model for the whole workshop: how 
 
 Instead of writing code that says how to stack a block, you show the robot. That's imitation learning: you record what a person does, and a model learns to map observations (camera images plus joint state) to actions (the next joint positions).
 
-This workshop uses ACT, which stands for Action Chunking with Transformers. ACT predicts a chunk of future actions at once instead of one action at a time, which is why it handles smooth, precise motion well with about 50 demonstrations.
+This workshop uses ACT, which stands for Action Chunking with Transformers. ACT predicts a chunk of future actions at once instead of one action at a time, so small errors don't compound from one step to the next and the motion comes out smooth. It also learns from few demonstrations: on the reference cell, 58 were enough for a policy that stacks the block.
 
 ## The loop on Viam {#the-loop-on-viam}
 
