@@ -115,6 +115,7 @@ distribution, or custom build pipelines.
 | **Source control**       | Managed by Viam                        | Your own git repository                      |
 | **Build system**         | Cloud build on save (Go only)          | Cloud build (GitHub Actions) or local builds |
 | **Versioning**           | Automatic (each save is a new version) | You choose semantic versions                 |
+| **Python packages**      | Viam SDK and standard library only     | Any packages you list                        |
 | **Visibility**           | Private to your organization           | Private or public                            |
 
 Both types run identically at runtime, as child processes communicating with

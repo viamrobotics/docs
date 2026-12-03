@@ -37,14 +37,14 @@ Each configured component and service appears as a card. What you can do depends
 | Input controller   | View button and axis states                              |
 | Motor              | Set power, set RPM, go to position, read position        |
 | Movement sensor    | Read position, orientation, velocity                     |
-| Power sensor       | Read voltage, current, power                             |
+| Power sensor       | Read voltage, current, power, battery percent            |
 | Sensor             | Read current values                                      |
 | Servo              | Set angle, read current angle                            |
 | Switch             | Toggle position                                          |
 | Generic component  | Send custom commands (DoCommand)                         |
 | Discovery service  | View discovery results                                   |
 | ML model service   | Run inference                                            |
-| Navigation service | View and set navigation goals                            |
+| Navigation service | Send custom commands (DoCommand), get status             |
 | SLAM service       | View map and pose                                        |
 | Vision service     | Run detections and classifications on camera feeds       |
 | Generic service    | Send custom commands (DoCommand)                         |
@@ -98,6 +98,7 @@ The Viam mobile app provides similar access from your phone:
 - Adjust component settings
 - Switch between components
 - Restart, rename, and delete machines
+- Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
 - Move an arm by moving your phone (arm controller)
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)

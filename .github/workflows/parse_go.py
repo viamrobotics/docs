@@ -13,6 +13,7 @@ go_resource_overrides = {
     "input_controller": "input",
     "movement_sensor": "movementsensor",
     "power_sensor": "powersensor",
+    "pose_tracker": "posetracker",
     "generic_service": "generic",
     "base_remote_control": "baseremotecontrol",
     "data_manager": "datamanager",

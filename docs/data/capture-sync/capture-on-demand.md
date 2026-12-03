@@ -96,6 +96,12 @@ Set `capture_control_sensor` on the data management service, with the sensor's n
 
 Within a moment, the service starts applying the sensor's readings.
 
+The service finds the sensor without it being in `depends_on`.
+Until it finds the sensor, it captures components that have capture configured at their own frequency.
+To keep the service from starting until the sensor is running, add the sensor to the service's `depends_on`.
+If you do, remove the sensor from `depends_on` before you disable it.
+Viam leaves disabled resources out of the machine's configuration, so the service can't start without that dependency, and all capture and sync stop.
+
 ## 3. Start and stop recording {#start-and-stop-recording}
 
 Send the sensor `DoCommand` calls.
@@ -135,12 +141,55 @@ For this to work:
   See [Supported resources](/data/capture-sync/capture-and-sync-data/#supported-resources).
 - Don't name a method that needs extra parameters.
   The board methods `Analogs` and `Gpios` need parameters, so a capture control sensor can't enable them.
+- Don't name `DoCommand`.
+  It needs a `docommand_input` payload, which you can only set in the component's capture configuration.
+  To record `DoCommand`, [configure it and disable it](#capture-a-configured-method-only-while-recording).
 
 If the service can't find the component, or the method isn't capturable, it logs a warning and skips that entry.
+
+## Capture a configured method only while recording {#capture-a-configured-method-only-while-recording}
+
+To capture a method only while you record, but keep its settings, such as its `additional_params`, in the component's configuration, configure the method with `disabled: true`.
+`DoCommand` needs this, because its payload can only come from the configuration:
+
+```json
+{
+  "name": "my-sensor",
+  "api": "rdk:component:sensor",
+  "model": "rdk:builtin:fake",
+  "service_configs": [
+    {
+      "type": "data_manager",
+      "attributes": {
+        "capture_methods": [
+          {
+            "method": "DoCommand",
+            "capture_frequency_hz": 1,
+            "additional_params": {
+              "docommand_input": { "command": "get_status" }
+            },
+            "disabled": true
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+Then list the component and method in the sensor's `resources`, for example `{ "resource_name": "my-sensor", "method": "DoCommand" }`.
+
+A method with `disabled: true` isn't captured on its own.
+While the capture control sensor sets a frequency above `0` for it, the method is captured at that frequency, with its configured `additional_params`.
+A frequency of `0` stops it.
+An override that doesn't set a frequency leaves it disabled.
+The `capture-control` module sets one in every reading: `default_capture_frequency_hz` until the first `start_capture`, the recording's frequency while recording, and `0` after `stop_capture`.
 
 ## Troubleshooting
 
 - **Nothing is captured.** If the data management service can't find the sensor, or `capture_control_sensor` has no `key`, it logs an error and ignores the sensor. It picks up a sensor that becomes available later, such as one from a module that starts slowly.
+- **`DoCommand` capture fails with `DoCommand missing payload`.** The sensor enabled `DoCommand` on a component that has no `DoCommand` capture configured, so there's no `docommand_input` to send. [Configure the method with `disabled: true`](#capture-a-configured-method-only-while-recording) instead.
+- **The data management service doesn't start after you disable the sensor.** Viam leaves resources with `disabled: true` out of the configuration it sends to the machine. If the data management service lists the sensor in `depends_on`, that dependency no longer exists, so the service can't be built. Remove the sensor from `depends_on`.
 - **A recording ended early or split into two sequences.** If the sensor fails while you're recording, capture can fall back to each component's own settings and the open sequence can close. Look for warnings about the capture control sensor on the **LOGS** tab.
 
 ## Advanced: write your own capture control sensor {#write-your-own-sensor}

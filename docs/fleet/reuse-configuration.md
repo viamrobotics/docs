@@ -123,7 +123,8 @@ In the fragment's JSON editor, replace a value with a variable object:
       "attributes": {
         "trigger_pin": {
           "$variable": {
-            "name": "trigger-pin"
+            "name": "trigger-pin",
+            "default_value": "37"
           }
         },
         "echo_int_pin": {
@@ -137,7 +138,14 @@ In the fragment's JSON editor, replace a value with a variable object:
 }
 ```
 
-When you apply this fragment to a machine, set the variable values in the fragment card's **Variables** section. Any variables you don't set use the placeholder value as a default.
+When you apply this fragment to a machine, set the variable values in the fragment card's **Variables** section.
+
+The `$variable` object takes these fields:
+
+- `name` (string, required): the variable's name, which you set on each machine.
+- `default_value` (any JSON type, optional): the value to use when a machine doesn't set the variable. It's used as-is, so a number, object, or array stays that type.
+
+A variable the machine doesn't set uses its `default_value`, so in the example above `trigger_pin` is `"37"` unless the machine sets `trigger-pin`. If a variable has no `default_value` and the machine doesn't set it, the machine's configuration fails to load, with an error that lists the missing variables (`variable(s) not defined: sensor-name, echo-pin`).
 
 ## Override specific settings
 
@@ -165,6 +173,8 @@ In JSON mode, overrides use the `fragment_mods` array with [MongoDB update opera
 ```
 
 Supported operators: `$set` (change or add a value), `$unset` (remove a value).
+
+If you added the fragment with a [prefix](#avoid-resource-name-conflicts-with-a-prefix), use the prefixed resource name in the path. For example, with the prefix `front`, the path to `motor1`'s `max_rpm` is `components.front-motor1.attributes.max_rpm`.
 
 ## Version and tag fragments for staged rollouts
 
