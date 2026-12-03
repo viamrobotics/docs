@@ -96,7 +96,9 @@ With `align_on_start`, each session first drives the leader to where the mapping
 
 - **The leader's tip points a different way from the follower's:** change `tool_orientation`.
 - **The leader ends up far from the follower, or at the edge of its reach:** change `origin_translation_mm` so the follower's starting pose maps into the middle of the leader's workspace.
+  A good starting value is the follower's home position minus `scale` times the leader's tip position.
   The `status` command reports the gap after alignment as `align_position_error_mm` and `align_orientation_error_deg`.
+  To make `start` refuse a gap larger than you want, set `align_max_position_error_mm`.
 - **The follower moves too far or too little for your hand:** change `scale`.
 
 A leader with fewer joints than the follower can't always match the follower's pose, so some gap is normal.
@@ -214,6 +216,11 @@ Move the leader more slowly, or raise `max_speed_mm_per_s` and `max_rotation_deg
 The service sends one gripper command at a time and waits for it to finish before sending the latest opening.
 A follower gripper whose command returns only once the jaws arrive, such as the xArm gripper's `set`, therefore updates about once a second.
 Open and close the leader's gripper slowly, and pause before you grab.
+{{% /expand %}}
+
+{{% expand "status shows a climbing rejected count" %}}
+The service throws out leader readings that jump too far, too fast, and counts them in `rejected`.
+A count that keeps climbing usually means a loose leader cable or a noisy servo.
 {{% /expand %}}
 
 {{% expand "The follower moves in a different direction from the leader" %}}

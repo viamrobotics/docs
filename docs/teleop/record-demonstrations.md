@@ -73,6 +73,7 @@ Record the follower, not the leader: a trained policy drives the follower, and i
 - `GetImages` records each camera.
 
 Leave each resource's own data capture off, so it captures only during episodes, and every resource captures at the same rate, the session's FPS.
+Don't set the sensor's `default_capture_frequency_hz`: a nonzero value captures between episodes too.
 For the sensor's other attributes, see [Add the `capture-control` sensor](/data/capture-sync/capture-on-demand/#add-the-sensor).
 
 ## 2. Open the recording app {#open-the-recording-app}
@@ -86,7 +87,11 @@ Either way, the machine and your browser need internet access.
 
 In the app, choose the home set (the arm-position-saver switches that **H** sends home) and your capture control sensor as the **Controller**.
 Then set the session's FPS, number of episodes, episode length and reset time, and add a task for each thing you'll demonstrate, such as "put the block in the box".
-Use the same FPS for every session you'll train on together.
+Leave FPS at its default, 10, and use the same FPS for every session you'll train on together: training rejects sequences recorded at mixed rates.
+
+Each episode's task becomes its instruction in the dataset.
+An ACT policy ignores the instruction and learns one behavior from every episode, so record one task per dataset for ACT.
+A language-conditioned policy such as SmolVLA follows the instruction, so one dataset can hold several tasks.
 
 ## 4. Record episodes {#record-episodes}
 
@@ -109,12 +114,19 @@ Make each demonstration look like the others: start from the same pose, move at 
 A policy learns from what it sees, so hesitations and failed attempts teach it to hesitate and fail.
 If a demonstration goes wrong, finish the episode and discard it in review.
 
+Vary where the objects start, spread about evenly across the work area: the center, left, right, near the arm's base, and far from it.
+A policy does worst where its demonstrations were thinnest.
+Keep people and extra objects out of the cameras' view.
+
 Pressing **T** during an episode turns teleop off and ends the episode.
 
 ## 5. Review episodes {#review-episodes}
 
 When the session ends, open **Review session**, and press **K** to keep or **D** to discard each episode as it plays.
 The app tags each episode's sequence `review:keep` or `review:discard`, and deletes nothing.
+
+Discard an episode if the task failed, the arm paused for a long time, the gripper grasped again, the arm left a camera's view, or the app marked the episode partial.
+When in doubt, discard it; you can always record more.
 For reviewing earlier sessions, see [Reviewing episodes](https://github.com/viam-labs/capture-control-webapp#reviewing-episodes) in the app's README.
 
 ## 6. Verify the kept episodes {#verify-the-kept-episodes}
