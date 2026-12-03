@@ -219,6 +219,7 @@ Clients in other languages, and Go code built against an RDK earlier than v1.18.
 ```go
 import "google.golang.org/protobuf/encoding/protojson"
 
+// req is the motion.MoveReq from the previous example.
 pbReq, err := req.ToProto("builtin")
 if err != nil {
     logger.Fatal(err)
@@ -244,7 +245,9 @@ If the request sets `return_partial_plan` to `true` in `Extra`, the planner can
 return a trajectory that reaches only some of the goals. The response then also
 carries `"plan_partialwp"` (`motion.DoPlanPartialWaypoint`), the number of goals
 the trajectory reaches. A response without that key is a complete plan.
-viam-server releases before v1.18.0 return partial plans without marking them.
+Some earlier viam-server releases return partial plans without marking them, so
+with a viam-server release before v1.18.0, a response without the key may still
+be a partial plan.
 
 The trade-offs versus the in-process call:
 
