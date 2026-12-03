@@ -129,11 +129,11 @@ The builtin service compiles the defaults below into the binary. To change them 
 
 The builtin motion service supports the following commands through `DoCommand`:
 
-| Command               | Description                                                               |
-| --------------------- | ------------------------------------------------------------------------- |
-| `"plan"`              | Generate a motion plan without executing it.                              |
-| `"execute"`           | Execute a previously generated plan.                                      |
-| `"executeCheckStart"` | Execute a plan after verifying the arm is at the expected start position. |
+| Command               | Description                                                                                                                 |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `"plan"`              | Generate a motion plan without executing it. A partial plan also sets `"plan_partialwp"` to the number of goals it reaches. |
+| `"execute"`           | Execute a previously generated plan.                                                                                        |
+| `"executeCheckStart"` | Execute a plan after verifying the arm is at the expected start position.                                                   |
 
 ## CLI commands
 

@@ -19,7 +19,6 @@ tags:
     "session management",
   ]
 aliases:
-  - /dev/reference/apis/sessions/
   - /program/apis/sessions/
   - /build/program/apis/sessions/
   - /appendix/apis/sessions/

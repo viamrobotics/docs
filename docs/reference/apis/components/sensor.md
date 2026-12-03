@@ -11,7 +11,6 @@ images: ["/icons/components/sensor.svg"]
 date: "2022-10-10"
 aliases:
   - /operate/modules/component-apis/sensor/
-  - /dev/reference/apis/components/sensor/
   - /appendix/apis/components/sensor/
 # updated: ""  # When the content was last entirely checked
 ---
