@@ -52,6 +52,27 @@ The panel header can open a [frame POV widget](/visualization/3d-scene/3d-scene-
 
 Each data stream has its own refresh rate: **Pose refresh rate** on the **Frames** tab, and **Refresh rate** on the **Cameras** and **Vision** tabs. A stream's folder in the **World** panel also has a settings button that opens the same controls.
 
+## Camera coverage
+
+The scene draws each camera's view frustum as a wireframe pinned to the camera's frame, so
+you can see what a camera reaches without opening its feed: whether a bin is in view at the
+current arm pose, or whether two cameras leave a blind spot between them. The frustum's shape
+comes from the intrinsics the camera reports through `GetProperties`; nothing is rendered or
+ray-traced from the camera's point of view. A camera that reports no intrinsics, or that has
+no frame, draws no frustum.
+
+Coverage is on by default. To change it, open **Settings** > **Sensors**:
+
+- **Camera coverage** turns every frustum on or off.
+- **Range (m)** sets how far out each frustum is drawn, 2 m by default. Cameras report no
+  depth range, so this is a display choice, not a sensing limit.
+- Under **Cameras**, a switch per camera on the machine shows or hides that camera's frustum.
+  A camera whose frustum can't be drawn says why: **No intrinsics reported** or **Couldn't
+  read camera properties**.
+
+To show or hide one camera's frustum from the scene instead, select the camera's frame and
+use the **show coverage** switch on the Details panel's **Appearance** tab.
+
 ## Export the scene for simulation
 
 To load the scene into a simulator such as Gazebo, Isaac Sim, or MuJoCo, click **Export scene
