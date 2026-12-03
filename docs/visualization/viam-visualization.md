@@ -122,8 +122,9 @@ only files that match that prefix.
 
 ## Export a scene for simulation
 
-Viam Visualization can export the current scene as URDF and MJCF, so you can load it into
-a simulator such as Gazebo, Isaac Sim, or MuJoCo. Click **Export scene as URDF and MJCF**
+Viam Visualization, and the **3D SCENE** tab in the Viam app, can export the current scene
+as URDF and MJCF, so you can load it into a simulator such as Gazebo, Isaac Sim, or MuJoCo.
+Click **Export scene as URDF and MJCF**
 (download icon) in the toolbar. The app downloads <file>scene-urdf-mjcf.zip</file>, which
 contains:
 

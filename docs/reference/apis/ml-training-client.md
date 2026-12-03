@@ -8,7 +8,6 @@ capabilities: ["sdks", "ml-training"]
 diataxis: reference
 tags: ["cloud", "sdk", "viam-server", "networking", "apis", "ml model", "ml"]
 aliases:
-  - /dev/reference/apis/ml-training-client/
   - /program/apis/ml_training-client/
   - /build/program/apis/ml-training-client/
   - /appendix/apis/ml-training-client/
