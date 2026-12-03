@@ -194,6 +194,6 @@ viam dataset export \
 python -c "import io, zipfile, pandas as pd; z = zipfile.ZipFile('xarm-stacking-v1/<dataset-id>.zip'); print(len(pd.read_parquet(io.BytesIO(z.read('sequences.parquet')))))"
 ```
 
-The number should equal your keep count. For every column in the export, see [Sequence dataset format](/train/sequence-dataset-format/).
+The number should equal your keep count. For every column in the export, see [Sequence datasets](/train/dataset-formats/#sequence-datasets).
 
 {{< workshop-nav >}}
