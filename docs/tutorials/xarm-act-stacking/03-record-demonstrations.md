@@ -18,36 +18,25 @@ capabilities: ["data-capture", "sequences", "teleop", "viam-apps", "docs"]
 diataxis: workshop
 ---
 
-Now you teach by showing. You teleoperate the xArm6 through about 50 stacks, and the capture-control webapp records each one as an episode: one data sequence of the follower's joints, gripper, and both cameras. You set up capture first, then practice, then record.
+Now you teach by showing. You teleoperate the xArm6 through about 50 stacks, one episode each. The capture-control webapp manages the episodes: it tells the capture control sensor when each one starts and stops, and the sensor turns capture on and off. Each episode becomes one [data sequence](/data/sequences/) of the follower's joints, gripper, and both cameras. You set up capture first, then practice, then record.
 
 ## Add the capture control sensor {#add-the-capture-control-sensor}
 
-A capture control sensor tells the data management service what to capture and when. Add a sensor named `demo-capture` to your machine config. It comes from the `viam:capture-control` module, model `viam:capture-control:capture-control-sensor`. First, add the module to your machine config:
+A capture control sensor tells the data management service what to capture and when. Add one from the `viam:capture-control` module:
+
+1. On the **CONFIGURE** tab, click **+** and select **Blocks**.
+2. Search for `capture-control` and select the `sensor / capture-control:capture-control-sensor` result.
+3. Name it `demo-capture` and click **Add to machine**. This also adds the `viam:capture-control` module to your config.
+4. In the sensor's attributes, list the four things the policy learns from, then save:
 
 ```json
 {
-  "type": "registry",
-  "name": "viam_capture-control",
-  "module_id": "viam:capture-control",
-  "version": "0.1.1"
-}
-```
-
-Then add the sensor. It lists the four things the policy learns from:
-
-```json
-{
-  "name": "demo-capture",
-  "api": "rdk:component:sensor",
-  "model": "viam:capture-control:capture-control-sensor",
-  "attributes": {
-    "resources": [
-      { "resource_name": "xarm", "method": "JointPositions" },
-      { "resource_name": "xarm-gripper", "method": "DoCommand" },
-      { "resource_name": "wrist-cam", "method": "GetImages" },
-      { "resource_name": "scene-cam", "method": "GetImages" }
-    ]
-  }
+  "resources": [
+    { "resource_name": "xarm", "method": "JointPositions" },
+    { "resource_name": "xarm-gripper", "method": "DoCommand" },
+    { "resource_name": "wrist-cam", "method": "GetImages" },
+    { "resource_name": "scene-cam", "method": "GetImages" }
+  ]
 }
 ```
 
@@ -59,7 +48,7 @@ For every attribute and command, see [Start and stop capture on demand](/data/ca
 
 ## Connect it to the data manager {#connect-it-to-the-data-manager}
 
-Your machine has no data management service yet, so add one. Point it at the sensor with `capture_control_sensor`, and add the sensor to its `depends_on`:
+Your machine has no data management service yet, so add one. Point it at the sensor with `capture_control_sensor`:
 
 ```json
 {
@@ -68,8 +57,7 @@ Your machine has no data management service yet, so add one. Point it at the sen
   "model": "rdk:builtin:builtin",
   "attributes": {
     "capture_control_sensor": { "name": "demo-capture", "key": "overrides" }
-  },
-  "depends_on": ["demo-capture"]
+  }
 }
 ```
 
@@ -80,7 +68,7 @@ The module turns capture off between recordings, so nothing is captured outside 
 You start and stop episodes from the webapp. Open it either way:
 
 - Serve it from the machine. Add the `viam-labs:capture-control-webapp` module, version `0.3.0`, then add a `generic` service named `capture-app` with the model `viam-labs:capture-control:webapp`. It serves on port 8888 by default, so open `http://<machine-ip>:8888`.
-- Open the hosted app at `https://capture-control-webapp_viam-labs.viamapplications.com`.
+- Open the hosted app at `https://capture-control-webapp_viam-labs.viamapplications.com`. Choose your organization, then your location, then your machine. The capture-control app loads once you've picked a machine.
 
 The app always signals through `app.viam.com`, so the machine and your browser need internet access.
 
@@ -92,7 +80,9 @@ Under **Robot setup**, the app lists `teleop` as the teleop service, and pressin
 
 ## Add the task {#add-the-task}
 
-Add the task `stack the red block on the green block` as task 1. The number keys 1 to 9 pick the task for the next episode.
+Click **+ add task**, enter `stack the red block on the green block`, and press **Enter**. It becomes task 1. The number keys 1 to 9 pick the task for the next episode.
+
+{{<imgproc src="/tutorials/xarm-act-stacking/webapp-add-task.png" resize="520x" declaredimensions=true alt="The capture-control webapp's task row: task 1, stack the red block on the green block, next to the + add task field." class="imgzoom">}}
 
 Each episode is tagged `task:<task>`, `session:<id>`, and `fps:<fps>`. The `<task>` is whichever task was active when the episode started. Training copies the `task:` tag into the dataset as the episode's instruction. ACT ignores the instruction and learns one behavior from every episode, so record only this one task for an ACT policy. Language-conditioned policies, such as SmolVLA, learn to follow the instruction, so one dataset can hold several tasks.
 

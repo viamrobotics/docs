@@ -1,6 +1,6 @@
 ---
 title: "Teach an xArm6 to Stack Blocks"
-linkTitle: "xArm6 robot learning workshop"
+linkTitle: "Teach an xArm6 to Stack Blocks"
 type: "docs"
 layout: "docs"
 weight: 70
@@ -38,17 +38,11 @@ companion_repo: "https://github.com/viam-devrel/xarm-act-stacking"
 no_list: true
 ---
 
-You'll teach a robot arm a skill by showing it rather than programming it. You hand-guide an SO-ARM101 leader arm, the xArm6 follows, Viam records each demonstration, and a policy trained on those recordings stacks blocks on its own.
+You'll teach a robot arm a skill by showing it instead of programming it. You move an SO-ARM101 leader arm by hand, the xArm6 copies you, and Viam records each demonstration. Then you train a policy on those recordings, and the xArm6 stacks the blocks by itself.
 
-The hardware is mixed on purpose. The leader and follower have different kinematics, and the platform connects them through leader-follower teleop and the frame system.
+The leader and follower are different arms, and Viam connects them.
 
 {{<video webm_src="/tutorials/xarm-act-stacking/policy-rollout.webm" mp4_src="/tutorials/xarm-act-stacking/policy-rollout.mp4" poster="/tutorials/xarm-act-stacking/policy-rollout-poster.jpg" alt="The xArm6, running the trained ACT policy with no human input, picks up the red block, carries it over the green block, lowers it, and lets go, leaving the red block stacked on the green one." max-width="360px">}}
-
-## This is a workshop {#this-is-a-workshop}
-
-The workshop runs in phases, and each one ends with a checkpoint that confirms it worked before you move on. Do them in order.
-
-Milestone one is a trained model version (Phase 5). Milestone two is the arm stacking a block on its own (Phase 6). Phase 7 is optional, and it's where hackathon teams branch off.
 
 ## Required hardware {#required-hardware}
 
@@ -57,7 +51,7 @@ Milestone one is a trained model version (Phase 5). Milestone two is the arm sta
 - **An Intel RealSense wrist camera**, mounted on the xArm6. The workshop uses it for color only.
 - **A USB webcam**, fixed on a stand beside the table, facing the work area.
 - **Two blocks** in contrasting colors, sized for the xArm gripper.
-- **An x86 Linux computer** that runs `viam-server` and inference. An NVIDIA GPU is recommended for inference.
+- **An x86 Linux computer** that runs `viam-server` and inference.
 
 ## Phases {#phases}
 

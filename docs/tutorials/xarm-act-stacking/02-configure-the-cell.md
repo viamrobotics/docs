@@ -60,17 +60,18 @@ Pasting replaces the machine's whole config, so start from a new machine, or cop
 The resource names in `cell.json` are the names every later phase uses, so don't rename them. Edit only the values that differ per cell, in each resource's card or in JSON mode:
 
 - The xArm `host` IP address.
-- The leader's serial `port`.
+- The RealSense `serial_number`.
 - The webcam's `video_path`.
+- The leader's serial `port`.
 - The teleop mapping.
 
-Each step below shows the part of the resource to review. Change only the values the step names.
+Each step below shows the part of the resource to review, and how to find the value to fill in. Change only the values the step names.
 
 ## Review the follower: xArm6 and gripper {#review-the-follower-xarm6-and-gripper}
 
 The xArm6 is the follower. The `viam:ufactory` module provides both the arm and the gripper. The gripper's `arm` attribute makes the arm a dependency of the gripper, because the gripper shares the arm's connection.
 
-Edit the `host` on `xarm` to your arm's IP address:
+Edit the `host` on `xarm` to your arm's IP address. It's printed on the sticker on the xArm control box. The computer running `viam-server` must be on the same subnet as the arm. For how to set that up over a direct Ethernet cable, see the [`viam:ufactory` module's networking notes](https://github.com/viam-modules/viam-ufactory-xarm#networking).
 
 ```json
 {
@@ -88,29 +89,37 @@ The gripper config points at the arm:
 
 The gripper also has a frame with `parent: "xarm"`, 105 mm out from the flange and turned 180 degrees, with a box geometry around the jaws so the motion planner accounts for their size. The frame matters because teleop drives the gripper frame (`follower_component`), so the gripper's tool center point, not the arm's flange, tracks the leader. For the general concept, see [Arm and end effector frames](/motion-planning/frame-system/end-effector-frames/).
 
-Open the **CONTROL** tab and find the `xarm` test card. Press **Current position** under **MoveToPosition** to fill the pose values. Then jog a joint a small amount with the **+** and **-** buttons.
+Open the **CONTROL** tab and find the `xarm` test card. **GetJointPositions** shows the arm's current joint angles. Under **MoveToJointPositions**, jog one joint with its **-5°** or **+5°** button.
 
 {{< alert title="The arm is about to move" color="caution" >}}
 Clear the workspace and keep the e-stop within reach. Change one joint by a small amount at a time.
 {{< /alert >}}
 
 {{< checkpoint >}}
-Pressing **Current position** fills the pose values, and jogging a joint moves the physical xArm6. If nothing moves, confirm `host` is correct and check the **LOGS** tab for a connection error.
+**GetJointPositions** shows the arm's joint angles, and jogging a joint moves the physical xArm6. If nothing moves, confirm `host` is correct and check the **LOGS** tab for a connection error.
 {{< /checkpoint >}}
 
 ## Review the cameras {#review-the-cameras}
 
-There are two cameras. Edit the webcam's `video_path` to match your machine.
+There are two cameras. Edit the RealSense's `serial_number` and the webcam's `video_path` to match your hardware.
 
 `wrist-cam` is the RealSense, configured for color only. That way `GetImages` returns no depth image, and training sees exactly two image features: `wrist-cam` and `scene-cam`. Both cameras run at 640 by 480, which is plenty for the policy and keeps every frame small.
 
 ```json
 {
+  "serial_number": "<your-realsense-serial>",
   "sensors": ["color"],
   "width_px": 640,
   "height_px": 480
 }
 ```
+
+To find the serial number, use the RealSense module's discovery service:
+
+1. On the **CONFIGURE** tab, click **+**, select **Blocks**, search for `realsense`, and add the `realsense/discovery` service. Save.
+2. Open the service's **TEST** panel. It lists each connected RealSense with its `serial_number` filled in.
+3. Copy the `serial_number` into `wrist-cam`. Don't add the suggested component, because `wrist-cam` already exists.
+4. Delete the discovery service and save.
 
 Plug the RealSense into a USB 3 port with a USB 3 cable. Over USB 2, it can stall and return stale frames or none at all.
 
@@ -124,7 +133,14 @@ Plug the RealSense into a USB 3 port with a USB 3 cable. Over USB 2, it can stal
 }
 ```
 
-To find the webcam's path or ID, see [Using `video_path`](/reference/components/camera/webcam/#using-video_path). An ID is more consistent than a path.
+To find the path, use the `find-webcams` discovery service:
+
+1. On the **CONFIGURE** tab, click **+**, select **Blocks**, search for `find-webcams`, and add the `discovery / find-webcams:webcam-discovery` service. Save.
+2. Open the service's **TEST** panel. It lists each connected webcam with its `video_path`.
+3. Copy your webcam's `video_path` into `scene-cam`. Don't add the suggested component.
+4. Delete the discovery service and save.
+
+For more ways to find the path, see [Using `video_path`](/reference/components/camera/webcam/#using-video_path).
 
 Open the **CONTROL** tab and check each camera card. With the arm at home, the views should look like this: the wrist camera looks straight down at the work area, and the scene camera sees the blocks from the side, with the arm entering from one edge.
 
@@ -138,13 +154,23 @@ Both `wrist-cam` and `scene-cam` show a live color image. The `wrist-cam` card s
 
 The config adds `leader-arm` and `leader-gripper`, the hand-guided SO-ARM101. You only need to edit its serial `port`.
 
-To find the port, add the SO-ARM101 module's discovery service the way [Phase 2 of the SO-ARM101 palletizing tutorial](/tutorials/so-arm101-palletizing/configure-the-arm/) describes. Its **TEST** panel returns a suggested arm config with the detected `port` filled in. Copy the `port` value into `leader-arm`'s `port`. Don't add the components the discovery service suggests, because your config already has them.
+To find the port, use the SO-ARM101 module's discovery service:
+
+1. On the **CONFIGURE** tab, click **+**, select **Blocks**, search for `so101`, and add the `so101-arm/discovery` service. Save.
+2. With the leader connected and powered, open the service's **TEST** panel. It returns a suggested arm config with the detected `port` filled in.
+3. Copy the `port` into `leader-arm`. Don't add the suggested components, because your config already has them.
+4. Delete the discovery service and save.
 
 ```json
 {
-  "port": "/dev/ttyUSB0"
+  "port": "/dev/ttyUSB0",
+  "manual_mode": {
+    "release_torque": true
+  }
 }
 ```
+
+Leave `manual_mode.release_torque` set to `true`. In manual mode the leader's servos turn off torque completely, so the arm moves freely in your hand and holds its pose through gearbox friction. Without it, manual mode keeps the servos stiff enough to fight gravity, and the leader feels heavy to guide.
 
 The leader gripper is the SO-ARM101's sixth servo on the same serial bus, so its config points at the arm:
 
@@ -243,7 +269,11 @@ Tune in a short loop:
 
 The config adds two `erh:vmodutils:arm-position-saver` switches, `follower-home` and `leader-home`. Don't create them. Move each arm to a safe home pose, then save that pose to its switch.
 
-To save a pose, open the **CONTROL** tab, jog the arm to its home pose, then find the switch's card and set it to position 1 ("update config") to save the pose. Set it to position 2 ("go to") to confirm the arm returns there. Position 0 is the idle state. Save with position 1 before you use position 2. For more on the switch, see [Phase 3 of the pick-and-place tutorial](/tutorials/pick-and-place/static-positions/).
+The quickest way to pose an arm is by hand. On the **CONTROL** tab, find the `xarm` card's **ManualMode** row and click **Enter**. Manual mode starts after the **Enable after** delay, 5 seconds by default, which gives you time to put a hand on the arm, and ends on its own once the **Enabled for** time runs out. Guide the end of the arm to a home pose: the gripper raised above the middle of the work area, pointing down, with both blocks in view of the wrist camera. Click **Exit**. Do the same on the `leader-arm` card, posing the leader to match the xArm.
+
+Lift the xArm clear of the table before you turn on manual mode. If it touches something as it goes compliant, the controller stops it with error C37 and leaves it stiff.
+
+To save a pose, find the switch's card and set it to position 1 ("update config"). Set it to position 2 ("go to") to confirm the arm returns there. Position 0 is the idle state. Save with position 1 before you use position 2. For more on the switch, see [Phase 3 of the pick-and-place tutorial](/tutorials/pick-and-place/static-positions/).
 
 In [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/), the **H** key in the capture-control webapp stops teleop and moves each arm to its saved pose between episodes.
 

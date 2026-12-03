@@ -6,7 +6,7 @@ layout: "docs"
 date: "2026-12-02"
 slug: "wrap-up"
 weight: 80
-description: "Review what you built in the xArm6 robot learning workshop, the parts of the Viam platform you exercised, and where to take your policy next."
+description: "Review what you built in the Teach an xArm6 to Stack Blocks workshop, the parts of the Viam platform you exercised, and where to take your policy next."
 capabilities: ["teleop", "sequences", "ml-training", "ml-models", "docs"]
 diataxis: workshop
 workshop: "xarm-act-stacking"
@@ -14,7 +14,7 @@ toc_hide: true
 prev: "/tutorials/xarm-act-stacking/evaluate-and-iterate/"
 ---
 
-You've finished the xArm6 robot learning workshop. Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
+You've finished the Teach an xArm6 to Stack Blocks workshop. Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
 
 ## What you built {#what-you-built}
 
