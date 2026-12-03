@@ -24,7 +24,9 @@ The page has two tabs: **Overview**, which holds every section on this page exce
 
 The billing page displays three sections about your current and upcoming charges:
 
-**Current month usage**: your total charges so far for the current billing period.
+**Monthly usage**, headed with the month's name (for example, **December usage**): your total charges so far for the current billing period.
+If your organization is on a Pro or Max plan, a **Pro** or **Max** label next to this heading shows which plan it's on.
+Organizations on other plans don't see a label.
 
 **Next invoice**: the date and estimated amount of your next invoice.
 
@@ -39,7 +41,7 @@ Resource types include:
 | Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                              |
 | Other         | Remote control sessions, per-machine charges, trigger notifications                                                        |
 
-For pricing details, see [Viam pricing](https://www.viam.com/product/pricing).
+For pricing details, see [Viam pricing](https://www.viam.com/pricing).
 
 ## Check data usage
 
@@ -86,7 +88,7 @@ If the code was already applied to this organization, has expired, or does not e
 Viam takes the one-time credit off each monthly invoice until the balance runs out.
 The credit applies after any recurring credit and before sales tax.
 If the credit covers the whole invoice, no payment is due for it.
-While you have a balance, the **Current month usage** section shows how much one-time credit applies this month and how much remains, and invoice PDFs list it as a **One-time credit** line.
+While you have a balance, the monthly usage section shows how much one-time credit applies this month and how much remains, and invoice PDFs list it as a **One-time credit** line.
 
 ## View and download invoices
 
@@ -118,7 +120,7 @@ You can receive an email notification when your monthly spend exceeds a threshol
 1. Click **Set amount**.
 1. Enter a monthly threshold in dollars.
 
-When your current month's usage, after any one-time credit from a [promo code](#apply-a-promo-code), exceeds this amount, you receive an email notification.
+When your usage for the current month, after any one-time credit from a [promo code](#apply-a-promo-code), exceeds this amount, you receive an email notification.
 
 ## Free credits
 

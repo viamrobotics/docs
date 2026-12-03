@@ -18,7 +18,7 @@ A custom training container is a Docker Hub image that your organization registe
 When you start a [custom training job](/train/custom-training-scripts/), you can run it in your custom container instead of one of the Viam-managed containers.
 
 Viam-managed containers come with Python and TensorFlow.
-Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, on billed GPU time.
+Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, using GPU time that counts toward your organization's usage.
 For large dependency stacks, such as the libraries for fine-tuning a vision-language-action (VLA) model, that install can take a long time.
 A custom container has those dependencies built in.
 As long as the container includes every dependency your training script needs, jobs don't spend time installing dependencies with pip and start training right away.
