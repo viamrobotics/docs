@@ -23,7 +23,7 @@ You have a sequence dataset of reviewed demonstrations. Now you train an ACT (Ac
 
 ## What the training script does {#what-the-training-script-does}
 
-You don't write the training script. `devrel:lerobot-training` is published to the Viam registry, and the job runs it against your dataset. It trains any [LeRobot](https://github.com/huggingface/lerobot) policy, and this workshop uses ACT. For each job, the script:
+You don't write the training script. [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training) is published to the Viam registry, and the job runs it against your dataset. It trains any [LeRobot](https://github.com/huggingface/lerobot) policy, and this workshop uses ACT. For each job, the script:
 
 1. Checks that every component you name appears in the dataset.
 2. Copies the images from your organization's data storage to local disk.
@@ -34,77 +34,100 @@ You don't write the training script. `devrel:lerobot-training` is published to t
 
 For how custom training works in general, see [Custom training scripts](/train/custom-training-scripts/).
 
-<!-- TODO(dep): devrel:lerobot-training and its container must be public before this page publishes -->
+## Register the training container {#register-the-training-container}
+
+A training job runs its script inside a container image. The script runs in a public image that has LeRobot pinned to commit `02655292c`, the same LeRobot version the `viam-labs:vla` module runs in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/), so the model you train here loads there unchanged. An organization can only use a custom container after it registers it, once. Registering takes the [Viam CLI](/cli/), logged in with `viam login`.
+
+1. Register the image in your organization:
+
+   ```sh {class="command-line" data-prompt="$"}
+   viam train containers register --org-id=<org-id> \
+     --uri=docker.io/hipsterbrown/viam-lerobot-training:0.1.0-2 \
+     --description="LeRobot 02655292c training"
+   ```
+
+2. Copy the container ID from the output. The CLI path below needs it.
+
+If someone in your organization already registered it, skip this step. `viam train containers list --org-id=<org-id>` lists the registered containers and their IDs.
+
+{{< checkpoint >}}
+`viam train containers list --org-id=<org-id>` lists a container described as `LeRobot 02655292c training`.
+{{< /checkpoint >}}
+
+## Choose the training arguments {#choose-the-training-arguments}
+
+The script takes its settings as key and value arguments. Whether you submit the job in the Viam app or with the CLI, you pass the same ones. Each value below depends on choices you made in earlier phases, so the table says where it comes from.
+
+| Argument              | Value                                                                              | Why                                                                                                                                                                                                                                                                                                                       |
+| --------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `arm`                 | `xarm`                                                                             | The arm whose joint positions become the policy's state and its actions. The controller in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) drives this same arm.                                                                                                                                               |
+| `grippers`            | `xarm-gripper`                                                                     | Adds the jaw to the state and actions, so the policy learns when to grasp and when to let go. Without it, the policy can move the arm but never close the gripper.                                                                                                                                                        |
+| `gripper_key`         | `pos`                                                                              | The xArm gripper answers the captured `{"get": true}` with `{"pos": <position>}`. The script looks for `position` by default, so it needs the real key.                                                                                                                                                                   |
+| `gripper_open`        | `850`                                                                              | Teleop commands the jaw from 0 to `gripper_range`, 850, set in [Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/), so every recorded reading is between 0 and 850. The script rescales readings to 0 for open and 1 for closed, the scale the controller feeds the policy, so both ends of the range are needed. |
+| `gripper_closed`      | `0`                                                                                | The other end of the same range. On a block the jaw stops partway closed, which still falls inside it. Phase 6's controller uses these same two numbers.                                                                                                                                                                  |
+| `cameras`             | `"'scene-cam wrist-cam'"`                                                          | The two image features the policy sees. The first camera sets the frame clock: each frame is built around its image, with the other readings nearest in time. The value has a space, so it needs its own quotes.                                                                                                          |
+| `policy`              | `act`                                                                              | ACT trains from scratch in under an hour on one task, and its evaluation loss tracks how good its actions are, so the script can package the best checkpoint. It ignores the task text, which is fine for one task. `act` is the default, so this only makes the choice visible.                                          |
+| `steps`               | `20000`                                                                            | The most steps the job runs. Without it, LeRobot trains for 100,000 steps, several hours for this dataset. With `early_stop_patience`, the job usually stops well before 20,000.                                                                                                                                          |
+| `early_stop_patience` | `3`                                                                                | Stops the job after three evaluations in a row, 3,000 steps, without a lower evaluation loss. Once the evaluation loss stops falling, more steps on the same demonstrations don't help, and the script packages the best checkpoint either way.                                                                           |
+| `batch_size`          | `32`                                                                               | How many frames each GPU trains on per step. ACT's default is 8. A larger batch averages each update over more frames, which gives smoother updates on a small dataset, and it fills the GPU better. The batch is per GPU, so on a two-GPU job each step sees 64 frames.                                                  |
+| `state_noise_std`     | `0.2`                                                                              | Adds random noise to the joint state during training, so the policy can't rely on the joint readings alone to know where it is in the task. It has to look at the cameras, which is what tells it where the blocks are. Without it, a policy tends to replay a memorized path and miss a block that's somewhere new.      |
+| `extra`               | `"'--policy.chunk_size 20 --policy.n_action_steps 20 --policy.optimizer_lr 4e-5'"` | Raw `lerobot-train` flags. The first two shorten ACT's action chunk to 2 seconds. The third raises the learning rate to match the larger batch. See below.                                                                                                                                                                |
+
+ACT predicts a chunk of future actions at once, 100 by default. At 10 Hz, that's 10 seconds of motion, and in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) the controller runs nearly a whole chunk before it looks at the cameras again. A chunk of 20 actions is 2 seconds, so the arm reacts to what it sees every couple of seconds.
+
+ACT's default learning rate, `1e-5`, is tuned for its default batch of 8. With four times the batch, each update is less noisy, so the policy can take larger steps: `4e-5` scales the rate with the batch. The flag sets the rate for the transformer. The pretrained image backbone keeps its own, lower rate, so the larger rate doesn't undo what it already knows about images.
+
+On the reference cell, the first model, trained with ACT's default batch size and learning rate and without `state_noise_std`, grasped the red block but hovered beside the green one without letting go. The model trained with these arguments, on the same 58 demonstrations, stacked it.
+
+You don't pass `fps`: it defaults to 10, the rate you captured at in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/). If your gripper reports a different key or range, read a gripper `DoCommand` response with `{"get": true}` while the gripper is open, then closed, and use those values here and in Phase 6. Without `gripper_open` and `gripper_closed`, the script trains on the raw readings, and the controller can't match them.
+
+The script has more optional arguments, listed in its [README](https://github.com/viam-labs/viam-lerobot-training#2-custom-arguments). One is worth knowing: `image_size=224` downscales each image so its longest side is 224 pixels, which makes the job faster at some cost in detail. This workshop keeps the 640 by 480 images.
 
 ## Submit the job in the Viam app {#submit-the-job-in-the-viam-app}
+
+The app suits a one-off job: you fill in a form, and it names the model version for you.
 
 1. Go to your [**DATASETS**](https://app.viam.com/data/datasets) and select `xarm-stacking-v1`.
 2. Click **Train model**.
 3. Select **Train on a custom training script** and follow the prompts. Name the model `xarm-stacking` when asked.
-4. Choose `devrel:lerobot-training` as the training script. It's published with the **Robot policy** task type, so your model shows up as a robot policy. In the **Container version** dropdown, choose **LeRobot 02655292c slim-2 (ACT, diffusion, smolvla)**. LeRobot 02655292c is the LeRobot version the `viam-labs:vla` module runs in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/).
+4. Choose `viam-labs:lerobot-training` as the training script, at its latest version. It's published with the **Robot policy** task type, so your model shows up as a robot policy. As the container, choose the one you registered, **LeRobot 02655292c training**.
+5. In the **Arguments** section, add each key and value from the table in [Choose the training arguments](#choose-the-training-arguments).
+6. Submit the job.
 
-   <!-- TODO(dep): public container name and ID -->
+{{<imgproc src="/tutorials/xarm-act-stacking/train-model-form.png" resize="1200x" declaredimensions=true alt="The Train a model form for the xarm-stacking-v1 dataset, with the lerobot-training script, version 0.2.1, the Robot policy task type, and the LeRobot 02655292c training container selected." class="imgzoom">}}
 
-5. In the **Arguments** section, add these keys and values. Viam passes each one to the script as a command-line argument.
-
-   | Argument         | Value                                                   | What it sets                                                                               |
-   | ---------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-   | `arm`            | `xarm`                                                  | The arm component                                                                          |
-   | `grippers`       | `xarm-gripper`                                          | The gripper component                                                                      |
-   | `gripper_key`    | `pos`                                                   | The key to read from the gripper's `DoCommand` response                                    |
-   | `gripper_open`   | `840`                                                   | The gripper reading when fully open                                                        |
-   | `gripper_closed` | `2`                                                     | The gripper reading when fully closed                                                      |
-   | `cameras`        | `"'scene-cam wrist-cam'"`                               | The camera components, separated by a space and quoted. The first one sets the frame clock |
-   | `policy`         | `act`                                                   | The policy type. `act` is the default, so this only makes the choice visible               |
-   | `steps`          | `20000`                                                 | The number of training steps                                                               |
-   | `extra`          | `"'--policy.chunk_size 20 --policy.n_action_steps 20'"` | Raw `lerobot-train` flags. These set a 2-second action chunk                               |
-
-   <!-- TODO(dep): gripper_open/gripper_closed are on the unpushed gripper-normalize branch of viam-lerobot-training; merge and publish before this page publishes -->
-   <!-- TODO(dep): xArm gripper open/closed native values (about 840 open, 2 closed) are unverified; confirm on hardware -->
-
-   If your gripper reports different values, set `gripper_open` and `gripper_closed` to what it reports. Read them from a gripper `DoCommand` response while the gripper is open and closed. Without them, the script trains on the raw readings, and the controller in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) can't match them.
-
-   Set `steps` yourself. Without it, LeRobot trains for 100,000 steps, several hours for this dataset. ACT's evaluation loss usually flattens well before 20,000 steps, and the script packages the checkpoint with the lowest evaluation loss, not the last one.
-
-   `extra` shortens ACT's action chunk. ACT predicts a chunk of future actions at once, 100 by default. At 10 Hz, that's 10 seconds of motion, and in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) the controller runs nearly a whole chunk before it looks at the cameras again. A chunk of 20 actions is 2 seconds, so the arm reacts to what it sees every couple of seconds.
-
-   <!-- TODO(dep): validate chunk_size 20 for ACT on hardware -->
-
-   One more setting is optional. `image_size` downscales the images so the longest side is that many pixels, which makes the job faster. Without it, each camera keeps its own size.
+The app names the model version after the time you submit, for example `2026-12-02T18-32-33`. Note it, because [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) deploys that version.
 
 ## Submit the job with the CLI {#submit-the-job-with-the-cli}
 
-You need the dataset ID from [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/), your organization ID, and the container ID. List the containers to find the ID of **LeRobot 02655292c slim-2**:
+The CLI suits a job you'll repeat, such as a retrain in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/): the whole job is one command you can edit and run again. You need the dataset ID from [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/), your organization ID, and the container ID from [Register the training container](#register-the-training-container). This needs CLI version 1.12.0 or later.
 
-```sh {class="command-line" data-prompt="$"}
-viam train containers list --org-id=<org-id>
-```
+1. Submit the job:
 
-Then submit the job. This needs CLI version 1.12.0 or later.
+   ```sh {class="command-line" data-prompt="$"}
+   viam train submit custom from-registry --dataset-id=<dataset-id> \
+     --org-id=<org-id> --model-name=xarm-stacking \
+     --model-version=1 --version=0.2.1 \
+     --script-name=viam-labs:lerobot-training \
+     --container-id=<container-id> \
+     --args=arm=xarm,grippers=xarm-gripper,gripper_key=pos,gripper_open=850,gripper_closed=0,cameras="'scene-cam wrist-cam'",policy=act,steps=20000,early_stop_patience=3,batch_size=32,state_noise_std=0.2,extra="'--policy.chunk_size 20 --policy.n_action_steps 20 --policy.optimizer_lr 4e-5'"
+   ```
 
-<!-- TODO(dep): pin the published script version -->
+2. Copy the job ID from the output.
 
-```sh {class="command-line" data-prompt="$"}
-viam train submit custom from-registry --dataset-id=<dataset-id> \
-  --org-id=<org-id> --model-name=xarm-stacking \
-  --model-version=1 --version=<script-version> \
-  --script-name=devrel:lerobot-training \
-  --container-id=<container-id> \
-  --args=arm=xarm,grippers=xarm-gripper,gripper_key=pos,gripper_open=840,gripper_closed=2,cameras="'scene-cam wrist-cam'",policy=act,steps=20000,extra="'--policy.chunk_size 20 --policy.n_action_steps 20'"
-```
+The flags that aren't the script's arguments:
 
-A few things to know:
-
-- `--version` is the version of the training script, not of the model.
-- Every `--model-version` must be new. To retrain, increase it.
-- Viam splits `--args` on commas, so a value with a space needs its own quotes, as `cameras` and `extra` have. The script removes the inner quotes.
+- `--script-name` and `--version` pick the training script and its version, not the model's. Pinning the version keeps a retrain on the same script.
+- `--model-name` and `--model-version` name what the job produces. Every `--model-version` must be new, so increase it for each retrain.
+- `--container-id` is the container you registered.
+- `--args` holds the arguments from the table, separated by commas. Viam splits `--args` on commas, so a value with a space needs its own quotes, as `cameras` and `extra` have. The script removes the inner quotes.
 - The CLI refuses an `--args` value that contains `=`, so `extra` gives each `lerobot-train` flag and its value separated by a space: `--policy.chunk_size 20`, not `--policy.chunk_size=20`.
-- The first camera in `cameras` sets the frame clock. Keep `scene-cam` first.
-- The script rejects an argument it doesn't know, so a typo fails the job right away instead of being ignored.
+
+The script rejects an argument it doesn't know, so a typo fails the job right away instead of being ignored.
 
 ## Watch it run {#watch-it-run}
 
-Copy the job ID from the command's output, or find it in the app. In the [Viam app](https://app.viam.com), go to the **DATA** page, click the [**MODELS** tab](https://app.viam.com/models), and expand **Active Training**. Click a job ID to view its logs.
+Find the job in the app, or use the job ID the CLI printed. In the [Viam app](https://app.viam.com), go to the **DATA** page, click the [**MODELS** tab](https://app.viam.com/models), and expand **Active Training**. Click a job ID to view its logs.
 
 From the CLI, stream the logs:
 
@@ -118,13 +141,13 @@ For more on job status and logs, see [Monitor and debug](/train/custom-training-
 
 ## Take a break {#take-a-break}
 
-The job takes about 30 to 45 minutes. You don't need to watch it. Viam emails you when it succeeds or fails. While you wait, read [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) to see how you deploy the model.
-
-<!-- TODO(dep): measure the job time for 20000 ACT steps on the workshop dataset -->
+The job takes about 45 to 60 minutes. On the reference cell, it stopped early at step 10,000, about 50 minutes after it was submitted. You don't need to watch it. Viam emails you when it succeeds or fails. While you wait, read [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) to see how you deploy the model.
 
 ## Read the loss charts {#read-the-loss-charts}
 
 When the job finishes, open it from the **MODELS** tab. The job page charts the metrics from `model_metrics.json`. Two of them matter:
+
+{{<imgproc src="/tutorials/xarm-act-stacking/training-job-completed.png" resize="1200x" declaredimensions=true alt="A completed training job page showing the xarm-stacking model, the xarm-stacking-v1 dataset, the lerobot-training script version 0.2.1, and the final log lines." class="imgzoom">}}
 
 - `loss` is the training loss, on the episodes the policy trained on.
 - `eval_loss` is the same loss on the 10 percent of episodes the policy never trained on.
@@ -133,6 +156,7 @@ A healthy run looks like this:
 
 - Both curves fall, then flatten. The policy learned what it could from the data.
 - `eval_loss` flattens a little above `loss`. If `eval_loss` turns back up while `loss` keeps falling, the policy is memorizing its training episodes. The packaged checkpoint is the one from before the rise, so the model is still usable.
+- With `early_stop_patience`, the run ends a few thousand steps after `eval_loss` flattens. On the reference cell, `eval_loss` settled near 0.19 by step 4,000, reached its lowest at step 7,000, and the job stopped at step 10,000.
 - A `loss` that's flat from the start means a data problem. Check that the dataset holds enough sequences, and that the gripper value changes across an episode.
 
 `train_metadata.json`, in the model version's files, records which step was packaged, the final losses, and how many episodes and frames were used.

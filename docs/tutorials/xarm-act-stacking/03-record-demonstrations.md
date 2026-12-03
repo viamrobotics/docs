@@ -80,10 +80,8 @@ The module turns capture off between recordings, so nothing is captured outside 
 
 The webapp is how you start and stop episodes. Use either option:
 
-- Serve it from the machine. Add the `viam-labs:capture-control-webapp` module, version `0.2.1`, then add a `generic` service named `capture-app` with the model `viam-labs:capture-control:webapp`. It serves on port 8888 by default, so open `http://<machine-ip>:8888`.
+- Serve it from the machine. Add the `viam-labs:capture-control-webapp` module, version `0.3.0`, then add a `generic` service named `capture-app` with the model `viam-labs:capture-control:webapp`. It serves on port 8888 by default, so open `http://<machine-ip>:8888`.
 - Open the hosted app at `https://capture-control-webapp_viam-labs.viamapplications.com`.
-
-  <!-- TODO(dep): confirm the hosted URL is live -->
 
 The app always signals through `app.viam.com`, so the machine and your browser need internet access.
 
@@ -95,7 +93,7 @@ Under **Robot setup**, the app lists `teleop` as the teleop service, and pressin
 
 ## Add the task {#add-the-task}
 
-Add the task `stack the red block on the blue block` as task 1. The number keys 1 to 9 pick the task for the next episode.
+Add the task `stack the red block on the green block` as task 1. The number keys 1 to 9 pick the task for the next episode.
 
 Each episode is tagged `task:<task>`, `session:<id>`, and `fps:<fps>`. The `<task>` is whichever task was active when the episode started. Training copies the `task:` tag into the dataset as the episode's instruction. ACT ignores the instruction and learns one behavior from every episode, so record only this one task for an ACT policy. Language-conditioned policies, such as SmolVLA, learn to follow the instruction, so one dataset can hold several tasks.
 
@@ -110,7 +108,7 @@ The policy copies what you show it, so consistency matters more than speed. For 
 - Use one strategy: approach from above, grasp, lift, move, lower, release.
 - Move smoothly and steadily, with no pauses or hesitation.
 - Start every episode from home.
-- Vary the block start positions across the mat's zones, about evenly.
+- Vary the block start positions about evenly across five regions of the work area: center, left, right, near the arm's base, and far from it. Mark the regions with tape if that helps you spread the starts. The reference cell's first model failed when the red block started near the base, the region its demonstrations used least.
 - Keep people and extra objects out of the scene camera's view.
 - Discard a botched episode rather than "fixing" it mid-stack.
 
@@ -128,10 +126,12 @@ The webapp's default session size is already 10 episodes. Record in sessions of 
 
 After **H**, teleop stays off, and the next episode waits for **Space**. Take hold of the leader, then press **T** once your hand is on it.
 
-<!-- ASSET webapp-recording (SCREENSHOT): the capture-control webapp mid-session, showing the active task, the episode counter, and the live scene-cam view -->
+{{<imgproc src="/tutorials/xarm-act-stacking/webapp-recording.png" resize="1200x" declaredimensions=true alt="The capture-control webapp during a recording session: the scene-cam and wrist-cam views above the episode counter, the active task, and the session settings." class="imgzoom">}}
 
 {{< checkpoint >}}
-On the [Viam app](https://app.viam.com)'s **DATA** page, the machine shows about 50 sequences tagged `task:stack the red block on the blue block`. To view sequences, see [Sequences](/data/sequences/#view-sequences).
+On the [Viam app](https://app.viam.com)'s **DATA** page, the machine shows about 50 sequences tagged `task:stack the red block on the green block`. To view sequences, see [Sequences](/data/sequences/#view-sequences).
 {{< /checkpoint >}}
+
+{{<imgproc src="/tutorials/xarm-act-stacking/sequences-list.png" resize="1200x" declaredimensions=true alt="The SEQUENCES tab on the DATA page, listing recorded episodes from armfarm15-main with their resources and their task, session, and fps tags." class="imgzoom">}}
 
 {{< workshop-nav >}}

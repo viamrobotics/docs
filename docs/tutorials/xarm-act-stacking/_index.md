@@ -43,7 +43,7 @@ You'll teach a robot arm a skill by showing it rather than programming it. You h
 
 The hardware is mixed on purpose. The leader and follower have different kinematics, and the platform connects them through Cartesian teleop and the frame system.
 
-<!-- ASSET hero-cell (PHOTO): xArm6 over the mat holding a block above another, SO-ARM101 leader beside it, both cameras visible -->
+<!-- ASSET hero-cell (PHOTO): xArm6 over the table holding a block above another, SO-ARM101 leader beside it, both cameras visible -->
 
 ## This is a workshop {#this-is-a-workshop}
 
@@ -56,9 +56,8 @@ Milestone one is a trained model version (Phase 5). Milestone two is the arm sta
 - **A uFactory xArm6 with its gripper**, the follower arm that does the stacking.
 - **An SO-ARM101 leader arm with its gripper**, which you move by hand to demonstrate the task.
 - **An Intel RealSense wrist camera**, mounted on the xArm6. The workshop uses it for color only.
-- **A USB webcam**, fixed on a stand facing the mat.
+- **A USB webcam**, fixed on a stand beside the table, facing the work area.
 - **Two blocks** in contrasting colors, sized for the xArm gripper.
-- **A printable mat** from the companion repo, which marks where the blocks start.
 - **An x86 Linux computer** that runs `viam-server` and inference. An NVIDIA GPU is recommended for inference.
 
 ## Phases {#phases}
@@ -89,10 +88,9 @@ The Phase 5 training job runs for 30 to 45 minutes, so submit it before a break.
 
 ## Companion code {#companion-code}
 
-The training script is [`devrel:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
+The training script is [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
 
 - `config/`: the cell config and the policy and controller configuration.
-- `printables/`: the mat.
 
 ## Prerequisites {#prerequisites}
 

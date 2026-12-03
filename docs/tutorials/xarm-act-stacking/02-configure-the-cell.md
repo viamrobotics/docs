@@ -32,17 +32,17 @@ In this phase you build the cell and get the leader steering the follower. You s
 
 ## Set up the cell {#set-up-the-cell}
 
-Lay out the printed mat on your table. Mount the RealSense camera on the xArm6 wrist.
+Clear a work area on the table in front of the xArm6. Mount the RealSense camera on the xArm6 wrist.
 
 Mount the scene webcam to the side of the stacking area, about 90 degrees from the direction the xArm reaches, raised and angled down at 30 to 45 degrees. Where you put it decides what the policy can see:
 
 - **Not in front of the arm.** A camera facing the xArm's base sees the forearm and wrist cover the stack at the moment of release, which is exactly when the policy needs to see whether the blocks line up.
-- **From the side,** the arm enters the frame from one edge and the stack stays visible under the gripper. The angle also shows height, so the camera sees the red block sitting on the blue one.
+- **From the side,** the arm enters the frame from one edge and the stack stays visible under the gripper. The angle also shows height, so the camera sees the red block sitting on the green one.
 - **Raised and angled down,** the frame shows mostly table rather than the room behind it, and the gripper stays in view while it lifts and carries the block. People and objects moving in the background are noise the policy has to learn to ignore.
 
 Place the blocks at the farthest corners of where you'll scatter them and check they stay in frame. Then lock the mount. The policy learns this exact viewpoint, so don't move the camera between recording and deployment.
 
-<!-- ASSET cell-layout (PHOTO): the printed mat on the table with the xArm6, the scene webcam at its marked position, the wrist RealSense, and the SO-ARM101 leader beside the xArm -->
+<!-- ASSET cell-layout (PHOTO): the work area on the table with the xArm6, the scene webcam on its stand, the wrist RealSense, and the SO-ARM101 leader beside the xArm -->
 
 Place the leader arm where you can reach it comfortably and where it can't hit the follower's workspace. Where you put it matters in **Edit the teleop mapping**, when you describe its position to the teleop service.
 
@@ -55,6 +55,8 @@ The companion repo's `config/cell.json` holds every resource in this phase, so y
 3. Save.
 
 Pasting replaces the machine's whole config, so start from a new machine, or copy anything you want to keep first.
+
+{{<imgproc src="/tutorials/xarm-act-stacking/cell-config.png" resize="1200x" declaredimensions=true alt="The machine's CONFIGURE tab after pasting cell.json, listing xarm, xarm-gripper, wrist-cam, scene-cam, leader-arm, leader-gripper, follower-home, leader-home, teleop, and the other resources." class="imgzoom">}}
 
 The resource names in `cell.json` are the names every later phase uses, so don't rename them. Edit only the values that differ per cell, in each resource's card or in JSON mode:
 
@@ -219,8 +221,6 @@ The gripper attributes mirror the jaw proportionally:
 - `follower_gripper_mode: "command"` sends `follower_gripper_command` to the xArm gripper, with `$steps` replaced by the opening scaled to `gripper_range`. The xArm gripper's range is 0 to 850.
 - Without `"command"` mode, the default `open_close` mode only opens or closes the follower, at 60 and 40 percent. Proportional mirroring gives the policy a smoother gripper signal to learn from.
 - If squeezing the leader's trigger opens the xArm gripper instead of closing it, set `gripper_invert` to `true`.
-
-<!-- TODO(dep): confirm gripper_invert on hardware; the module's so101-to-xarm example uses false, an earlier draft of this page used true -->
 
 The service caps how fast the follower moves, at 250 mm per second and 180 degrees per second by default (`max_speed_mm_per_s` and `max_rotation_deg_per_s`). You can't turn the caps off. If you move the leader faster, the xArm lags behind it.
 

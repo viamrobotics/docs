@@ -15,12 +15,12 @@ prev: "/tutorials/xarm-act-stacking/evaluate-and-iterate/"
 draft: true
 ---
 
-Congratulations, you have finished the xArm6 robot learning workshop! Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the blue one on its own.
+Congratulations, you have finished the xArm6 robot learning workshop! Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
 
 ## What you built {#what-you-built}
 
 - **Milestone one.** You trained an ACT (Action Chunking with Transformers) model version from your own demonstrations, and it's now in the registry as `xarm-stacking`.
-- **Milestone two.** You deployed that model on the machine, and the xArm6 stacked the red block on the blue one with no human input.
+- **Milestone two.** You deployed that model on the machine, and the xArm6 stacked the red block on the green one with no human input.
 
 If you completed the optional [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/), you also measured success rates across two model versions, so you know whether your extra demonstrations helped.
 

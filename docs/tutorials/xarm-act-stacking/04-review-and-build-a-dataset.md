@@ -72,16 +72,16 @@ Collect every sequence tagged `review:keep` into a new sequence dataset named `x
 3. In the **Dataset Name** field, enter `xarm-stacking-v1`.
 4. Set **Data type** to **Sequence Data**, and click **Create dataset** again.
 5. Open the dataset and click **Add Data**.
-6. In the **All sequences** dialog, select the sequences tagged `review:keep` and click **Add**.
+6. In the **All sequences** dialog, select the sequences tagged both `review:keep` and `task:stack the red block on the green block`, and click **Add**. Check both tags: a shared machine can hold kept sequences from other tasks, and Phase 7's policy rollouts carry the same task tag. Leave out any sequence tagged `source:policy`.
 
-<!-- TODO(dep): confirm the All sequences dialog can filter by sequence tag, so you can select all review:keep sequences at once -->
+{{<imgproc src="/tutorials/xarm-act-stacking/sequences-review-keep.png" resize="1200x" declaredimensions=true alt="The SEQUENCES tab filtered by the review:keep tag, showing kept episodes with their task, session, fps, and review tags." class="imgzoom">}}
 
 The dataset's sidebar shows how many sequences it holds.
 
 {{% /tab %}}
 {{% tab name="CLI and Python" %}}
 
-`viam dataset create` can't set a dataset's type yet, so this path uses the Python SDK. The script lists every sequence in your organization, keeps the ones tagged `review:keep`, creates the dataset, and adds them. Save this as `create_dataset.py`:
+`viam dataset create` can't set a dataset's type yet, so this path uses the Python SDK. The script lists every sequence in your organization, keeps this machine's demonstrations tagged `review:keep` for this task, skips policy rollouts, creates the dataset, and adds them. Save this as `create_dataset.py`:
 
 ```python
 import asyncio
@@ -91,6 +91,8 @@ import sys
 from viam.app.viam_client import ViamClient
 from viam.proto.app.dataset import DatasetType
 from viam.rpc.dial import DialOptions
+
+TASK_TAG = "task:stack the red block on the green block"
 
 
 async def main():
@@ -110,7 +112,8 @@ async def main():
         for s in sequences:
             if s.part_id != os.environ["VIAM_PART_ID"]:
                 continue
-            if "review:keep" in s.sequence_tags:
+            tags = set(s.sequence_tags)
+            if {"review:keep", TASK_TAG} <= tags and "source:policy" not in tags:
                 sequence_ids.append(s.id)
         if not page_token:
             break

@@ -19,7 +19,7 @@ diataxis: workshop
 draft: true
 ---
 
-You have a trained `xarm-stacking` model. Now you put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. This is the second milestone. When you finish, you press start and the xArm stacks the red block on the blue one with no human input.
+You have a trained `xarm-stacking` model. Now you put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. This is the second milestone. When you finish, you press start and the xArm stacks the red block on the green one with no human input.
 
 This phase is the most exacting in the workshop. The controller must feed the policy exactly what it saw in training: the same cameras, the same joint order, the same units, and the same gripper scale. Most failures here come from one of those not matching.
 
@@ -51,11 +51,11 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
      "type": "registry",
      "name": "viam-labs_vla",
      "module_id": "viam-labs:vla",
-     "version": "0.5.0"
+     "version": "0.6.0"
    }
    ```
 
-   Pin the version rather than using `latest`. The policy loads a LeRobot checkpoint, and the module's LeRobot version has to match the one that trained your model. Version 0.5.0 runs LeRobot 02655292c, the same as the training container from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
+   Pin the version rather than using `latest`. The policy loads a LeRobot checkpoint, and the module's LeRobot version has to match the one that trained your model. Version 0.6.0 runs LeRobot 02655292c, the same as the training container from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
 
    The module itself installs only a few small Python packages. That setup needs `git` and `curl` on the machine. Without them, the setup fails, and `viam-server` keeps running your previous configuration until you install them.
 
@@ -104,6 +104,8 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
 
    `state` is one of `idle`, `loading`, `ready`, or `failed`. It stays `loading` through the first install. If it's `failed`, `error` says why.
 
+{{<imgproc src="/tutorials/xarm-act-stacking/act-policy-ready.png" resize="1200x" declaredimensions=true alt="The act-policy service on the CONFIGURE tab, marked READY, with the xarm-stacking package loaded and the model_path attribute set." class="imgzoom">}}
+
 ## Ask what the policy needs {#ask-what-the-policy-needs}
 
 The policy knows what it was trained on. Ask it:
@@ -134,15 +136,11 @@ Illustrative output; your values come from your checkpoint.
 - `action_dim` is the length of the action the policy emits. It's 7 as well.
 - `n_action_steps` is the number of actions in each chunk, the 20 you set with `extra` in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
 
-<!-- TODO(dep): confirm state_dim 7 and action_dim 7 on an xarm-stacking checkpoint (verified as 6 and 6 on a 5-joint SO-101 checkpoint) -->
-
 Each key is `observation.images.` plus the camera's component name, with hyphens and periods replaced by underscores. Match the names you see in `specs`.
 
 ## Add the controller {#add-the-controller}
 
 Add the controller service. The `cameras` keys must match `image_feature_keys` from `specs`.
-
-<!-- TODO(dep): gripper open and closed values are the unverified ones from Phase 5; confirm them on hardware once, there -->
 
 ```json
 {
@@ -152,7 +150,7 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
   "attributes": {
     "policy_service": "act-policy",
     "arm": "xarm",
-    "task": "stack the red block on the blue block",
+    "task": "stack the red block on the green block",
     "cameras": {
       "observation.images.scene_cam": "scene-cam",
       "observation.images.wrist_cam": "wrist-cam"
@@ -162,9 +160,10 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
       "type": "do_command",
       "name": "xarm-gripper",
       "read_key": "pos",
-      "open_value": 840.0,
-      "closed_value": 2.0
+      "open_value": 850.0,
+      "closed_value": 0.0
     },
+    "arm_write": "stream",
     "fps": 10.0,
     "rpc_timeout_s": 12.0,
     "state_units": "degrees",
@@ -184,8 +183,9 @@ What each field does:
 - `cameras` maps each image feature key from `specs` to a camera. Every key must be covered.
 - `state_joint_indices` maps the arm's joints, base to wrist, onto the state positions the checkpoint expects. These are indices, not names. The six xArm joints are `0` to `5`.
 - `gripper` adds the seventh channel. `read_key`, `open_value`, and `closed_value` must match the `gripper_key`, `gripper_open`, and `gripper_closed` you passed in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). The controller turns the reading into a value from `0.0` (open) to `1.0` (closed), the same scale training used.
+- `arm_write: "stream"` sends the arm a smooth stream of interpolated points, 100 a second by default, instead of one setpoint per tick. With the default, `"setpoint"`, the xArm snaps to each new target 10 times a second and holds it, a visible buzz. The xArm's servo mode wants 100 Hz or more.
 - `fps` is the loop rate. Keep it at `10.0` to match training.
-- `rpc_timeout_s` bounds each arm and gripper call. The xArm gripper's `set` blocks until the jaw stops moving, which can take several seconds. A gripper write that times out stops the run, so this is raised above the 5-second default for a `do_command` gripper.
+- `rpc_timeout_s` bounds each arm and gripper call. The xArm gripper's `set` blocks until the jaw stops moving, up to 10 seconds. The controller sends gripper writes from a background task, so a slow write never holds up the arm, but a write that times out still stops the run. 12 seconds is above the jaw's settle time, so this is raised above the 5-second default for a `do_command` gripper.
 - `state_units` and `action_units` are the units the checkpoint was trained in. Viam arms always report and accept degrees. This checkpoint trained on the xArm's joint values in degrees, so `"degrees"` is right. Both default to `"degrees"`, so they're shown here to make the choice visible. Set them to `"radians"` only if your training data was in radians.
 - `safety.max_vel_degs_per_sec` and `max_start_delta_degs` use conservative starting values from the [module README](https://github.com/viam-labs/vla-inference-service)'s example: 60 and 15. `max_vel_degs_per_sec` caps joint speed. The controller derives a per-tick limit from it: `60.0 / 10.0 = 6` degrees per tick. `max_start_delta_degs` makes `start` refuse if the policy's first action is more than 15 degrees from where the arm is now. `stop_on_error` halts the loop if a camera read or the policy call fails.
 
@@ -194,6 +194,8 @@ What each field does:
 <!-- TODO(dep): per-joint safety.joint_limits_degs values for the xArm6 -->
 
 `safety.joint_limits_degs` is optional. Without it, the controller logs a warning at start and relies on the xArm driver for joint limits.
+
+{{<imgproc src="/tutorials/xarm-act-stacking/act-controller-ready.png" resize="1200x" declaredimensions=true alt="The act-controller service on the CONFIGURE tab, marked READY, showing its policy_service, arm, task, cameras, state_joint_indices, and gripper attributes." class="imgzoom">}}
 
 ## How the controller paces the chunks {#how-the-controller-paces-the-chunks}
 
@@ -215,7 +217,7 @@ Send it to `act-controller` any time something looks wrong. The xArm also has a 
 
 Now run it.
 
-1. Reset the blocks into one of your mat zones, with the red and blue blocks in the starting positions you used when recording.
+1. Place the red and green blocks at one of the start positions you used when recording.
 2. Make sure the arm is at home and nothing is in its path.
 3. In the `act-controller` DoCommand test panel, send:
 
@@ -249,20 +251,18 @@ Check `clamp_counts` first. It should stay near zero. A count that keeps climbin
 3. Some clamping is an acceptable cost of a slower arm.
 
 {{< checkpoint >}}
-From a fresh block layout, send `{"command": "start"}` to `act-controller`. The xArm stacks the red block on the blue one with no human input.
+From a fresh block layout, send `{"command": "start"}` to `act-controller`. The xArm stacks the red block on the green one with no human input.
 {{< /checkpoint >}}
 
 ## Troubleshooting {#troubleshooting}
 
-| Symptom                                            | Likely cause                                                                                                                                                                                                      | Fix                                                                                                                                                                                                    |
-| -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| The arm moves the wrong way or by the wrong amount | Wrong units. A mismatch usually shows up as a climbing `clamp_counts.delta`.                                                                                                                                      | Set `state_units` and `action_units` to match the training data, then check `state_joint_indices`.                                                                                                     |
-| The gripper never closes                           | `open_value` and `closed_value` are reversed, or don't match training. Reversed values invert the gripper but stay within 0 to 1, so `clamp_counts.gripper` won't show it.                                        | Set them to the `gripper_open` and `gripper_closed` values from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). A reading more than 0.25 outside 0 to 1 is refused and shows in `last_error`. |
-| The arm moves, stops, and moves again              | `regime` is `sequential`, so inference is too slow for the 2-second chunk.                                                                                                                                        | Check `avg_latency_s`, and confirm `device` isn't `cpu` on a machine with a GPU.                                                                                                                       |
-| The arm freezes for seconds at a gripper change    | The xArm gripper's `set` blocks until the jaw settles. The [module README](https://github.com/viam-labs/vla-inference-service) calls this impractical in a 10 Hz loop, so the arm pauses at every gripper change. | No fix from the config. Expect pauses for now.                                                                                                                                                         |
-| The run stops at a gripper change                  | A gripper write took longer than `rpc_timeout_s`. `last_error` names the timeout.                                                                                                                                 | Raise `rpc_timeout_s`.                                                                                                                                                                                 |
-| It works only from one start zone                  | The demonstrations didn't vary enough.                                                                                                                                                                            | Record more varied starts in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/).                                                                                                            |
-
-<!-- TODO(dep): the xArm gripper's non-blocking set (viam-ufactory-xarm#145) was closed unmerged; revisit the two gripper rows if a replacement lands -->
+| Symptom                                            | Likely cause                                                                                                                                                               | Fix                                                                                                                                                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The arm moves the wrong way or by the wrong amount | Wrong units. A mismatch usually shows up as a climbing `clamp_counts.delta`.                                                                                               | Set `state_units` and `action_units` to match the training data, then check `state_joint_indices`.                                                                                                     |
+| The gripper never closes                           | `open_value` and `closed_value` are reversed, or don't match training. Reversed values invert the gripper but stay within 0 to 1, so `clamp_counts.gripper` won't show it. | Set them to the `gripper_open` and `gripper_closed` values from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). A reading more than 0.25 outside 0 to 1 is refused and shows in `last_error`. |
+| The arm moves, stops, and moves again              | `regime` is `sequential`, so inference is too slow for the 2-second chunk.                                                                                                 | Check `avg_latency_s`, and confirm `device` isn't `cpu` on a machine with a GPU.                                                                                                                       |
+| The arm freezes for seconds at a gripper change    | You're running a module version before 0.6.0, where the controller waits for the xArm gripper's `set`, which blocks until the jaw settles.                                 | Pin `viam-labs:vla` to 0.6.0 or later, which writes the gripper from a background task.                                                                                                                |
+| The run stops at a gripper change                  | A gripper write took longer than `rpc_timeout_s`. `last_error` names the timeout.                                                                                          | Raise `rpc_timeout_s`.                                                                                                                                                                                 |
+| It works only from some start positions            | The demonstrations didn't vary enough.                                                                                                                                     | Record more varied starts in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/).                                                                                                            |
 
 {{< workshop-nav >}}
