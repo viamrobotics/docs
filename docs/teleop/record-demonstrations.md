@@ -84,15 +84,9 @@ Either way, the machine and your browser need internet access.
 
 ## 3. Set up the session {#set-up-the-session}
 
-1. Under **Robot setup**, choose the home set: the arm-position-saver switches that **H** sends home.
-1. Set **Controller** to your capture control sensor.
-1. Set **FPS**.
-   Use the same FPS for every session you'll train on together.
-1. Set **Episodes**, the number of episodes in the session, and **Episode length**, in seconds.
-   Leave the length empty to end each episode yourself.
-1. Set **Reset**, the seconds between episodes for you to reset the scene.
-   Nothing is captured during a reset.
-1. Add a task for each thing you'll demonstrate, such as "put the block in the box".
+In the app, choose the home set (the arm-position-saver switches that **H** sends home) and your capture control sensor as the **Controller**.
+Then set the session's FPS, number of episodes, episode length and reset time, and add a task for each thing you'll demonstrate, such as "put the block in the box".
+Use the same FPS for every session you'll train on together.
 
 ## 4. Record episodes {#record-episodes}
 
@@ -105,7 +99,7 @@ Before you start a session, practice the task a few times with teleop on, so you
 1. Press **Enter** to start the session.
    Recording of the first episode starts at once.
 1. Demonstrate the task, then press **Space** to end the episode.
-   With **Episode length** set, the episode also ends on its own.
+   With an episode length set, the episode also ends on its own.
 1. Reset the scene and return the arms to the starting pose.
    The next episode starts when the reset time runs out, or when you press **Space**.
    While teleop is off, the app waits for **Space**.
@@ -119,15 +113,9 @@ Pressing **T** during an episode turns teleop off and ends the episode.
 
 ## 5. Review episodes {#review-episodes}
 
-When the session ends, open **Review session**.
-The episodes appear as they sync, and each one plays its camera frames.
-
-- Press **K** to keep an episode, which tags its sequence `review:keep`.
-- Press **D** to discard it, which tags its sequence `review:discard`.
-
-Either key moves to the next episode you haven't reviewed.
-Nothing is deleted.
-To review earlier sessions, open **Episodes**, which filters this machine's episodes by task, session and review status.
+When the session ends, open **Review session**, and press **K** to keep or **D** to discard each episode as it plays.
+The app tags each episode's sequence `review:keep` or `review:discard`, and deletes nothing.
+For reviewing earlier sessions, see [Reviewing episodes](https://github.com/viam-labs/capture-control-webapp#reviewing-episodes) in the app's README.
 
 ## 6. Verify the kept episodes {#verify-the-kept-episodes}
 

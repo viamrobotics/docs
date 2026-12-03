@@ -35,8 +35,6 @@ See [What the planner checks](/teleop/how-arm-teleop-works/#what-the-planner-che
 1. Allow camera access when the app asks.
    The app uses the camera to track how your phone moves.
 
-The status at the top of the screen reads **Initializing**.
-
 {{< alert title="Caution" color="caution" >}}
 When you choose a gripper, the app moves that gripper, not the arm you chose, and falls back to the arm only if the gripper has no frame.
 **Select Gripper** lists every gripper on the machine, including grippers on other arms, so if you choose one mounted on a different arm, that other arm moves.
@@ -51,7 +49,7 @@ After that, how you hold the phone doesn't matter; the arm moves and turns by as
 If the arm moves in the wrong direction, close the arm controller, face the arm's X axis, and open it again.
 Tap the help icon on the arm controller for a reminder.
 
-Move your phone slowly until the status reads **Ready** and the control area reads **HOLD TO CONTROL**.
+Move your phone slowly until the status reads **Ready**.
 
 ## 3. Drive the arm {#drive-the-arm}
 
@@ -70,8 +68,6 @@ Each new hold starts from where the arm is.
 While you hold the control area, drag your finger up to close the gripper and down to open it.
 Letting go stops the gripper.
 
-The **Open**, **Grab** and **Stop** buttons below the control area work whether or not you're holding it.
-
 ## 5. Verify the arm follows your phone {#verify-the-arm-follows-your-phone}
 
 Hold the control area and move your phone a few centimeters up, then forward.
@@ -79,7 +75,7 @@ The status reads **Controlling**, and the arm, or its gripper, moves up and then
 
 ## Manage a session {#manage-a-session}
 
-- **Change how far the arm moves:** tap the settings icon and set **Movement scale**.
+- **Change how far the arm moves:** set **Movement scale** in the arm controller's settings.
   At 2.00, moving your phone 1 centimeter moves the arm 2 centimeters.
   Scale up for an arm bigger than your reach, down for a smaller one.
 - **Undo a movement:** tap **Return to last position** to move the arm back to where it was when you last pressed the control area.

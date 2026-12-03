@@ -60,18 +60,14 @@ Leave a leader arm out of the frame system.
 ## Mapping a hand onto the follower {#mapping-a-hand-onto-the-follower}
 
 The pipeline needs a target pose for the follower, so something has to turn the hand's pose into one.
-The `viam:teleop` module does that with a mapping you configure:
-
-- `scale` multiplies the hand's movement, so a small leader can sweep a large follower's reach.
-- `origin_translation_mm` and `origin_orientation` place the leader's base in the follower's world.
-- `leader_tool_offset_mm` points at the leader's physical tip rather than its wrist, so the tip is what the follower copies.
-- `rotation_mode` decides how orientation carries over: `relative` turns the follower by as much as the hand has turned since the session started, and `absolute` points the follower's tool where the hand points.
+The `viam:teleop` module does that with a mapping you configure: a scale, so a small leader can sweep a large follower's reach; where the leader's base sits in the follower's world; the offset from the leader's wrist to its tip, so the tip is what the follower copies; and whether orientation carries over as a turn since the session started or as an absolute direction.
+To set it up, see [Place the leader in the follower's world](/teleop/leader-follower/#place-the-leader-in-the-followers-world).
 
 The two models use the mapping differently.
 `leader-follower` maps the leader's pose onto the follower for the whole session.
 `clutch` maps only the change in the hand's pose since you engaged it, so you can let go, move your hand back, and engage again, like lifting a mouse.
 
-For every mapping attribute, see the [`viam:teleop` module](https://app.viam.com/module/viam/teleop).
+For every mapping attribute, see the [`viam:teleop` module README](https://github.com/viam-modules/teleop).
 The Viam mobile app's arm controller works like `clutch`: while you hold its control button, it moves the follower by how far your phone has moved and turned since you pressed, multiplied by a movement scale you set in the app.
 
 ## Joint mirroring {#joint-mirroring}
@@ -135,13 +131,8 @@ It refuses to start again while the pipeline still reports an error.
 
 ## When teleop fails {#when-teleop-fails}
 
-The `viam:teleop` module's `status` command reports why a session ended in `stopped_reason`:
-
-- `pipeline_error`: the motion service's pipeline reported an error. The module copies it into `pipeline_error`.
-- `untracked`: the hand lost tracking, in the clutch model.
-- `session_lost`: the motion service no longer knows the follower, for example after the motion service was reconfigured.
-- `max_errors`: 10 reads or sends in a row failed.
-- `stopped`: you sent `stop`.
+A `viam:teleop` session ends when the motion service's pipeline reports an error, when the motion service no longer knows the follower (for example, after it's reconfigured), when 10 reads or sends in a row fail, when a tracked hand loses tracking in the clutch model, or when you send `stop`.
+The module's `status` command reports which in `stopped_reason`; for each value, see the [`viam:teleop` module README](https://github.com/viam-modules/teleop).
 
 The Viam mobile app's arm controller releases control and tells you why:
 

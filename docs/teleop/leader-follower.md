@@ -21,7 +21,7 @@ The examples on this page use an SO-101 leader driving a uFactory xArm6, but you
 - The follower's gripper, configured with a frame whose parent is the follower arm. See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-a-frame-in-the-viam-app).
 - A leader arm, configured, with **no** frame.
   The teleop pipeline sends commands to every arm in the frame system, so a leader in the frame system fights your hand.
-  To configure an SO-101, see [Configure the arm](/tutorials/so-arm101-palletizing/02-configure-the-arm/).
+  To configure an SO-101, see [Configure the arm](/tutorials/so-arm101-palletizing/configure-the-arm/).
 - The `viam:teleop` module, added to the machine from the [registry](https://app.viam.com/module/viam/teleop).
 
 {{< alert title="Caution" color="caution" >}}
