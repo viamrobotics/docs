@@ -5,7 +5,7 @@ type: "docs"
 layout: "docs"
 weight: 70
 date: "2026-11-03"
-description: "Teleoperate an xArm6 with an SO-ARM101 leader, record demonstrations, train an ACT policy in the cloud, and deploy it so the arm stacks blocks on its own."
+description: "A hands-on robot learning workshop: teleoperate an xArm6 with an SO-ARM101 leader, record demonstrations, train an ACT policy in the cloud, and deploy it so the arm stacks blocks on its own."
 capabilities:
   [
     "teleop",
