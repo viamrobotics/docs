@@ -27,32 +27,33 @@ Keep the arm's surroundings clear, and start with small, slow movements.
 See [What the planner checks](/teleop/how-arm-teleop-works/#what-the-planner-checks).
 {{< /alert >}}
 
+## Phone orientation {#phone-orientation}
+
+The arm controller orients its axes based on your phone's orientation when the controller opens, and the gripper tracks the phone's position in that space.
+Turning or tilting your phone turns the gripper the same way.
+
+For best results, open the arm controller with your phone pointing along the arm's X axis.
+Either way, begin with slow movements to learn the orientation.
+
+To reorient the axes, close and reopen the arm controller with the phone in a new position.
+
 ## 1. Open the arm controller {#open-the-arm-controller}
 
 1. In the Viam mobile app, open the machine.
-1. Point the top of your phone along the arm's X axis, as in [step 2](#face-the-arms-x-axis), then tap **...**, then **Arm controller**.
+1. Point the top of your phone along the arm's X axis, as in [Phone orientation](#phone-orientation), then tap **...**, then **Arm controller**.
 1. If the machine has more than one arm ready, choose the arm on **Select Arm**.
    If it has more than one gripper ready, choose the gripper you want on **Select Gripper**, or **Arm only (no gripper)**.
    The list includes every ready component that uses the gripper API, such as obstacles and grippers on other arms.
 1. Allow camera access when the app asks.
    The app uses the camera to track how your phone moves.
+1. Move your phone slowly until the status reads **Ready**.
 
 {{< alert title="Caution" color="caution" >}}
 The app moves the gripper it uses, not the arm you chose, and with only one gripper ready, it uses that gripper without asking.
 Make sure that gripper is mounted on the arm you chose, or the other arm moves.
 {{< /alert >}}
 
-## 2. Face the arm's X axis {#face-the-arms-x-axis}
-
-The arm controller sets its directions when it opens: the direction your phone faces then becomes the arm's forward (X), with left as Y and up as Z.
-Open it while pointing the top of your phone along the arm's X axis.
-After that, how you hold the phone doesn't matter; the arm follows the phone's movements and turns along those directions.
-If the arm moves in the wrong direction, close the arm controller, face the arm's X axis, and open it again.
-Tap the help icon on the arm controller for a reminder.
-
-Move your phone slowly until the status reads **Ready**.
-
-## 3. Drive the arm {#drive-the-arm}
+## 2. Drive the arm {#drive-the-arm}
 
 1. Press and hold the control area.
    The status changes to **Controlling**.
@@ -64,12 +65,12 @@ Move your phone slowly until the status reads **Ready**.
 To move the arm farther than you can reach in one hold, let go, move your phone back, and press again.
 Each new hold starts from where the arm is.
 
-## 4. Open and close the gripper {#open-and-close-the-gripper}
+## 3. Open and close the gripper {#open-and-close-the-gripper}
 
 While you hold the control area, drag your finger up to close the gripper and down to open it.
 Letting go stops the gripper.
 
-## 5. Verify the arm follows your phone {#verify-the-arm-follows-your-phone}
+## 4. Verify the arm follows your phone {#verify-the-arm-follows-your-phone}
 
 Hold the control area and move your phone a few centimeters up, then forward.
 The status reads **Controlling**, and the arm, or its gripper, moves up and then forward by about the same distance.
