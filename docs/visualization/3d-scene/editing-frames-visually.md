@@ -64,7 +64,7 @@ For a Complex obstacle, select one or more of its shapes instead to duplicate ju
 1. Select the component in the **World** panel on the upper-left, or by clicking it in the 3D viewport.
 2. The Details panel (upper-right) shows the entity's current values. In build mode, the **local position** and **local orientation** fields of any configurable frame are editable inputs.
 3. Edit the position values (`x`, `y`, `z` in mm) to set the translation relative to the parent frame.
-4. Edit the orientation values. The **OV (deg)** tab takes an orientation vector (`x`, `y`, `z` unit-vector components and `th` in degrees); the **Euler** tab takes roll, pitch, and yaw. Either way, the frame JSON stores an orientation vector.
+4. Edit the orientation values. The **Euler (deg)** tab, which the panel opens on until you pick the other tab, takes rotations in degrees about the `X`, `Y`, and `Z` axes (roll, pitch, and yaw), applied in `ZYX` order. The **OV (deg)** tab takes an orientation vector (`X`, `Y`, `Z` unit-vector components and `Th` in degrees). The scene remembers the tab you last picked. Either way, the frame JSON stores an orientation vector.
 
 Changes appear immediately in the 3D viewport as you type.
 The values you enter here correspond directly to the `translation` and `orientation` fields in the frame JSON configuration.
