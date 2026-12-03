@@ -40,7 +40,7 @@ To learn why only the models change, see [How a simulated machine works](/simula
 
 ## 1. Create the simulated machine {#create-the-simulated-machine}
 
-Create a new machine for the simulation, in the same location as the original.
+Create a new machine for the simulation, in the original's location or in one you keep for testing.
 Never add the simulation to the original machine: a separate machine keeps simulated commands away from the real hardware and simulated images out of the real machine's data.
 
 {{< tabs >}}
@@ -64,7 +64,7 @@ Ask your MCP client something like:
 > Create a new machine named `<original-name>-sim` in the same location as my machine `<original-name>`.
 
 The client calls `create_machine`.
-It takes the original's `location_id`, which `read_machine_config` returns for the original, and a `name` that's unique in the location, such as `<original-name>-sim`.
+It takes a `location_id`, either the original's, which `read_machine_config` returns for the original, or another from `list_organization_locations`, and a `name` that's unique in the location, such as `<original-name>-sim`.
 The new machine imports your organization's default fragments, if it has any.
 
 {{% /tab %}}
@@ -123,8 +123,9 @@ Then fit it to the original's frames:
 - **Floor:** the original's frames often put the world origin above the floor, such as at an arm's base on a table.
   Set the world's `floor_z` to the floor's height below the origin, in meters, such as `-0.9` for a workbench, so the simulated floor doesn't cut through the table.
   Leave it at `0` if the origin is on the floor.
-- **Tables and fixtures:** obstacles in the original's config carry over in step 5, but MuJoCo's physics doesn't collide with them.
-  To give the simulation the cell's tables and fixtures, export the original's scene from its **3D SCENE** tab and load it as a scene component.
+- **Tables and fixtures:** obstacle components in the original's config carry over in step 5 for the motion planner.
+  Step 5 makes them solid in MuJoCo too, through the world's `import_geometry` attribute.
+  For tables and fixtures the original's config doesn't describe, export the original's scene from its **3D SCENE** tab and load it as a scene component.
   See [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab).
 
 The MuJoCo module rebuilds each component when you change the world, so you can change these settings at any time.
@@ -171,6 +172,9 @@ Use this flow for an arm or gripper the simulator bundles, for a camera, and for
 - **Camera:** use the simulator's `camera` model, and set `width`, `height`, and `fov_deg` to match the real camera, and `depth` to `true` for a depth camera.
   `fov_deg` is the vertical field of view in MuJoCo and the horizontal one in Isaac Sim.
   The real camera's `GetProperties` returns its intrinsics, from which the field of view is `2 × atan(height / (2 × fy))` for the vertical one, or `2 × atan(width / (2 × fx))` for the horizontal.
+  If the real camera returns no intrinsics, as many webcams don't, take the field of view from its datasheet.
+  If it has no frame, measure where it is relative to the world origin and give the copy's camera that frame.
+  Either way, the copy's images only approximate the real camera's until you compare the two.
 - **Hardware you don't need to simulate**, such as a motor or a sensor your code reads but the simulation doesn't depend on: use `rdk:builtin:fake` with no attributes, so your code can still call it.
 
 For example, a real UR5e named `arm-1` becomes:
@@ -232,6 +236,9 @@ You find a model file that describes the same hardware, load it from a registry 
    - For MuJoCo, [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), whose MJCF files are tuned for MuJoCo.
 
    Pick the file for the exact model and variant you have.
+   A driver's URDF often describes only the kinematics and collision shapes the motion planner needs.
+   MuJoCo also needs an effort limit on every arm joint and an `<inertial>` on every moving link, and a gripper needs a jaw joint that moves.
+   If the driver's file lacks them, use the vendor's description repository instead.
    For the formats each simulator reads, and what a gripper needs, see [Find a model](/simulate/add-a-robot-model/#find-a-model).
 
 3. **Load it on the new machine.**
@@ -246,7 +253,9 @@ You find a model file that describes the same hardware, load it from a registry 
    When the arm configures, the module checks that the MJCF's flange lands within 5 mm and 2 degrees of the kinematics file's end effector at three joint positions.
    If it doesn't, the **LOGS** tab shows how far apart they are, and, when one fixed offset explains it, the `flange_offset` to set.
 
-   For a URDF arm, leave `kinematics_url` out: the module serves the URDF itself, so the planner and the simulation read the same file, and the next step compares it with the real arm.
+   For a URDF arm, set `kinematics_url` the same way, and also set `joints` to the URDF's joint names, in order from base to flange.
+   The planner then uses the real driver's joint limits and collision shapes, and MuJoCo moves the URDF's links.
+   Without `kinematics_url`, the module serves the URDF itself: its end positions can match the real arm's while its joint limits and collision shapes differ.
 
    {{% /tab %}}
    {{% tab name="Isaac Sim" %}}
@@ -307,6 +316,8 @@ Some frames need a change in the simulator:
 
 - **Gripper TCP:** some real grippers, such as `devrel:so101:gripper`, put their tool center point in their own kinematics, so the original's gripper frame has no translation.
   A simulated gripper has no kinematics, so give the copy's gripper frame a `translation` to the same point, such as `{ "x": 6.835, "y": 0, "z": 99.9 }` for the SO-101.
+  Keep the original's tool center point even if the MuJoCo gripper's `measure` command reports a different `tcp_mm`, since your code and saved poses use the real one.
+  A difference means the model's fingertips sit somewhere other than the real ones, so grasps can land short or deep.
 - **MuJoCo arm frames:** a MuJoCo arm's frame parent must be `world` or a simulated base.
   For an arm mounted on another component, set its parent to `world` and its pose relative to the world.
 - **MuJoCo home pose:** if the arm's home pose puts the gripper into a table, set `home_joints` to the real arm's stow pose, as [Set an arm's start pose](/simulate/build-a-scene/#set-an-arms-start-pose) shows.
@@ -361,6 +372,13 @@ Alternatively, `set_machine_config` replaces the new machine's whole config in o
 The new machine's config lists every component and service name from the original, plus `sim-world`, and has no `fragments` array.
 Check it on the **CONFIGURE** tab, or with `read_machine_config` on the new machine.
 Obstacle components carry over, so the motion planner avoids the same shapes it does on the original.
+
+In MuJoCo, make those obstacles solid as well: add their names to the `sim-world` component's `import_geometry` attribute, such as `"import_geometry": ["table", "wall-front"]`, and save.
+The world reads each one's geometry and pose from the machine and adds it as fixed geometry, so the original's names and frames stay as they are and each shape is configured once.
+A component that reports no geometry is imported from the `geometry` in its frame.
+The world's `reimport` command lists what it imported, with `missing` empty when it found every component.
+See [Importing geometry from other modules](https://github.com/viam-labs/viam-mujoco-sim/blob/main/docs/models/world.md#importing-geometry-from-other-modules).
+
 To add tables and objects the original's config doesn't describe, see [Build a simulated scene](/simulate/build-a-scene/).
 
 ## 6. Verify the copy {#verify-the-copy}

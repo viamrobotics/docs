@@ -48,6 +48,7 @@ If your robot has a gripper, pick a file that includes it:
 
 - **MuJoCo:** use an MJCF that includes the gripper's actuator.
   MuJoCo loads a URDF arm only as far as its flange, so a URDF gives you the arm but not its gripper.
+  For a URDF arm, load the gripper as its own file: an MJCF with the gripper's actuator, or a URDF with one movable jaw joint that has an effort limit, whose other finger joints follow it as `<mimic>` joints.
 - **Isaac Sim:** a URDF that includes the gripper's joints gives you both.
 
 Check the license of the repository you take the files from, and keep a copy of it with the files.
@@ -339,6 +340,26 @@ Or give the gripper its own model file in its `mjcf` attribute.
 **Cause:** the MJCF names its flange site something else.
 
 **Fix:** set `flange_site` to the site at the arm's flange; open the `.xml` file and look for the `<site>` in the last link of the arm.
+
+{{% /expand %}}
+
+{{% expand "MuJoCo says a joint has no effort limit" %}}
+
+**Cause:** the module drives each joint of a URDF arm or gripper with a position servo sized from the joint's effort limit, and the URDF has none.
+A driver module's URDF often describes only the kinematics and collision shapes the motion planner needs.
+
+**Fix:** add `<limit effort="...">` to each joint, from the vendor's specifications, or use the vendor's description repository, whose URDF usually has them.
+
+{{% /expand %}}
+
+{{% expand "MuJoCo says inertia must satisfy A + B >= C" %}}
+
+**Cause:** a link's `<inertial>` tensor isn't physically possible.
+Vendor URDFs sometimes have one that ROS tools accept and MuJoCo doesn't.
+
+**Fix:** correct the link's `<inertial>` values.
+Or save the URDF as an MJCF, as the MuJoCo module's [Bring your own robot](https://github.com/viam-labs/viam-mujoco-sim/blob/main/docs/bring-your-own-robot.md) guide shows, set `balanceinertia="true"` on the `.xml` file's `<compiler>` element, and point `mjcf` at it.
+Balancing is safe for a link that never moves, such as a fixed base, but changes how a moving link responds to forces.
 
 {{% /expand %}}
 
