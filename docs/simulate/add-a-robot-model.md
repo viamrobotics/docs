@@ -245,7 +245,7 @@ A new robot model applies only after you [restart the module](/simulate/build-a-
 Save the config.
 
 The SO-101 starts with every joint at zero, its arm straight out.
-To start it in another pose, set a home pose; see [Use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model).
+To start it in another pose, set a home pose; see [Set an arm's start pose](/simulate/build-a-scene/#set-an-arms-start-pose).
 For every arm and gripper attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
 The same placeholder works in any attribute that takes a file path, such as a gripper's or base's `mjcf`, an obstacle's `mesh`, or a scene's `mjcf` in MuJoCo, so you can package those files the same way.

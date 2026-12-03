@@ -94,9 +94,10 @@ For each model, the robots it includes, and its attributes, see the [MuJoCo modu
 Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) covers making it match your cell, with steps for both simulators:
 
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
-- [Add objects](/simulate/build-a-scene/#add-objects) to pick up or avoid, and [add and aim a camera](/simulate/build-a-scene/#add-and-aim-a-camera).
+- [Add objects](/simulate/build-a-scene/#add-objects) to pick up or avoid, and [add cameras](/simulate/build-a-scene/#add-cameras).
+- [Make the scene match your cell](/simulate/build-a-scene/#make-the-scene-match-your-cell): measurements, lighting, textures, and example cells.
 - [Add your own robot model](/simulate/add-a-robot-model/) when the simulator doesn't include your robot, from model files you find online.
-- [Import a scene from Viam visualization](/simulate/build-a-scene/#import-a-scene-from-viam-visualization) (MuJoCo).
+- [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab) (MuJoCo).
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 
 ## Manage a cloud simulation {#manage-a-cloud-simulation}

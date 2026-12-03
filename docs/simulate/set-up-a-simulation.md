@@ -653,7 +653,7 @@ To make it match your real workcell, add what isn't hardware:
   A real machine needs these obstacles too: when you [move to real hardware](/simulate/move-to-real-hardware/#remove-the-world-and-turn-props-you-plan-around-into-obstacles), you turn each one into an obstacle component on the real machine.
 
 Props don't appear on the **3D SCENE** tab on their own.
-To see them there, add a world state store service, as [Add objects](/simulate/build-a-scene/#add-objects) shows for each simulator.
+To see them there, [add a world state store service](/simulate/build-a-scene/#show-objects-on-the-3d-scene-tab).
 The 3D scene draws what's in the store, but the motion planner never reads it.
 
 MuJoCo applies a scene change when you save it.
@@ -664,7 +664,8 @@ See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-sce
 
 - [Add objects](/simulate/build-a-scene/#add-objects) to pick up or avoid.
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
-- [Import a scene from Viam visualization](/simulate/build-a-scene/#import-a-scene-from-viam-visualization) (MuJoCo).
+- [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab) (MuJoCo).
+- [Make the scene match your cell](/simulate/build-a-scene/#make-the-scene-match-your-cell), from measurements to lighting.
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 
 ## 9. Manage the simulation {#manage-the-simulation}
@@ -766,7 +767,7 @@ If the new one exits with `listen tcp :8080: bind: address already in use`, add 
 
 With the simulation running, build on it as you would on a real machine:
 
-- [Build a simulated scene](/simulate/build-a-scene/): add objects and cameras, use your own robot model, and reload the scene after you change it.
+- [Build a simulated scene](/simulate/build-a-scene/): add objects and cameras, make the scene match your real cell, and reload the scene after you change it.
 - [Motion planning](/motion-planning/): plan collision-free arm moves with the motion service, starting with [Move your first arm](/motion-planning/quickstarts/first-arm/).
 - [Computer vision](/vision/): detect and classify objects in the scene camera's images.
 - [Manage data](/data/): capture images and readings from the simulated components and sync them to the cloud.

@@ -124,8 +124,8 @@ Then fit it to the original's frames:
   Set the world's `floor_z` to the floor's height below the origin, in meters, such as `-0.9` for a workbench, so the simulated floor doesn't cut through the table.
   Leave it at `0` if the origin is on the floor.
 - **Tables and fixtures:** obstacles in the original's config carry over in step 5, but MuJoCo's physics doesn't collide with them.
-  To give the simulation the cell's tables and fixtures, export the original's scene from Viam visualization and load it as a scene component.
-  See [Import a scene from Viam visualization](/simulate/build-a-scene/#import-a-scene-from-viam-visualization).
+  To give the simulation the cell's tables and fixtures, export the original's scene from its **3D SCENE** tab and load it as a scene component.
+  See [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab).
 
 The MuJoCo module rebuilds each component when you change the world, so you can change these settings at any time.
 
@@ -309,7 +309,7 @@ Some frames need a change in the simulator:
   A simulated gripper has no kinematics, so give the copy's gripper frame a `translation` to the same point, such as `{ "x": 6.835, "y": 0, "z": 99.9 }` for the SO-101.
 - **MuJoCo arm frames:** a MuJoCo arm's frame parent must be `world` or a simulated base.
   For an arm mounted on another component, set its parent to `world` and its pose relative to the world.
-- **MuJoCo home pose:** if the arm's home pose puts the gripper into a table, set `home_joints` to the real arm's stow pose, as [Use your own robot model](/simulate/build-a-scene/#use-your-own-robot-model) shows.
+- **MuJoCo home pose:** if the arm's home pose puts the gripper into a table, set `home_joints` to the real arm's stow pose, as [Set an arm's start pose](/simulate/build-a-scene/#set-an-arms-start-pose) shows.
 - **MuJoCo camera frames:** a MuJoCo camera can ride an arm but not a gripper.
   For a camera whose frame parent is a gripper, change the parent to the arm and add the gripper's offset to the camera's translation.
 

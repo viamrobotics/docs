@@ -4,7 +4,7 @@ linkTitle: "Build a scene"
 weight: 50
 type: "docs"
 layout: "docs"
-description: "Place robots, objects, and cameras in a MuJoCo or Isaac Sim scene and reload the scene after you change it."
+description: "Place hardware, objects, and cameras in a MuJoCo or Isaac Sim scene, make it match your real cell, and reload the scene after you change it."
 capabilities: ["simulation", "motion-planning", "scene-3d"]
 diataxis: how-to
 date: "2026-11-24"
@@ -12,7 +12,11 @@ aliases:
   - "/set-up-a-machine/simulate/build-a-scene/"
 ---
 
-These tasks change what's in a running simulation so it matches your own workcell: where the robots stand, which objects are on the table, where the cameras look, and which robot model you use.
+These tasks change what's in a running simulation so it matches your own workcell: where the hardware stands, which objects are on the table, where the cameras look, and how the cell looks to them.
+
+To add hardware components, such as an arm, a gripper, a base, or a camera, see [Add simulated hardware](/simulate/set-up-a-simulation/#add-simulated-hardware).
+To copy the hardware of a machine you already have, see [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
+This page covers placing that hardware and building the rest of the cell around it.
 
 ## Prerequisites {#prerequisites}
 
@@ -25,7 +29,7 @@ To learn how the world component and the other simulated components fit together
 
 ## Place a component {#place-a-component}
 
-Place arms, bases, and fixed cameras with the component's standard frame, the same way you'd place real hardware.
+Place each simulated component with its standard frame, the same way you'd place real hardware.
 Translations are in millimeters, and the simulator spawns the component where the frame system puts it, so the motion planner agrees with the simulation.
 For more about frames, see [the frame system](/motion-planning/frame-system/).
 
@@ -110,7 +114,7 @@ Its shape is the frame's `geometry` or a `mesh` file, and the motion planner avo
 
 Save the config.
 Obstacles appear on the **3D SCENE** tab right away.
-Props appear in camera images, and on the **3D SCENE** tab only if the machine has a `viam-labs:mujoco-sim:world_state` service.
+Props appear in camera images, and on the **3D SCENE** tab once you [add a world state store](#show-objects-on-the-3d-scene-tab).
 See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for every prop and obstacle attribute.
 
 {{% /tab %}}
@@ -143,39 +147,91 @@ Positions are in meters; a prop is a `cube` or a `usd` file, and `"fixed": true`
 Isaac Sim spawns props when the world starts, so [reload the scene](#reload-the-scene-after-you-edit-it) after you save.
 Props, fixed or not, aren't in the frame system, so the motion planner doesn't avoid them.
 For an object the arm must plan around, also add it as an obstacle; see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
-To see props on the **3D SCENE** tab, add the builtin world state store service, as the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) shows.
+To see props on the **3D SCENE** tab, [add a world state store](#show-objects-on-the-3d-scene-tab).
 
 {{% /tab %}}
 {{< /tabs >}}
 
-## Add and aim a camera {#add-and-aim-a-camera}
+## Show objects on the 3D SCENE tab {#show-objects-on-the-3d-scene-tab}
 
-A fixed camera watches the whole cell, and a wrist camera rides the arm to see what the gripper sees.
+Props exist only in the simulator: they aren't in the machine's frame system, so the **3D SCENE** tab doesn't draw them on its own.
+A world state store service shows them.
+The world publishes each prop to the store with its current pose, and the **3D SCENE** tab draws what the store holds, so you see a prop move when the arm pushes or carries it.
+
+The store is only for seeing the scene: the motion planner never reads it.
+For an object the arm must plan around, add an obstacle, as [Add objects](#add-objects) shows.
+To learn how the store differs from the `WorldState` you pass to a motion request, see [WorldState](/visualization/reference/world-state/#worldstate-versus-the-world-state-store-service).
+
+On the **CONFIGURE** tab, switch to **JSON** and add the simulator's store to `services`:
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
 
-For a fixed camera, place and aim it with its frame.
-The orientation is read as Viam cameras read it, with +Z out of the lens and +Y down, so the orientation vector points where the camera looks, and a `th` of -90 keeps the image level.
-This one looks from 1.2 meters out at a point just above the arm's base:
+Add the module's `world_state` service, and name the world in its `world` attribute:
 
 ```json
-"frame": {
-  "parent": "world",
-  "translation": { "x": 1200, "y": 1200, "z": 1000 },
-  "orientation": {
-    "type": "ov_degrees",
-    "value": { "x": -0.522, "y": -0.696, "z": -0.493, "th": -90 }
-  }
-},
-"attributes": { "world": "sim-world" }
+{
+  "name": "world-state",
+  "api": "rdk:service:world_state_store",
+  "model": "viam-labs:mujoco-sim:world_state",
+  "attributes": { "world": "sim-world" }
+}
 ```
 
-Don't aim a fixed camera with the module's `target` attribute.
-The frame system doesn't know about `target`, so the camera's point clouds appear rotated in the 3D scene and in obstacle detection.
+It publishes every prop that isn't fixed, the free bodies of an [imported scene](#import-a-scene-from-the-3d-scene-tab), and the shapes of conveyors and scales.
+Obstacles, arms, and bases already appear through the frame system.
 
-For a wrist camera, make the arm the frame's parent and leave out `target`, which the module rejects on a camera that moves.
-With no orientation, the camera looks along the tool axis:
+{{% /tab %}}
+{{% tab name="Isaac Sim" %}}
+
+Add the builtin world state store, named `world_state_store`:
+
+```json
+{
+  "name": "world_state_store",
+  "api": "rdk:service:world_state_store",
+  "model": "rdk:builtin:builtin"
+}
+```
+
+The world finds a store with that name on its own.
+For a store with another name, set the world's `world_state_store` attribute to it.
+Each prop appears as a box around it, or as the shape in its `collider` attribute; to leave a prop out, set `"world_state": false` on it.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+Save the config.
+The props appear on the **3D SCENE** tab, and move there as they move in the simulation.
+For every store attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim#world-state-store).
+
+## Add cameras {#add-cameras}
+
+[Set up a simulation](/simulate/set-up-a-simulation/#add-a-scene-camera) shows how to add a camera and [aim it](/simulate/set-up-a-simulation/#aim-the-camera).
+When you add cameras to your own cell, follow these rules so their images are useful and match what you get on real hardware:
+
+- **Copy the real cameras.**
+  If the simulation stands in for a real machine, give it one simulated camera for each real one, with the same name, frame, resolution, field of view, and depth setting, so your code and vision services see the same view in both.
+  [Simulate a machine you already have](/simulate/simulate-an-existing-machine/#the-simulator-includes-the-hardware) shows how to read those values from the real camera.
+- **Keep one camera on the whole work area**, even if the real cell has none there.
+  It's how you watch the simulation, and how you see what went wrong when a run fails.
+- **Mount a camera on whatever carries it.**
+  A fixed camera has the frame parent `world`.
+  A camera that moves with a component, such as a wrist camera on an arm, rides that component, as the tabs below show.
+- **Aim with the frame, not `target`.**
+  Both modules accept a `target` attribute that aims a camera at a point, but the frame system doesn't know about it, so the camera's point clouds land in the wrong place.
+- **Turn on depth when something reads point clouds**, such as an obstacle detector or the **3D SCENE** tab.
+  Set the camera's `depth` attribute to `true`.
+- **Expect cleaner images than the real camera's.**
+  Simulated depth has no noise or holes, so vision code that works in simulation can still need tuning on real hardware.
+
+To mount a camera on a component that moves:
+
+{{< tabs >}}
+{{% tab name="MuJoCo" %}}
+
+Make the component that carries the camera its frame parent, such as an arm, a gantry, or a base.
+On an arm or a gantry, the camera rides the end effector, and with no orientation it looks along the tool axis:
 
 ```json
 "frame": {
@@ -185,32 +241,13 @@ With no orientation, the camera looks along the tool axis:
 "attributes": { "world": "sim-world" }
 ```
 
-Mount the camera on the arm, not the gripper.
+Mount the camera on the arm, not the gripper, and leave out `target`, which the module rejects on a camera that moves.
 See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for field of view, resolution, and depth.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-For a fixed camera, place and aim it with its frame.
-The orientation is read as Viam cameras read it, with +Z out of the lens and +Y down, so the orientation vector points where the camera looks, and a `th` of -90 keeps the image level.
-This one looks from 2.2 meters out at a point just above the arm's base:
-
-```json
-"frame": {
-  "parent": "world",
-  "translation": { "x": 2200, "y": 2200, "z": 2000 },
-  "orientation": {
-    "type": "ov_degrees",
-    "value": { "x": -0.551, "y": -0.638, "z": -0.537, "th": -90 }
-  }
-},
-"attributes": { "world": "sim-world" }
-```
-
-Don't aim a fixed camera with the module's `target` attribute.
-The frame system doesn't know about `target`, so the camera's point clouds appear rotated in the 3D scene and in obstacle detection.
-
-For a wrist camera, set `parent_prim` to the arm link the camera rides and `local_position` to its offset from that link, in meters.
+Set `parent_prim` to the part the camera rides and `local_position` to its offset from that part, in meters.
 An arm's prim is `/World/` followed by its name with hyphens changed to underscores, so the last link of a UR arm named `pick-arm` is `/World/pick_arm/wrist_3_link`:
 
 ```json
@@ -222,78 +259,99 @@ An arm's prim is `/World/` followed by its name with hyphens changed to undersco
 ```
 
 Changing a fixed camera's frame applies when you save.
-Changing `parent_prim`, `width`, or `height` needs a [reload](#reload-the-scene-after-you-edit-it).
+Changing `parent_prim`, `width`, `height`, or `depth` needs a [reload](#reload-the-scene-after-you-edit-it).
 See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for field of view, depth, and orientation.
 
 {{% /tab %}}
 {{< /tabs >}}
 
-Open the camera's card on the **CONTROL** tab and check that the image shows what you aimed it at.
+Open each camera's card on the **CONTROL** tab and check that the image shows what you aimed it at.
 
-## Use your own robot model {#use-your-own-robot-model}
+## Make the scene match your cell {#make-the-scene-match-your-cell}
 
-Load your own arm instead of a bundled one, and give it a home pose so it starts clear of the table and objects.
-Without a home pose, an arm starts with every joint at zero, which can put the tool inside the table.
-These examples load the arm's files from a registry package named `my-arm`; to find the files and package them, see [Add your own robot model to a simulation](/simulate/add-a-robot-model/).
+Code that works in a scene that differs from the real cell, in where things stand or in how they look to the cameras, can fail on the real machine.
+To keep the two close:
+
+- **Measure, don't guess.**
+  Choose a world origin you can measure from in the real cell, such as the arm's base, and measure each component, obstacle, and object from it.
+  The same frames carry over when you [move to real hardware](/simulate/move-to-real-hardware/).
+  In MuJoCo, if the origin sits on a table rather than the floor, lower the floor with the world's `floor_z` attribute.
+- **Add everything the arm can hit.**
+  Add each table, wall, bin, and fixture in reach as an obstacle at its real size.
+  Prefer boxes and capsules to detailed meshes: they load and plan faster.
+- **Match the objects.**
+  Make props the size of the real objects, and start them where the real ones start.
+  Between runs, move them to different starting poses from your code with `set_prop_pose`, so your code doesn't work for only one layout.
+- **Match what the cameras see.**
+  Lighting, colors, and textures change what a vision service detects.
+  In MuJoCo, the world's `lighting` attribute sets the lights and the sky, `floor_texture` tiles an image across the floor, and a prop's `texture` puts an image on it.
+  In Isaac Sim, the world's `dome_light` attribute adds even lighting, `usd_stage` opens your own USD stage of the cell, and `usd` props bring objects with real materials.
+- **Start from an example cell.**
+  The [MuJoCo module's examples](https://github.com/viam-labs/viam-mujoco-sim/tree/main/examples) include a complete cell for each kind of task, such as vision picking, conveyor picking, palletizing, and mobile manipulation, each with its config and a task script.
+  The Isaac Sim module includes a [pick-and-place fragment](https://github.com/viam-modules/viam-isaac-sim#pick-and-place-fragment).
+  The MuJoCo module also has a Claude Code plugin that [builds a cell from a description](https://github.com/viam-labs/viam-mujoco-sim#build-a-cell-with-an-agent).
+
+## Set an arm's start pose {#set-an-arms-start-pose}
+
+Give an arm a home pose so it starts clear of the table and objects.
+A bundled arm starts in its own home pose, but an arm from your own model file starts with every joint at zero unless the file sets one, which can put the tool inside the table.
+The arm also returns to its home pose when you [reset the world](#move-objects-back-to-their-starting-poses).
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
 
-Set the arm's `mjcf` attribute to your arm's MJCF (`.xml`) or URDF (`.urdf`) file, instead of `asset`.
-With either file and no `kinematics_url`, the module serves kinematics that match the simulation, so the motion planner can plan for the arm.
-
-Set the start pose with `home_joints`, one value per joint in radians:
+Set the arm's `home_joints` attribute, one value per joint in radians:
 
 ```json
 "attributes": {
   "world": "sim-world",
-  "mjcf": "${packages.archive.my-arm}/my-arm.urdf",
-  "home_joints": [0, -1.57, 1.57, 0, 1.57, 0]
+  "asset": "lite6",
+  "home_joints": [0, 0.3, 1.2, 0, 0.9, 0]
 }
 ```
 
 An MJCF arm can instead use a keyframe from its file, named by `home_keyframe` (default `home`).
-To convert a ROS xacro to URDF and fix masses and visuals, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim).
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Set the arm's `usd_path` attribute to your arm's USD file, instead of `asset`.
-`usd_path` also takes a `.urdf`, which the module imports into a USD the first time.
-For the motion planner to plan for the arm, set `kinematics_url` to the arm's Viam kinematics file.
-
-Set the start pose with `initial_joint_positions_deg`, one value per joint in degrees.
-A custom arm also needs `joint_names`, in the same order:
+Set the arm's `initial_joint_positions_deg` attribute, one value per joint in degrees:
 
 ```json
 "attributes": {
   "world": "sim-world",
-  "usd_path": "${packages.archive.my-arm}/my-arm.usd",
-  "kinematics_url": "file://${packages.archive.my-arm}/my-arm.json",
-  "joint_names": ["joint1", "joint2", "joint3", "joint4", "joint5", "joint6"],
-  "initial_joint_positions_deg": [0, -90, 90, 0, 90, 0]
+  "asset": "lite6",
+  "initial_joint_positions_deg": [0, 20, 70, 0, 50, 0]
 }
 ```
 
-See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for URDF import settings, derived kinematics, and arms that share one articulation.
-A new robot model replaces a prim that's already in the scene, so [reload the scene](#reload-the-scene-after-you-edit-it) after you save.
+An arm from your own model file also needs `joint_names`, in the same order.
+A new start pose applies only after you [reload the scene](#reload-the-scene-after-you-edit-it).
 
 {{% /tab %}}
 {{< /tabs >}}
 
 The arm appears on the **3D SCENE** tab in its home pose.
-Move one joint from the arm's card on the **CONTROL** tab, and check that the arm moves the same way in a camera image.
 
-## Import a scene from Viam visualization {#import-a-scene-from-viam-visualization}
+## Use your own robot model {#use-your-own-robot-model}
 
-Viam visualization can [export a scene](/visualization/viam-visualization/#export-a-scene-for-simulation) as MJCF, so you can load a cell you've laid out there into MuJoCo.
+If the simulator doesn't include your robot, load it from its own model files, such as a URDF, MJCF, or USD file.
+[Add your own robot model to a simulation](/simulate/add-a-robot-model/) covers finding the files, packaging them, and adding the robot to your machine.
+Then [set its start pose](#set-an-arms-start-pose) so it starts clear of the scene.
+
+## Import a scene from the 3D SCENE tab {#import-a-scene-from-the-3d-scene-tab}
+
+Instead of adding each table and fixture to MuJoCo one at a time, you can export the cell from a machine's **3D SCENE** tab and load it as one scene file.
+The export holds everything the tab draws, including obstacles you laid out in [Build mode](/visualization/3d-scene/build-mode/).
+Viam visualization's toolbar has the same export; see [Export a scene for simulation](/visualization/viam-visualization/#export-a-scene-for-simulation) for what it includes.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
 
-1. In Viam visualization, hide the arms, grippers, and other components your simulation already has as their own components.
+1. On the machine's **3D SCENE** tab, hide the arms, grippers, and other components your simulation already has as their own components: select each one and turn off its visibility on the Details panel's **Appearance** tab.
+   Do this outside Build mode, which saves visibility to the machine's config.
    The export leaves hidden objects out, so the scene doesn't hold a second copy of them.
-1. Export the scene and unzip <file>scene-urdf-mjcf.zip</file> on the computer that runs the simulation.
+1. Click **Export scene as URDF and MJCF** (download icon) in the toolbar, and unzip <file>scene-urdf-mjcf.zip</file> on the computer that runs the simulation.
 1. Add a `viam-labs:mujoco-sim:scene` component that points at the export's <file>mjcf/scene.xml</file>.
    Its frame places the file's origin, must have parent `world`, and must have no `geometry`:
 
@@ -319,7 +377,7 @@ A scene file can't have actuators, so a robot with motors in it fails to load; r
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Importing a Viam visualization export into Isaac Sim isn't supported.
+Importing a scene export into Isaac Sim isn't supported.
 
 <!-- Q6 in DOCS-5142: add steps here if Isaac Sim can load the URDF export. -->
 
@@ -422,7 +480,7 @@ Check the machine's **LOGS** tab for a warning that the change needs a restart, 
 {{% expand "The arm starts inside the table or knocks objects over" %}}
 
 The arm's start pose, all joints at zero for an arm with no home pose, puts it in the way.
-Give the arm a home pose that's clear of the scene, as in [Use your own robot model](#use-your-own-robot-model), or move the table and props away from the arm.
+Give the arm a home pose that's clear of the scene, as in [Set an arm's start pose](#set-an-arms-start-pose), or move the table and props away from the arm.
 
 {{% /expand %}}
 
