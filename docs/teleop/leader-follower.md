@@ -13,6 +13,8 @@ date: "2026-12-02"
 Guide a small leader arm by hand, and a follower arm copies it: the follower's gripper tracks the leader's tip, scaled up or down and placed where you choose in the follower's workspace.
 The examples on this page use an SO-101 leader driving a uFactory xArm6, but you can configure any leader arm and any six-joint follower arm to work with the `viam:teleop` module.
 
+{{< course id="so-101" eyebrow="Have a matched pair of SO-101 arms? Learn to drive one from the other in this free course" >}}
+
 ## Prerequisites {#prerequisites}
 
 - `viam-server` 0.132.0 or later.
