@@ -4,7 +4,7 @@ linkTitle: "Set up a simulation"
 weight: 15
 type: "docs"
 layout: "docs"
-description: "Run a simulated arm, gripper, and camera on a Viam machine, with MuJoCo on your own computer or Isaac Sim on a Viam cloud GPU."
+description: "Run simulated hardware on a Viam machine, with MuJoCo on your own computer or Isaac Sim on a Viam cloud GPU."
 capabilities: ["simulation", "machine-config", "billing"]
 diataxis: how-to
 date: "2026-12-01"
@@ -16,21 +16,14 @@ aliases:
   - "/set-up-a-machine/simulate-a-machine/"
 ---
 
-Run a simulated arm, gripper, and camera on a Viam machine, and control them from the Viam app and your code as you would real hardware.
+Run simulated hardware on a Viam machine, and control it from the Viam app and your code as you would real hardware.
 
-Viam supports two simulators.
-MuJoCo is a lightweight physics simulator that runs on your own Mac or Linux computer at no cost, and suits learning Viam and developing motion code.
-NVIDIA Isaac Sim renders realistic camera images on an RTX GPU in the Viam cloud, billed per minute after any monthly cloud credit your organization has, and suits training and testing vision models.
-To compare them in more detail, see [Choose a simulator](/simulate/#choose-a-simulator).
+Viam supports two simulators: MuJoCo, which runs free on your own Mac or Linux computer, and NVIDIA Isaac Sim, which renders realistic camera images on a Viam cloud GPU, billed per minute.
+To choose between them, see [Choose a simulator](/simulate/#choose-a-simulator).
 
-Whichever you choose, you set it up the same way: create a machine, add the simulator's world, hardware, and a camera to its config, start the simulation, and check it from the Viam app or your code.
-This page builds the same cell in both, a UFactory Lite6 arm with its gripper and a camera, so you can compare them side by side.
-
-With a coding agent or a script, you can skip the Viam app steps:
-
-- Add the [complete configuration](#the-complete-configuration) in one change, or add components one at a time with the Viam MCP server's `add_machine_config_item` tool, which also adds the simulator's module.
-  `add_machine_config_item` takes no frame, so set each component's frame after adding it, with `set_machine_config_properties` and the path `components.<name>.frame`.
-- For MuJoCo, the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim) builds a cell from a description, then runs a pick-and-place task in it until the task works.
+You set up either one the same way: create a machine, add the simulator's world, your hardware, and a camera to its config, start the simulation, and check it from the Viam app or your code.
+The steps apply to any hardware the simulators model.
+The example on this page builds a UFactory Lite6 arm with its gripper and a camera, the same cell in both simulators, so you can compare them side by side.
 
 To run Isaac Sim on your own NVIDIA GPU instead of in the cloud, see the machine requirements and automatic setup in the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 
@@ -50,9 +43,15 @@ To run Isaac Sim on your own NVIDIA GPU instead of in the cloud, see the machine
 {{% /tab %}}
 {{< /tabs >}}
 
-For both:
+If using a coding agent:
 
-- If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
+- The [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
+
+With a coding agent or a script, you can skip the Viam app steps:
+
+- Add the [complete configuration](#the-complete-configuration) in one change, or add components one at a time with the Viam MCP server's `add_machine_config_item` tool, which also adds the simulator's module.
+  `add_machine_config_item` takes no frame, so set each component's frame after adding it, with `set_machine_config_properties` and the path `components.<name>.frame`.
+- For MuJoCo, the module's [Claude Code plugin](https://github.com/viam-labs/viam-mujoco-sim) builds a cell from a description, then runs a pick-and-place task in it until the task works.
 
 ## 1. Create a machine {#create-a-machine}
 
@@ -64,9 +63,6 @@ See [Set up your first machine](/set-up-a-machine/first-machine/) for the Viam a
 The install command needs `sudo`, so a coding agent following these steps may need to ask you to run it.
 
 In the machine's setup wizard, don't choose **No hardware yet • Simulate it**: that option starts an Isaac Sim simulation on a Viam cloud GPU, billed per minute.
-
-If `viam-server` already runs another machine on this computer, don't run the `viam-agent` install command: it writes its credentials to `/etc/viam.json`, which holds one machine per computer, and offers to overwrite the other machine's.
-Instead, run a second `viam-server` for the new machine, as **MuJoCo: the module fails to start when another machine runs on the same computer** in [Troubleshooting](#troubleshooting) describes.
 
 **Done when:** the machine shows as live in the Viam app.
 
@@ -126,6 +122,7 @@ If your hardware isn't bundled:
 - **An arm, gripper, or other robot with a model file**, such as a URDF from its vendor: package the file and point the simulated model at it.
   See [Add your own robot model](/simulate/add-a-robot-model/).
 - **Hardware with no simulated model**, such as a motor or a sensor the simulator doesn't model: add it as a `rdk:builtin:fake` component with no attributes, so your code can still call it.
+  Each component API has a fake model, such as the [fake motor](/reference/components/motor/fake/) and the [fake sensor](/reference/components/sensor/fake/).
 
 ### Example: Add a UFactory Lite6 arm and gripper {#add-the-arm-and-gripper}
 
@@ -446,7 +443,7 @@ On the **CONFIGURE** tab, switch to **JSON** mode, add each entry to its array, 
 {{% /tab %}}
 {{% tab name="MCP server" %}}
 
-Ask your MCP client to read the part's config with `read_machine_config`, add the entries, and save it with `set_machine_config`.
+Your MCP client can read the part's config with `read_machine_config`, add the entries, and save it with `set_machine_config`.
 `set_machine_config` replaces the whole config, and refuses the change if the config changed since it was read.
 
 {{% /tab %}}
@@ -490,11 +487,11 @@ asyncio.run(main())
 
 The CLI can't add these entries for you: `viam machines part add-resource` adds a component without its frame or the module that provides it, and `viam resource update` sets only attributes.
 
-## 5. Start the simulation {#start-the-simulation}
+## 5. Start the simulation (Isaac Sim only) {#start-the-simulation}
 
-With MuJoCo on your computer, there's nothing to start: `viam-server` is already running, and the world started when you saved the config.
+With MuJoCo on your computer, skip to [Wait for the world](#wait-for-the-world): `viam-server` is already running, and the world started when you saved the config.
 
-**Isaac Sim in the Viam cloud only:** start the simulation once the config is done.
+With Isaac Sim in the Viam cloud, start the simulation once the config is done.
 Starting it commits your organization to per-minute charges, after any monthly cloud credit, so decide on it yourself even when a coding agent does the rest of the setup.
 
 1. On the machine's **CONFIGURE** tab, in the **Set up your machine** banner, click **Simulate**.
@@ -516,7 +513,7 @@ The CLI and the SDKs have no command to start one.
 Before the first start, `read_machine_config` can show `failed to parse platform ""` in the Isaac Sim module's status, because no computer runs the part yet.
 It clears when the simulation starts.
 
-### Wait for the world {#wait-for-the-world}
+## 6. Wait for the world {#wait-for-the-world}
 
 The other simulated components wait for the world to start the simulator.
 Until it's ready, their cards on the **CONTROL** tab may show errors.
@@ -538,7 +535,7 @@ viam machines logs --machine=<machine-id> --keyword="<log-line>"
 
 You can also check that the world is ready by calling a component, as in [Verify the cell](#verify-the-cell): once the arm returns its joint positions, the world is running.
 
-## 6. Verify the cell {#verify-the-cell}
+## 7. Verify the cell {#verify-the-cell}
 
 The cell is the same in both simulators, so these checks work for either.
 
@@ -622,7 +619,7 @@ Call each component's API, with the part ID from `viam machines part list --mach
 {{% /tab %}}
 {{% tab name="MCP server" %}}
 
-Ask your MCP client something like:
+Your MCP client can run these checks from a prompt such as:
 
 > On my machine `<machine-name>`, read `pick-arm`'s joint positions, move its first joint 30 degrees, read them again, close and open `pick-gripper`, and show me an image from `scene-cam`.
 
@@ -641,7 +638,7 @@ A simulated gripper's grab can report success even when the fingers close on not
 
 If all the checks pass, the simulation is running and responds to the same component APIs as real hardware.
 
-## 7. Build out the scene {#build-out-the-scene}
+## 8. Build out the scene {#build-out-the-scene}
 
 The cell now has hardware and a camera on an empty floor.
 To make it match your real workcell, add what isn't hardware:
@@ -670,7 +667,7 @@ See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-sce
 - [Import a scene from Viam visualization](/simulate/build-a-scene/#import-a-scene-from-viam-visualization) (MuJoCo).
 - [Move objects back to their starting poses](/simulate/build-a-scene/#move-objects-back-to-their-starting-poses) between test runs.
 
-## 8. Manage the simulation {#manage-the-simulation}
+## 9. Manage the simulation {#manage-the-simulation}
 
 With MuJoCo on your computer, the simulation runs as long as `viam-server` runs the module, and costs nothing to leave running.
 
@@ -741,7 +738,9 @@ Each time a `viam-server` applies a config change, it deletes the modules its ow
 It also deletes a module's files before installing it again.
 The **LOGS** tab shows `failed to unzip archive`, a Python `ModuleNotFoundError` from the module, or `not registered` errors for the simulated models.
 
-**Fix:** start each `viam-server` on the computer with its own [`VIAM_HOME`](/reference/viam-server/#environment-variables) directory, so each machine keeps its own copy of its modules:
+**Fix:** don't run the `viam-agent` install command for the new machine.
+It writes its credentials to `/etc/viam.json`, which holds one machine per computer, and offers to overwrite the other machine's.
+Instead, start each `viam-server` on the computer with its own [`VIAM_HOME`](/reference/viam-server/#environment-variables) directory, so each machine keeps its own copy of its modules:
 
 ```sh {class="command-line" data-prompt="$"}
 VIAM_HOME=$HOME/.viam-<machine-name> viam-server -config <path-to-machine-config>.json
