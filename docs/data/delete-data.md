@@ -138,11 +138,6 @@ const deleted = await dataClient.deleteTabularData("<org-id>", 30, {
 
 ### Check that tabular data is gone
 
-The Viam app doesn't show tabular deletes right away:
-
-- The **QUERY** page, and SQL and MQL queries from the CLI or an SDK, can keep returning deleted readings for several minutes after the delete completes.
-- The **Sensors** tab on the **DATA** page shows each sensor's latest reading, and can keep showing a deleted reading long after the delete.
-
 To check whether a tabular delete worked, export the data with the CLI.
 Exports reflect a delete immediately:
 
