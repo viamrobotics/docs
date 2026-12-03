@@ -11,7 +11,7 @@ date: "2026-12-02"
 ---
 
 Guide a small leader arm by hand, and a follower arm copies it: the follower's gripper tracks the leader's tip, scaled up or down and placed where you choose in the follower's workspace.
-This page uses an SO-101 leader driving a uFactory xArm6, but any leader arm and any six-joint follower work the same way.
+The examples on this page use an SO-101 leader driving a uFactory xArm6, but you can configure any leader arm and any six-joint follower arm to work with the `viam:teleop` module.
 
 ## Prerequisites {#prerequisites}
 
@@ -55,8 +55,10 @@ Add a `generic` service with the model `viam:teleop:leader-follower`, and give i
 ```
 
 - `leader_arm` is the leader arm's name.
+  It's always the arm, not its gripper; to mirror the leader's tip rather than its wrist, set `leader_tool_offset_mm` in [step 2](#place-the-leader-in-the-followers-world).
 - `follower_component` is the frame the follower moves to match the leader's tip.
   Name the follower's gripper, so the gripper's tip, not the arm's flange, tracks the leader.
+  Name the arm only when the follower has no gripper in the frame system; its flange then tracks the leader.
 - `leader_hold` decides how the service frees the leader for your hand when a session starts.
   `manual` uses the arm's manual mode.
   Use `none` for a leader that's always free to move by hand.
@@ -64,7 +66,7 @@ Add a `generic` service with the model `viam:teleop:leader-follower`, and give i
 For an SO-101 leader, also set `"manual_mode": {"release_torque": true}` in the leader arm's own attributes, with `devrel:so101-arm` 0.14.0 or later.
 Manual mode then turns the leader's motors off, rather than leaving them stiff against your hand.
 
-For every attribute, see the [`viam:teleop` module](https://app.viam.com/module/viam/teleop).
+For a full description of all attributes, see the [`viam:teleop` module README](https://github.com/viam-modules/teleop).
 
 ## 2. Place the leader in the follower's world {#place-the-leader-in-the-followers-world}
 
@@ -126,11 +128,21 @@ For an SO-101 leader and an xArm gripper, add:
 
 - `leader_gripper_commands` turns the SO-101 leader's gripper motor off when a session starts, so you can move its trigger.
 - `leader_gripper_read_command` and `leader_gripper_read_key` read how far open the leader's gripper is, from 0 to 100.
-- `follower_gripper_command` sends that opening to the follower's gripper.
-  `$steps` becomes the opening scaled to `gripper_range`, which defaults to 850, the xArm gripper's full opening.
+- `follower_gripper_command` is the DoCommand the service sends to the follower's gripper.
+  Use the command the follower gripper's module expects for setting its position, such as `{ "set": <position> }` for an xArm gripper, with a token where the position goes.
+  The service replaces the token with the leader's opening each time it changes.
 
-For another follower gripper, set `follower_gripper_mode` to `open_close`, the default, to open the follower's gripper when the leader's is more than 60% open and close it when the leader's is less than 40% open.
-Leave out `follower_gripper_command` in this mode: the service won't start with it unless `follower_gripper_mode` is `command`.
+Which token to use, or whether to use one at all, depends on what the follower's gripper accepts:
+
+- **A position in its own units**, such as an xArm gripper's 0 (closed) to 850 (open): use `"$steps"`, and set `gripper_range` to the gripper's fully open value.
+  `$steps` is the leader's percentage times `gripper_range`, divided by 100 and rounded.
+  `gripper_range` defaults to 850, so with the leader's gripper half open, an xArm gripper receives `{ "set": 425 }`.
+- **A percentage from 0 to 100:** use `"$pct"`, the leader's percentage itself.
+- **Only open and close commands:** set `follower_gripper_mode` to `open_close`, the default, and leave out `follower_gripper_command`.
+  The service opens the follower's gripper when the leader's is more than 60% open, and closes it when the leader's is less than 40% open.
+  It won't start with a `follower_gripper_command` unless `follower_gripper_mode` is `command`.
+
+If the follower's gripper closes when the leader's opens, set `"gripper_invert": true`, which flips the leader's percentage before the service uses it.
 
 ## 4. Start a session {#start-a-session}
 

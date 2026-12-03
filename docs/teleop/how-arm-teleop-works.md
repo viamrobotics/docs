@@ -1,7 +1,7 @@
 ---
 linkTitle: "How arm teleop works"
 title: "How arm teleoperation works"
-weight: 80
+weight: 5
 layout: "docs"
 type: "docs"
 description: "How the motion service's teleop pipeline and joint mirroring move a follower arm, and what limits and stops a session."

@@ -13,6 +13,12 @@ date: "2026-12-02"
 Teleoperate an arm through a task again and again, and record each attempt as an episode: one sequence of camera images and arm data, tagged with the task.
 Then review the episodes and keep the good ones, ready to add to a dataset and train a policy.
 
+{{< alert title="Why record demonstrations" color="note" >}}
+A robot policy is an ML model that drives an arm through a task from what its cameras see, such as a vision-language-action (VLA) model.
+It learns by imitation: from many demonstrations of the task, it learns how the arm should move for each camera view, so that once deployed it does the task without you.
+To learn more, see [Types of models](/train/overview/#types-of-models) and [After teleop](/teleop/overview/#after-teleop).
+{{< /alert >}}
+
 ## Prerequisites {#prerequisites}
 
 - Working teleop for the arm, from [a leader arm](/teleop/leader-follower/), [a clutch](/teleop/clutch/), or the SO-101 module's joint mirroring.
@@ -61,11 +67,13 @@ Record the follower, not the leader: a trained policy drives the follower, and i
 
 - `JointPositions` records the follower arm's joints.
 - `DoCommand` records the follower gripper's opening.
-  It needs an input that reads the position, such as `{"get": true}` for an xArm gripper, set in the gripper's own data capture configuration with `disabled: true`.
+  It needs the gripper module's own command for reading the position, such as `{"get": true}` for an xArm gripper or `{"command": "get_position"}` for an SO-101 gripper; check your gripper module's documentation for its command.
+  Set that command as the input in the gripper's own data capture configuration, with `disabled: true`.
   See [Capture a configured method only while recording](/data/capture-sync/capture-on-demand/#capture-a-configured-method-only-while-recording).
 - `GetImages` records each camera.
 
 Leave each resource's own data capture off, so it captures only during episodes, and every resource captures at the same rate, the session's FPS.
+For the sensor's other attributes, see [Add the `capture-control` sensor](/data/capture-sync/capture-on-demand/#add-the-sensor).
 
 ## 2. Open the recording app {#open-the-recording-app}
 

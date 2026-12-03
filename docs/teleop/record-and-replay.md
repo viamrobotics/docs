@@ -68,10 +68,23 @@ Add a `sensor` component with the model `devrel:arm-recorder:recorder`, named `r
   Without them, the arm moves at its driver's default speed.
   Start slow, and raise them once playback looks right.
 
-To record and replay a gripper too, add `"gripper": "<gripper-name>"` and `gripper_position_key`, and add the gripper to the recorder's `depends_on`.
-The gripper's DoCommand must support `get_position` and `set_position`, as an SO-101 gripper does with the key `position_percentage`.
+To record and replay a gripper too, add two more attributes:
 
-For every attribute, see the [`devrel:arm-recorder` module](https://github.com/viam-devrel/arm-recorder).
+```json {class="line-numbers linkable-line-numbers"}
+{
+  "gripper": "gripper",
+  "gripper_position_key": "position_percentage"
+}
+```
+
+- `gripper` is the gripper to record and replay along with the arm.
+- `gripper_position_key` is the key that holds the gripper's position, both in its reply to `{"command": "get_position"}` and in the `{"command": "set_position"}` command.
+  For an SO-101 gripper, it's `position_percentage`.
+
+The gripper's module must support both DoCommands.
+An SO-101 gripper does; an xArm gripper doesn't.
+
+For a full description of all attributes, see the [`devrel:arm-recorder:recorder` model documentation](https://github.com/viam-devrel/arm-recorder/blob/main/devrel_arm-recorder_recorder.md).
 
 ## 3. Record a motion {#record-a-motion}
 
@@ -105,12 +118,22 @@ Send:
 The arm moves to where the recording started, repeats the motion, and returns to the home pose.
 While it plays, the recorder's readings on the **CONTROL** tab report `state` as `playing`; when the arm is home, `state` is `idle` again, with no `last_error`.
 
+## Play a recording from code {#play-a-recording-from-code}
+
+`play` is an ordinary DoCommand, so a script, an app, or another module can send it to the recorder with any SDK.
+See [Use DoCommand in SDK code](/reference/sdks/docommand/#use-docommand-in-sdk-code).
+
+The `devrel:arm-recorder` module also has a `reactor` service that plays a recording when a vision service detects an object.
+See the [`devrel:arm-recorder:reactor` model](https://github.com/viam-devrel/arm-recorder/blob/main/devrel_arm-recorder_reactor.md).
+
 ## Manage recordings {#manage-recordings}
 
 - **Stop a playback:** send `{ "command": "stop_playback" }`.
   The arm stops where it is and doesn't return home.
 - **List recordings:** send `{ "command": "list_sessions" }`.
 - **Delete a recording:** send `{ "command": "delete_session", "session": "wave" }`.
+- **Find a recording's file:** each recording is a JSON file on the machine, `$VIAM_MODULE_DATA/<session>.json`, with its joint positions and any gripper positions.
+  Copy it from there to back it up.
 
 ## Troubleshooting {#troubleshooting}
 
@@ -125,7 +148,7 @@ A failed playback halts the arm and reports why in the recorder's `last_error` r
 Fix the cause, send the arm home, and play again.
 {{% /expand %}}
 
-{{% expand "play returns an error that the recorder is busy" %}}
+{{% expand "Playback fails because the recorder is busy" %}}
 The recorder runs one recording or playback at a time, and it counts the return to the home pose as part of the playback.
 Wait until `state` is `idle`, or send `stop_recording` if a recording is still running.
 {{% /expand %}}
@@ -135,7 +158,7 @@ The arm blends through the recorded positions, so it can take a shorter path bet
 Raise `playback_interpolation_steps`, which adds positions between each pair of recorded ones.
 {{% /expand %}}
 
-{{% expand "play fails because the session has gripper data" %}}
+{{% expand "Playback fails because the session has gripper data" %}}
 The session was recorded with a gripper, but the recorder has no `gripper` configured now.
 Add the gripper back to the recorder's configuration, then play again.
 {{% /expand %}}

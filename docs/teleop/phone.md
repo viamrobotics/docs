@@ -1,7 +1,7 @@
 ---
-linkTitle: "Phone"
+linkTitle: "Viam mobile app"
 title: "Teleoperate an arm with your phone"
-weight: 10
+weight: 35
 layout: "docs"
 type: "docs"
 description: "Move an arm and its gripper by moving your phone, with the Viam mobile app's arm controller."
@@ -30,7 +30,7 @@ See [What the planner checks](/teleop/how-arm-teleop-works/#what-the-planner-che
 ## 1. Open the arm controller {#open-the-arm-controller}
 
 1. In the Viam mobile app, open the machine.
-1. Tap **...**, then **Arm controller**.
+1. Point the top of your phone along the arm's X axis, as in [step 2](#face-the-arms-x-axis), then tap **...**, then **Arm controller**.
 1. If the machine has more than one arm or gripper, choose the arm on **Select Arm** and the gripper on **Select Gripper**, or **Arm only (no gripper)**.
 1. Allow camera access when the app asks.
    The app uses the camera to track how your phone moves.
@@ -43,10 +43,12 @@ When you choose a gripper, the app moves that gripper, not the arm you chose, an
 Choose the gripper mounted on the arm you chose.
 {{< /alert >}}
 
-## 2. Hold your phone in line with the arm {#hold-your-phone-in-line-with-the-arm}
+## 2. Face the arm's X axis {#face-the-arms-x-axis}
 
-Point the top of your phone along the arm's X axis.
-Moving the phone forward then moves the arm along X, left and right follow Y, and up and down follow Z.
+The arm controller sets its directions when it opens: the direction your phone faces then becomes the arm's forward (X), with left as Y and up as Z.
+Open it while pointing the top of your phone along the arm's X axis.
+After that, how you hold the phone doesn't matter; the arm moves and turns by as much as the phone does, along those directions.
+If the arm moves in the wrong direction, close the arm controller, face the arm's X axis, and open it again.
 Tap the help icon on the arm controller for a reminder.
 
 Move your phone slowly until the status reads **Ready** and the control area reads **HOLD TO CONTROL**.

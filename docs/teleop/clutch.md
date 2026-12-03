@@ -65,7 +65,7 @@ Add a `generic` service with the model `viam:teleop:clutch`, and give it these a
 - `leader_tool_offset_mm` moves the point the service reads from the leader's wrist to its tip.
 
 To mirror the gripper too, add the same gripper attributes as for [leader-follower](/teleop/leader-follower/#mirror-the-gripper).
-For every attribute, see the [`viam:teleop` module](https://app.viam.com/module/viam/teleop).
+For a full description of all attributes, see the [`viam:teleop` module README](https://github.com/viam-modules/teleop).
 
 {{< alert title="Caution" color="caution" >}}
 The leader goes limp as soon as you save this configuration, and stays limp until you remove the service.
