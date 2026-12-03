@@ -15,7 +15,7 @@ time_estimate: "90 minutes"
 prev: "/tutorials/xarm-act-stacking/configure-the-cell/"
 next: "/tutorials/xarm-act-stacking/review-and-build-a-dataset/"
 capabilities: ["data-capture", "sequences", "teleop", "viam-apps", "docs"]
-diataxis: tutorial
+diataxis: workshop
 ---
 
 Now you teach by showing. You teleoperate the xArm6 through about 50 stacks, and the capture-control webapp records each one as an episode: one data sequence of the follower's joints, gripper, and both cameras. You set up capture first, then practice, then record.

@@ -24,7 +24,7 @@ capabilities:
     "machine-config",
     "docs",
   ]
-diataxis: tutorial
+diataxis: workshop
 ---
 
 Here you build the cell and get the leader steering the follower. You set up the hardware, paste in one config that defines every resource, then review each resource and edit the values that depend on your setup. You're done when moving the leader moves the xArm6.

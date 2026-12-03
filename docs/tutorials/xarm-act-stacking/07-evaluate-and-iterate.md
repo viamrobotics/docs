@@ -15,7 +15,7 @@ time_estimate: "90 minutes"
 prev: "/tutorials/xarm-act-stacking/deploy-the-policy/"
 next: "/tutorials/xarm-act-stacking/wrap-up/"
 capabilities: ["ml-training", "sequences", "datasets", "docs"]
-diataxis: tutorial
+diataxis: workshop
 ---
 
 This phase is optional. Phase 6 already gave you a working policy that stacks a block with no human input; here you make it measurably better. You run a batch of scored rollouts, find where the policy fails, record demonstrations aimed at those failures, retrain, and compare. It's also the jumping-off point for hackathon teams, who can take this loop and run it on their own tasks.

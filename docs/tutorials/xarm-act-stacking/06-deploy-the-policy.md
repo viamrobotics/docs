@@ -15,7 +15,7 @@ time_estimate: "60 minutes"
 prev: "/tutorials/xarm-act-stacking/train-a-policy/"
 next: "/tutorials/xarm-act-stacking/evaluate-and-iterate/"
 capabilities: ["ml-models", "hw-arm", "module-registry", "docs"]
-diataxis: tutorial
+diataxis: workshop
 ---
 
 With a trained `xarm-stacking` model, you can put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. That's the second milestone: you press start, and the xArm stacks the red block on the green one with no human input.
