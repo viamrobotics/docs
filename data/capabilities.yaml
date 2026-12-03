@@ -71,6 +71,6 @@ capabilities:
   mobile-app: Viam mobile app, end-user machine setup flow.
 
   # ---------------------------------------------------------------- surfaces
-  teleop: Teleop workspaces and live machine control UI, controls on the tab (but not the tab itself).
+  teleop: Teleop workspaces and live machine control UI, controls on the tab (but not the tab itself); driving an arm by hand from a phone, a leader arm, or a clutch; recording teleoperated motions and demonstrations.
   scene-3d: 3D scene viewer, visualization workspace and blocks.
   surface-finishing: Surface finishing application - sanding, polishing, path generation.

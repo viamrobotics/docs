@@ -27,7 +27,8 @@ An arm component controls a multi-jointed robotic arm. The API provides:
 - **Motion planning integration**: the motion service can plan
   collision-free paths for the arm.
 - **Manual mode**: on arms that support it, release the arm so you can
-  move it into position by hand, for example to teach poses.
+  move it into position by hand, for example to teach poses or to drive
+  another arm with it in [teleoperation](/teleop/overview/).
 
 Not every arm model supports every feature. Manual mode and direct
 end-effector commands depend on the model; call
