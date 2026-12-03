@@ -37,7 +37,7 @@ Under **Enabled cameras**, you see a list of every camera on your machine. Camer
 
 The **Pointclouds** tab controls how points draw:
 
-- **Default point size**: how large each point renders in the scene. Increase this if points are hard to see; decrease it for denser clouds.
+- **Default point size (mm)**: how large each point renders in the scene. Increase this if points are hard to see; decrease it for denser clouds.
 - **Default point color**: the color used for points that do not have color data from the camera.
 
 ### 3. Check spatial alignment
