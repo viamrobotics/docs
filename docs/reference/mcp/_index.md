@@ -59,6 +59,7 @@ Other clients read them with the `retrieve_skill` tool.
 
 The server currently serves these skills:
 
+- `using-viam`: the basics an assistant needs before other Viam tasks: how a fleet is organized (organizations, locations, machines, and parts), when to use the MCP tools or the `viam` CLI, how to log in and find IDs, and the usual steps for common jobs, such as checking a machine's health, debugging a machine from its status and logs, changing its configuration, publishing a module, and exporting data, with the safety rules for each.
 - `deploy-ml-model`: deploys a trained ML model to a machine or fragment: a `packages` entry for the model, an ML model service that reads it, and, for classification and detection models, a vision service. Also covers re-pinning a model to another version and removing it.
 - `set-up-obstacles`: configures static obstacles, such as tables, walls, and bins, for motion planning to avoid.
 - `resource-notes`: sets or clears a resource's notes, the **Scratchpad** on its card in the builder, including on a resource that comes from a fragment.
