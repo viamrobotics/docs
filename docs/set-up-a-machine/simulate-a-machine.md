@@ -15,7 +15,7 @@ A simulated machine appears in the Viam app like any other machine: you configur
 
 ## Before you start
 
-- **Simulation is billed by the minute.** The machine's organization is charged for as long as the simulation is running, whoever starts it, including through the AI assistant or MCP. The page where you start a simulation shows the current rate.
+- **Simulation counts toward your organization's usage by the minute.** The machine's organization uses simulation time for as long as the simulation is running, whoever starts it, including through the AI assistant or MCP. Any monthly credit your organization has applies first. The page where you start a simulation shows the current rate. For plans and rates, see [Viam pricing](https://www.viam.com/pricing).
 - **Idle simulations time out.** If the simulated machine isn't actuating, the simulation times out after at most 60 minutes.
 - **You can stop or restart a simulation at any time.**
 - **Some modules need real hardware.** Modules that are drivers for physical hardware, such as specific cameras, motors, or sensors, don't work in a simulated environment.

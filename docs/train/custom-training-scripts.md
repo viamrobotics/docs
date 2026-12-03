@@ -244,7 +244,7 @@ If your script needs to call Viam APIs during training, for example to query mor
 ## 4. Test the script locally {#test-locally}
 
 Run your script against an exported dataset before you submit a cloud job.
-Testing locally is free, while a cloud job bills GPU time from the moment it starts.
+Testing locally is free, while a cloud job uses GPU time, which counts toward your organization's usage, from the moment it starts.
 
 ### Export a dataset {#export-a-dataset}
 
@@ -353,7 +353,7 @@ The dataset must be the type the script reads.
 
 {{% alert title="Note" color="note" %}}
 Custom training jobs run on premium GPUs and are billed at a higher rate than built-in training jobs.
-See [pricing](https://www.viam.com/product/pricing).
+See [pricing](https://www.viam.com/pricing).
 {{% /alert %}}
 
 {{< tabs >}}
