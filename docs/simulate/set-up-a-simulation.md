@@ -653,7 +653,7 @@ To make it match your real workcell, add what isn't hardware:
   A real machine needs these obstacles too: when you [move to real hardware](/simulate/move-to-real-hardware/#remove-the-world-and-turn-props-you-plan-around-into-obstacles), you turn each one into an obstacle component on the real machine.
 
 Props don't appear on the **3D SCENE** tab on their own.
-To see them there, [add a world state store service](/simulate/build-a-scene/#show-objects-on-the-3d-scene-tab).
+To see them there, [add a world state store service](/simulate/build-a-scene/#show-props-on-the-3d-scene-tab).
 The 3D scene draws what's in the store, but the motion planner never reads it.
 
 MuJoCo applies a scene change when you save it.
@@ -662,7 +662,7 @@ See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-sce
 
 [Build a simulated scene](/simulate/build-a-scene/) covers each task for both simulators:
 
-- [Add objects](/simulate/build-a-scene/#add-objects) to pick up or avoid.
+- [Add obstacles](/simulate/build-a-scene/#add-obstacles) to avoid and [props](/simulate/build-a-scene/#add-props) to pick up.
 - [Place a component](/simulate/build-a-scene/#place-a-component) where it sits in your cell.
 - [Import a scene from the 3D SCENE tab](/simulate/build-a-scene/#import-a-scene-from-the-3d-scene-tab) (MuJoCo).
 - [Make the scene match your cell](/simulate/build-a-scene/#make-the-scene-match-your-cell), from measurements to lighting.

@@ -12,7 +12,7 @@ aliases:
   - "/set-up-a-machine/simulate/build-a-scene/"
 ---
 
-These tasks change what's in a running simulation so it matches your own workcell: where the hardware stands, which objects are on the table, where the cameras look, and how the cell looks to them.
+These tasks change what's in a running simulation so it matches your own workcell: where the hardware stands, the obstacles the arm must avoid and the objects it handles, where the cameras look, and how the cell looks to them.
 
 To add hardware components, such as an arm, a gripper, a base, or a camera, see [Add simulated hardware](/simulate/set-up-a-simulation/#add-simulated-hardware).
 To copy the hardware of a machine you already have, see [Simulate a machine you already have](/simulate/simulate-an-existing-machine/).
@@ -67,16 +67,135 @@ Save the config.
 The component moves to the new place in a camera image and on the **3D SCENE** tab.
 In Isaac Sim, a new place for a component that's already in the scene takes effect only after you [reload the scene](#reload-the-scene-after-you-edit-it).
 
-## Add objects {#add-objects}
+## Obstacles and props {#obstacles-and-props}
 
-Objects that the arm picks up or pushes around are props: they have physics, but the motion planner doesn't see them.
-Fixed things the arm must avoid, such as a table or a wall, need to be in the frame system too, so the planner plans around them.
+A simulated cell holds two kinds of objects, and they reach different parts of Viam:
+
+- **Obstacles** are the fixed things the arm must not hit, such as a table, a wall, a bin, or a fixture.
+  An obstacle is modeled in Viam: it's in the machine's frame system, so it appears on the **3D SCENE** tab and the motion planner plans around it.
+  It's also in the simulator, so it appears in camera images and other objects collide with it.
+- **Props** are the objects the arm picks up or pushes around, such as blocks or parcels.
+  A prop exists only in the simulator, as an attribute of the world.
+  It isn't in the frame system: cameras see it and physics moves it, but the motion planner doesn't avoid it, and the **3D SCENE** tab shows it only if you [add a world state store](#show-props-on-the-3d-scene-tab).
+
+<!-- prettier-ignore -->
+| | Obstacle | Prop |
+| --- | --- | --- |
+| Camera images | Yes | Yes |
+| **3D SCENE** tab | Yes | With a world state store |
+| Motion planner avoids it | Yes | No |
+| Moves | Never | With physics, `reset`, and `set_prop_pose` |
+
+If the arm must plan around something, make it an obstacle, not a fixed prop.
+
+## Add obstacles {#add-obstacles}
+
+Add each table, wall, bin, and fixture the arm can reach so that it appears in both views of the cell, the camera images and the **3D SCENE** tab, in the same place.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
 
-Add movable objects to the world's `props` attribute.
-Positions are in meters, and a prop can be a cube, sphere, cylinder, capsule, or mesh:
+Add a `viam-labs:mujoco-sim:obstacle` component.
+Its shape is the frame's `geometry` or a `mesh` file, in millimeters, and MuJoCo simulates the same shape that the frame system holds, so you configure it once:
+
+```json
+{
+  "name": "fixture",
+  "api": "rdk:component:generic",
+  "model": "viam-labs:mujoco-sim:obstacle",
+  "frame": {
+    "parent": "world",
+    "translation": { "x": 450, "y": 250, "z": 75 },
+    "geometry": { "type": "box", "x": 200, "y": 300, "z": 150 }
+  },
+  "attributes": { "world": "sim-world", "color": [0.6, 0.5, 0.4] }
+}
+```
+
+The frame's parent must be `world`.
+A geometry is a `box`, `sphere`, or `capsule`; for a round post, use a capsule.
+
+If the machine already has obstacle components from another module, such as `rdk:builtin:obstacle`, list their names in the world's `import_geometry` attribute instead of adding them again.
+MuJoCo adds each one's boxes, spheres, and capsules to the simulation, gray in camera images:
+
+```json
+"attributes": { "import_geometry": ["table", "back-wall"] }
+```
+
+Save the config.
+The obstacle appears on the **3D SCENE** tab and in camera images.
+See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for mesh obstacles, textures, and every `import_geometry` rule.
+
+{{% /tab %}}
+{{% tab name="Isaac Sim" %}}
+
+Isaac Sim has no obstacle component, so an obstacle takes two entries with the same shape in the same place:
+
+- A **fixed prop** puts the shape in the simulator, so cameras see it and objects collide with it.
+- An **`rdk:builtin:obstacle` component** puts the shape in the frame system, so it appears on the **3D SCENE** tab and the motion planner avoids it.
+  It needs `viam-server` v1.12.0 or later.
+
+1. Add the obstacle component, with its pose and size in millimeters.
+   A box's frame is at its center:
+
+   ```json
+   {
+     "name": "fixture",
+     "api": "rdk:component:generic",
+     "model": "rdk:builtin:obstacle",
+     "frame": {
+       "parent": "world",
+       "translation": { "x": 450, "y": 250, "z": 75 }
+     },
+     "attributes": {
+       "geometries": [{ "type": "box", "x": 200, "y": 300, "z": 150 }]
+     }
+   }
+   ```
+
+1. Add a fixed `cube` prop to the world's `props`, named after the obstacle so the pair is easy to find.
+   Its units are meters.
+   Its `position` is the box's center, and with a `size` of `1`, its `scale` is the box's size:
+
+   ```json
+   "props": [
+     {
+       "name": "fixture",
+       "type": "cube",
+       "fixed": true,
+       "position": [0.45, 0.25, 0.075],
+       "size": 1,
+       "scale": [0.2, 0.3, 0.15],
+       "color": [0.6, 0.5, 0.4],
+       "world_state": false
+     }
+   ]
+   ```
+
+   `"world_state": false` keeps a [world state store](#show-props-on-the-3d-scene-tab) from drawing the box a second time on the **3D SCENE** tab.
+
+1. Save the config, and [reload the scene](#reload-the-scene-after-you-edit-it) so Isaac Sim spawns the prop.
+
+The obstacle appears on the **3D SCENE** tab when you save, and in camera images after the reload.
+If you move or resize it, change both entries.
+
+A `cube` prop is one box, so an obstacle made of several boxes, such as a bin with a floor and four walls, takes one fixed prop per box.
+Give the obstacle component one labeled geometry per box, and name each prop after the obstacle and the geometry's label, such as `bin_floor` and `bin_wall-xn`.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+To check that the two views agree, open a camera's card on the **CONTROL** tab and the **3D SCENE** tab, and compare where the obstacle sits relative to the arm.
+
+## Add props {#add-props}
+
+Add the objects the arm picks up or pushes to the world's `props` attribute.
+Positions are in meters.
+
+{{< tabs >}}
+{{% tab name="MuJoCo" %}}
+
+A prop can be a cube, sphere, cylinder, capsule, or mesh:
 
 ```json
 "props": [
@@ -89,39 +208,14 @@ Positions are in meters, and a prop can be a cube, sphere, cylinder, capsule, or
 ]
 ```
 
-For a table, wall, bin, or fixture, add a `viam-labs:mujoco-sim:obstacle` component instead.
-Its shape is the frame's `geometry` or a `mesh` file, and the motion planner avoids the same shape that MuJoCo simulates:
-
-```json
-{
-  "name": "table",
-  "api": "rdk:component:generic",
-  "model": "viam-labs:mujoco-sim:obstacle",
-  "frame": {
-    "parent": "world",
-    "translation": { "x": 400, "y": 0, "z": 0 },
-    "geometry": {
-      "type": "box",
-      "x": 600,
-      "y": 800,
-      "z": 20,
-      "translation": { "x": 0, "y": 0, "z": -10 }
-    }
-  },
-  "attributes": { "world": "sim-world" }
-}
-```
-
 Save the config.
-Obstacles appear on the **3D SCENE** tab right away.
-Props appear in camera images, and on the **3D SCENE** tab once you [add a world state store](#show-objects-on-the-3d-scene-tab).
-See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for every prop and obstacle attribute.
+The prop appears in camera images, and on the **3D SCENE** tab once you [add a world state store](#show-props-on-the-3d-scene-tab).
+See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) for every prop attribute.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Add objects to the world's `props` attribute.
-Positions are in meters; a prop is a `cube` or a `usd` file, and `"fixed": true` keeps it in place:
+A prop is a `cube` or a `usd` file:
 
 ```json
 "props": [
@@ -131,35 +225,25 @@ Positions are in meters; a prop is a `cube` or a `usd` file, and `"fixed": true`
     "position": [0.3, 0, 0.02],
     "size": 0.03,
     "color": [1, 0, 0]
-  },
-  {
-    "name": "place_pad",
-    "type": "cube",
-    "fixed": true,
-    "position": [0.32, -0.22, 0.005],
-    "size": 0.2,
-    "scale": [1, 1, 0.05],
-    "color": [0.1, 0.3, 0.9]
   }
 ]
 ```
 
 Isaac Sim spawns props when the world starts, so [reload the scene](#reload-the-scene-after-you-edit-it) after you save.
-Props, fixed or not, aren't in the frame system, so the motion planner doesn't avoid them.
-For an object the arm must plan around, also add it as an obstacle; see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
-To see props on the **3D SCENE** tab, [add a world state store](#show-objects-on-the-3d-scene-tab).
+The prop appears in camera images, and on the **3D SCENE** tab once you [add a world state store](#show-props-on-the-3d-scene-tab).
+See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) for every prop attribute.
 
 {{% /tab %}}
 {{< /tabs >}}
 
-## Show objects on the 3D SCENE tab {#show-objects-on-the-3d-scene-tab}
+## Show props on the 3D SCENE tab {#show-props-on-the-3d-scene-tab}
 
-Props exist only in the simulator: they aren't in the machine's frame system, so the **3D SCENE** tab doesn't draw them on its own.
+Props aren't in the machine's frame system, so the **3D SCENE** tab doesn't draw them on its own.
 A world state store service shows them.
 The world publishes each prop to the store with its current pose, and the **3D SCENE** tab draws what the store holds, so you see a prop move when the arm pushes or carries it.
 
 The store is only for seeing the scene: the motion planner never reads it.
-For an object the arm must plan around, add an obstacle, as [Add objects](#add-objects) shows.
+For an object the arm must plan around, [add an obstacle](#add-obstacles).
 To learn how the store differs from the `WorldState` you pass to a motion request, see [WorldState](/visualization/reference/world-state/#worldstate-versus-the-world-state-store-service).
 
 On the **CONFIGURE** tab, switch to **JSON** and add the simulator's store to `services`:
@@ -179,7 +263,7 @@ Add the module's `world_state` service, and name the world in its `world` attrib
 ```
 
 It publishes every prop that isn't fixed, the free bodies of an [imported scene](#import-a-scene-from-the-3d-scene-tab), and the shapes of conveyors and scales.
-Obstacles, arms, and bases already appear through the frame system.
+Obstacles, arms, and bases already appear through the frame system, and a fixed prop doesn't appear at all, which is one more reason to make fixed things obstacles.
 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
@@ -196,7 +280,8 @@ Add the builtin world state store, named `world_state_store`:
 
 The world finds a store with that name on its own.
 For a store with another name, set the world's `world_state_store` attribute to it.
-Each prop appears as a box around it, or as the shape in its `collider` attribute; to leave a prop out, set `"world_state": false` on it.
+Each prop appears as a box around it, or as the shape in its `collider` attribute.
+To leave a prop out, such as the fixed prop half of an [obstacle](#add-obstacles), set `"world_state": false` on it.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -277,7 +362,7 @@ To keep the two close:
   The same frames carry over when you [move to real hardware](/simulate/move-to-real-hardware/).
   In MuJoCo, if the origin sits on a table rather than the floor, lower the floor with the world's `floor_z` attribute.
 - **Add everything the arm can hit.**
-  Add each table, wall, bin, and fixture in reach as an obstacle at its real size.
+  Add each table, wall, bin, and fixture in reach as an [obstacle](#add-obstacles) at its real size.
   Prefer boxes and capsules to detailed meshes: they load and plan faster.
 - **Match the objects.**
   Make props the size of the real objects, and start them where the real ones start.
@@ -495,4 +580,3 @@ Move the prop that's in the way first, with `set_prop_pose` or `park_props`, and
 
 - [Move a simulated machine to real hardware](/simulate/move-to-real-hardware/): run the code that works against your scene on the real robot.
 - [Simulate a machine](/simulate/): learn how the world and frame system fit together, and how MuJoCo and Isaac Sim differ.
-- [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/): add obstacles the motion planner avoids on a real machine.

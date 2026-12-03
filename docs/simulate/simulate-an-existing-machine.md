@@ -137,7 +137,7 @@ The MuJoCo module rebuilds each component when you change the world, so you can 
 - **Floor:** the default stage has a ground plane at the world origin.
   If the original's frames put the origin on a tabletop, the simulated floor is at the tabletop's height.
 - **Tables and fixtures:** obstacles in the original's config carry over in step 5 for the motion planner.
-  To make them solid in the simulation, add them to the world's props; see [Add objects](/simulate/build-a-scene/#add-objects).
+  To make them solid in the simulation and visible to cameras, add a fixed prop for each; see [Add obstacles](/simulate/build-a-scene/#add-obstacles).
   Importing a Viam visualization export isn't supported in Isaac Sim.
 
 Changes to the world take effect after the module restarts.
