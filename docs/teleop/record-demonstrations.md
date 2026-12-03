@@ -73,7 +73,7 @@ Record the follower, not the leader: a trained policy drives the follower, and i
 - `GetImages` records each camera.
 
 Leave each resource's own data capture off, so it captures only during episodes, and every resource captures at the same rate, the session's FPS.
-Don't set the sensor's `default_capture_frequency_hz`: a nonzero value captures between episodes too.
+Don't set the sensor's `default_capture_frequency_hz`: a nonzero value captures from when the machine starts until your first episode ends.
 For the sensor's other attributes, see [Add the `capture-control` sensor](/data/capture-sync/capture-on-demand/#add-the-sensor).
 
 ## 2. Open the recording app {#open-the-recording-app}
@@ -87,7 +87,7 @@ Either way, the machine and your browser need internet access.
 
 In the app, choose the home set (the arm-position-saver switches that **H** sends home) and your capture control sensor as the **Controller**.
 Then set the session's FPS, number of episodes, episode length and reset time, and add a task for each thing you'll demonstrate, such as "put the block in the box".
-Use the same FPS for every session you'll train on together: some model training frameworks reject sequences recorded at different FPS.
+Use the same FPS for every session you'll train on together: training samples every episode at one rate, so an episode recorded at a lower rate loses frames.
 Each episode's task becomes its instruction in the dataset.
 
 ## 4. Record episodes {#record-episodes}
