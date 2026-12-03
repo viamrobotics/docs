@@ -254,6 +254,8 @@ Check `clamp_counts` first. It should stay near zero. A count that keeps climbin
 From a fresh block layout, send `{"command": "start"}` to `act-controller`. The xArm stacks the red block on the green one with no human input.
 {{< /checkpoint >}}
 
+{{<video webm_src="/tutorials/xarm-act-stacking/policy-rollout.webm" mp4_src="/tutorials/xarm-act-stacking/policy-rollout.mp4" poster="/tutorials/xarm-act-stacking/policy-rollout-poster.jpg" alt="The xArm6, running the trained ACT policy with no human input, picks up the red block, carries it over the green block, lowers it, and lets go, leaving the red block stacked on the green one." max-width="360px">}}
+
 ## Troubleshooting {#troubleshooting}
 
 | Symptom                                            | Likely cause                                                                                                                                                               | Fix                                                                                                                                                                                                    |

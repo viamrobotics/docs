@@ -41,9 +41,9 @@ draft: true
 
 You'll teach a robot arm a skill by showing it rather than programming it. You hand-guide an SO-ARM101 leader arm, the xArm6 follows, Viam records each demonstration, and a policy trained on those recordings stacks blocks on its own.
 
-The hardware is mixed on purpose. The leader and follower have different kinematics, and the platform connects them through Cartesian teleop and the frame system.
+The hardware is mixed on purpose. The leader and follower have different kinematics, and the platform connects them through leader-follower teleop and the frame system.
 
-<!-- ASSET hero-cell (PHOTO): xArm6 over the table holding a block above another, SO-ARM101 leader beside it, both cameras visible -->
+{{<video webm_src="/tutorials/xarm-act-stacking/policy-rollout.webm" mp4_src="/tutorials/xarm-act-stacking/policy-rollout.mp4" poster="/tutorials/xarm-act-stacking/policy-rollout-poster.jpg" alt="The xArm6, running the trained ACT policy with no human input, picks up the red block, carries it over the green block, lowers it, and lets go, leaving the red block stacked on the green one." max-width="360px">}}
 
 ## This is a workshop {#this-is-a-workshop}
 

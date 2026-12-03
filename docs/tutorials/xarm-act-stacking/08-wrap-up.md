@@ -28,8 +28,8 @@ If you completed the optional [Phase 7](/tutorials/xarm-act-stacking/evaluate-an
 
 This workshop touched most of the moving parts of the Viam data and machine learning pipeline:
 
-- **Configuration and modules:** one config that defines the whole cell, the Cartesian teleop service, the capture control sensor and webapp, and the `viam-labs:vla` module that runs the policy and controller services.
-- **Frame system and motion:** Cartesian teleop across two arms with different kinematics, where the leader's tool pose becomes the follower's target and the motion service solves the joints.
+- **Configuration and modules:** one config that defines the whole cell, the leader-follower teleop service, the capture control sensor and webapp, and the `viam-labs:vla` module that runs the policy and controller services.
+- **Frame system and motion:** Leader-follower teleop across two arms with different kinematics, where the leader's tool pose becomes the follower's target and the motion service solves the joints.
 - **Data:** capture on demand, sequences, sequence datasets, and tags.
 - **Training:** custom training scripts on cloud GPUs, and model versions in the registry.
 - **Deployment:** registry packages, and the generic service `DoCommand` pattern for starting and stopping a policy.

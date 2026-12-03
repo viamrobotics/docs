@@ -42,7 +42,7 @@ Mount the scene webcam to the side of the stacking area, about 90 degrees from t
 
 Place the blocks at the farthest corners of where you'll scatter them and check they stay in frame. Then lock the mount. The policy learns this exact viewpoint, so don't move the camera between recording and deployment.
 
-<!-- ASSET cell-layout (PHOTO): the work area on the table with the xArm6, the scene webcam on its stand, the wrist RealSense, and the SO-ARM101 leader beside the xArm -->
+{{<imgproc src="/tutorials/xarm-act-stacking/cell-layout.jpg" resize="1200x" declaredimensions=true alt="The workshop cell: the xArm6 at the edge of a white table with the red and green blocks in front of it, the scene webcam on a clamped stand to the side, the SO-ARM101 leader arm on the near corner, and a laptop running the capture-control webapp." class="imgzoom">}}
 
 Place the leader arm where you can reach it comfortably and where it can't hit the follower's workspace. Where you put it matters in **Edit the teleop mapping**, when you describe its position to the teleop service.
 
@@ -116,6 +116,8 @@ You have two cameras. Edit the webcam's `video_path` to match your machine.
 
 Plug the RealSense into a USB 3 port with a USB 3 cable. Over USB 2, it can stall and return stale frames or none at all.
 
+{{<imgproc src="/tutorials/xarm-act-stacking/wrist-camera-mount.jpg" resize="1200x" declaredimensions=true alt="The RealSense mounted on the xArm6's wrist above the gripper, looking down at the red and green blocks on the table." class="imgzoom">}}
+
 `scene-cam` is a USB webcam. Set its device path:
 
 ```json
@@ -126,7 +128,9 @@ Plug the RealSense into a USB 3 port with a USB 3 cable. Over USB 2, it can stal
 
 To find the webcam's path or ID, see [Using `video_path`](/reference/components/camera/webcam/#using-video_path). An ID is more consistent than a path.
 
-Open the **CONTROL** tab and check each camera card.
+Open the **CONTROL** tab and check each camera card. With the arm at home, the views should look like this: the wrist camera looks straight down at the work area, and the scene camera sees the blocks from the side, with the arm entering from one edge.
+
+{{<imgproc src="/tutorials/xarm-act-stacking/camera-views.jpg" resize="1296x" declaredimensions=true alt="Two 640 by 480 camera frames. Left, the wrist-cam view straight down at the green and red blocks, with the gripper fingertips at the bottom edge. Right, the scene-cam view from the side, with the arm base at the left and both blocks on the table." class="imgzoom">}}
 
 {{< checkpoint >}}
 Both `wrist-cam` and `scene-cam` show a live color image. The `wrist-cam` card shows color only. If a card is blank, check the **LOGS** tab for a camera error and confirm the `video_path`.
@@ -179,7 +183,7 @@ Measure your table, then edit the obstacle's size and pose. The geometry origin 
 
 These values are an example. Use your own measurements. For the full config shape, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
-## Review the Cartesian teleop service {#review-the-cartesian-teleop-service}
+## Review the teleop service {#review-the-teleop-service}
 
 The `teleop` service reads the leader's tool pose, maps it into the follower's frame, and hands it to the motion service, which plans the xArm's joints. It's the `viam:teleop` module's `viam:teleop:leader-follower` model, a generic service. Review its config:
 

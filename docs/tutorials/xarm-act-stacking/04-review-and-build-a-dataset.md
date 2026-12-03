@@ -46,7 +46,7 @@ A sequence can appear before all its frames have synced. **K** and **D** unlock 
 | **, / .** | Step one frame                                          |
 | **Esc**   | Close review                                            |
 
-<!-- ASSET webapp-review (SCREENSHOT): the capture-control webapp's review player showing an episode, the playback controls, and the keep and discard buttons -->
+{{<imgproc src="/tutorials/xarm-act-stacking/webapp-review.png" resize="1200x" declaredimensions=true alt="The capture-control webapp's review player: the wrist-cam and scene-cam frames above a playback bar, the Episodes list with task, session, source, and outcome filters, and the Keep and Discard buttons." class="imgzoom">}}
 
 ## What to discard {#what-to-discard}
 

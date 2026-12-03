@@ -29,21 +29,25 @@ This workshop uses ACT, which stands for Action Chunking with Transformers. ACT 
 
 ## The loop on Viam {#the-loop-on-viam}
 
-Each stage of the loop maps to a Viam piece and to the phase where you build it:
+Teaching by demonstration is a loop of five stages:
 
-1. **Teleop:** the Cartesian teleop service lets you steer the xArm6 with a leader arm ([Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/)).
-2. **Record:** the capture control sensor and the capture-control webapp record each demonstration as one [data sequence](/data/sequences/), using [capture on demand](/data/capture-sync/capture-on-demand/) ([Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/)).
-3. **Curate:** you review the episodes and build a sequence dataset from the keepers ([Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/)).
-4. **Train:** a [custom training job](/train/custom-training-scripts/) trains the policy on a cloud GPU ([Phase 5](/tutorials/xarm-act-stacking/train-a-policy/)).
-5. **Deploy:** the `viam-labs:vla` policy and controller services run the trained model on the machine ([Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/)).
+{{<imgproc src="/tutorials/xarm-act-stacking/diagram-loop.svg" declaredimensions=true class="aligncenter" style="max-width:720px" alt="The robot learning loop as five circles in a ring. Stage 1, Teleop, uses teleop and leader-arm to drive xarm. Stage 2, Record, uses demo-capture, data-manager, and capture-app. Stage 3, Curate, uses review:keep tags and the xarm-stacking-v1 dataset. Stage 4, Train, runs lerobot-training to produce xarm-stacking. Stage 5, Deploy, runs act-policy and act-controller. A dashed arrow from Deploy back to Teleop reads Evaluate, record more.">}}
 
-<!-- ASSET diagram-loop (DIAGRAM): five stages left to right, with Viam resource names under each -->
+Each stage maps to a Viam piece and to the phase of this workshop where you build it:
+
+1. **Teleop**, in [Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/): the leader-follower teleop service lets you steer the xArm6 with a leader arm.
+2. **Record**, in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/): the capture control sensor and the capture-control webapp record each demonstration as one [data sequence](/data/sequences/), using [capture on demand](/data/capture-sync/capture-on-demand/).
+3. **Curate**, in [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/): you review the episodes and build a sequence dataset from the keepers.
+4. **Train**, in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/): a [custom training job](/train/custom-training-scripts/) trains the policy on a cloud GPU.
+5. **Deploy**, in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/): the `viam-labs:vla` policy and controller services run the trained model on the machine.
+
+The dashed arrow is [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/): you score the deployed policy, record demonstrations aimed at its failures, and go around the loop again.
 
 ## Two arms, one policy {#two-arms-one-policy}
 
-The leader arm is 5-DOF (degrees of freedom) and the xArm6 is 6-DOF, so copying joint angles from one to the other doesn't work. Cartesian teleop maps the leader's tool pose into the follower's frame, and the motion service solves the xArm's joints.
+The leader arm is 5-DOF (degrees of freedom) and the xArm6 is 6-DOF, so copying joint angles from one to the other doesn't work. The leader-follower teleop service maps the leader's tool pose into the follower's frame, and the motion service's teleop pipeline solves the xArm's joints and streams them to the arm.
 
-The policy only ever sees the follower's joints and cameras. The leader is just a way to steer the arm. You could swap in a gamepad or a different leader without retraining.
+The policy only ever sees the follower's joints and cameras. The leader is just a way to steer the arm. You could steer with a different leader arm, or with a pose tracker through the `viam:teleop` module's `clutch` model, and keep recording for the same policy.
 
 ## What the policy sees and does {#what-the-policy-sees-and-does}
 
