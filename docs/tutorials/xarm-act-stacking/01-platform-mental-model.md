@@ -19,13 +19,13 @@ diataxis: workshop
 draft: true
 ---
 
-This phase gives you the mental model for the whole workshop before you touch any hardware. You learn how teaching by demonstration works, which Viam piece handles each stage, and what the policy sees and does. Every later phase builds one stage of that loop, so it comes first.
+Before you touch any hardware, get the mental model for the whole workshop: how teaching by demonstration works, which Viam piece handles each stage, and what the policy sees and does. Every later phase builds one stage of that loop.
 
 ## Programming by demonstration {#programming-by-demonstration}
 
-Instead of writing code that says how to stack a block, you show the robot. This is imitation learning. You record what a person does, and a model learns to map observations (camera images plus joint state) to actions (the next joint positions).
+Instead of writing code that says how to stack a block, you show the robot. That's imitation learning: you record what a person does, and a model learns to map observations (camera images plus joint state) to actions (the next joint positions).
 
-This workshop uses ACT, which stands for Action Chunking with Transformers. ACT predicts a chunk of future actions at once instead of one action at a time. That is why it handles smooth, precise motion well with about 50 demonstrations.
+This workshop uses ACT, which stands for Action Chunking with Transformers. ACT predicts a chunk of future actions at once instead of one action at a time, which is why it handles smooth, precise motion well with about 50 demonstrations.
 
 ## The loop on Viam {#the-loop-on-viam}
 
@@ -47,7 +47,7 @@ The dashed arrow is [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/
 
 The leader arm is 5-DOF (degrees of freedom) and the xArm6 is 6-DOF, so copying joint angles from one to the other doesn't work. The leader-follower teleop service maps the leader's tool pose into the follower's frame, and the motion service's teleop pipeline solves the xArm's joints and streams them to the arm.
 
-The policy only ever sees the follower's joints and cameras. The leader is just a way to steer the arm. You could steer with a different leader arm, or with a pose tracker through the `viam:teleop` module's `clutch` model, and keep recording for the same policy.
+The policy only ever sees the follower's joints and cameras; the leader is just a way to steer the arm. You could steer with a different leader arm, or with a pose tracker through the `viam:teleop` module's `clutch` model, and keep recording for the same policy.
 
 ## What the policy sees and does {#what-the-policy-sees-and-does}
 

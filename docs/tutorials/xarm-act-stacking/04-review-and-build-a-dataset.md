@@ -19,11 +19,11 @@ diataxis: workshop
 draft: true
 ---
 
-You recorded about 50 episodes. Now you decide which ones the policy learns from. You watch each episode in the capture-control webapp and tag it as a keeper or a discard. Then you collect the keepers into a sequence dataset named `xarm-stacking-v1`.
+Of the 50 or so episodes you recorded, you now decide which ones the policy learns from. Watch each one in the capture-control webapp, tag it as a keeper or a discard, then collect the keepers into a sequence dataset named `xarm-stacking-v1`.
 
 ## Why review {#why-review}
 
-A few bad episodes cost more than they add. A dropped block, a long pause, or a camera dropout all become training data. ACT (Action Chunking with Transformers) learns hesitation as readily as skill, so a policy trained on a pause will pause. A smaller clean set beats a larger mixed one.
+A few bad episodes cost more than they add, because a dropped block, a long pause, or a camera dropout all become training data. ACT (Action Chunking with Transformers) learns hesitation as readily as skill, so a policy trained on a pause will pause. A smaller clean set beats a larger mixed one.
 
 ## Review in the webapp {#review-in-the-webapp}
 
@@ -32,7 +32,7 @@ Open the capture-control webapp and use one of these:
 - **Review session** lists the episodes from the session you just ended, as they sync.
 - **Episodes** opens the same player for this machine's past episodes. Filter by task, session, and review status.
 
-Each episode plays its camera frames in real time. Press **K** to tag the episode `review:keep` or **D** to tag it `review:discard`. The app then jumps to the next episode you haven't reviewed.
+Each episode plays its camera frames in real time. Press **K** to tag the episode `review:keep` or **D** to tag it `review:discard`, and the app jumps to the next episode you haven't reviewed.
 
 Nothing is deleted. An episode with neither tag counts as not reviewed.
 
@@ -81,7 +81,7 @@ The dataset's sidebar shows how many sequences it holds.
 {{% /tab %}}
 {{% tab name="CLI and Python" %}}
 
-`viam dataset create` can't set a dataset's type yet, so this path uses the Python SDK. The script lists every sequence in your organization, keeps this machine's demonstrations tagged `review:keep` for this task, skips policy rollouts, creates the dataset, and adds them. Save this as `create_dataset.py`:
+This path uses the Python SDK, so a script picks the sequences instead of you copying their IDs. It lists every sequence in your organization, keeps this machine's demonstrations tagged `review:keep` for this task, skips policy rollouts, creates the dataset, and adds them. Save this as `create_dataset.py`:
 
 ```python
 import asyncio
@@ -152,7 +152,7 @@ The script needs an organization API key. A key for a machine part isn't enough.
 viam organizations api-key create --org-id=<org-id> --name=xarm-stacking
 ```
 
-Then export the IDs and the key. The script reads them:
+Then export the IDs and the key for the script to read:
 
 ```sh {class="command-line" data-prompt="$"}
 export VIAM_ORG_ID=<org-id>
@@ -195,6 +195,6 @@ viam dataset export \
 python -c "import io, zipfile, pandas as pd; z = zipfile.ZipFile('xarm-stacking-v1/<dataset-id>.zip'); print(len(pd.read_parquet(io.BytesIO(z.read('sequences.parquet')))))"
 ```
 
-The number should equal your keep count. This check is optional, and you can skip it. For every column in the export, see [Sequence dataset format](/train/sequence-dataset-format/).
+The number should equal your keep count. For every column in the export, see [Sequence dataset format](/train/sequence-dataset-format/).
 
 {{< workshop-nav >}}

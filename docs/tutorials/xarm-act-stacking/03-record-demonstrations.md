@@ -19,11 +19,11 @@ diataxis: workshop
 draft: true
 ---
 
-In this phase you teach by showing. You teleoperate the xArm6 through about 50 stacks, and the capture-control webapp records each one as an episode. Each episode becomes one data sequence of the follower's joints, gripper, and both cameras. You set up capture first, then practice, then record.
+Now you teach by showing. You teleoperate the xArm6 through about 50 stacks, and the capture-control webapp records each one as an episode: one data sequence of the follower's joints, gripper, and both cameras. You set up capture first, then practice, then record.
 
 ## Add the capture control sensor {#add-the-capture-control-sensor}
 
-A capture control sensor tells the data management service what to capture and when. Add a sensor named `demo-capture` to your machine config. It's a sensor from the `viam:capture-control` module, model `viam:capture-control:capture-control-sensor`. First, add the module to your machine config:
+A capture control sensor tells the data management service what to capture and when. Add a sensor named `demo-capture` to your machine config. It comes from the `viam:capture-control` module, model `viam:capture-control:capture-control-sensor`. First, add the module to your machine config:
 
 ```json
 {
@@ -54,7 +54,7 @@ Then add the sensor. It lists the four things the policy learns from:
 
 The sensor turns on capture configs that already exist on each component. `cell.json` gives each of the four components a `data_manager` capture config at 10 Hz, disabled, so nothing is captured until the sensor turns it on. The gripper's config also carries the `DoCommand` input `{"get": true}`, which returns the gripper's state, because a capture control entry can't carry an input. For the capture config fields, see the [data capture reference](/data/reference/#capture-and-sync-configuration).
 
-Every listed resource runs at the same 10 Hz rate, because training rejects sequences with mixed rates. While the sensor lists a component, the sensor's frequency overrides that component's own capture frequency. It leaves the rest of your component configuration unchanged. The webapp sends the rate from its **FPS** (frames per second) session setting, which defaults to 10. Leave **FPS** at 10. Don't set `default_capture_frequency_hz` on the sensor. A nonzero default captures continuously, even between episodes.
+Every listed resource runs at the same 10 Hz, because training rejects sequences with mixed rates. While the sensor lists a component, the sensor's frequency overrides that component's own capture frequency. It leaves the rest of your component configuration unchanged. The webapp sends the rate from its **FPS** (frames per second) session setting, which defaults to 10; leave it there. Don't set `default_capture_frequency_hz` on the sensor: a nonzero default captures continuously, even between episodes.
 
 For every attribute and command, see [Start and stop capture on demand](/data/capture-sync/capture-on-demand/).
 
@@ -78,14 +78,14 @@ The module turns capture off between recordings, so nothing is captured outside 
 
 ## Open the capture-control webapp {#open-the-capture-control-webapp}
 
-The webapp is how you start and stop episodes. Use either option:
+You start and stop episodes from the webapp. Open it either way:
 
 - Serve it from the machine. Add the `viam-labs:capture-control-webapp` module, version `0.3.0`, then add a `generic` service named `capture-app` with the model `viam-labs:capture-control:webapp`. It serves on port 8888 by default, so open `http://<machine-ip>:8888`.
 - Open the hosted app at `https://capture-control-webapp_viam-labs.viamapplications.com`.
 
 The app always signals through `app.viam.com`, so the machine and your browser need internet access.
 
-Under **Robot setup**, choose the home set: `follower-home` and `leader-home`. The app finds the teleop service on its own. It uses any generic service that answers `{"command": "status"}` with a boolean `running`, and it needs exactly one. Your `teleop` service from [Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/) qualifies.
+Under **Robot setup**, choose the home set: `follower-home` and `leader-home`. The app finds the teleop service on its own: it uses any generic service that answers `{"command": "status"}` with a boolean `running`, and it needs exactly one. Your `teleop` service from [Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/) qualifies.
 
 {{< checkpoint >}}
 Under **Robot setup**, the app lists `teleop` as the teleop service, and pressing **T** starts and stops teleop. If the app finds no teleop service, or more than one, check that exactly one generic service answers `status`.
@@ -99,7 +99,7 @@ Each episode is tagged `task:<task>`, `session:<id>`, and `fps:<fps>`. The `<tas
 
 ## Practice before you record {#practice-before-you-record}
 
-Before you record, do three or four stacks with teleop on and no session running. Repeat until your motion is smooth. Nothing is captured outside an episode, so practice leaves no data. Don't press **Enter** yet.
+Do three or four stacks with teleop on and no session running, and keep going until your motion is smooth. Nothing is captured outside an episode, so practice leaves no data. Don't press **Enter** yet.
 
 ## What makes a good demonstration {#what-makes-a-good-demonstration}
 
@@ -108,13 +108,13 @@ The policy copies what you show it, so consistency matters more than speed. For 
 - Use one strategy: approach from above, grasp, lift, move, lower, release.
 - Move smoothly and steadily, with no pauses or hesitation.
 - Start every episode from home.
-- Vary the block start positions about evenly across five regions of the work area: center, left, right, near the arm's base, and far from it. Mark the regions with tape if that helps you spread the starts. The reference cell's first model failed when the red block started near the base, the region its demonstrations used least.
+- Vary the block start positions about evenly across five regions of the work area: center, left, right, near the arm's base, and far from it. Mark the regions with tape if that helps you spread the starts. On the reference cell, one of the first model's failed rollouts started with the red block near the base, the region its demonstrations used least.
 - Keep people and extra objects out of the scene camera's view.
 - Discard a botched episode rather than "fixing" it mid-stack.
 
 ## Record about 50 episodes {#record-about-50-episodes}
 
-The webapp's default session size is already 10 episodes. Record in sessions of that size, with a break between sessions. Use these keys:
+Record in sessions of 10 episodes, the webapp's default session size, with a break between sessions. Use these keys:
 
 | Key       | Action                                                                |
 | --------- | --------------------------------------------------------------------- |
@@ -124,7 +124,7 @@ The webapp's default session size is already 10 episodes. Record in sessions of 
 | **T**     | Toggle teleop. While recording, it stops teleop and ends the episode. |
 | **Esc**   | Stop the session.                                                     |
 
-After **H**, teleop stays off, and the next episode waits for **Space**. Take hold of the leader, then press **T** once your hand is on it.
+After **H**, teleop stays off and the next episode waits for **Space**. Take hold of the leader first, then press **T**.
 
 {{<imgproc src="/tutorials/xarm-act-stacking/webapp-recording.png" resize="1200x" declaredimensions=true alt="The capture-control webapp during a recording session: the scene-cam and wrist-cam views above the episode counter, the active task, and the session settings." class="imgzoom">}}
 

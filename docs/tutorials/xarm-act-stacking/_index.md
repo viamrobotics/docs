@@ -47,7 +47,7 @@ The hardware is mixed on purpose. The leader and follower have different kinemat
 
 ## This is a workshop {#this-is-a-workshop}
 
-This is a multi-phase workshop, not a single page. Each phase ends with a checkpoint that confirms it worked before you move on, so finish the phases in order.
+The workshop runs in phases, and each one ends with a checkpoint that confirms it worked before you move on. Do them in order.
 
 Milestone one is a trained model version (Phase 5). Milestone two is the arm stacking a block on its own (Phase 6). Phase 7 is optional, and it's where hackathon teams branch off.
 
@@ -80,25 +80,22 @@ When you finish, the **[wrap-up](/tutorials/xarm-act-stacking/wrap-up/)** review
 | 2. Configure the cell              | 75 minutes                                     |
 | 3. Record demonstrations           | 90 minutes                                     |
 | 4. Review and build a dataset      | 30 minutes                                     |
-| 5. Train a policy                  | 20 minutes plus a 30 to 45 minute training job |
+| 5. Train a policy                  | 20 minutes plus a 45 to 60 minute training job |
 | 6. Deploy the policy               | 60 minutes                                     |
 | 7. Evaluate and iterate (optional) | 90 minutes plus a retrain                      |
 
-The Phase 5 training job runs for 30 to 45 minutes, so submit it before a break.
+The Phase 5 training job runs for 45 to 60 minutes, so submit it before a break.
 
 ## Companion code {#companion-code}
 
-The training script is [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files for this workshop live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository:
-
-- `config/`: the cell config and the policy and controller configuration.
+The training script is [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), already published to the registry, so you don't write it. The other supporting files live in the [viam-devrel/xarm-act-stacking](https://github.com/viam-devrel/xarm-act-stacking) repository, under `config/`: the cell config and the policy and controller configuration.
 
 ## Prerequisites {#prerequisites}
 
-This is a self-serve workshop, so confirm each of the following before you start:
+The workshop is self-serve, so confirm each of these before you start:
 
 - **A Viam account with an online machine.** Log in at [app.viam.com](https://app.viam.com), [create a machine](/set-up-a-machine/first-machine/), and confirm the green **Live** indicator before you begin.
-- **`viam-server` v0.119.0 or later.**
-  <!-- TODO(dep): recheck the minimum when the teleop module is extracted -->
+- **`viam-server` v0.127.0 or later.** Data sequences, which every phase from Phase 3 on depends on, need v0.127.0.
 - **`git` and `curl` on the machine.** The policy module needs both to install its dependencies in Phase 6.
 - **An xArm6 that's networked and reachable from the machine.**
 - **An SO-ARM101 leader that's built and calibrated.** Follow the setup steps in the [SO-ARM101 module](https://app.viam.com/module/devrel/so101-arm) documentation: configure the motors, build the arm, and calibrate it.

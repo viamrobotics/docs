@@ -15,7 +15,7 @@ prev: "/tutorials/xarm-act-stacking/evaluate-and-iterate/"
 draft: true
 ---
 
-Congratulations, you have finished the xArm6 robot learning workshop! Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
+You've finished the xArm6 robot learning workshop. Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
 
 ## What you built {#what-you-built}
 
@@ -29,20 +29,20 @@ If you completed the optional [Phase 7](/tutorials/xarm-act-stacking/evaluate-an
 This workshop touched most of the moving parts of the Viam data and machine learning pipeline:
 
 - **Configuration and modules:** one config that defines the whole cell, the leader-follower teleop service, the capture control sensor and webapp, and the `viam-labs:vla` module that runs the policy and controller services.
-- **Frame system and motion:** Leader-follower teleop across two arms with different kinematics, where the leader's tool pose becomes the follower's target and the motion service solves the joints.
+- **Frame system and motion:** leader-follower teleop across two arms with different kinematics, where the leader's tool pose becomes the follower's target and the motion service solves the joints.
 - **Data:** capture on demand, sequences, sequence datasets, and tags.
 - **Training:** custom training scripts on cloud GPUs, and model versions in the registry.
 - **Deployment:** registry packages, and the generic service `DoCommand` pattern for starting and stopping a policy.
 
 ## Where to go next {#where-to-go-next}
 
-Everything above is a foundation you can build on. A few directions:
+A few directions to take it next:
 
 - **Try language-conditioned policies.** The same training script trains SmolVLA with `policy=smolvla`. SmolVLA learns a single policy for multiple tasks that you steer with a text instruction, so record a few tasks, train once, and pick the task with the controller's `task`.
 - **Try end-effector actions.** The `delta-ee` action space in [vla-inference-service](https://github.com/viam-labs/vla-inference-service) runs policies that output end-effector pose changes instead of joint angles.
 - **Use the same pipeline on other robots.** Any arm with teleop and cameras records the same way.
 - **Deploy to a fleet.** Turn your machine's config, with the `vla` module and your model package, into a fragment, and [roll the policy out to many machines](/fleet/reuse-configuration/).
 
-When you are ready to build on your own hardware, the [Viam documentation](/) and the [module registry](https://app.viam.com/registry) are where to start.
+When you're ready to build on your own hardware, start with the [Viam documentation](/) and the [module registry](https://app.viam.com/registry).
 
 {{< workshop-nav >}}

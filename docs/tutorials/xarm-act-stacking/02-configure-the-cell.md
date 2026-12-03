@@ -28,7 +28,7 @@ diataxis: workshop
 draft: true
 ---
 
-In this phase you build the cell and get the leader steering the follower. You set up the hardware, paste in one config that defines every resource, then review each resource and edit the values that depend on your setup. The phase ends when moving the leader moves the xArm6.
+Here you build the cell and get the leader steering the follower. You set up the hardware, paste in one config that defines every resource, then review each resource and edit the values that depend on your setup. You're done when moving the leader moves the xArm6.
 
 ## Set up the cell {#set-up-the-cell}
 
@@ -48,7 +48,7 @@ Place the leader arm where you can reach it comfortably and where it can't hit t
 
 ## Add the cell config {#add-the-cell-config}
 
-The companion repo's `config/cell.json` holds every resource in this phase, so you don't add them one by one. You paste it into your machine config, then edit the values that differ per cell.
+The companion repo's `config/cell.json` holds every resource in this phase, so instead of adding them one by one, you paste it into your machine config and edit the values that differ per cell.
 
 1. Open your machine's **CONFIGURE** tab and switch to **JSON** mode.
 2. Replace the contents with `config/cell.json` from the [companion repo](https://github.com/viam-devrel/xarm-act-stacking).
@@ -63,10 +63,9 @@ The resource names in `cell.json` are the names every later phase uses, so don't
 - The xArm `host` IP address.
 - The leader's serial `port`.
 - The webcam's `video_path`.
-- The table obstacle's size and pose.
 - The teleop mapping.
 
-Each step below shows the part of the resource you review. Change only the values the step names.
+Each step below shows the part of the resource to review. Change only the values the step names.
 
 ## Review the follower: xArm6 and gripper {#review-the-follower-xarm6-and-gripper}
 
@@ -88,7 +87,7 @@ The gripper config points at the arm:
 }
 ```
 
-The gripper also has a frame with `parent: "xarm"`, 105 mm out from the flange and turned 180 degrees, with a box geometry around the jaws so the motion planner keeps them clear of the table. The frame matters because teleop drives the gripper frame (`follower_component`), so the gripper's tool center point, not the arm's flange, tracks the leader. For the general concept, see [Arm and end effector frames](/motion-planning/frame-system/end-effector-frames/).
+The gripper also has a frame with `parent: "xarm"`, 105 mm out from the flange and turned 180 degrees, with a box geometry around the jaws so the motion planner accounts for their size. The frame matters because teleop drives the gripper frame (`follower_component`), so the gripper's tool center point, not the arm's flange, tracks the leader. For the general concept, see [Arm and end effector frames](/motion-planning/frame-system/end-effector-frames/).
 
 Open the **CONTROL** tab and find the `xarm` test card. Press **Current position** under **MoveToPosition** to fill the pose values. Then jog a joint a small amount with the **+** and **-** buttons.
 
@@ -102,7 +101,7 @@ Pressing **Current position** fills the pose values, and jogging a joint moves t
 
 ## Review the cameras {#review-the-cameras}
 
-You have two cameras. Edit the webcam's `video_path` to match your machine.
+There are two cameras. Edit the webcam's `video_path` to match your machine.
 
 `wrist-cam` is the RealSense, configured for color only. That way `GetImages` returns no depth image, and training sees exactly two image features: `wrist-cam` and `scene-cam`. Both cameras run at 640 by 480, which is plenty for the policy and keeps every frame small.
 
@@ -138,7 +137,7 @@ Both `wrist-cam` and `scene-cam` show a live color image. The `wrist-cam` card s
 
 ## Edit the leader: SO-ARM101 arm and gripper {#edit-the-leader-so-arm101-arm-and-gripper}
 
-The config adds `leader-arm` and `leader-gripper`. The leader is a hand-guided SO-ARM101. You only need to edit its serial `port`.
+The config adds `leader-arm` and `leader-gripper`, the hand-guided SO-ARM101. You only need to edit its serial `port`.
 
 To find the port, add the SO-ARM101 module's discovery service the way [Phase 2 of the SO-ARM101 palletizing tutorial](/tutorials/so-arm101-palletizing/configure-the-arm/) describes. Its **TEST** panel returns a suggested arm config with the detected `port` filled in. Copy the `port` value into `leader-arm`'s `port`. Don't add the components the discovery service suggests, because your config already has them.
 
@@ -157,31 +156,6 @@ The leader gripper is the SO-ARM101's sixth servo on the same serial bus, so its
 ```
 
 You need both because teleop's `leader_gripper` and `follower_gripper` mirror the jaw. Closing the leader's jaw closes the xArm gripper.
-
-## Edit the table obstacle {#edit-the-table-obstacle}
-
-The builtin motion service plans every teleop step and checks it for collisions. The config includes the table as a box obstacle, so the follower never plans through it.
-
-Measure your table, then edit the obstacle's size and pose. The geometry origin is the center of the box, so for a 40 mm thick table whose top is at world z = 0, translate the frame to z = -20.
-
-```json
-{
-  "geometries": [{ "type": "box", "x": 1800, "y": 1100, "z": 40 }]
-}
-```
-
-```json
-{
-  "parent": "world",
-  "translation": { "x": 500, "y": 0, "z": -20 },
-  "orientation": {
-    "type": "ov_degrees",
-    "value": { "x": 0, "y": 0, "z": 1, "th": 0 }
-  }
-}
-```
-
-These values are an example. Use your own measurements. For the full config shape, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
 ## Review the teleop service {#review-the-teleop-service}
 
@@ -230,7 +204,7 @@ The service caps how fast the follower moves, at 250 mm per second and 180 degre
 
 ## Edit the teleop mapping {#edit-the-teleop-mapping}
 
-`gripper_invert` and `leader_tool_offset_mm` are already set in the previous step. Three attributes place the leader relative to the xArm. They depend on where you put the leader in **Set up the cell**.
+You already set `gripper_invert` and `leader_tool_offset_mm` in the previous step. Three more attributes place the leader relative to the xArm, and they depend on where you put the leader in **Set up the cell**.
 
 - `scale` multiplies the leader's translation about its base, so a desktop arm can span the follower's larger workspace. The default is `1`.
 - `origin_translation_mm` is the position of the leader's base in the follower's world frame, in millimeters, as `{x, y, z}`.
@@ -270,7 +244,7 @@ Tune in a short loop:
 
 The config adds two `erh:vmodutils:arm-position-saver` switches, `follower-home` and `leader-home`. Don't create them. Move each arm to a safe home pose, then save that pose to its switch.
 
-To save a pose, open the **CONTROL** tab and jog the arm to its home pose. Then find the switch's card and set it to position 1 ("update config") to save the pose. Set it to position 2 ("go to") to confirm the arm returns there. Position 0 is the idle state. Save with position 1 before you use position 2. For more on the switch, see [Phase 3 of the pick-and-place tutorial](/tutorials/pick-and-place/static-positions/).
+To save a pose, open the **CONTROL** tab, jog the arm to its home pose, then find the switch's card and set it to position 1 ("update config") to save the pose. Set it to position 2 ("go to") to confirm the arm returns there. Position 0 is the idle state. Save with position 1 before you use position 2. For more on the switch, see [Phase 3 of the pick-and-place tutorial](/tutorials/pick-and-place/static-positions/).
 
 In [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/), the **H** key in the capture-control webapp stops teleop and moves each arm to its saved pose between episodes.
 
@@ -283,7 +257,7 @@ Open the `teleop` service's DoCommand test panel and send `{"command": "start"}`
 Send `{"command": "status"}` to the `teleop` service. The response has a top-level `running` and one entry under `pairs` for each leader and follower pair. Without a `pairs` attribute, your one pair is named `main`. These fields of `pairs.main` matter:
 
 - `stopped_reason` says why the last session ended: `stopped`, `session_lost`, `pipeline_error`, or `max_errors`. Start here.
-- `pipeline_error` is the motion service's error, for example a planner failure or a target that collides with the table. Any pipeline error ends the session, and `start` refuses until it clears.
+- `pipeline_error` is the motion service's error, for example a planner failure or an arm fault. Any pipeline error ends the session, and `start` refuses until it clears.
 - `last_error` is the most recent error in the teleop loop itself, such as a failed leader read.
 - `rejected` counts leader readings thrown out as outliers because they jumped too far, too fast. A climbing count usually means a loose leader cable or a noisy servo.
 - `speed_limited` counts ticks where the speed caps held the xArm back. It climbs when you move the leader quickly, which is expected.

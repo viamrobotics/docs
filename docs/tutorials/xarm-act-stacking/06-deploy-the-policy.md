@@ -19,9 +19,9 @@ diataxis: workshop
 draft: true
 ---
 
-You have a trained `xarm-stacking` model. Now you put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. This is the second milestone. When you finish, you press start and the xArm stacks the red block on the green one with no human input.
+With a trained `xarm-stacking` model, you can put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. That's the second milestone: you press start, and the xArm stacks the red block on the green one with no human input.
 
-This phase is the most exacting in the workshop. The controller must feed the policy exactly what it saw in training: the same cameras, the same joint order, the same units, and the same gripper scale. Most failures here come from one of those not matching.
+This is the most exacting phase in the workshop. The controller must feed the policy exactly what it saw in training: the same cameras, the same joint order, the same units, and the same gripper scale. Most failures here come from one of those not matching.
 
 ## Two services, one loop {#two-services-one-loop}
 
@@ -30,7 +30,7 @@ The `viam-labs:vla` module provides two services:
 - `act-policy` (`viam-labs:vla:policy`) runs the model. It knows nothing about the robot. You send it images, joint state, and a task string, and it returns a chunk of actions.
 - `act-controller` (`viam-labs:vla:controller`) runs the loop. It reads the cameras and joints, asks the policy for a chunk of actions, clamps them, and moves the arm.
 
-They're split so you can test the policy with no robot attached, and develop the control loop with no GPU.
+Splitting them lets you test the policy with no robot attached, and develop the control loop with no GPU.
 
 ## Stop teleop first {#stop-teleop-first}
 
@@ -42,7 +42,7 @@ Only one thing can drive the xArm at a time, so turn teleop off before you start
 
 ## Add the policy {#add-the-policy}
 
-Add the `viam-labs:vla` module and the `act-policy` service. The service points at your trained model through a registry package. The full policy and controller configuration is in the companion repo's `config/policy.json`.
+Add the `viam-labs:vla` module and the `act-policy` service, which points at your trained model through a registry package. The full policy and controller configuration is in the companion repo's `config/policy.json`.
 
 1. Add the module and pin its version:
 
@@ -108,13 +108,13 @@ Add the `viam-labs:vla` module and the `act-policy` service. The service points 
 
 ## Ask what the policy needs {#ask-what-the-policy-needs}
 
-The policy knows what it was trained on. Ask it:
+The policy knows what it was trained on, so ask it:
 
 ```json
 { "command": "specs" }
 ```
 
-The response is long. These fields matter for the controller:
+The response is long, but these are the fields the controller cares about:
 
 ```json
 {
@@ -131,9 +131,9 @@ The response is long. These fields matter for the controller:
 
 Illustrative output; your values come from your checkpoint.
 
-- `image_feature_keys` lists the cameras the policy expects. You have two: the scene camera and the wrist camera. The controller refuses to start unless you map every key.
+- `image_feature_keys` lists the cameras the policy expects: here, the scene camera and the wrist camera. The controller refuses to start unless you map every key.
 - `state_dim` is the length of the state the policy reads. For this workshop it's 7: six joints plus the gripper.
-- `action_dim` is the length of the action the policy emits. It's 7 as well.
+- `action_dim` is the length of the action the policy emits, also 7.
 - `n_action_steps` is the number of actions in each chunk, the 20 you set with `extra` in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
 
 Each key is `observation.images.` plus the camera's component name, with hyphens and periods replaced by underscores. Match the names you see in `specs`.
@@ -177,23 +177,19 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
 }
 ```
 
-What each field does:
-
 - `policy_service` and `arm` name the policy and the xArm.
 - `cameras` maps each image feature key from `specs` to a camera. Every key must be covered.
 - `state_joint_indices` maps the arm's joints, base to wrist, onto the state positions the checkpoint expects. These are indices, not names. The six xArm joints are `0` to `5`.
 - `gripper` adds the seventh channel. `read_key`, `open_value`, and `closed_value` must match the `gripper_key`, `gripper_open`, and `gripper_closed` you passed in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). The controller turns the reading into a value from `0.0` (open) to `1.0` (closed), the same scale training used.
 - `arm_write: "stream"` sends the arm a smooth stream of interpolated points, 100 a second by default, instead of one setpoint per tick. With the default, `"setpoint"`, the xArm snaps to each new target 10 times a second and holds it, a visible buzz. The xArm's servo mode wants 100 Hz or more.
 - `fps` is the loop rate. Keep it at `10.0` to match training.
-- `rpc_timeout_s` bounds each arm and gripper call. The xArm gripper's `set` blocks until the jaw stops moving, up to 10 seconds. The controller sends gripper writes from a background task, so a slow write never holds up the arm, but a write that times out still stops the run. 12 seconds is above the jaw's settle time, so this is raised above the 5-second default for a `do_command` gripper.
-- `state_units` and `action_units` are the units the checkpoint was trained in. Viam arms always report and accept degrees. This checkpoint trained on the xArm's joint values in degrees, so `"degrees"` is right. Both default to `"degrees"`, so they're shown here to make the choice visible. Set them to `"radians"` only if your training data was in radians.
+- `rpc_timeout_s` bounds each arm and gripper call. The xArm gripper's `set` blocks until the jaw stops moving, up to 10 seconds. The controller sends gripper writes from a background task, so a slow write never holds up the arm, but a write that times out still stops the run. That's why this is raised to 12 seconds, above the jaw's settle time, from the 5-second default for a `do_command` gripper.
+- `state_units` and `action_units` are the units the checkpoint was trained in. Viam arms always report and accept degrees, and this checkpoint trained on the xArm's joint values in degrees, so `"degrees"` is right. Both default to `"degrees"`; they're shown here to make the choice visible. Set them to `"radians"` only if your training data was in radians.
 - `safety.max_vel_degs_per_sec` and `max_start_delta_degs` use conservative starting values from the [module README](https://github.com/viam-labs/vla-inference-service)'s example: 60 and 15. `max_vel_degs_per_sec` caps joint speed. The controller derives a per-tick limit from it: `60.0 / 10.0 = 6` degrees per tick. `max_start_delta_degs` makes `start` refuse if the policy's first action is more than 15 degrees from where the arm is now. `stop_on_error` halts the loop if a camera read or the policy call fails.
 
 `task` is the instruction the policy receives. ACT ignores it, but the controller refuses to `start` without one, so set it to the task you recorded in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/). A language-conditioned policy, such as SmolVLA, follows it. There you can also pass a different instruction for one run with `{"command": "start", "task": "..."}`.
 
-<!-- TODO(dep): per-joint safety.joint_limits_degs values for the xArm6 -->
-
-`safety.joint_limits_degs` is optional. Without it, the controller logs a warning at start and relies on the xArm driver for joint limits.
+`safety.joint_limits_degs` is optional. Without it, the controller relies on the xArm driver to enforce joint limits.
 
 {{<imgproc src="/tutorials/xarm-act-stacking/act-controller-ready.png" resize="1200x" declaredimensions=true alt="The act-controller service on the CONFIGURE tab, marked READY, showing its policy_service, arm, task, cameras, state_joint_indices, and gripper attributes." class="imgzoom">}}
 
@@ -232,7 +228,7 @@ Now run it.
 
 ## Read `status` {#read-status}
 
-While the loop runs, send `{"command": "status"}` to `act-controller`. These fields matter:
+While the loop runs, send `{"command": "status"}` to `act-controller` and watch these fields:
 
 | Field           | What it tells you                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |

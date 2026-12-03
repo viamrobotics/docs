@@ -19,7 +19,7 @@ diataxis: workshop
 draft: true
 ---
 
-You have a sequence dataset of reviewed demonstrations. Now you train an ACT (Action Chunking with Transformers) policy on it. You submit one custom training job, wait for it to finish, and check that the model learned something. This is the first milestone: a trained `xarm-stacking` model in your registry.
+Next you train an ACT (Action Chunking with Transformers) policy on your dataset of reviewed demonstrations. You submit one custom training job, wait for it to finish, and check that the model learned something. That gets you the first milestone: a trained `xarm-stacking` model in your registry.
 
 ## What the training script does {#what-the-training-script-does}
 
@@ -36,7 +36,7 @@ For how custom training works in general, see [Custom training scripts](/train/c
 
 ## Register the training container {#register-the-training-container}
 
-A training job runs its script inside a container image. The script runs in a public image that has LeRobot pinned to commit `02655292c`, the same LeRobot version the `viam-labs:vla` module runs in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/), so the model you train here loads there unchanged. An organization can only use a custom container after it registers it, once. Registering takes the [Viam CLI](/cli/), logged in with `viam login`.
+A training job runs its script inside a container image, here a public image with LeRobot pinned to commit `02655292c`, the same LeRobot version the `viam-labs:vla` module runs in [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/), so the model you train here loads there unchanged. An organization can only use a custom container after it registers it, once. Registering takes the [Viam CLI](/cli/), logged in with `viam login`.
 
 1. Register the image in your organization:
 
@@ -56,7 +56,7 @@ If someone in your organization already registered it, skip this step. `viam tra
 
 ## Choose the training arguments {#choose-the-training-arguments}
 
-The script takes its settings as key and value arguments. Whether you submit the job in the Viam app or with the CLI, you pass the same ones. Each value below depends on choices you made in earlier phases, so the table says where it comes from.
+The script takes its settings as key and value arguments, the same ones whether you submit the job in the Viam app or with the CLI. Each value depends on choices you made in earlier phases, so the table says where it comes from.
 
 | Argument              | Value                                                                              | Why                                                                                                                                                                                                                                                                                                                       |
 | --------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,7 +100,7 @@ The app names the model version after the time you submit, for example `2026-12-
 
 ## Submit the job with the CLI {#submit-the-job-with-the-cli}
 
-The CLI suits a job you'll repeat, such as a retrain in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/): the whole job is one command you can edit and run again. You need the dataset ID from [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/), your organization ID, and the container ID from [Register the training container](#register-the-training-container). This needs CLI version 1.12.0 or later.
+The CLI suits a job you'll repeat, such as a retrain in [Phase 7](/tutorials/xarm-act-stacking/evaluate-and-iterate/): the whole job is one command you can edit and run again. You need the dataset ID from [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/), your organization ID, and the container ID from [Register the training container](#register-the-training-container).
 
 1. Submit the job:
 
@@ -141,7 +141,7 @@ For more on job status and logs, see [Monitor and debug](/train/custom-training-
 
 ## Take a break {#take-a-break}
 
-The job takes about 45 to 60 minutes. On the reference cell, it stopped early at step 10,000, about 50 minutes after it was submitted. You don't need to watch it. Viam emails you when it succeeds or fails. While you wait, read [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) to see how you deploy the model.
+The job takes about 45 to 60 minutes. On the reference cell, it stopped early at step 10,000, about 50 minutes after it was submitted. You don't need to watch it: Viam emails you when it succeeds or fails. While you wait, read [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) to see how you deploy the model.
 
 ## Read the loss charts {#read-the-loss-charts}
 
