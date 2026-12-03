@@ -22,7 +22,7 @@ Next you train an ACT (Action Chunking with Transformers) policy on your dataset
 
 ## What the training script does {#what-the-training-script-does}
 
-You don't write the training script. [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training) is published to the Viam registry, and the job runs it against your dataset. It trains any [LeRobot](https://github.com/huggingface/lerobot) policy, and this workshop uses ACT. For each job, the script:
+The training script, [`viam-labs:lerobot-training`](https://github.com/viam-labs/viam-lerobot-training), comes from the Viam registry, and the job runs it against your dataset. It trains any [LeRobot](https://github.com/huggingface/lerobot) policy, and this workshop uses ACT. For each job, the script:
 
 1. Checks that every component you name appears in the dataset.
 2. Copies the images from your organization's data storage to local disk.
@@ -76,11 +76,9 @@ ACT predicts a chunk of future actions at once, 100 by default. At 10 Hz, that's
 
 ACT's default learning rate, `1e-5`, is tuned for its default batch of 8. With four times the batch, each update is less noisy, so the policy can take larger steps: `4e-5` scales the rate with the batch. The flag sets the rate for the transformer. The pretrained image backbone keeps its own, lower rate, so the larger rate doesn't undo what it already knows about images.
 
-On the reference cell, the first model, trained with ACT's default batch size and learning rate and without `state_noise_std`, grasped the red block but hovered beside the green one without letting go. The model trained with these arguments, on the same 58 demonstrations, stacked it.
+The `fps` argument defaults to 10, the rate you captured at in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/). If your gripper reports a different key or range, read a gripper `DoCommand` response with `{"get": true}` while the gripper is open, then closed, and use those values here and in Phase 6. Without `gripper_open` and `gripper_closed`, the script trains on the raw readings, and the controller can't match them.
 
-You don't pass `fps`: it defaults to 10, the rate you captured at in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/). If your gripper reports a different key or range, read a gripper `DoCommand` response with `{"get": true}` while the gripper is open, then closed, and use those values here and in Phase 6. Without `gripper_open` and `gripper_closed`, the script trains on the raw readings, and the controller can't match them.
-
-The script has more optional arguments, listed in its [README](https://github.com/viam-labs/viam-lerobot-training#2-custom-arguments). One is worth knowing: `image_size=224` downscales each image so its longest side is 224 pixels, which makes the job faster at some cost in detail. This workshop keeps the 640 by 480 images.
+The script has more optional arguments, listed in its [README](https://github.com/viam-labs/viam-lerobot-training#2-custom-arguments).
 
 ## Submit the job in the Viam app {#submit-the-job-in-the-viam-app}
 
@@ -90,8 +88,12 @@ The app suits a one-off job: you fill in a form, and it names the model version 
 2. Click **Train model**.
 3. Select **Train on a custom training script** and follow the prompts. Name the model `xarm-stacking` when asked.
 4. Choose `viam-labs:lerobot-training` as the training script, at its latest version. It's published with the **Robot policy** task type, so your model shows up as a robot policy. As the container, choose the one you registered, **LeRobot 02655292c training**.
-5. In the **Arguments** section, add each key and value from the table in [Choose the training arguments](#choose-the-training-arguments).
+5. In the **Arguments** section, click **Add argument** for each key and value in the table in [Choose the training arguments](#choose-the-training-arguments). In the app, wrap a value that has a space in single quotes only, for example `'scene-cam wrist-cam'`.
 6. Submit the job.
+
+{{<imgproc src="/tutorials/xarm-act-stacking/train-model-arguments.png" resize="900x" declaredimensions=true alt="The Arguments section of the Train a model form, with name and value rows for arm, grippers, gripper_key, gripper_open, gripper_closed, cameras, policy, steps, and extra." class="imgzoom">}}
+
+The screenshot shows an earlier job's arguments. Add `early_stop_patience`, `batch_size`, and `state_noise_std` too, and the full `extra` value from the table.
 
 {{<imgproc src="/tutorials/xarm-act-stacking/train-model-form.png" resize="1200x" declaredimensions=true alt="The Train a model form for the xarm-stacking-v1 dataset, with the lerobot-training script, version 0.2.1, the Robot policy task type, and the LeRobot 02655292c training container selected." class="imgzoom">}}
 

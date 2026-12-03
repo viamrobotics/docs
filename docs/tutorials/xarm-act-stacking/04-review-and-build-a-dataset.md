@@ -26,7 +26,9 @@ A few bad episodes cost more than they add, because a dropped block, a long paus
 
 ## Review in the webapp {#review-in-the-webapp}
 
-Open the capture-control webapp and use one of these:
+Open the capture-control webapp. Below the camera views are two buttons, **Review session** and **Episodes**:
+
+{{<imgproc src="/tutorials/xarm-act-stacking/webapp-review-buttons.png" resize="340x" declaredimensions=true alt="The capture-control webapp's status line, DONE, 6 of 50 episodes, above the Review session (6 episodes) and Episodes buttons, both outlined." class="imgzoom">}}
 
 - **Review session** lists the episodes from the session you just ended, as they sync.
 - **Episodes** opens the same player for this machine's past episodes. Filter by task, session, and review status.

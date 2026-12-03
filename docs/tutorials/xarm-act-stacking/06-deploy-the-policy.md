@@ -20,7 +20,7 @@ diataxis: workshop
 
 With a trained `xarm-stacking` model, you can put it in the loop. You add two services: one that runs the model, and one that reads the cameras, asks the model what to do, and moves the arm. That's the second milestone: you press start, and the xArm stacks the red block on the green one with no human input.
 
-This is the most exacting phase in the workshop. The controller must feed the policy exactly what it saw in training: the same cameras, the same joint order, the same units, and the same gripper scale. Most failures here come from one of those not matching.
+The controller must feed the policy exactly what it saw in training: the same cameras, the same joint order, the same units, and the same gripper scale. Most failures in this phase come from one of those not matching.
 
 ## Two services, one loop {#two-services-one-loop}
 
@@ -41,55 +41,25 @@ Only one thing can drive the xArm at a time, so turn teleop off before you start
 
 ## Add the policy {#add-the-policy}
 
-Add the `viam-labs:vla` module and the `act-policy` service, which points at your trained model through a registry package. The full policy and controller configuration is in the companion repo's `config/policy.json`.
+Your trained model is in the registry, so you can add it from the Blocks dialog. Adding it also adds the `viam-labs:vla` module and a policy service that points at the model. The full policy and controller configuration is in the companion repo's `config/policy.json`.
 
-1. Add the module and pin its version:
+1. On the **CONFIGURE** tab, click **+** and select **Blocks**. Search for `xarm-stacking` and select your model.
+2. Choose the version your training job produced in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
+3. Name the policy service `act-policy` and click **Deploy**. The `viam-labs:vla` module installs automatically as a supporting module.
 
-   ```json
-   {
-     "type": "registry",
-     "name": "viam-labs_vla",
-     "module_id": "viam-labs:vla",
-     "version": "0.6.0"
-   }
-   ```
+   {{<imgproc src="/tutorials/xarm-act-stacking/deploy-act-policy.png" resize="600x" declaredimensions=true alt="The Add generic dialog, which says it runs inference using xarm-stacking, with the generic/policy model, the name act-policy, one supporting module installed automatically, and a Deploy button." class="imgzoom">}}
 
-   Pin the version rather than using `latest`. The policy loads a LeRobot checkpoint, and the module's LeRobot version has to match the one that trained your model. Version 0.6.0 runs LeRobot 02655292c, the same as the training container from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/).
-
-   The module itself installs only a few small Python packages. That setup needs `git` and `curl` on the machine. Without them, the setup fails, and `viam-server` keeps running your previous configuration until you install them.
-
-2. Add the model as a package, pinned to the version your training job produced. In your machine's JSON config, add a `packages` entry:
+   The service's `model_path` comes preconfigured:
 
    ```json
    {
-     "packages": [
-       {
-         "name": "xarm-stacking",
-         "package": "<org-id>/xarm-stacking",
-         "version": "<model-version>",
-         "type": "ml_model"
-       }
-     ]
+     "model_path": "${packages.ml_model.xarm-stacking}"
    }
    ```
 
-   Replace `<org-id>` with your organization ID and `<model-version>` with the version from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). For how packages resolve, see [Configure a vision service](/vision/configure/).
+   `viam-server` replaces `${packages.ml_model.xarm-stacking}` with the real path to the downloaded model before the module sees the config. `device` defaults to `auto`, which tries `cuda`, then `mps`, then `cpu`. Add it only to force one.
 
-3. Add the policy service:
-
-   ```json
-   {
-     "name": "act-policy",
-     "api": "rdk:service:generic",
-     "model": "viam-labs:vla:policy",
-     "attributes": {
-       "model_path": "${packages.ml_model.xarm-stacking}",
-       "device": "auto"
-     }
-   }
-   ```
-
-   viam-server replaces `${packages.ml_model.xarm-stacking}` with the real path to the downloaded model before the module sees the config. `device` defaults to `auto`, which tries `cuda`, then `mps`, then `cpu`. Set it to `cuda`, `mps`, or `cpu` only to force one.
+   The module's LeRobot version has to match the one that trained your model. `viam-labs:vla` 0.6.0 runs LeRobot 02655292c, the same as the training container from Phase 5. If the module card shows a newer version, pin it to 0.6.0. The module needs `git` and `curl` on the machine. Without them, its setup fails, and `viam-server` keeps running your previous configuration until you install them.
 
 4. Save. The model downloads and loads in the background. The first time the policy loads, it also installs PyTorch and LeRobot, which takes several minutes and needs network access. Later loads skip the install. In the `act-policy` DoCommand test panel, send this until `state` is `ready`:
 
@@ -139,39 +109,38 @@ Each key is `observation.images.` plus the camera's component name, with hyphens
 
 ## Add the controller {#add-the-controller}
 
-Add the controller service. The `cameras` keys must match `image_feature_keys` from `specs`.
+Add the controller service from the same module:
+
+1. On the **CONFIGURE** tab, click **+** and select **Blocks**. Search for `vla` and select the `generic / vla:controller` result.
+2. Name it `act-controller` and click **Add**.
+3. Paste these attributes, then save. The `cameras` keys must match `image_feature_keys` from `specs`.
 
 ```json
 {
-  "name": "act-controller",
-  "api": "rdk:service:generic",
-  "model": "viam-labs:vla:controller",
-  "attributes": {
-    "policy_service": "act-policy",
-    "arm": "xarm",
-    "task": "stack the red block on the green block",
-    "cameras": {
-      "observation.images.scene_cam": "scene-cam",
-      "observation.images.wrist_cam": "wrist-cam"
-    },
-    "state_joint_indices": [0, 1, 2, 3, 4, 5],
-    "gripper": {
-      "type": "do_command",
-      "name": "xarm-gripper",
-      "read_key": "pos",
-      "open_value": 850.0,
-      "closed_value": 0.0
-    },
-    "arm_write": "stream",
-    "fps": 10.0,
-    "rpc_timeout_s": 12.0,
-    "state_units": "degrees",
-    "action_units": "degrees",
-    "safety": {
-      "max_vel_degs_per_sec": 60.0,
-      "max_start_delta_degs": 15.0,
-      "stop_on_error": true
-    }
+  "policy_service": "act-policy",
+  "arm": "xarm",
+  "task": "stack the red block on the green block",
+  "cameras": {
+    "observation.images.scene_cam": "scene-cam",
+    "observation.images.wrist_cam": "wrist-cam"
+  },
+  "state_joint_indices": [0, 1, 2, 3, 4, 5],
+  "gripper": {
+    "type": "do_command",
+    "name": "xarm-gripper",
+    "read_key": "pos",
+    "open_value": 850.0,
+    "closed_value": 0.0
+  },
+  "arm_write": "stream",
+  "fps": 10.0,
+  "rpc_timeout_s": 12.0,
+  "state_units": "degrees",
+  "action_units": "degrees",
+  "safety": {
+    "max_vel_degs_per_sec": 60.0,
+    "max_start_delta_degs": 15.0,
+    "stop_on_error": true
   }
 }
 ```
@@ -196,9 +165,9 @@ Add the controller service. The `cameras` keys must match `image_feature_keys` f
 
 The policy returns 20 actions at a time, 2 seconds of motion at 10 Hz. The controller places each action on a timeline: action 1 is due one tick after the camera frame it came from, action 2 two ticks after, and so on. Each tick, the arm moves to whichever action is due.
 
-The controller asks for the next chunk before the current one runs out. It measures how long inference takes and fires the next request early enough that the new chunk lands while the arm is still moving, then blends it in over two ticks. Actions whose moment has passed are skipped, never run late. This is the `overlap` regime, and you don't tune it.
+The controller asks for the next chunk before the current one runs out. It measures how long inference takes and fires the next request early enough that the new chunk lands while the arm is still moving, then blends it in over two ticks. Actions whose moment has passed are skipped, never run late.
 
-If inference takes too long, the next chunk can't land in time. When twice the inference time, plus four ticks, reaches the 2-second chunk, the controller switches to the `sequential` regime: the arm finishes each chunk, stops, waits for the next one, then moves again. On an Intel NUC's CPU, one ACT inference took about 0.22 seconds, well inside the `overlap` budget.
+If inference takes too long, the next chunk can't land in time. When twice the inference time, plus four ticks, reaches the 2-second chunk, the controller switches to the `sequential` regime: the arm finishes each chunk, stops, waits for the next one, then moves again.
 
 ## Run it {#run-it}
 

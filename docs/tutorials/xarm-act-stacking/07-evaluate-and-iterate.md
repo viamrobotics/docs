@@ -18,25 +18,23 @@ capabilities: ["ml-training", "sequences", "datasets", "docs"]
 diataxis: workshop
 ---
 
-This phase is optional. Phase 6 already gave you a working policy that stacks a block with no human input; here you make it measurably better. You run a batch of scored rollouts, find where the policy fails, record demonstrations aimed at those failures, retrain, and compare. It's also the jumping-off point for hackathon teams, who can take this loop and run it on their own tasks.
+This phase is optional. Phase 6 already gave you a working policy that stacks a block with no human input; here you make it measurably better. You run a batch of scored rollouts, find where the policy fails, record demonstrations aimed at those failures, retrain, and compare.
 
 ## Add the episode runner {#add-the-episode-runner}
 
-Sending `start` and `stop` by hand works for one run, but scoring ten runs that way means tracking every result yourself. The capture-control webapp's **Policy session** does it for you: it starts each rollout, records it as a data sequence, and tags it with the result you give it. It needs one more service, the episode runner, from the same `viam-labs:capture-control-webapp` module you added in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/#open-the-capture-control-webapp). The episode runner needs module version `0.3.0` or later.
+Sending `start` and `stop` by hand works for one run, but scoring ten runs that way means tracking every result yourself. The capture-control webapp's **Policy session** does it for you: it starts each rollout, records it as a data sequence, and tags it with the result you give it. It needs one more service, the episode runner, from the `viam-labs:capture-control-webapp` module, version `0.3.0` or later.
 
-Add a `generic` service named `episode-runner`:
+1. On the **CONFIGURE** tab, click **+** and select **Blocks**.
+2. Search for `episode-runner` and select the `generic / capture-control:episode-runner` result. If you didn't add the `viam-labs:capture-control-webapp` module in [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/#open-the-capture-control-webapp), this adds it.
+3. Name it `episode-runner` and click **Add**.
+4. Paste these attributes:
 
 ```json
 {
-  "name": "episode-runner",
-  "api": "rdk:service:generic",
-  "model": "viam-labs:capture-control:episode-runner",
-  "attributes": {
-    "executor": "act-controller",
-    "capture_sensor": "demo-capture",
-    "teleop": "teleop",
-    "teleop_safe_takeover": false
-  }
+  "executor": "act-controller",
+  "capture_sensor": "demo-capture",
+  "teleop": "teleop",
+  "teleop_safe_takeover": false
 }
 ```
 
@@ -134,7 +132,7 @@ Ten rollouts is a small sample, and a difference of one rollout can be noise. Lo
 
 If more demonstrations don't help, or you want to tune something else, try these settings.
 
-- **Chunk size:** The `extra` flags in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/) set a 20-action chunk, 2 seconds at 10 Hz. A shorter chunk reacts to the cameras more often, but needs faster inference to stay in the `overlap` regime. A longer one runs longer without new camera input. Change both `--policy.chunk_size` and `--policy.n_action_steps`, then retrain. See [How the controller paces the chunks](/tutorials/xarm-act-stacking/deploy-the-policy/#how-the-controller-paces-the-chunks).
+- **Chunk size:** The `extra` flags in [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/) set a 20-action chunk, 2 seconds at 10 Hz. A shorter chunk reacts to the cameras more often, but needs faster inference. A longer one runs longer without new camera input. Change both `--policy.chunk_size` and `--policy.n_action_steps`, then retrain. See [How the controller paces the chunks](/tutorials/xarm-act-stacking/deploy-the-policy/#how-the-controller-paces-the-chunks).
 - **Training `steps` and `early_stop_patience`:** [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/) caps the job at 20,000 steps and stops it after three evaluations without improvement. If the job ran all 20,000 steps and `eval_loss` was still falling, the model is underfit: raise `steps`. Each 10,000 steps at `batch_size=32` takes about 40 minutes on the training job's GPUs. Raise `early_stop_patience` if the job stops while `eval_loss` is still drifting down.
 - **`state_noise_std` and `state_dropout`:** These perturb the joint state during training, so the policy relies more on the cameras. Phase 5 sets `state_noise_std=0.2`. If the policy still replays a memorized path instead of reacting to where the blocks are, raise it, or add `state_dropout=0.25`.
 - **`image_size`:** Without it, each camera trains at its own size. Set it, for example to `224`, to downscale the images and shorten training, at the cost of detail such as the block edges.
