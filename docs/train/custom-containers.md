@@ -2,7 +2,7 @@
 linkTitle: "Custom training containers"
 title: "Custom training containers"
 tags: ["data management", "ml", "model training"]
-weight: 31
+weight: 40
 layout: "docs"
 type: "docs"
 languages: ["python"]
@@ -11,14 +11,14 @@ description: "Register a Docker Hub image with Viam so custom training jobs run 
 capabilities: ["ml-training"]
 diataxis: how-to
 date: "2026-10-12"
-updated: "2026-10-12"
+updated: "2026-10-29"
 ---
 
 A custom training container is a Docker Hub image that your organization registers with Viam.
 When you start a [custom training job](/train/custom-training-scripts/), you can run it in your custom container instead of one of the Viam-managed containers.
 
 Viam-managed containers come with Python and TensorFlow.
-Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, on billed GPU time.
+Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, using GPU time that counts toward your organization's usage.
 For large dependency stacks, such as the libraries for fine-tuning a vision-language-action (VLA) model, that install can take a long time.
 A custom container has those dependencies built in.
 As long as the container includes every dependency your training script needs, jobs don't spend time installing dependencies with pip and start training right away.
@@ -62,6 +62,22 @@ docker buildx build --platform linux/amd64 \
 Make sure the repository is public on Docker Hub.
 
 You can use any tool that produces a standard Docker image.
+
+### Give your script access to the GPU
+
+Training jobs run on Google Cloud GPU machines, which typically mount the NVIDIA driver into your container under `/usr/local/nvidia`.
+Viam doesn't add that directory to the container's search paths, so your image has to.
+If it doesn't, frameworks such as PyTorch can't find the driver and don't detect the GPU.
+
+Base images from [`nvidia/cuda`](https://hub.docker.com/r/nvidia/cuda) already set these paths.
+If you start from a different base image, or your Dockerfile sets `PATH` or `LD_LIBRARY_PATH` and overwrites the base image's values, add them yourself:
+
+```dockerfile
+ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH} \
+    LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/nvidia/lib:/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+```
+
+To confirm your script sees the GPU, log the result of a check such as `torch.cuda.is_available()` at the start of training and read it in the [job logs](/train/custom-training-scripts/#monitor-and-debug).
 
 ## Register the container
 
@@ -143,7 +159,7 @@ Submit a custom training job as described in [Submit a training job](/train/cust
 
 Monitor the job the same way as any custom training job.
 The job's **Details** panel shows which container it ran in.
-See [Monitor and debug](/train/custom-training-scripts/#monitor-and-debug).
+See [Verify the training job succeeded](/train/custom-training-scripts/#verify-the-training-job-succeeded).
 
 ## Manage containers
 

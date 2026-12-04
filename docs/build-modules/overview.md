@@ -42,13 +42,15 @@ your hardware:
 | API      | Use when your hardware...                           | Key methods                              |
 | -------- | --------------------------------------------------- | ---------------------------------------- |
 | `sensor` | Produces readings (temperature, distance, humidity) | `GetReadings`                            |
-| `camera` | Produces images or point clouds                     | `GetImage`, `GetPointCloud`              |
+| `camera` | Produces images or point clouds                     | `GetImages`, `GetPointCloud`             |
 | `motor`  | Drives rotational or linear motion                  | `SetPower`, `GoFor`, `Stop`              |
 | `arm`    | Has joints and moves to poses                       | `MoveToPosition`, `MoveToJointPositions` |
 | `base`   | Is a mobile platform (wheeled, tracked, legged)     | `MoveStraight`, `Spin`, `SetVelocity`    |
 
 Viam defines over 15 component APIs and 10 service APIs. For the full list,
 see [Resource APIs](/reference/apis/).
+
+A device with more than one capability, such as a camera with a built-in IMU, can be one [composite model](/build-modules/composite-models/) that serves several APIs.
 
 Each implementation of a resource API is called a **model**. For example,
 the `camera` API has models for USB cameras, CSI cameras, RTSP streams, and
@@ -113,6 +115,7 @@ distribution, or custom build pipelines.
 | **Source control**       | Managed by Viam                        | Your own git repository                      |
 | **Build system**         | Cloud build on save (Go only)          | Cloud build (GitHub Actions) or local builds |
 | **Versioning**           | Automatic (each save is a new version) | You choose semantic versions                 |
+| **Python packages**      | Viam SDK and standard library only     | Any packages you list                        |
 | **Visibility**           | Private to your organization           | Private or public                            |
 
 Both types run identically at runtime, as child processes communicating with

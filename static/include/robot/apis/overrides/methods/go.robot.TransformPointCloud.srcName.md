@@ -1,1 +1,1 @@
-The name of the source point cloud to transform.
+The name of the reference frame the point cloud came from, for example a camera resource.

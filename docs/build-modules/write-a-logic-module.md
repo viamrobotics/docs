@@ -13,6 +13,9 @@ aliases:
   - /manage/software/control-logic
   - /operate/modules/control-logic/
   - /operate/modules/write-a-logic-module/
+  - /build/configure/processes/
+  - /configure/processes/
+  - /manage/reference/processes/
 ---
 
 Your machine has resources -- sensors, motors, cameras -- that work individually.
@@ -80,27 +83,31 @@ The generator creates a complete project. The key files you will edit:
 {{< tabs >}}
 {{% tab name="Python" %}}
 
-| File                           | Purpose                                      |
-| ------------------------------ | -------------------------------------------- |
-| `src/main.py`                  | Entry point -- starts the module server      |
-| `src/models/temp_alert.py`     | Service class skeleton -- you will edit this |
-| `requirements.txt`             | Python dependencies                          |
-| `meta.json`                    | Module metadata for the registry             |
-| `setup.sh`                     | Installs dependencies into a virtualenv      |
-| `build.sh`                     | Packages the module for upload               |
-| `.github/workflows/deploy.yml` | CI workflow for cloud builds                 |
+| File                           | Purpose                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `src/main.py`                  | Entry point -- starts the module server                                     |
+| `src/models/temp_alert.py`     | Service class skeleton -- you will edit this                                |
+| `requirements.txt`             | Python dependencies                                                         |
+| `pyproject.toml`               | Lint settings for `ruff`                                                    |
+| `meta.json`                    | Module metadata for the registry                                            |
+| `setup.sh`                     | Installs dependencies into a virtualenv                                     |
+| `build.sh`                     | Packages the module for upload                                              |
+| `.github/workflows/ci.yaml`    | Lints and byte-compiles the module on every pull request and push to `main` |
+| `.github/workflows/deploy.yml` | Starts a cloud build when you push a version tag                            |
 
 {{% /tab %}}
 {{% tab name="Go" %}}
 
-| File                           | Purpose                                               |
-| ------------------------------ | ----------------------------------------------------- |
-| `cmd/module/main.go`           | Entry point -- starts the module server               |
-| `module.go`                    | Service implementation skeleton -- you will edit this |
-| `go.mod`                       | Go module definition                                  |
-| `Makefile`                     | Build targets                                         |
-| `meta.json`                    | Module metadata for the registry                      |
-| `.github/workflows/deploy.yml` | CI workflow for cloud builds                          |
+| File                           | Purpose                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| `cmd/module/main.go`           | Entry point -- starts the module server                                      |
+| `module.go`                    | Service implementation skeleton -- you will edit this                        |
+| `go.mod`                       | Go module definition                                                         |
+| `Makefile`                     | Build targets                                                                |
+| `.golangci.yml`                | Lint settings for `golangci-lint`                                            |
+| `meta.json`                    | Module metadata for the registry                                             |
+| `.github/workflows/ci.yaml`    | Lints, builds, and tests the module on every pull request and push to `main` |
+| `.github/workflows/deploy.yml` | Starts a cloud build when you push a version tag                             |
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -893,11 +900,12 @@ The generator also creates the entry point file that `viam-server` launches. You
 
 ```python
 import asyncio
+
 from viam.module.module import Module
-from models.temp_alert import TempAlert as TempAlertModel
 
+from models.temp_alert import TempAlert as TempAlertModel  # noqa: F401
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     asyncio.run(Module.run_from_registry())
 ```
 
@@ -921,7 +929,7 @@ import (
 
 func main() {
     // ModularMain can take multiple APIModel arguments, if your module implements multiple models.
-    module.ModularMain(resource.APIModel{generic.API, alertmonitor.TempAlert})
+    module.ModularMain(resource.APIModel{API: generic.API, Model: alertmonitor.TempAlert})
 }
 ```
 
@@ -966,7 +974,7 @@ Click **Save**.
 
 **Test with DoCommand:**
 
-On the **CONFIGURE** tab, expand your service's **Test** section and then expand **DoCommand**. Send a command:
+On the **CONFIGURE** tab, expand the **DoCommand** section on your service's configuration card. Generic services have top-level **DoCommand** and **GetStatus** sections instead of a **Test** section, and both work only while the machine part is online. Enter this command and click **Execute**:
 
 ```json
 { "command": "get_alerts" }

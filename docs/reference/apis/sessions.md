@@ -19,7 +19,6 @@ tags:
     "session management",
   ]
 aliases:
-  - /dev/reference/apis/sessions/
   - /program/apis/sessions/
   - /build/program/apis/sessions/
   - /appendix/apis/sessions/
@@ -63,10 +62,14 @@ If a resource was used by client A and then by client B, and client A disconnect
 
 A disconnected client will attempt to establish a new session immediately prior to the next operation it performs.
 
-### Change the session timeout
+### Change the connection timeout
 
-The default session timeout length is 20 seconds.
-To change this, pass the `timeout` parameter to the `DialOptions` object:
+The connection timeout is how long an SDK client waits for a connection attempt (a dial) to a machine before it gives up.
+It is not the session timeout: it doesn't change how long a machine waits for a client's heartbeat before it ends the session.
+
+In the Python SDK, `DialOptions.timeout` sets the connection timeout in seconds, and defaults to 20 seconds.
+`DialOptions.initial_connection_attempt_timeout` overrides it for the first connection attempts, and defaults to the value of `timeout`.
+The other SDKs set a connection timeout as shown in their tabs:
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -146,14 +149,14 @@ const machine = await VIAM.createRobotClient({
 
 ```cpp {class="line-numbers linkable-line-numbers" data-line="8"}
 std::string host("guardian-main.vw3iu72d8n.viam.cloud");
-DialOptions dial_opts;
+ViamChannel::Options dial_opts;
 dial_opts.set_entity(std::string("<API-KEY-ID>"));
 /* Replace "<API-KEY-ID>" (including brackets) with your machine's API key ID */
 Credentials credentials("api-key", "<API-KEY>");
 /* Replace "<API-KEY>" (including brackets) with your machine's API key */
 dial_opts.set_credentials(credentials);
 dial_opts.set_timeout(std::chrono::duration<float>(10));
-boost::optional<DialOptions> opts(dial_opts);
+std::optional<ViamChannel::Options> opts(dial_opts);
 Options options(0, opts);
 
 auto machine = RobotClient::at_address(host, options);

@@ -220,10 +220,23 @@ movement_sensor,GetStatus,No,get_status,Status,getStatus,getStatus
 movement_sensor,GetResourceName,No,get_resource_name,Name,getResourceName,name
 movement_sensor,Close,No,close,Close,,
 
+## Pose Tracker
+## Go's PoseTracker interface has no Geometries method, and the TypeScript client has no getPoses:
+pose_tracker,GetPoses,,get_poses,Poses,poses,
+pose_tracker,GetGeometries,,get_geometries,,getGeometries,getGeometries
+## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
+pose_tracker,Reconfigure,,,Reconfigure,,
+pose_tracker,DoCommand,,do_command,DoCommand,doCommand,doCommand
+pose_tracker,GetStatus,,get_status,Status,getStatus,getStatus
+pose_tracker,GetResourceName,,get_resource_name,Name,getResourceName,name
+pose_tracker,Close,,close,Close,,
+
 ## Power Sensor
 power_sensor,GetVoltage,,get_voltage,Voltage,voltage,getVoltage
 power_sensor,GetCurrent,,get_current,Current,current,getCurrent
 power_sensor,GetPower,,get_power,Power,power,getPower
+power_sensor,GetBatteryPercent,,,BatteryPercent,batteryPercent,getBatteryPercent
+power_sensor,GetProperties,,,Properties,properties,getProperties
 power_sensor,GetReadings,,get_readings,Readings,readings,getReadings
 ## HACK:  GetGeometries proto for power sensor component, adding 1 pseudo-entry:
 ## TED: But t for Go SDK:
@@ -566,10 +579,10 @@ robot,ResourceRPCSubtypes,,,,,resourceRPCSubtypes
 # robot,GetService,,get_service,,,
 robot,CancelOperation,,cancel_operation,,,cancelOperation
 robot,BlockForOperation,,block_for_operation,,,blockForOperation
-robot,FrameSystemConfig,,get_frame_system_config,,,frameSystemConfig
-robot,TransformPose,,transform_pose,,,transformPose
-robot,GetPose,,get_pose,,,getPose
-robot,TransformPCD,,transform_pcd,,,transformPCD
+robot,FrameSystemConfig,,get_frame_system_config,FrameSystemConfig,frameSystemConfig,frameSystemConfig
+robot,TransformPose,,transform_pose,TransformPose,,transformPose
+robot,GetPose,,get_pose,GetPose,getPose,getPose
+robot,TransformPCD,,transform_pcd,TransformPointCloud,,transformPCD
 robot,StreamStatus,,,,,
 # DEPRECATED robot,DiscoverComponents,,discover_components,DiscoverComponents,,discoverComponents
 robot,GetModelsFromModules,,get_models_from_modules,GetModelsFromModules,getModelsFromModules,getModelsFromModules

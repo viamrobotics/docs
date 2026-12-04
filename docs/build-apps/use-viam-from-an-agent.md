@@ -94,7 +94,7 @@ await motion.move(component_name="pick-grip", destination=at_grasp, constraints=
 
 Plan the long part of the approach as a free move to the standoff pose, then one linear move straight down, and one linear move back up. Keep the linear constraint for that short final segment. A descent built from many small linear steps tends to fail: with a linear constraint the motion service solves for a direct straight line and will not fall back to a curved path, so a single segment with no direct solution returns `linear with cbirrt not allowed and no direct solutions found`. Read that as this exact straight line being infeasible, not the goal being unreachable, and either widen the tolerance or plan that segment as a free move.
 
-`component_name` is the component's name as a string. Earlier versions of the SDKs took a `ResourceName` message here. If you pass one now, the call fails with `bad argument type for built-in operation`, which is the protobuf library rejecting the message where it expects a string. The same applies to the motion service's `get_pose`.
+`component_name` is the component's name as a string. Earlier versions of the SDKs took a `ResourceName` here, so don't pass `ResourceName(...)` even if older examples do. Python SDK versions before 0.82.0 reject one with `bad argument type for built-in operation`. The same applies to the motion service's `get_pose`.
 
 `get_pose` on the machine client reports where a component's frame is, in any other frame (Python SDK v0.83.0 and later):
 
@@ -155,16 +155,15 @@ Use `StopAll` when a move must end, and give an agent a machine-scoped key rathe
 A machine can restrict what an API key or user is allowed to call, per resource and per method.
 This is configured by the machine owner, not something you can set up yourself.
 `viam-server` enforces the restrictions from a `user_permissions` list in the `auth` section of the config it runs.
-On a machine managed in the Viam app, you do not write that list: the app rejects a saved config that contains `auth.user_permissions`, and a machine that has an access policy defines it in a top-level `access_policy` section instead, which the app turns into `user_permissions` for the machine.
-When you read the config of a cloud-managed machine, you may see `access_policy` rather than `user_permissions`.
-A policy limits only users and keys with the Member role; owners and operators are not limited by it.
-On a standalone `viam-server` with a local config file, `user_permissions` is the format you will see.
+On a standalone `viam-server` with a local config file, you will see `user_permissions` there.
+On a machine managed in the Viam app, you do not write that list: the app rejects a saved config that contains `auth.user_permissions`.
 
 Users without a matching entry are fully restricted unless a `default` entry exists, so a permission error on a key that is otherwise valid may mean it is not listed.
 A denied call returns `PermissionDenied`, and `viam-server` logs an `unauthorized request` warning that names the method, the resource, and the caller.
-If you hit this, read the machine's config to see the current entries and report what you find (the resources, methods, and the raw `api-key-id` or `app-user-id` values you see) to your human operator, who can adjust it.
-Do not try to write `auth.user_permissions` on a cloud-managed machine.
-You have no way to resolve those identifiers to a person, add a new entry, or change the config yourself.
+If an SDK can't connect and reports only a generic connection error, the cause can be the same denial on a machine-level method the SDK calls when it connects, such as `ResourceNames`, so ask your human operator to check the machine's logs.
+If you hit a denial, report the method and resource named in the error, and the ID of the key you used (never the key itself), to your human operator, who can adjust it.
+Do not try to write `auth.user_permissions` or `access_policy` on a cloud-managed machine; the machine owner manages access.
+You have no way to resolve key and user IDs to a person, add a new entry, or change the config yourself.
 
 ## Remembering across sessions
 

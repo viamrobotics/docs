@@ -19,16 +19,17 @@ It also carries tags that describe the whole window, such as `pick-success` or `
 Sequences exist to feed [sequence datasets](/train/create-a-dataset/), which you train on with a [custom training script](/train/custom-training-scripts/).
 To follow the whole path from capture to exported training files, see the [sequences tutorial](/data/sequences-tutorial/).
 
+{{< course id="so-101-vla" eyebrow="Want to train a robot policy on your own demonstrations?" >}}
+
 ## How a sequence works
 
 A sequence is a saved filter over data you already captured, not a copy of it.
 When you read a sequence, Viam returns the images and readings that match its part, resources, and time window.
 Each sequence belongs to exactly one machine part, though it can include resources on that part's remotes.
-This has four consequences:
+This has three consequences:
 
 - **Data must be captured during the window.** A sequence only selects data that [data capture](/data/capture-sync/capture-and-sync-data/) recorded and synced. If capture wasn't running on a resource while the sequence was open, the sequence has nothing from that resource.
-- **Deleting data removes it from the sequence, not the sequence itself.** If you [delete](/data/delete-data/) images or readings inside the window, they no longer appear in the sequence, but the sequence stays, even if no data is left in it.
-- **Deleting a sequence keeps its data.** Deleting a sequence removes only the sequence. The images and readings it selected stay in Viam.
+- **Deleting data and deleting sequences are separate.** Deleting a sequence keeps its images and readings, and deleting data inside a sequence's window leaves the sequence in place. See [Delete sequences](/data/delete-data/#delete-sequences).
 - **Editing the window changes the contents.** If you change a sequence's start time, end time, or resources, it selects a different set of data.
 
 A sequence can hold two kinds of data:
@@ -48,7 +49,7 @@ Sequences sit between captured data and training:
 2. **Mark sequences.** A capture control sensor on the machine opens and closes sequences while the machine runs. You can also create a sequence afterward, from code, over data you already have.
 3. **Sync.** The data manager uploads captured data, and uploads each sequence after it closes.
 4. **Collect.** You add sequences to a sequence dataset. See [Create a dataset](/train/create-a-dataset/).
-5. **Export and train.** You export the dataset as Parquet files, or run a custom training script on it. See [Sequence dataset format](/train/sequence-dataset-format/).
+5. **Export and train.** You export the dataset as Parquet files, or run a custom training script on it. See [Sequence dataset format](/train/dataset-formats/#sequence-datasets).
 
 ## When to use a sequence
 
@@ -101,11 +102,11 @@ For every field the sensor can return, see the [capture control sensor readings 
 
 ### From existing data
 
-To mark a window of data you already captured, create the sequence from code.
+To mark a window of data you already captured, create the sequence with the CLI or from code.
 Give it the machine part's ID, the resources and methods to include, and a start and end time.
 Tags are optional.
 
-1. Connect a data client.
+1. To use an SDK, connect a data client.
    See [Set up a connection](/data/query-data-from-code/#set-up-a-connection) for the setup code.
    `CreateSequence` only needs an API key with access to the machine part. `ListSequences` returns only the sequences the API key can read: a location API key lists that location's sequences, and a machine API key lists that machine's. `AddSequencesToDataset`, `RemoveSequencesFromDataset`, and `SequencesByDatasetID` need an organization API key. The other sequence methods work with any API key that can access the sequence's machine.
 2. Find the part ID.
@@ -117,6 +118,29 @@ Tags are optional.
    The examples give both times in UTC. If the times you noted are in another time zone, convert them to UTC first.
 
 {{< tabs >}}
+{{% tab name="CLI" %}}
+
+```sh {class="command-line" data-prompt="$"}
+viam data sequence create \
+  --part-id=<PART-ID> \
+  --resources=my-camera:GetImages \
+  --start=2026-09-29T14:00:00Z \
+  --end=2026-09-29T14:00:30Z \
+  --tags=demo-1
+```
+
+Give each resource as `<resource-name>:<method>`.
+To include more than one, repeat `--resources` or separate the values with commas.
+The start time must be before the end time, and both use RFC 3339 format.
+The CLI prints the new sequence's ID.
+The sequence commands need CLI v1.16.0 or later; to upgrade, run [`viam update`](/cli/reference/#update).
+
+The CLI doesn't check these names against your data.
+If a resource or method doesn't match what was captured, the sequence is still created but returns no data for that resource, and the Viam app shows **No images captured for this resource** or **No tabular data captured for this resource**.
+For a resource on a remote, use its name without the remote prefix, for example `cam`, not `my-remote:cam`.
+To fix the names, run `viam data sequence update --sequence-id=<id> --resources=<resource-name>:<method>`.
+
+{{% /tab %}}
 {{% tab name="Python" %}}
 
 ```python
@@ -170,14 +194,26 @@ sequenceID, err := dataClient.CreateSequence(
 ## View sequences
 
 1. Go to the [**DATA** tab](https://app.viam.com/data/all) and click **SEQUENCES**.
-   The list shows each sequence's time range, machine part, resources, and tags.
-2. Click a sequence to open it.
-3. Pick a resource, shown as `<resource name> · <method>`, to see its images or readings during the window.
-4. To work with that resource's data in the rest of the **DATA** tab, click **View in data gallery** for images or **View in query page** for readings.
+   The list shows each sequence's time range, machine part, resources, and tags, newest first by start time.
+2. To narrow the list, use the **Filters** panel on the left:
+
+   - **Machine part:** show only one part's sequences.
+   - **Resources:** show sequences that include any of the resources you add, each shown as `<resource name> · <method>`.
+   - **Tags:** show sequences that have any of the tags you add.
+   - **Start and end dates:** show sequences whose time window overlaps the range. You can set either date alone. **Time zone** sets the zone the dates are read in, and defaults to your browser's.
+
+   A sequence must match every filter you set. To clear them all, click **Reset** at the top of the panel.
+   The filters are saved in the page URL, so you can bookmark a filtered list or share its link, and the browser's back and forward buttons step through your filter changes.
+
+3. Click a sequence to open it.
+4. Pick a resource, shown as `<resource name> · <method>`, to see its images or readings during the window.
+5. To work with that resource's data in the rest of the **DATA** tab, click **View in data gallery** for images or **View in query page** for readings.
    Each opens the resource's data, filtered to the sequence's part and time window.
 
 To copy a sequence's ID, click the **Sequence actions** menu on its row and select **Copy sequence ID**.
 
+To show one sequence by ID from the CLI, run `viam data sequence get --sequence-id=<sequence-id>`.
+The CLI can't list sequences.
 From code, `ListSequences` lists the sequences in an organization and `GetSequence` returns one by ID. The Python, TypeScript, and Go SDKs have these methods.
 `ListSequences` returns one page at a time, 50 sequences by default, with a token for the next page. To list every sequence, pass that token back until it comes back empty.
 Sequences come back newest first, by start time.
@@ -188,19 +224,24 @@ See the [data client API](/reference/apis/data-client/).
 
 ## Edit and delete sequences
 
-The Viam app can't edit or delete a sequence, and the CLI has no sequence commands.
-Use the Python, TypeScript, or Go SDK.
+To delete a sequence, see [Delete sequences](/data/delete-data/#delete-sequences).
 
-- **Edit:** `UpdateSequence` changes a sequence's `resources`, `sequence_tags`, `start_time`, or `end_time`. Only the fields you list in its field mask change, and the field mask is required.
+The Viam app can't edit a sequence. To edit one, use the CLI or the Python, TypeScript, or Go SDK.
+
+- **Edit from the CLI:** `viam data sequence update --sequence-id=<sequence-id>` changes only the fields whose flags you pass: `--resources`, `--tags`, `--start`, or `--end`. Pass at least one.
+  `--resources` and `--tags` replace the whole list. Pass `--tags=""` to clear a sequence's tags.
+- **Edit from code:** `UpdateSequence` changes a sequence's `resources`, `sequence_tags`, `start_time`, or `end_time`. Only the fields you list in its field mask change, and the field mask is required.
   The Python SDK's `update_sequence` builds the field mask for you from the arguments you pass, and raises an error if you pass none of them. Pass `sequence_tags=[]` to clear a sequence's tags.
-- **Delete:** `DeleteSequence` deletes a sequence by its ID. The images and readings in its window aren't deleted.
+  To add a task tag to a sequence you've already recorded, see [Tag sequences](/train/annotate-data/#tag-sequences).
 
-See the [data client API](/reference/apis/data-client/) for each method's parameters.
+See the [CLI reference](/cli/reference/#data-sequence-update) for each command's flags, and the [data client API](/reference/apis/data-client/) for each method's parameters.
 
 ## Add sequences to a dataset
 
 To train on sequences, collect them into a sequence dataset.
-On a sequence's detail page, click **Add to dataset**, or call `AddSequencesToDataset` from code.
+On a sequence's detail page, click **Add to dataset**, run `viam dataset sequence add`, or call `AddSequencesToDataset` from code.
+To add several at once in the Viam app, select their rows in the **SEQUENCES** list, or click **Select all visible**, then click **Add to dataset**.
+If any selected sequence is already in a dataset, **Remove from dataset** also appears, to take the selection out of that dataset.
 See [Create a dataset](/train/create-a-dataset/) to create the dataset, add sequences, and export it.
 
 ## Limitations {#limits}
@@ -208,12 +249,12 @@ See [Create a dataset](/train/create-a-dataset/) to create the dataset, add sequ
 - **Images are the only binary data.** See [How a sequence works](#how-a-sequence-works).
 - **A sequence belongs to one machine part.** It can include resources on that part's remotes. Name them without the remote prefix, for example `cam`, not `my-remote:cam`. To combine data from several parts, record a sequence on each part and add them all to one dataset.
 - **A crash loses the open sequence.** If `viam-server` stops uncleanly while a sequence is open, the data manager can't tell when the sequence ended. It moves the sequence to `failed/sequences/` in the capture directory and doesn't upload it. A normal shutdown closes open sequences so they upload on the next sync.
-- **Editing and deleting need an SDK.** The Viam app and the CLI can't edit or delete a sequence.
-- **Managed training doesn't accept sequence datasets.** Train on them with a [custom training script](/train/custom-training-scripts/).
+- **Editing needs the CLI or an SDK.** The Viam app can delete a sequence but can't edit one.
+- **Built-in training doesn't accept sequence datasets.** Train on them with a [custom training script](/train/custom-training-scripts/).
 
 ## Next steps
 
 - [Sequences tutorial](/data/sequences-tutorial/): record three sequences, collect them into a dataset, and export it.
 - [Create a sequence dataset](/train/create-a-dataset/): collect sequences for training.
 - [Capture on demand](/data/capture-sync/capture-on-demand/): start and stop capture, and record sequences, with the `capture-control` module.
-- [Sequence dataset format](/train/sequence-dataset-format/): the Parquet files a training script receives.
+- [Sequence dataset format](/train/dataset-formats/#sequence-datasets): the Parquet files a training script receives.

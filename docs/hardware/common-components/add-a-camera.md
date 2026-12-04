@@ -25,7 +25,7 @@ The camera API gives you `GetImages` (capture frames), `GetPointCloud` (depth da
 
 ### Built-in models
 
-- [**webcam**](/reference/components/camera/webcam/): USB cameras and built-in laptop cameras. Auto-detects available devices.
+- [**webcam**](/reference/components/camera/webcam/): USB cameras and built-in laptop cameras on Linux, macOS, and Windows. Auto-detects available devices.
 - [**ffmpeg**](/reference/components/camera/ffmpeg/): a camera device, video file, or stream that `ffmpeg` can read. For RTSP IP cameras, prefer the `viam:viamrtsp` registry module listed under Registry modules.
 - [**transform**](/reference/components/camera/transform/): applies transformations (crop, resize, rotate, overlay) to another camera's output.
 - [**fake**](/reference/components/camera/fake/): a camera model for testing.
@@ -92,6 +92,10 @@ To find available video devices on Linux:
 ls /dev/video*
 ```
 
+On any platform, you can use the `find-webcams` discovery service to find video paths and generate a working configuration.
+Identical cameras get different names, and on Windows the service sets up the built-in `webcam` model with MJPEG configurations.
+See [Find a video path using a discovery service](/reference/components/camera/webcam/#find-a-video-path-using-a-discovery-service).
+
 You can also set resolution and frame rate:
 
 ```json
@@ -101,6 +105,22 @@ You can also set resolution and frame rate:
   "frame_rate": 30
 }
 ```
+
+**For an Intel RealSense camera (`realsense` module):**
+
+```json
+{
+  "sensors": ["color", "depth"],
+  "align_color_depth": true
+}
+```
+
+List `color` and `depth` in `sensors` to get both image types from `GetImages`.
+With both sensors listed, set `align_color_depth` to `true` to align the depth image to the color image.
+Point clouds from `GetPointCloud` line up with the color image whether or not you set `align_color_depth`.
+
+Recent versions of the module recover on their own when frames go stale or a camera drops off the USB bus, so update to the latest module version.
+See the [RealSense module README](https://github.com/viam-modules/viam-camera-realsense) for all attributes.
 
 ### 4. Configure a frame (recommended)
 
@@ -143,13 +163,14 @@ You do not need to restart anything.
 
 ### 6. Test the camera
 
-Every component in Viam has a built-in **test panel** in the Configure tab.
-The test panel uses the exact same APIs your code will use, so if the camera works here, it will work in your programs.
+Camera components have a built-in **Test** section on their configuration card in the **CONFIGURE** tab.
+The Test section uses the exact same APIs your code will use, so if the camera works here, it will work in your programs.
+Its controls work only while the machine part is online.
 
 1. Find your camera component in the configuration view.
 2. Expand the **Test** section at the bottom of the component panel.
 3. Open the refresh-interval dropdown and select **Live** to see a live video feed from the camera.
-4. Click **Get image** to capture a single frame.
+4. Click **Screenshot** to download a single frame, or click **Add to dataset** to save the current frame to a dataset.
 
 You should see a live feed from the camera.
 
@@ -318,11 +339,27 @@ go run main.go
 
 {{< /expand >}}
 
-{{< expand "Code connects but get_image fails" >}}
+{{< expand "Code connects but get_images fails" >}}
 
 - Verify the camera name in your code matches the name in the Viam app exactly (names are case-sensitive).
 - Check that the camera test panel works in the Viam app first. If it doesn't work there, the issue is with the camera configuration, not your code.
 - Ensure `viam-server` is still running and the machine is online.
+
+{{< /expand >}}
+
+{{< expand "CONTROL tab shows \"no stream for\"" >}}
+
+On `viam-server` versions before v1.15.0, a camera that was ready while the machine was starting up, or one you added while the machine was running, could fail to stream on the **CONTROL** tab with `no stream for`.
+Update `viam-server` to v1.15.0 or later.
+
+{{< /expand >}}
+
+{{< expand "RealSense camera stops returning frames" >}}
+
+Update the RealSense module to the latest version.
+Recent versions restart the camera pipeline when frames go stale and reattach a camera that drops off the USB bus.
+If the problem repeats, check the machine's logs for the USB connection diagnostics the module writes at startup.
+A bad cable or port shows up there.
 
 {{< /expand >}}
 
@@ -342,8 +379,8 @@ Restart `viam-server`:
 1. If you installed `viam-server` with `viam-agent` you will see a **Restart** button. Click it.
    Both `viam-server` and `viam-agent` will restart.
 
-   If you do not see the **Restart** button, click the **...** menu on the right side of the machine part's card, and select **Restart part**.
-   If restarting the machine part does not resolve the issue, ssh into the machine and stop and restart `viam-server` manually.
+   The **Restart** button only appears when the part is online and running `viam-agent`, and you have permission to edit the machine.
+   If you do not see it, or if restarting does not resolve the issue, ssh into the machine and stop and restart `viam-server` manually.
 
 If this doesn't work, you can reboot your machine by running the following command on the machine:
 
