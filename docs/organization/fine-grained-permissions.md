@@ -29,6 +29,12 @@ A grant that names anyone who isn't a member is ignored.
 A policy has no effect until the machine has a member: a machine with no members gets no rules from the app, so no one is restricted.
 See [Role-based access control](/organization/rbac/) for how roles are assigned.
 
+{{< alert title="Caution" color="caution" >}}
+Clients that connect with a location secret, a deprecated credential, aren't owners, operators, or members.
+Once a machine has a member, the machine denies them.
+If your deployed apps still connect that way, connect with an API key instead, or set `allow_legacy_location_secret`, described below.
+{{< /alert >}}
+
 ## How a call is evaluated
 
 `viam-server` checks every request from a client against the compiled rules.
@@ -51,7 +57,7 @@ If a change to the rules removes a caller's access, `viam-server` also closes th
 
 {{< alert title="Caution" color="caution" >}}
 Access policies need `viam-server` v1.14.0 or later.
-On an older version, the app sends the machine no rules, so nothing is enforced and a Member API key has full access to the machine.
+On an older version, the app sends the machine no rules, so nothing is enforced and Members have full access to the machine.
 The app warns you when a part runs an older version.
 Upgrade `viam-server` before you rely on a policy.
 {{< /alert >}}
@@ -93,6 +99,14 @@ Each grant gives a set of subjects permission to call a set of methods on a set 
 | `permissions[].resources` | Resource names the methods may be called on, such as `cam1`. Use `_machine` for methods that don't address a single resource, such as `RobotService` methods. Use `*` for every resource, which includes `_machine`. |
 | `permissions[].allowed_methods` | Fully qualified method names, such as `/viam.component.camera.v1.CameraService/GetImages`. Use `/viam.component.camera.v1.CameraService/*` for every method of one service, or `*` for every method. |
 | `notes` | Optional free text explaining why the grant exists. Ignored when the policy is compiled. |
+
+The `access_policy` section has two more optional fields, next to `grants`:
+
+<!-- prettier-ignore -->
+| Field | Description |
+| ----- | ----------- |
+| `notes` | Free text about the policy as a whole. Ignored when the policy is compiled. |
+| `allow_legacy_location_secret` | A boolean, `false` by default. Set it to `true` to give clients that connect with the location secret the same access as the machine's owners, whatever the grants say. Anyone who holds the location secret gets that access, and every machine in the location carries the secret in its config, so use it as a stopgap until your apps stop using location secrets. You can set it only in JSON mode, and a value that isn't a boolean is rejected when you save. |
 
 A grant can have several `permissions`, each with its own resources and methods.
 A permission needs at least one resource.
@@ -146,7 +160,7 @@ If the main part and a sub-part both have a resource with the same name, the mai
 
 <!-- TODO(verify, DOCS-4936): the multi-part behavior above was observed on a test machine on 2026-11-06 (viam-server v1.15.0, a main part and a sub-part; see the "Cloud, multi-part" items in the test plan in PR 5429). A name collision was observed too: the main part logged "Resource name collision with a remote resource; the remote resource will be hidden until the collision is fixed. Rename the resource or add a prefix to the remote", and which camera answered a call was inferred, not proven. Still open: a remote configured by hand with a prefix, where `<sub-part>:<name>` could be the real name, and a fragment imported with a prefix. -->
 
-<!-- TODO(verify, DOCS-4936): the cloud behavior in this section was checked on 2026-11-06 in the viam-dev org (flag on); the checked items are in the test plan in PR 5429. The schema is read from the app's data/access_policy.go on main. Version behavior is from the app source (access_policy_render.go) and the app UI: a part below viam-server v1.14.0, or with an unknown version, is sent no rules, and the Caution at the top of this section says so. Still unchecked: that a v1.14.0 release candidate counts as too old, that grants from fragments combine as the page says, operators as distinct from owners, a member viewing video, removing a grant closing open streams, and turning the flag off. Delete this comment when those pass. -->
+<!-- TODO(verify, DOCS-4936): the cloud behavior in this section was checked on 2026-11-06 in the viam-dev org (flag on); the checked items are in the test plan in PR 5429. The schema is read from the app's data/access_policy.go on main. Version behavior is from the app source (access_policy_render.go) and the app UI: a part below viam-server v1.14.0, or with an unknown version, is sent no rules, and the Caution at the top of this section says so. Revisit the Caution if APP-18554 lands, which would treat a part that reports no version as enforcing after the global flag flip; the page deliberately doesn't say what happens with no version. Still unchecked: that a v1.14.0 release candidate counts as too old, that grants from fragments combine as the page says, operators as distinct from owners, a member viewing video, removing a grant closing open streams, and turning the flag off. Delete this comment when those pass. -->
 
 ## Define permissions in a local configuration file
 
@@ -259,4 +273,4 @@ The Viam app's access policy has no `default` entry.
 
 <!-- TODO(verify, DOCS-4936): the local-config behavior was checked on 2026-11-06 against a local viam-server v1.15.0 (see the "Local config file" items in the test plan in PR 5429). Still unverified: whether an `app-user-id` entry matches an app user, the signaling and reflection exemptions, that `user_permissions` takes no wildcards, and that an older viam-server skips an entry that has only `users`. -->
 
-<!-- TODO(DOCS-4936): content from the closed docs PR 5389 not carried over yet. (1) Where to find the IDs a grant needs: an API key ID from the API keys page, a user ID from the `user_id` field of `ListOrganizationMembers` (`GetUserIDByEmail` is Viam-staff only). (2) A caution that app pages such as the CONTROL tab connect as your user, so a member opening them needs grants for the methods those pages call; the `unauthorized request` logs list them. (3) The claim that calls from modules running on the machine aren't checked, which was never verified. -->
+<!-- TODO(DOCS-4936): content from the closed docs PR 5389 not carried over yet. (1) Where to find the IDs a grant needs: an API key ID from the API keys page, a user ID from the `user_id` field of `ListOrganizationMembers` (`GetUserIDByEmail` is Viam-staff only). (2) A caution that app pages such as the CONTROL tab connect as your user, so a member opening them needs grants for the methods those pages call; the `unauthorized request` logs list them. (3) The claim that calls from modules running on the machine aren't checked, which was never verified. (4) Fragments, left out on purpose: a fragment can carry an `access_policy` (the Machine settings block in the fragment builder has an access policy tab); grants from a fragment and the part are unioned; the scalar `allow_legacy_location_secret` is overridden by the part's own value; the fragment UI is behind the same flag. None of it was tested. -->
