@@ -90,6 +90,8 @@ If a reload is not sufficient, restart the module process:
 viam module restart --part-id=<part-id>
 ```
 
+If the machine has a [maintenance window](/fleet/manage-versions/#maintenance-windows) that is closed, a reload or restart that restarts the module fails with a `maintenance window blocking module restart` error.
+
 ## Update model definitions
 
 After adding or changing models in your module, update the model definitions in `meta.json`.
@@ -148,7 +150,8 @@ viam module upload --version=1.0.0 --platform=linux/arm64 dist/archive-arm64.tar
 For CI/CD workflows, use cloud builds to compile your module on Viam's build infrastructure.
 
 {{% alert title="C++ build environment" color="note" %}}
-On Linux, cloud builds compile C++ modules in a Debian-based environment, the same one that builds the Viam {{< glossary_tooltip term_id="rdk" text="RDK" >}}.
+On Linux, cloud builds compile C++ modules in an Ubuntu 20.04 (focal) environment by default.
+To build in Debian 11 (bullseye) instead, set `"distro": "bullseye"` in the `build` object of your module's `meta.json`.
 To match this environment locally and add any libraries your module needs, install build dependencies with `apt-get` in your module's setup step.
 The [C++ example module](https://github.com/viamrobotics/module-example-cpp) follows this pattern in its `apt-setup.sh` script.
 {{% /alert %}}
@@ -264,6 +267,23 @@ viam xacro convert \
 ```
 
 Use `--dry-run` to print the Docker command without running it.
+
+## Convert a URDF to a kinematic model file
+
+To ship an arm's kinematics as a [kinematic model file](/motion-planning/reference/kinematics/#kinematic-model-format), convert the URDF (or an SVA or DH file) with the CLI.
+The command writes the model's meshes beside the output file and checks the result's forward kinematics against the input file.
+The output must be loaded from disk by its path, with its `meshes/` directory beside it, because the model file holds no mesh data of its own.
+Embedding the file in your module's binary doesn't work: reading it from bytes fails with `mesh "<path>" cannot be read without the directory of the model file`.
+
+```sh {class="command-line" data-prompt="$"}
+viam kinematics convert \
+  --input-file=./robot.urdf \
+  --output-file=./robot.json
+```
+
+If the URDF's `package://` mesh paths resolve under a directory other than the URDF's own, pass it with `--package-root`.
+To shrink large collision meshes, pass `--decimate` with the fraction of triangles to keep, for example `--decimate=0.2`.
+See the [`kinematics` command reference](/cli/reference/#kinematics) for all options.
 
 ## Related pages
 

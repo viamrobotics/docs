@@ -38,7 +38,7 @@ Check your Go version:
 go version
 ```
 
-You need Go 1.25.1 or later. If Go isn't installed or is outdated, download it from [go.dev/dl](https://go.dev/dl/).
+You need Go `1.26.10` or later. With Go 1.21 or later, the `go` command downloads the newer toolchain automatically the first time it needs it; see [Go setup prerequisites](/build-apps/setup/go/#prerequisites). If Go isn't installed, or is older than 1.21, download it from [go.dev/dl](https://go.dev/dl/).
 
 ### Install the Viam CLI
 
@@ -152,7 +152,7 @@ Why is this valuable? Traditional embedded development requires: edit code → b
 
 **Get your machine address:**
 
-1. In the Viam app, go to your machine's **Configure** page
+1. In the Viam app, go to your machine's **CONFIGURE** tab
 2. Click the **Live** dropdown
 3. Click **Remote address** to copy your machine address
 
@@ -324,7 +324,7 @@ type Config struct {
     VisionService string `json:"vision"`
 }
 
-func (cfg *Config) Validate(path string) ([]string, []string, error) {
+func (cfg Config) Validate(path string) ([]string, []string, error) {
     if cfg.Camera == "" {
         return nil, nil, fmt.Errorf("camera is required")
     }
@@ -349,7 +349,7 @@ type inspectionModuleInspector struct {
 
     name   resource.Name
     logger logging.Logger
-    cfg    *Config
+    cfg    Config
 
     cancelCtx  context.Context
     cancelFunc func()
@@ -373,7 +373,7 @@ The constructor extracts the vision service from the dependencies map and stores
 Update `NewInspector` in `module.go`:
 
 ```go
-func NewInspector(ctx context.Context, deps resource.Dependencies, name resource.Name, cfg *Config, logger logging.Logger) (resource.Resource, error) {
+func NewInspector(ctx context.Context, deps resource.Dependencies, name resource.Name, cfg Config, logger logging.Logger) (resource.Resource, error) {
     cancelCtx, cancelFunc := context.WithCancel(context.Background())
 
     detector, err := vision.FromProvider(deps, cfg.VisionService)
@@ -470,7 +470,7 @@ func realMain() error {
     }
     defer machine.Close(ctx)
 
-    cfg := &inspectionmodule.Config{
+    cfg := inspectionmodule.Config{
         Camera:        "inspection-cam",
         VisionService: "vision-service",
     }

@@ -144,6 +144,9 @@ Every module receives a persistent data directory at
 `~/.viam/module-data/<robot-id>/<module-name>/`. The path is available inside
 the module through the `VIAM_MODULE_DATA` environment variable. This directory
 persists across module restarts and reconfigurations.
+Removing the module from the machine's configuration, even temporarily, deletes
+the directory and everything in it when `viam-server` applies the new
+configuration. Store data that must outlive the module somewhere else.
 
 ### Timeouts
 
@@ -205,14 +208,38 @@ Embed these in your resource struct to get default implementations:
 
 ### Useful functions
 
-| Function                          | Description                                                                          |
-| --------------------------------- | ------------------------------------------------------------------------------------ |
-| `resource.NativeConfig[*T](conf)` | Convert config attributes to a typed struct.                                         |
-| `<api>.FromProvider(deps, name)`  | Type-safe dependency lookup (for example, `sensor.FromProvider(deps, "my-sensor")`). |
-| `conf.ResourceName().AsNamed()`   | Create a `Named` implementation from config.                                         |
-| `module.ModularMain(models...)`   | Convenience entry point for simple modules.                                          |
-| `module.NewModuleFromArgs(ctx)`   | Create a module from CLI args (for custom entry points).                             |
-| `module.NewLoggerFromArgs(name)`  | Create a logger that routes to `viam-server`.                                        |
+| Function                         | Description                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `resource.NativeConfig[T](conf)` | Convert config attributes to a typed struct. `T` must be the config type in the model's `resource.Registration`. |
+| `<api>.FromProvider(deps, name)` | Type-safe dependency lookup (for example, `sensor.FromProvider(deps, "my-sensor")`).                             |
+| `conf.ResourceName().AsNamed()`  | Create a `Named` implementation from config.                                                                     |
+| `module.ModularMain(models...)`  | Convenience entry point for simple modules.                                                                      |
+| `module.NewModuleFromArgs(ctx)`  | Create a module from CLI args (for custom entry points).                                                         |
+| `module.NewLoggerFromArgs(name)` | Create a logger that routes to `viam-server`.                                                                    |
+
+#### Composite models {#composite-functions}
+
+These functions build and use [composite models](/build-modules/composite-models/), which serve more than one API.
+They need `go.viam.com/rdk` v1.17.0 or later.
+
+Use these in a module to build a composite:
+
+<!-- prettier-ignore -->
+| Function | Description |
+| -------- | ----------- |
+| `resource.RegisterMultiAPI(apis, model, registration)` | Register one model and constructor under every API in `apis`. Panics if `apis` is empty or includes more than one of arm, gantry, and gripper. |
+| `resource.ExpandModel(model)` | Return one `resource.APIModel` for each API the model is registered under, for `module.ModularMain`. |
+| `resource.Compose(subs...)` | Combine one part per API into one composite resource. Errors if no parts are given, two share an API, or their names differ. |
+| `<api>.AsSub(res)` | Tag `res` as the part that serves that API (for example, `camera.AsSub(d)`), checking at compile time that it implements the API. |
+
+Use these in client or module code to work with a composite:
+
+<!-- prettier-ignore -->
+| Function | Description |
+| -------- | ----------- |
+| `resource.NamedFromProvider(provider, name)` | Look up a resource by name alone. For a composite, returns one handle that serves every API. |
+| `resource.APIsOf(res)` | Return the APIs a resource serves. |
+| `resource.AsType[T]` | Called on a resource, return the part of it that serves the API with interface `T`, or a `TypeError` if it doesn't serve that API. |
 
 ## Resource interfaces (Python)
 
@@ -269,6 +296,21 @@ class MySensor(Sensor, EasyResource):
 if __name__ == '__main__':
     import asyncio
     asyncio.run(Module.run_from_registry())
+```
+
+The default `new()` on `EasyResource` only creates the instance and sets its name.
+Before Python SDK v0.60.0, it also called `reconfigure(config, dependencies)` on the new
+instance. If your module was written for an earlier version and reads its configuration in
+`reconfigure()`, that method no longer runs when the resource is created. Override `new()`
+and call `reconfigure()` from it yourself:
+
+```python
+@classmethod
+def new(cls, config: ComponentConfig,
+        dependencies: Mapping[ResourceName, ResourceBase]) -> Self:
+    instance = cls(config.name)
+    instance.reconfigure(config, dependencies)
+    return instance
 ```
 
 ### Useful functions
@@ -460,28 +502,30 @@ The full schema is available at `https://dl.viam.dev/module.schema.json`.
 }
 ```
 
-| Field                        | Type   | Required | Description                                                                                                                                          |
-| ---------------------------- | ------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `$schema`                    | string | No       | JSON Schema URL for editor validation.                                                                                                               |
-| `module_id`                  | string | Yes      | `namespace:name` or `org-id:name`.                                                                                                                   |
-| `visibility`                 | string | Yes      | `private`, `public`, or `public_unlisted`.                                                                                                           |
-| `url`                        | string | No       | Source repo URL. Required for cloud builds.                                                                                                          |
-| `description`                | string | Yes      | Short description shown in the registry.                                                                                                             |
-| `models`                     | array  | No       | List of API/model pairs the module provides. Deprecated: models are now inferred from the module binary.                                             |
-| `models[].api`               | string | Yes      | Resource API (for example, `rdk:component:sensor`).                                                                                                  |
-| `models[].model`             | string | Yes      | Model triplet (for example, `my-org:my-module:my-sensor`).                                                                                           |
-| `models[].short_description` | string | No       | Short model description (max 100 chars).                                                                                                             |
-| `models[].markdown_link`     | string | No       | Path to model docs within the repo.                                                                                                                  |
-| `entrypoint`                 | string | Yes      | Path to the executable inside the archive.                                                                                                           |
-| `first_run`                  | string | No       | Path to a one-time setup script. Runs before the entrypoint on first install and after version updates. See [First-run scripts](#first-run-scripts). |
-| `markdown_link`              | string | No       | Path to README used as registry description.                                                                                                         |
-| `build`                      | object | No       | Build configuration for local and cloud builds.                                                                                                      |
-| `build.setup`                | string | No       | One-time setup command (for example, install dependencies).                                                                                          |
-| `build.build`                | string | No       | Build command (for example, `make module.tar.gz`).                                                                                                   |
-| `build.path`                 | string | No       | Path to built artifact. Default: `module.tar.gz`.                                                                                                    |
-| `build.arch`                 | array  | No       | Target platforms. Default: `["linux/amd64", "linux/arm64"]`.                                                                                         |
-| `build.darwin_deps`          | array  | No       | Homebrew dependencies for macOS builds (for example, `["go", "pkg-config"]`).                                                                        |
-| `applications`               | array  | No       | Viam applications provided by the module. See [Applications](#applications).                                                                         |
+| Field                        | Type   | Required | Description                                                                                                                                                                                                  |
+| ---------------------------- | ------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `$schema`                    | string | No       | JSON Schema URL for editor validation.                                                                                                                                                                       |
+| `module_id`                  | string | Yes      | `namespace:name` or `org-id:name`.                                                                                                                                                                           |
+| `visibility`                 | string | Yes      | `private`, `public`, or `public_unlisted`.                                                                                                                                                                   |
+| `url`                        | string | No       | Source repo URL. Required for cloud builds.                                                                                                                                                                  |
+| `description`                | string | Yes      | Short description shown in the registry.                                                                                                                                                                     |
+| `models`                     | array  | No       | List of API/model pairs the module provides. Deprecated: models are now inferred from the module binary.                                                                                                     |
+| `models[].api`               | string | Yes      | Resource API (for example, `rdk:component:sensor`). For a model that serves more than one API, one of the values in `apis`.                                                                                  |
+| `models[].apis`              | array  | No       | Every API a [composite model](/build-modules/composite-models/) serves (for example, `["rdk:component:camera", "rdk:component:movement_sensor"]`). The registry rejects a model whose `api` isn't in `apis`. |
+| `models[].model`             | string | Yes      | Model triplet (for example, `my-org:my-module:my-sensor`).                                                                                                                                                   |
+| `models[].short_description` | string | No       | Short model description (max 100 chars).                                                                                                                                                                     |
+| `models[].markdown_link`     | string | No       | Path to model docs within the repo.                                                                                                                                                                          |
+| `entrypoint`                 | string | Yes      | Path to the executable inside the archive.                                                                                                                                                                   |
+| `first_run`                  | string | No       | Path to a one-time setup script. Runs before the entrypoint on first install and after version updates. See [First-run scripts](#first-run-scripts).                                                         |
+| `markdown_link`              | string | No       | Path to README used as registry description.                                                                                                                                                                 |
+| `build`                      | object | No       | Build configuration for local and cloud builds.                                                                                                                                                              |
+| `build.setup`                | string | No       | One-time setup command (for example, install dependencies).                                                                                                                                                  |
+| `build.build`                | string | No       | Build command (for example, `make module.tar.gz`).                                                                                                                                                           |
+| `build.path`                 | string | No       | Path to built artifact. Default: `module.tar.gz`.                                                                                                                                                            |
+| `build.arch`                 | array  | No       | Target platforms. Default: `["linux/amd64", "linux/arm64"]`.                                                                                                                                                 |
+| `build.darwin_deps`          | array  | No       | Homebrew dependencies for macOS builds (for example, `["go", "pkg-config"]`).                                                                                                                                |
+| `build.distro`               | string | No       | Linux distribution for cloud builds (for example, `bullseye`). Default: `focal` (Ubuntu 20.04).                                                                                                              |
+| `applications`               | array  | No       | Viam applications provided by the module. See [Applications](#applications).                                                                                                                                 |
 
 ### Applications
 
@@ -588,22 +632,22 @@ are set to the target platform. See [Environment variables](#environment-variabl
 
 `reload` flags: `--part-id` (target machine part), `--path` (root of git
 repo to build), `--annotation` (text note describing the purpose of this
-reload build), `--module` (path to `meta.json`), `--model-name` (add a
-resource to config with this model triple), `--resource-name` (name the
-resource instance), `--id` (module ID), `--cloud-config` (path to
-`viam.json`, alternative to `--part-id`), `--workdir` (subdirectory
-containing `meta.json`), `--local` (run entrypoint directly on localhost).
+reload build), `--module` (path to `meta.json`, whose module ID identifies
+the module to reload), `--model-name` (add a resource to config with this
+model triple), `--resource-name` (name the resource instance),
+`--cloud-config` (path to `viam.json`, alternative to `--part-id`),
+`--workdir` (subdirectory containing `meta.json`).
 
 `reload-local` flags: `--part-id` (target machine part), `--file` (path to a
 pre-built tarball; implies `--no-build`, does not require `build.path` in
 `meta.json`), `--no-build` (skip build), `--local` (run entrypoint directly
 on localhost instead of bundling), `--module` (path to `meta.json`),
-`--model-name` (add a resource to config with this model triple), `--name`
-(name the added resource), `--resource-name` (name the resource instance),
-`--id` (module ID, alternative to `--name`), `--cloud-config` (path to
+`--model-name` (add a resource to config with this model triple),
+`--resource-name` (name the resource instance), `--cloud-config` (path to
 `viam.json`, alternative to `--part-id`), `--workdir` (subdirectory
 containing `meta.json`), `--home` (override the remote machine's home
-directory), `--no-progress` (hide transfer progress).
+directory), `--no-progress` (hide transfer progress). The module ID in
+`meta.json` determines which module is configured and restarted.
 
 ## Environment variables
 
@@ -666,15 +710,16 @@ Environment variables that control how `viam-server` starts and manages modules,
 
 ## Registry validation rules
 
-| Rule                    | Constraint                                                                                                                |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Module name             | 1-200 characters, `^[a-zA-Z0-9][-\w]*$` (must start with alphanumeric; may contain hyphens, underscores, letters, digits) |
-| Module version          | Semantic versioning 2.0.0 (for example, `1.2.3`)                                                                          |
-| Package name            | `^[\w-]+$`                                                                                                                |
-| Metadata fields         | Max 16 key-value pairs                                                                                                    |
-| Metadata key/value size | Max 500 KB each                                                                                                           |
-| Compressed package      | Max 50 GB                                                                                                                 |
-| Decompressed contents   | Max 250 GB                                                                                                                |
-| Single file in package  | Max 25 GB                                                                                                                 |
-| Model namespace         | Must match org namespace if org has one. Cannot use reserved namespace `rdk`.                                             |
-| Public modules          | Require org to have a public namespace. Cannot use `public_unlisted` → `private` if external orgs are using the module.   |
+| Rule                    | Constraint                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Module name             | 1-200 characters, `^[a-zA-Z0-9][-\w]*$` (must start with alphanumeric; may contain hyphens, underscores, letters, digits)                                                                                                                                                                                                                                                                          |
+| Module version          | Semantic versioning 2.0.0 (for example, `1.2.3`)                                                                                                                                                                                                                                                                                                                                                   |
+| Package name            | `^[\w-]+$`                                                                                                                                                                                                                                                                                                                                                                                         |
+| Metadata fields         | Max 16 key-value pairs                                                                                                                                                                                                                                                                                                                                                                             |
+| Metadata key/value size | Max 500 KB each                                                                                                                                                                                                                                                                                                                                                                                    |
+| Compressed package      | Max 50 GB                                                                                                                                                                                                                                                                                                                                                                                          |
+| Decompressed contents   | Max 250 GB                                                                                                                                                                                                                                                                                                                                                                                         |
+| Single file in package  | Max 25 GB                                                                                                                                                                                                                                                                                                                                                                                          |
+| Model namespace         | Must match org namespace if org has one. Cannot use reserved namespace `rdk`.                                                                                                                                                                                                                                                                                                                      |
+| Model triplet           | Must be unique within the organization. A module can't declare a model triplet that another module in the same organization declares, either in its current metadata or in any version that hasn't been deleted. Module updates, uploads, and cloud builds that declare such a model fail with `The model <model> already exists in organization <org-id> on the <visibility> module <module-id>`. |
+| Public modules          | Require org to have a public namespace. Cannot use `public_unlisted` → `private` if external orgs are using the module.                                                                                                                                                                                                                                                                            |

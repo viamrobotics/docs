@@ -11,7 +11,7 @@ Get the ID of a user by email.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The ID of the user.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The ID of the user.
 
 **Example:**
 
@@ -51,7 +51,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<string>): The user's ID.
+- (Promise\<string>): The user's ID.
 
 **Example:**
 
@@ -68,6 +68,8 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfac
 ### CreateOrganization
 
 Create an organization.
+The caller becomes the new organization's owner, so a request authenticated with an API key fails with a permission denied error.
+To create an organization, use the Viam app.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -78,7 +80,7 @@ Create an organization.
 
 **Returns:**
 
-- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): :   The created organization.
+- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): The created organization.
 
 **Example:**
 
@@ -118,7 +120,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): The new organization.
+- (Promise\<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): The new organization.
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#createorganization).
 
@@ -138,7 +140,7 @@ List the {{< glossary_tooltip term_id="organization" text="organizations" >}} th
 
 **Returns:**
 
-- ([list[viam.proto.app.Organization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): :   The list of organizations.
+- (list[[viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)]): The list of organizations.
 
 **Example:**
 
@@ -177,7 +179,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Organization](https://ts.viam.dev/classes/appApi.Organization.html)[]>): The organization list.
+- (Promise\<[Organization](https://ts.viam.dev/classes/appApi.Organization.html)[]>): The organization list.
 
 **Example:**
 
@@ -203,7 +205,7 @@ Get all organizations that have access to a location.
 
 **Returns:**
 
-- ([list[viam.proto.app.OrganizationIdentity]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationIdentity)): :   The list of organizations.
+- (list[[viam.proto.app.OrganizationIdentity](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationIdentity)]): The list of organizations.
 
 **Example:**
 
@@ -222,7 +224,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<[OrganizationIdentity](https://ts.viam.dev/classes/appApi.OrganizationIdentity.html)[]>): The list of locations with access to the requested location.
+- (Promise\<[OrganizationIdentity](https://ts.viam.dev/classes/appApi.OrganizationIdentity.html)[]>): The list of locations with access to the requested location.
 
 **Example:**
 
@@ -249,7 +251,7 @@ List the organizations a user belongs to.
 
 **Returns:**
 
-- ([list[viam.proto.app.OrgDetails]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrgDetails)): :   The list of organizations.
+- (list[[viam.proto.app.OrgDetails](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrgDetails)]): The list of organizations.
 
 **Example:**
 
@@ -289,7 +291,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[OrgDetails](https://ts.viam.dev/classes/appApi.OrgDetails.html)[]>): The list of locations the requested user has access to.
+- (Promise\<[OrgDetails](https://ts.viam.dev/classes/appApi.OrgDetails.html)[]>): The list of locations the requested user has access to.
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#listorganizationsbyuser).
 
@@ -309,7 +311,7 @@ Retrieve the organization object for the requested organization containing the o
 
 **Returns:**
 
-- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): :   The requested organization.
+- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): The requested organization.
 
 **Raises:**
 
@@ -353,7 +355,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): Details about the organization, if it exists.
+- (Promise\<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): Details about the organization, if it exists.
 
 **Example:**
 
@@ -379,7 +381,7 @@ Check the availability of an {{< glossary_tooltip term_id="organization" text="o
 
 **Returns:**
 
-- ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)): :   True if the provided namespace is available.
+- ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)): True if the provided namespace is available.
 
 **Raises:**
 
@@ -424,7 +426,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<boolean>): A boolean indicating whether or not the namespace is available.
+- (Promise\<boolean>): A boolean indicating whether or not the namespace is available.
 
 **Example:**
 
@@ -451,11 +453,11 @@ Updates organization details.
 - `public_namespace` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): If provided, sets the org’s namespace if it hasn’t already been set.
 - `region` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): If provided, updates the org’s region.
 - `cid` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): If provided, update’s the org’s CRM ID.
-- `default_fragments` ([list[viam.proto.app.FragmentImport]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.FragmentImport)) (optional)
+- `default_fragments` (list[[viam.proto.app.FragmentImport](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.FragmentImport)]) (optional)
 
 **Returns:**
 
-- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): :   The updated organization.
+- ([viam.proto.app.Organization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Organization)): The updated organization.
 
 **Raises:**
 
@@ -516,7 +518,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): The updated organization details.
+- (Promise\<[Organization](https://ts.viam.dev/classes/appApi.Organization.html) | undefined>): The updated organization details.
 
 **Example:**
 
@@ -583,7 +585,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -609,7 +611,7 @@ List the members and invites of the {{< glossary_tooltip term_id="organization" 
 
 **Returns:**
 
-- (tuple[list[[app.OrganizationMember](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationMember)], list[[app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)]]): :   A tuple containing two lists; the first
+- (tuple[list[[app.OrganizationMember](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationMember)], list[[app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)]]): A tuple containing two lists; the first
     [0] of organization members, and the second [1] of organization invites.
 
 **Example:**
@@ -651,7 +653,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[ListOrganizationMembersResponse](https://ts.viam.dev/classes/appApi.ListOrganizationMembersResponse.html)>): An object containing organization members, pending invites, and org ID.
+- (Promise\<[ListOrganizationMembersResponse](https://ts.viam.dev/classes/appApi.ListOrganizationMembersResponse.html)>): An object containing organization members, pending invites, and org ID.
 
 **Example:**
 
@@ -675,12 +677,12 @@ Create an {{< glossary_tooltip term_id="organization" text="organization" >}} in
 
 - `org_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization to create an invite for. You can obtain your organization ID from the organization settings page.
 - `email` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The email address to send the invite to.
-- `authorizations` ([list[viam.proto.app.Authorization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)) (optional): Specifications of the authorizations to include in the invite. If not provided, full owner permissions will be granted.
-- `send_email_invite` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (required): Whether or not an email should be sent to the recipient of an invite. The user must accept the email to be added to the associated authorizations. When set to false, the user automatically receives the associated authorization on the next login of the user with the associated email address.
+- `authorizations` (list[[viam.proto.app.Authorization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)]) (optional): Specifications of the authorizations to include in the invite. If not provided, full owner permissions will be granted.
+- `send_email_invite` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional): Whether or not an email should be sent to the recipient of an invite. The user must accept the email to be added to the associated authorizations. When set to false, the user automatically receives the associated authorization on the next login of the user with the associated email address.
 
 **Returns:**
 
-- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): :   The organization invite.
+- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): The organization invite.
 
 **Raises:**
 
@@ -736,13 +738,13 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 - `organizationId` (string) (required): The id of the organization to create the invite for.
 - `email` (string) (required): The email address of the user to generate an invite for.
-- `authorizations` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)) (required): The authorizations to associate with the new invite.
+- `authorizations` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]) (required): The authorizations to associate with the new invite.
 - `sendEmailInvite` (boolean) (optional): Bool of whether to send an email invite (true) or automatically add a
   user. Defaults to true.
 
 **Returns:**
 
-- (Promise<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The organization invite.
+- (Promise\<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The organization invite.
 
 **Example:**
 
@@ -782,12 +784,12 @@ If an invitation has only one authorization and you want to remove it, delete th
 
 - `org_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization that the invite is for. You can obtain your organization ID from the organization settings page.
 - `email` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): Email of the user the invite was sent to.
-- `add_authorizations` ([list[viam.proto.app.Authorization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)) (optional): Optional list of authorizations to add to the invite.
-- `remove_authorizations` ([list[viam.proto.app.Authorization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)) (optional): Optional list of authorizations to remove from the invite.
+- `add_authorizations` (list[[viam.proto.app.Authorization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)]) (optional): Optional list of authorizations to add to the invite.
+- `remove_authorizations` (list[[viam.proto.app.Authorization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)]) (optional): Optional list of authorizations to remove from the invite.
 
 **Returns:**
 
-- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): :   The updated invite.
+- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): The updated invite.
 
 **Raises:**
 
@@ -860,12 +862,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 - `organizationId` (string) (required): The id of the organization.
 - `email` (string) (required): The email address associated with the invite.
-- `addAuthsList` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)) (required): List of authorizations to add to the invite.
-- `removeAuthsList` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)) (required): List of authorizations to remove from the invite.
+- `addAuthsList` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]) (required): List of authorizations to add to the invite.
+- `removeAuthsList` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]) (required): List of authorizations to remove from the invite.
 
 **Returns:**
 
-- (Promise<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The organization invite.
+- (Promise\<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The organization invite.
 
 **Example:**
 
@@ -954,7 +956,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1029,7 +1031,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1056,7 +1058,7 @@ Resend a pending organization invite email.
 
 **Returns:**
 
-- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): :   The organization invite sent.
+- ([app.OrganizationInvite](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.OrganizationInvite)): The organization invite sent.
 
 **Raises:**
 
@@ -1102,7 +1104,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The invite.
+- (Promise\<[OrganizationInvite](https://ts.viam.dev/classes/appApi.OrganizationInvite.html) | undefined>): The invite.
 
 **Example:**
 
@@ -1131,7 +1133,7 @@ Gets the user-defined metadata for an organization.
 
 **Returns:**
 
-- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): :   The user-defined metadata converted from JSON to a Python dictionary.
+- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): The user-defined metadata converted from JSON to a Python dictionary.
 
 **Example:**
 
@@ -1173,7 +1175,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<Record<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the organization.
+- (Promise\<Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the organization.
 
 **Example:**
 
@@ -1246,11 +1248,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the organization.
-- `data` (Record) (required): The metadata to update.
+- `data` (Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>) (required): The metadata to update.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1281,7 +1283,7 @@ Optionally, put the new location under a specified parent location.
 
 **Returns:**
 
-- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): :   The newly created location.
+- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): The newly created location.
 
 **Raises:**
 
@@ -1336,7 +1338,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
 
 **Example:**
 
@@ -1362,7 +1364,7 @@ Get a {{< glossary_tooltip term_id="location" text="location" >}} by its locatio
 
 **Returns:**
 
-- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): :   The location.
+- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): The location.
 
 **Raises:**
 
@@ -1406,7 +1408,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
 
 **Example:**
 
@@ -1434,7 +1436,7 @@ Change the name of a {{< glossary_tooltip term_id="location" text="location" >}}
 
 **Returns:**
 
-- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): :   The newly updated location.
+- ([viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): The newly updated location.
 
 **Raises:**
 
@@ -1509,7 +1511,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Location](https://ts.viam.dev/classes/appApi.Location.html) | undefined>): The location object.
 
 **Example:**
 
@@ -1578,7 +1580,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1604,7 +1606,7 @@ Get a list of all {{< glossary_tooltip term_id="location" text="locations" >}} u
 
 **Returns:**
 
-- ([list[viam.proto.app.Location]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)): :   The list of locations.
+- (list[[viam.proto.app.Location](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Location)]): The list of locations.
 
 **Example:**
 
@@ -1644,7 +1646,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Location](https://ts.viam.dev/classes/appApi.Location.html)[]>): A list of locations under the organization.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Location](https://ts.viam.dev/classes/appApi.Location.html)[]>): A list of locations under the organization.
 
 **Example:**
 
@@ -1712,7 +1714,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1780,7 +1782,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -1806,7 +1808,7 @@ Get a location’s `LocationAuth` (location secret or secrets).
 
 **Returns:**
 
-- ([viam.proto.app.LocationAuth](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.LocationAuth)): :   The LocationAuth containing location secrets.
+- ([viam.proto.app.LocationAuth](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.LocationAuth)): The LocationAuth containing location secrets.
 
 **Raises:**
 
@@ -1850,7 +1852,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[LocationAuth](https://ts.viam.dev/classes/appApi.LocationAuth.html) | undefined>): The `LocationAuth` for the requested location.
+- (Promise\<[LocationAuth](https://ts.viam.dev/classes/appApi.LocationAuth.html) | undefined>): The `LocationAuth` for the requested location.
 
 **Example:**
 
@@ -1876,7 +1878,7 @@ Create a new location secret.
 
 **Returns:**
 
-- ([viam.proto.app.LocationAuth](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.LocationAuth)): :   The specified location’s LocationAuth containing the newly created secret.
+- ([viam.proto.app.LocationAuth](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.LocationAuth)): The specified location’s LocationAuth containing the newly created secret.
 
 **Raises:**
 
@@ -1920,7 +1922,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[LocationAuth](https://ts.viam.dev/classes/appApi.LocationAuth.html) | undefined>): The newly created `LocationAuth`.
+- (Promise\<[LocationAuth](https://ts.viam.dev/classes/appApi.LocationAuth.html) | undefined>): The newly created `LocationAuth`.
 
 **Example:**
 
@@ -1999,7 +2001,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -2025,7 +2027,7 @@ Get the user-defined metadata for a location.
 
 **Returns:**
 
-- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): :   The user-defined metadata converted from JSON to a Python dictionary.
+- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): The user-defined metadata converted from JSON to a Python dictionary.
 
 **Example:**
 
@@ -2065,7 +2067,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<Record<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the location.
+- (Promise\<Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the location.
 
 **Example:**
 
@@ -2137,11 +2139,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the location.
-- `data` (Record) (required): The metadata to update.
+- `data` (Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>) (required): The metadata to update.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -2169,7 +2171,7 @@ Get a {{< glossary_tooltip term_id="machine" text="machine" >}} by its ID.
 
 **Returns:**
 
-- ([viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): :   The machine.
+- ([viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): The machine.
 
 **Raises:**
 
@@ -2213,7 +2215,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html) | undefined>): The `Robot` object.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html) | undefined>): The `Robot` object.
 
 **Example:**
 
@@ -2239,7 +2241,7 @@ Gets the [API keys](/organization/api-keys/) for the machine.
 
 **Returns:**
 
-- ([list[viam.proto.app.APIKeyWithAuthorizations]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.APIKeyWithAuthorizations)): :   The list of API keys.
+- (list[[viam.proto.app.APIKeyWithAuthorizations](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.APIKeyWithAuthorizations)]): The list of API keys.
 
 **Example:**
 
@@ -2279,7 +2281,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[APIKeyWithAuthorizations](https://ts.viam.dev/classes/appApi.APIKeyWithAuthorizations.html)[]>): A list of the robot's API keys.
+- (Promise\<[APIKeyWithAuthorizations](https://ts.viam.dev/classes/appApi.APIKeyWithAuthorizations.html)[]>): A list of the robot's API keys.
 
 **Example:**
 
@@ -2305,7 +2307,7 @@ Get a list of all the {{< glossary_tooltip term_id="part" text="parts" >}} under
 
 **Returns:**
 
-- ([list[RobotPart]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): :   The list of machine parts.
+- (list[[RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)]): The list of machine parts.
 
 **Raises:**
 
@@ -2351,7 +2353,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html)[]>): The list of `RobotPart` objects associated with the robot.
+- (Promise\<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html)[]>): The list of `RobotPart` objects associated with the robot.
 
 **Example:**
 
@@ -2375,11 +2377,11 @@ Get a specific machine {{< glossary_tooltip term_id="part" text="part" >}} inclu
 
 - `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the machine part to get. You can retrieve this value by navigating to the machine’s page, clicking on the part status dropdown, and clicking the copy icon next to Part ID.
 - `dest` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): Optional filepath to write the machine part’s config file in JSON format to.
-- `indent` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (required): Size (in number of spaces) of indent when writing config to dest. Defaults to 4.
+- `indent` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): Size (in number of spaces) of indent when writing config to dest. Defaults to 4.
 
 **Returns:**
 
-- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): :   The machine part.
+- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): The machine part.
 
 **Raises:**
 
@@ -2436,7 +2438,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[GetRobotPartResponse](https://ts.viam.dev/classes/appApi.GetRobotPartResponse.html)>): The robot part and a its json config.
+- (Promise\<[GetRobotPartResponse](https://ts.viam.dev/classes/appApi.GetRobotPartResponse.html)>): The robot part and a its json config.
 
 **Example:**
 
@@ -2467,16 +2469,16 @@ Get the logs associated with a specific machine {{< glossary_tooltip term_id="pa
 - `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the machine part to get logs from.
 - `filter` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): Only include logs with messages that contain the string filter. Defaults to empty string “” (that is, no filter).
 - `dest` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): Optional filepath to write the log entries to.
-- `log_levels` (list[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]) (required): List of log levels for which entries should be returned. Defaults to empty list, which returns all logs.
-- `num_log_entries` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (required): Number of log entries to return. Passing 0 returns all logs. Defaults to 100. All logs or the first num_log_entries logs will be returned, whichever comes first.
+- `log_levels` (list[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]) (optional): List of log levels for which entries should be returned. Defaults to empty list, which returns all logs.
+- `num_log_entries` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): Number of log entries to return. Passing 0 returns all logs. Defaults to 100. All logs or the first num_log_entries logs will be returned, whichever comes first.
 - `start` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional start time for log retrieval. Only logs created after this time will be returned.
 - `end` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional end time for log retrieval. Only logs created before this time will be returned.
-- `order` (viam.proto.app.LogOrder.ValueType) (optional): The order in which logs are returned by time. Defaults to descending (newest first).
+- `order` ([viam.proto.app.LogOrder.ValueType](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.LogOrder)) (optional): The order in which logs are returned by time. Defaults to descending (newest first).
 - `range` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): A duration string, such as "10m", "10h", or "10d", that is resolved against whichever of `start` and `end` is present. Cannot be used with both `start` and `end`.
 
 **Returns:**
 
-- ([list[LogEntry]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.LogEntry)): :   The list of log entries.
+- (list[[LogEntry](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.LogEntry)]): The list of log entries.
 
 **Raises:**
 
@@ -2541,7 +2543,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 - `id` (string) (required): The ID of the requested robot part.
 - `filter` (string) (optional): Optional string to filter logs on.
-- `levels` (string) (optional): Optional array of log levels to return. Defaults to returning all log levels.
+- `levels` (string[]) (optional): Optional array of log levels to return. Defaults to returning all log levels.
 - `start` (Date) (optional): Optional start time for log retrieval. Only logs created after this time will be
   returned.
 - `end` (Date) (optional): Optional end time for log retrieval. Only logs created before this time will be
@@ -2551,7 +2553,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[GetRobotPartLogsResponse](https://ts.viam.dev/classes/appApi.GetRobotPartLogsResponse.html)>): The robot requested logs and the page token for the next page of logs.
+- (Promise\<[GetRobotPartLogsResponse](https://ts.viam.dev/classes/appApi.GetRobotPartLogsResponse.html)>): The robot requested logs and the page token for the next page of logs.
 
 **Example:**
 
@@ -2600,7 +2602,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[GetRobotPartByNameAndLocationResponse](https://ts.viam.dev/classes/appApi.GetRobotPartByNameAndLocationResponse.html)>): The robot part.
+- (Promise\<[GetRobotPartByNameAndLocationResponse](https://ts.viam.dev/classes/appApi.GetRobotPartByNameAndLocationResponse.html)>): The robot part.
 
 **Example:**
 
@@ -2626,12 +2628,12 @@ Get an asynchronous iterator that receives live machine part logs.
 **Parameters:**
 
 - `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the machine part to retrieve logs from.
-- `errors_only` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (required): Boolean specifying whether or not to only include error logs. Defaults to True.
+- `errors_only` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional): Boolean specifying whether or not to only include error logs. Defaults to True.
 - `filter` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): Only include logs with messages that contain the string filter. Defaults to empty string “” (that is, no filter).
 
 **Returns:**
 
-- ([viam.app._logs._LogsStream[list[LogEntry]]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.LogEntry)): :   The asynchronous iterator receiving live machine part logs.
+- (viam.app._logs._LogsStream[list[[LogEntry](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.LogEntry)]]): The asynchronous iterator receiving live machine part logs.
 
 **Example:**
 
@@ -2680,14 +2682,14 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the requested robot part.
-- `queue` ([LogEntry](https://ts.viam.dev/classes/commonApi.LogEntry.html)) (required): A queue to put the log entries into.
+- `queue` ([LogEntry](https://ts.viam.dev/classes/commonApi.LogEntry.html)[]) (required): A queue to put the log entries into.
 - `filter` (string) (optional): Optional string to filter logs on.
 - `errorsOnly` (boolean) (optional): Optional bool to indicate whether or not only error-level logs should be
   returned. Defaults to true.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -2703,6 +2705,7 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfac
 ### GetRobotPartHistory
 
 Get a list containing the history of a machine {{< glossary_tooltip term_id="part" text="part" >}}.
+If you don't set a page limit, it returns the 100 newest entries.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -2710,10 +2713,13 @@ Get a list containing the history of a machine {{< glossary_tooltip term_id="par
 **Parameters:**
 
 - `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the machine part to retrieve history from.
+- `start` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional start time. Only history entries created after this time will be returned.
+- `end` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional end time. Only history entries created before this time will be returned.
+- `page_limit` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): Optional maximum number of history entries to return, newest first.
 
 **Returns:**
 
-- ([list[RobotPartHistoryEntry]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPartHistoryEntry)): :   The list of the machine part’s history.
+- (list[[RobotPartHistoryEntry](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPartHistoryEntry)]): The list of the machine part’s history.
 
 **Raises:**
 
@@ -2736,6 +2742,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 - `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
 - `id` [(string)](https://pkg.go.dev/builtin#string)
+- `opts` [(...*GetRobotPartHistoryOptions)](https://pkg.go.dev/go.viam.com/rdk/app#GetRobotPartHistoryOptions)
 
 **Returns:**
 
@@ -2748,6 +2755,12 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 history, err := cloud.GetRobotPartHistory(
 	context.Background(),
 	"1ab2345c-a123-1ab2-1abc-1ab234567a12")
+
+limit := 50
+history, err := cloud.GetRobotPartHistory(
+	context.Background(),
+	"1ab2345c-a123-1ab2-1abc-1ab234567a12",
+	&GetRobotPartHistoryOptions{Start: &startTime, End: &endTime, PageLimit: &limit})
 ```
 
 For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/app#AppClient.GetRobotPartHistory).
@@ -2758,10 +2771,14 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the requested robot part.
+- `start` (Date) (optional): Optional start time. Only history entries created after this time will be
+  returned.
+- `end` (Date) (optional): Optional end time. Only history entries created before this time will be returned.
+- `pageLimit` (number) (optional): Optional maximum number of history entries to return, newest first.
 
 **Returns:**
 
-- (Promise<[RobotPartHistoryEntry](https://ts.viam.dev/classes/appApi.RobotPartHistoryEntry.html)[]>): The list of the robot part's history.
+- (Promise\<[RobotPartHistoryEntry](https://ts.viam.dev/classes/appApi.RobotPartHistoryEntry.html)[]>): The list of the robot part's history.
 
 **Example:**
 
@@ -2786,13 +2803,13 @@ You can only change the name and configuration of the machine part, not the loca
 
 - `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the robot part to update.
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): New name to be updated on the robot part.
-- `robot_config` ([collections.abc.Mapping[str, viam.utils.ValueTypes]](https://python.viam.dev/autoapi/viam/components/component_base/index.html#viam.components.component_base.ValueTypes)) (optional): Optional new config represented as a dictionary to be updated on the machine part. The machine part’s config will remain as is (no change) if one isn’t passed.
+- `robot_config` (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (optional): Optional new config represented as a dictionary to be updated on the machine part. The machine part’s config will remain as is (no change) if one isn’t passed.
 - `last_known_update` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional time of the last known update to this part’s config. If provided, this will result in a GRPCError if the upstream config has changed since this time, indicating that the local config is out of date. Omitting this parameter will result in an overwrite of the upstream config.
 - `robot_config_json` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): Optional raw JSON string of the robot config, preserving user-defined key order. When set, this takes precedence over robot_config for storage purposes.
 
 **Returns:**
 
-- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): :   The newly updated robot part.
+- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): The newly updated robot part.
 
 **Raises:**
 
@@ -2860,7 +2877,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html) | undefined>): The updated robot part.
+- (Promise\<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html) | undefined>): The updated robot part.
 
 **Example:**
 
@@ -2869,6 +2886,99 @@ const robotPart = await appClient.updateRobotPart('<YOUR-ROBOT-PART-ID>', 'newNa
 ```
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#updaterobotpart).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### SetConfigProperty
+
+Set individual properties in a machine {{< glossary_tooltip term_id="part" text="part" >}}'s configuration by path, without replacing the whole configuration as [`UpdateRobotPart`](#updaterobotpart) does.
+
+Paths are dot-separated, such as `network.bind_address`.
+In `components`, `services`, `jobs`, `remotes`, `triggers`, `modules`, and `packages`, the second segment names the resource by name or ID, such as `components.my-camera.attributes.width_px`.
+In `fragments` and `fragment_mods`, the second segment is the fragment ID, such as `fragments.<fragment-id>.version`.
+If the part imports the same fragment more than once, name one import in `fragments` as `<fragment-id>@<prefix>`. Without a prefix, the path names the import that has no prefix, and returns an error if every import has one. A fragment mod applies to every import of its fragment, so `fragment_mods` paths can't name a prefix.
+Fragment imports and fragment mods are always set in the part's own configuration, even if a fragment the part imports also imports that fragment.
+
+**Where a change is saved:**
+
+- If the property is in a resource or section that the part's own configuration defines, the change is made there. A property that isn't set yet is added.
+- If the resource comes from a fragment the part imports, the change is saved through that fragment, even if the fragment doesn't set that property yet:
+  - If the fragment sets the property with a [fragment variable](/fleet/reuse-configuration/#customize-fragments-with-variables) that no other property uses, the change sets the variable's value on the part's fragment import.
+  - Otherwise, including when other properties share the variable, the change is saved as a `$set` [fragment override](/fleet/reuse-configuration/#override-specific-settings) for the last fragment that provides the resource.
+
+**Limits and errors:**
+
+- Changes apply in order, and each change succeeds or fails on its own. The result for each change reports whether it succeeded and, if not, the error.
+- You can send at most 100 changes per request.
+- Replacing a whole resource that comes from a fragment the part imports more than once returns an error. Set the resource's fields instead.
+- If `fragment_mods` has more than one entry for the same fragment ID, setting a path inside one of them returns an error. Set the whole `fragment_mods` list instead.
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `robot_part_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the robot part to update.
+- `property_changes` (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (required): A mapping of JSON paths within the config to the new value at that path.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- (list[[viam.proto.app.ConfigPropertyChangeResult](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.ConfigPropertyChangeResult)]): The result of each requested property change.
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.AppClient.set_config_property).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `partID` [(string)](https://pkg.go.dev/builtin#string)
+- `propertyChanges` [([]*ConfigPropertyChange)](https://pkg.go.dev/go.viam.com/rdk/app#ConfigPropertyChange)
+
+**Returns:**
+
+- [([]*ConfigPropertyChangeResult)](https://pkg.go.dev/go.viam.com/rdk/app#ConfigPropertyChangeResult)
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+results, err := cloud.SetConfigProperty(
+	context.Background(),
+	"1ab2345c-a123-1ab2-1abc-1ab234567a12",
+	[]*ConfigPropertyChange{
+		{Path: "components.my-arm.attributes.speed", Value: 50},
+	},
+)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/app#AppClient.SetConfigProperty).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `robotPartId` (string) (required): The ID of the robot part to update.
+- `propertyChanges` ({ path: string; value: [JsonValue](https://ts.viam.dev/types/JsonValue.html) }[]) (required): The properties to set, each a path into the config (for example
+  "components.my-arm.frame") and the value to set it to. Changes are applied in order.
+
+**Returns:**
+
+- (Promise\<[ConfigPropertyChangeResult](https://ts.viam.dev/classes/appApi.ConfigPropertyChangeResult.html)[]>): The result of each change, in the same order as the requested changes.
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const results = await appClient.setConfigProperty('<YOUR-ROBOT-PART-ID>', [
+  { path: 'components.my-arm.attributes.speed', value: 50 },
+]);
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#setconfigproperty).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -2887,7 +2997,7 @@ Create a new machine {{< glossary_tooltip term_id="part" text="part" >}}.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The new machine part’s ID.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The new machine part’s ID.
 
 **Raises:**
 
@@ -2938,7 +3048,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<string>): The ID of the newly-created robot part.
+- (Promise\<string>): The ID of the newly-created robot part.
 
 **Example:**
 
@@ -3009,7 +3119,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3079,7 +3189,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3149,7 +3259,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3175,7 +3285,7 @@ Create a machine {{< glossary_tooltip term_id="part" text="part" >}} secret.
 
 **Returns:**
 
-- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): :   The machine part the new secret was generated for.
+- ([RobotPart](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.RobotPart)): The machine part the new secret was generated for.
 
 **Raises:**
 
@@ -3222,7 +3332,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html) | undefined>): The robot part object.
+- (Promise\<[RobotPart](https://ts.viam.dev/classes/appApi.RobotPart.html) | undefined>): The robot part object.
 
 **Example:**
 
@@ -3299,7 +3409,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3325,7 +3435,7 @@ Get a list of all machines in a specified location.
 
 **Returns:**
 
-- ([list[viam.proto.app.Robot]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): :   The list of robots.
+- (list[[viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)]): The list of robots.
 
 **Raises:**
 
@@ -3369,7 +3479,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html)[]>): The list of robot objects.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html)[]>): The list of robot objects.
 
 **Example:**
 
@@ -3395,7 +3505,7 @@ Get a list of all machines in multiple specified locations.
 
 **Returns:**
 
-- ([list[viam.proto.app.Robot]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): :   The machines across all the given locations.
+- (list[[viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)]): The machines across all the given locations.
 
 **Raises:**
 
@@ -3485,7 +3595,7 @@ Create a new {{< glossary_tooltip term_id="machine" text="machine" >}}.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The new robot’s ID.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The new robot’s ID.
 
 **Raises:**
 
@@ -3531,7 +3641,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<string>): The new robot's ID.
+- (Promise\<string>): The new robot's ID.
 
 **Example:**
 
@@ -3579,7 +3689,7 @@ Moving a machine has several important implications:
 
 **Returns:**
 
-- ([viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): :   The newly updated machine.
+- ([viam.proto.app.Robot](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Robot)): The newly updated machine.
 
 **Raises:**
 
@@ -3631,7 +3741,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html) | undefined>): The newly-modified robot object.
+- (Promise\<[appApi](https://ts.viam.dev/modules/appApi.html).[Robot](https://ts.viam.dev/classes/appApi.Robot.html) | undefined>): The newly-modified robot object.
 
 **Example:**
 
@@ -3704,7 +3814,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3730,7 +3840,7 @@ Gets the user-defined metadata for a machine.
 
 **Returns:**
 
-- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): :   The user-defined metadata converted from JSON to a Python dictionary.
+- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): The user-defined metadata converted from JSON to a Python dictionary.
 
 **Example:**
 
@@ -3772,7 +3882,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<Record<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the robot.
+- (Promise\<Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the robot.
 
 **Example:**
 
@@ -3798,7 +3908,7 @@ Gets the user-defined metadata for a machine part.
 
 **Returns:**
 
-- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): :   The user-defined metadata converted from JSON to a Python dictionary.
+- (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]): The user-defined metadata converted from JSON to a Python dictionary.
 
 **Example:**
 
@@ -3840,7 +3950,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<Record<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the robot part.
+- (Promise\<Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>>): The metadata associated with the robot part.
 
 **Example:**
 
@@ -3913,11 +4023,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the robot.
-- `data` (Record) (required): The metadata to update.
+- `data` (Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>) (required): The metadata to update.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -3992,11 +4102,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `id` (string) (required): The ID of the robot part.
-- `data` (Record) (required): The metadata to update.
+- `data` (Record\<string, [JsonValue](https://ts.viam.dev/types/JsonValue.html)>) (required): The metadata to update.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -4021,12 +4131,12 @@ Get a list of {{< glossary_tooltip term_id="fragment" text="fragments" >}} in th
 **Parameters:**
 
 - `org_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization to list fragments for. You can obtain your organization ID from the organization settings page.
-- `show_public` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (required): Optional boolean specifying whether or not to only show public fragments. If True, only public fragments will return. If False, only private fragments will return. Defaults to True.  Deprecated since version 0.25.0: Use visibilities instead.
-- `visibilities` ([list[Fragment]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment.Visibility)) (optional): List of FragmentVisibilities specifying which types of fragments to include in the results. If empty, by default only public fragments will be returned.
+- `show_public` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional): Optional boolean specifying whether or not to only show public fragments. If True, only public fragments will return. If False, only private fragments will return. Defaults to True.  Deprecated since version 0.25.0: Use visibilities instead.
+- `visibilities` (list[[Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)]) (optional): List of FragmentVisibilities specifying which types of fragments to include in the results. If empty, by default only public fragments will be returned.
 
 **Returns:**
 
-- ([list[Fragment]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): :   The list of fragments.
+- (list[[Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)]): The list of fragments.
 
 **Example:**
 
@@ -4072,11 +4182,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 - `organizationId` (string) (required): The ID of the organization to list fragments for.
 - `publicOnly` (boolean) (optional): Optional, deprecated boolean. Use fragmentVisibilities instead. If true then
   only public fragments will be listed. Defaults to true.
-- `fragmentVisibility` ([FragmentVisibility](https://ts.viam.dev/enums/appApi.FragmentVisibility.html)) (optional)
+- `fragmentVisibility` ([FragmentVisibility](https://ts.viam.dev/enums/appApi.FragmentVisibility.html)[]) (optional)
 
 **Returns:**
 
-- (Promise<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html)[]>): The list of fragment objects.
+- (Promise\<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html)[]>): The list of fragment objects.
 
 **Example:**
 
@@ -4122,14 +4232,14 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 - `machineId` (string) (required): The machine ID used to filter fragments defined in a machine's parts. Also
   returns any fragments nested within the fragments defined in parts.
-- `additionalFragmentIds` (string) (optional): Additional fragment IDs to append to the response. Useful when
+- `additionalFragmentIds` (string[]) (optional): Additional fragment IDs to append to the response. Useful when
   needing to view fragments that will be provisionally added to the machine alongside existing
   fragments.
 
 **Returns:**
 
-- (Promise<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html)[]>): The list of top level and nested fragments for a machine, as well as additionally
-specified fragment IDs.
+- (Promise\<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html)[]>): The list of top level and nested fragments for a machine, as well as additionally
+  specified fragment IDs.
 
 **Example:**
 
@@ -4152,13 +4262,13 @@ List summary information for the machines in an organization, optionally filtere
 **Parameters:**
 
 - `organizationId` (string) (required): The ID of the organization.
-- `fragmentIds` (string) (optional): Optional list of fragment IDs to filter machines.
-- `locationIds` (string) (optional): Optional list of location IDs to filter machines.
+- `fragmentIds` (string[]) (optional): Optional list of fragment IDs to filter machines.
+- `locationIds` (string[]) (optional): Optional list of location IDs to filter machines.
 - `limit` (number) (optional): Optional max number of machines to return.
 
 **Returns:**
 
-- (Promise<[LocationSummary](https://ts.viam.dev/classes/appApi.LocationSummary.html)[]>): The list of location summaries.
+- (Promise\<[LocationSummary](https://ts.viam.dev/classes/appApi.LocationSummary.html)[]>): The list of location summaries.
 
 **Example:**
 
@@ -4185,7 +4295,7 @@ Get a {{< glossary_tooltip term_id="fragment" text="fragment" >}} by ID.
 
 **Returns:**
 
-- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): :   The fragment.
+- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): The fragment.
 
 **Raises:**
 
@@ -4233,7 +4343,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The requested fragment.
+- (Promise\<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The requested fragment.
 
 **Example:**
 
@@ -4257,11 +4367,11 @@ Create a new private {{< glossary_tooltip term_id="fragment" text="fragment" >}}
 
 - `org_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization to create the fragment within. You can obtain your organization ID from the organization settings page.
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): Name of the fragment.
-- `config` ([collections.abc.Mapping[str, viam.utils.ValueTypes]](https://python.viam.dev/autoapi/viam/components/component_base/index.html#viam.components.component_base.ValueTypes)) (optional): Optional Dictionary representation of new config to assign to specified fragment. Can be assigned by updating the fragment.
+- `config` (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (optional): Optional Dictionary representation of new config to assign to specified fragment. Can be assigned by updating the fragment.
 
 **Returns:**
 
-- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): :   The newly created fragment.
+- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): The newly created fragment.
 
 **Raises:**
 
@@ -4327,7 +4437,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The newly created fragment.
+- (Promise\<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The newly created fragment.
 
 **Example:**
 
@@ -4351,14 +4461,14 @@ Update a {{< glossary_tooltip term_id="fragment" text="fragment" >}} name and it
 
 - `fragment_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the fragment to update.
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): New name to associate with the fragment.
-- `config` ([collections.abc.Mapping[str, viam.utils.ValueTypes]](https://python.viam.dev/autoapi/viam/components/component_base/index.html#viam.components.component_base.ValueTypes)) (optional): Optional Dictionary representation of new config to assign to specified fragment. Not passing this parameter will leave the fragment’s config unchanged.
+- `config` (collections.abc.Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (optional): Optional Dictionary representation of new config to assign to specified fragment. Not passing this parameter will leave the fragment’s config unchanged.
 - `public` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional): Boolean specifying whether the fragment is public. Not passing this parameter will leave the fragment’s visibility unchanged. A fragment is private by default when created.  Deprecated since version 0.25.0: Use visibility instead.
-- `visibility` ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment.Visibility)) (optional): Optional FragmentVisibility list specifying who should be allowed to view the fragment. Not passing this parameter will leave the fragment’s visibility unchanged. A fragment is private by default when created.
+- `visibility` ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)) (optional): Optional FragmentVisibility list specifying who should be allowed to view the fragment. Not passing this parameter will leave the fragment’s visibility unchanged. A fragment is private by default when created.
 - `last_known_update` ([datetime.datetime](https://docs.python.org/3/library/datetime.html)) (optional): Optional time of the last known update to this fragment’s config. If provided, this will result in a GRPCError if the upstream config has changed since this time, indicating that the local config is out of date. Omitting this parameter will result in an overwrite of the upstream config.
 
 **Returns:**
 
-- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): :   The newly updated fragment.
+- ([Fragment](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.Fragment)): The newly updated fragment.
 
 **Raises:**
 
@@ -4429,10 +4539,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
   not passed, the visibility will be unchanged. If visibility is not set and makePublic is set,
   makePublic takes effect. If makePublic and visibility are set, they must not be conflicting.
   If neither is set, the fragment visibility will remain unchanged.
+- `fragmentConfigJson` (JsonObject) (optional): Optional fragment config as a JSON object. Takes precedence over
+  config if both are passed.
 
 **Returns:**
 
-- (Promise<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The updated fragment.
+- (Promise\<[Fragment](https://ts.viam.dev/classes/appApi.Fragment.html) | undefined>): The updated fragment.
 
 **Example:**
 
@@ -4505,7 +4617,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -4527,12 +4639,12 @@ Get fragment history.
 **Parameters:**
 
 - `id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the fragment to fetch history for.
-- `page_token` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str) | None) (optional): the page token for the fragment history collection.
+- `page_token` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): the page token for the fragment history collection.
 - `page_limit` ([int](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): the number of fragment history documents to return in the result. The default page limit is 10.
 
 **Returns:**
 
-- ([list[FragmentHistoryEntry]](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.FragmentHistoryEntry)): :   A list of documents with the fragment history.
+- (list[[FragmentHistoryEntry](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.FragmentHistoryEntry)]): A list of documents with the fragment history.
 
 **Raises:**
 
@@ -4649,7 +4761,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -4733,7 +4845,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -4822,7 +4934,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -4870,7 +4982,7 @@ If no resource IDs are provided, all resource authorizations within the organiza
 
 **Returns:**
 
-- ([list[viam.proto.app.Authorization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)): :   The list of authorizations.
+- (list[[viam.proto.app.Authorization](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)]): The list of authorizations.
 
 **Raises:**
 
@@ -4918,12 +5030,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `organizationId` (string) (required): The ID of the organization to list authorizations for.
-- `resourceIds` (string) (optional): Optional list of IDs of resources to list authorizations for. If not
+- `resourceIds` (string[]) (optional): Optional list of IDs of resources to list authorizations for. If not
   provided, all resources will be included.
 
 **Returns:**
 
-- (Promise<[Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]>): The list of authorizations.
+- (Promise\<[Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]>): The list of authorizations.
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#listauthorizations).
 
@@ -4939,11 +5051,11 @@ Check if the organization, location, or robot your `ViamClient` is authenticated
 
 **Parameters:**
 
-- `permissions` ([list[viam.proto.app.AuthorizedPermissions]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.AuthorizedPermissions)) (required): the permissions to validate (for example, “read_organization”, “control_robot”).
+- `permissions` (list[[viam.proto.app.AuthorizedPermissions](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.AuthorizedPermissions)]) (required): the permissions to validate (for example, “read_organization”, “control_robot”).
 
 **Returns:**
 
-- ([list[viam.proto.app.AuthorizedPermissions]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.AuthorizedPermissions)): :   The permissions argument, with invalid permissions filtered out.
+- (list[[viam.proto.app.AuthorizedPermissions](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.AuthorizedPermissions)]): The permissions argument, with invalid permissions filtered out.
 
 **Raises:**
 
@@ -5059,11 +5171,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Parameters:**
 
-- `permissions` ([AuthorizedPermissions](https://ts.viam.dev/classes/appApi.AuthorizedPermissions.html)) (required): A list of permissions to check.
+- `permissions` ([AuthorizedPermissions](https://ts.viam.dev/classes/appApi.AuthorizedPermissions.html)[]) (required): A list of permissions to check.
 
 **Returns:**
 
-- (Promise<[AuthorizedPermissions](https://ts.viam.dev/classes/appApi.AuthorizedPermissions.html)[]>): A filtered list of the authorized permissions.
+- (Promise\<[AuthorizedPermissions](https://ts.viam.dev/classes/appApi.AuthorizedPermissions.html)[]>): A filtered list of the authorized permissions.
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#checkpermissions).
 
@@ -5080,11 +5192,11 @@ Get metadata about a registry item (a module, training script, or ML model) by r
 **Parameters:**
 
 - `item_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the registry item. This is the namespace and name of the item in the form namespace:name. For example, Viam’s csi-cam-pi module’s item ID would be viam:csi-cam-pi. You can also use org-id:name. For example, abc01234-0123-4567-ab12-a11a00a2aa22:training-script.
-- `include_markdown_documentation` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (required)
+- `include_markdown_documentation` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional)
 
 **Returns:**
 
-- ([viam.proto.app.RegistryItem](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.RegistryItem)): :   The registry item.
+- ([viam.proto.app.RegistryItem](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.RegistryItem)): The registry item.
 
 **Example:**
 
@@ -5124,7 +5236,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[RegistryItem](https://ts.viam.dev/classes/appApi.RegistryItem.html) | undefined>): The requested item.
+- (Promise\<[RegistryItem](https://ts.viam.dev/classes/appApi.RegistryItem.html) | undefined>): The requested item.
 
 **Example:**
 
@@ -5148,7 +5260,7 @@ Create a registry item.
 
 - `organization_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The organization to create the registry item under.
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The name of the registry item, which must be unique within your org.
-- `type` (viam.proto.app.packages.PackageType.ValueType) (required): The type of the item in the registry.
+- `type` ([viam.proto.app.packages.PackageType.ValueType](https://python.viam.dev/autoapi/viam/proto/app/packages/index.html#viam.proto.app.packages.PackageType)) (required): The type of the item in the registry.
 
 **Returns:**
 
@@ -5201,7 +5313,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5224,9 +5336,9 @@ Update a registry item.
 **Parameters:**
 
 - `item_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the registry item, containing either the namespace and module name (for example, my-org:my-module) or organization ID and module name (org-id:my-module).
-- `type` (viam.proto.app.packages.PackageType.ValueType) (required): The type of the item in the registry.
+- `type` ([viam.proto.app.packages.PackageType.ValueType](https://python.viam.dev/autoapi/viam/proto/app/packages/index.html#viam.proto.app.packages.PackageType)) (required): The type of the item in the registry.
 - `description` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The description of the registry item.
-- `visibility` (viam.proto.app.Visibility.ValueType) (required): The visibility of the registry item.
+- `visibility` ([viam.proto.app.Visibility.ValueType](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Visibility)) (required): The visibility of the registry item.
 
 **Returns:**
 
@@ -5294,7 +5406,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5322,16 +5434,16 @@ List the registry items in an organization.
 **Parameters:**
 
 - `organization_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization to return registry items for.
-- `types` (list[viam.proto.app.packages.PackageType.ValueType]) (required): The types of registry items.
-- `visibilities` (list[viam.proto.app.Visibility.ValueType]) (required): The visibilities of registry items.
+- `types` (list[[viam.proto.app.packages.PackageType.ValueType](https://python.viam.dev/autoapi/viam/proto/app/packages/index.html#viam.proto.app.packages.PackageType)]) (required): The types of registry items.
+- `visibilities` (list[[viam.proto.app.Visibility.ValueType](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Visibility)]) (required): The visibilities of registry items.
 - `platforms` (list[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]) (required): The platforms of registry items.
-- `statuses` (list[viam.proto.app.RegistryItemStatus.ValueType]) (required): The types of the items in the registry.
+- `statuses` (list[[viam.proto.app.RegistryItemStatus.ValueType](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.RegistryItemStatus)]) (required): The types of the items in the registry.
 - `search_term` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): The search term of the registry items.
 - `page_token` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): The page token of the registry items.
 
 **Returns:**
 
-- ([list[viam.proto.app.RegistryItem]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.RegistryItem)): :   The list of registry items.
+- (list[[viam.proto.app.RegistryItem](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.RegistryItem)]): The list of registry items.
 
 **Example:**
 
@@ -5408,17 +5520,17 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 **Parameters:**
 
 - `organizationId` (string) (required): The ID of the organization to query registry items for.
-- `types` (PackageType) (required): A list of types to query. If empty, will not filter on type.
-- `visibilities` ([appApi](https://ts.viam.dev/modules/appApi.html).[Visibility](https://ts.viam.dev/enums/appApi.Visibility.html)) (required): A list of visibilities to query for. If empty, will not filter on
+- `types` (PackageType[]) (required): A list of types to query. If empty, will not filter on type.
+- `visibilities` ([appApi](https://ts.viam.dev/modules/appApi.html).[Visibility](https://ts.viam.dev/enums/appApi.Visibility.html)[]) (required): A list of visibilities to query for. If empty, will not filter on
   visibility.
-- `platforms` (string) (required): A list of platforms to query for. If empty, will not filter on platform.
-- `statuses` ([RegistryItemStatus](https://ts.viam.dev/enums/appApi.RegistryItemStatus.html)) (required): A list of statuses to query for. If empty, will not filter on status.
+- `platforms` (string[]) (required): A list of platforms to query for. If empty, will not filter on platform.
+- `statuses` ([RegistryItemStatus](https://ts.viam.dev/enums/appApi.RegistryItemStatus.html)[]) (required): A list of statuses to query for. If empty, will not filter on status.
 - `searchTerm` (string) (optional): Optional search term to filter on.
 - `pageToken` (string) (optional): Optional page token for results. If not provided, will return all results.
 
 **Returns:**
 
-- (Promise<[RegistryItem](https://ts.viam.dev/classes/appApi.RegistryItem.html)[]>): The list of registry items.
+- (Promise\<[RegistryItem](https://ts.viam.dev/classes/appApi.RegistryItem.html)[]>): The list of registry items.
 
 **Example:**
 
@@ -5489,7 +5601,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5536,7 +5648,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5581,7 +5693,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5630,7 +5742,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5681,7 +5793,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -5708,7 +5820,7 @@ Create a {{< glossary_tooltip term_id="module" text="module" >}} under the organ
 
 **Returns:**
 
-- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): :   A tuple containing the ID [0] of the new module and its URL [1].
+- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): A tuple containing the ID [0] of the new module and its URL [1].
 
 **Raises:**
 
@@ -5760,7 +5872,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[CreateModuleResponse](https://ts.viam.dev/classes/appApi.CreateModuleResponse.html)>): The module ID and a URL to its detail page.
+- (Promise\<[CreateModuleResponse](https://ts.viam.dev/classes/appApi.CreateModuleResponse.html)>): The module ID and a URL to its detail page.
 
 **Example:**
 
@@ -5785,13 +5897,13 @@ Update the documentation URL, description, models, entrypoint, and/or the visibi
 - `module_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): ID of the module being updated, containing either the namespace and module name (for example, my-org:my-module) or organization ID and module name (org-id:my-module).
 - `url` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The url to reference for documentation and code (NOT the url of the module itself).
 - `description` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): A short description of the module that explains its purpose.
-- `models` ([list[viam.proto.app.Model]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Model)) (optional): list of models that are available in the module.
+- `models` (list[[viam.proto.app.Model](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Model)]) (required): list of models that are available in the module.
 - `entrypoint` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The executable to run to start the module program.
-- `public` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (required): The visibility that should be set for the module. Defaults to False (private).
+- `public` ([bool](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)) (optional): The visibility that should be set for the module. Defaults to False (private).
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The URL of the newly updated module.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The URL of the newly updated module.
 
 **Raises:**
 
@@ -5875,12 +5987,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 - `visibility` ([appApi](https://ts.viam.dev/modules/appApi.html).[Visibility](https://ts.viam.dev/enums/appApi.Visibility.html)) (required): The visibility to set for the module.
 - `url` (string) (required): The url to reference for documentation, code, etc.
 - `description` (string) (required): A short description of the module.
-- `models` ([Model](https://ts.viam.dev/classes/appApi.Model.html)) (required): A list of models available in the module.
+- `models` ([Model](https://ts.viam.dev/classes/appApi.Model.html)[]) (required): A list of models available in the module.
 - `entrypoint` (string) (required): The executable to run to start the module program.
 
 **Returns:**
 
-- (Promise<string>): The module URL.
+- (Promise\<string>): The module URL.
 
 **Example:**
 
@@ -5914,7 +6026,7 @@ Upload a {{< glossary_tooltip term_id="module" text="module" >}} file.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   URL of uploaded file.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): URL of uploaded file.
 
 **Example:**
 
@@ -5978,7 +6090,7 @@ Get a {{< glossary_tooltip term_id="module" text="module" >}} by its ID.
 
 **Returns:**
 
-- ([viam.proto.app.Module](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Module)): :   The module.
+- ([viam.proto.app.Module](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Module)): The module.
 
 **Raises:**
 
@@ -6022,7 +6134,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Module](https://ts.viam.dev/classes/appApi.Module.html) | undefined>): The requested module.
+- (Promise\<[Module](https://ts.viam.dev/classes/appApi.Module.html) | undefined>): The requested module.
 
 **Example:**
 
@@ -6048,7 +6160,7 @@ List the {{< glossary_tooltip term_id="module" text="modules" >}} under the orga
 
 **Returns:**
 
-- ([list[viam.proto.app.Module]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Module)): :   The list of modules.
+- (list[[viam.proto.app.Module](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Module)]): The list of modules.
 
 **Example:**
 
@@ -6089,7 +6201,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[Module](https://ts.viam.dev/classes/appApi.Module.html)[]>): The organization's modules.
+- (Promise\<[Module](https://ts.viam.dev/classes/appApi.Module.html)[]>): The organization's modules.
 
 **Example:**
 
@@ -6112,12 +6224,12 @@ Create a new [API key](/organization/api-keys/).
 **Parameters:**
 
 - `org_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization to create the key for. You can obtain your organization ID from the organization settings page.
-- `authorizations` ([list[APIKeyAuthorization]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.Authorization)) (required): A list of authorizations to associate with the key.
+- `authorizations` (list[[APIKeyAuthorization](https://python.viam.dev/autoapi/viam/app/app_client/index.html#viam.app.app_client.APIKeyAuthorization)]) (required): A list of authorizations to associate with the key.
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): A name for the key. If None, defaults to the current timestamp.
 
 **Returns:**
 
-- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): :   The api key and api key ID.
+- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): The api key and api key ID.
 
 **Raises:**
 
@@ -6166,12 +6278,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Parameters:**
 
-- `authorizations` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)) (required): The list of authorizations to provide for the API key.
+- `authorizations` ([Authorization](https://ts.viam.dev/classes/appApi.Authorization.html)[]) (required): The list of authorizations to provide for the API key.
 - `name` (string) (optional): An optional name for the key. If none is passed, defaults to present timestamp.
 
 **Returns:**
 
-- (Promise<[CreateKeyResponse](https://ts.viam.dev/classes/appApi.CreateKeyResponse.html)>): The new key and ID.
+- (Promise\<[CreateKeyResponse](https://ts.viam.dev/classes/appApi.CreateKeyResponse.html)>): The new key and ID.
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/AppClient.html#createkey).
 
@@ -6230,7 +6342,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[DeleteKeyResponse](https://ts.viam.dev/classes/appApi.DeleteKeyResponse.html)>)
+- (Promise\<[DeleteKeyResponse](https://ts.viam.dev/classes/appApi.DeleteKeyResponse.html)>)
 
 **Example:**
 
@@ -6256,7 +6368,7 @@ Rotate an [API key](/organization/api-keys/#rotate-a-key).
 
 **Returns:**
 
-- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): :   The API key and API key id.
+- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): The API key and API key id.
 
 **Example:**
 
@@ -6297,7 +6409,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[RotateKeyResponse](https://ts.viam.dev/classes/appApi.RotateKeyResponse.html)>): The updated key and ID.
+- (Promise\<[RotateKeyResponse](https://ts.viam.dev/classes/appApi.RotateKeyResponse.html)>): The updated key and ID.
 
 **Example:**
 
@@ -6323,7 +6435,7 @@ List all keys for the {{< glossary_tooltip term_id="organization" text="organiza
 
 **Returns:**
 
-- ([list[viam.proto.app.APIKeyWithAuthorizations]](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.APIKeyWithAuthorizations)): :   The existing API keys and authorizations.
+- (list[[viam.proto.app.APIKeyWithAuthorizations](https://python.viam.dev/autoapi/viam/proto/app/index.html#viam.proto.app.APIKeyWithAuthorizations)]): The existing API keys and authorizations.
 
 **Example:**
 
@@ -6363,7 +6475,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[APIKeyWithAuthorizations](https://ts.viam.dev/classes/appApi.APIKeyWithAuthorizations.html)[]>): The list of API keys.
+- (Promise\<[APIKeyWithAuthorizations](https://ts.viam.dev/classes/appApi.APIKeyWithAuthorizations.html)[]>): The list of API keys.
 
 **Example:**
 
@@ -6419,7 +6531,7 @@ Create a new API key with an existing key’s authorizations.
 
 **Returns:**
 
-- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): :   The API key and API key id.
+- (tuple[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)]): The API key and API key id.
 
 **Example:**
 
@@ -6439,7 +6551,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<[CreateKeyFromExistingKeyAuthorizationsResponse](https://ts.viam.dev/classes/appApi.CreateKeyFromExistingKeyAuthorizationsResponse.html)>): The new key and ID.
+- (Promise\<[CreateKeyFromExistingKeyAuthorizationsResponse](https://ts.viam.dev/classes/appApi.CreateKeyFromExistingKeyAuthorizationsResponse.html)>): The new key and ID.
 
 **Example:**
 
@@ -6488,7 +6600,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[GetAppContentResponse](https://ts.viam.dev/classes/appApi.GetAppContentResponse.html)>): The blob path and entrypoint of the app content.
+- (Promise\<[GetAppContentResponse](https://ts.viam.dev/classes/appApi.GetAppContentResponse.html)>): The blob path and entrypoint of the app content.
 
 **Example:**
 
@@ -6540,7 +6652,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<[GetAppBrandingResponse](https://ts.viam.dev/classes/appApi.GetAppBrandingResponse.html)>): The branding information for the app.
+- (Promise\<[GetAppBrandingResponse](https://ts.viam.dev/classes/appApi.GetAppBrandingResponse.html)>): The branding information for the app.
 
 **Example:**
 

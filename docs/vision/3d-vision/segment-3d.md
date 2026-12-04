@@ -36,7 +36,7 @@ The segmenter returns results through the vision service's [`GetObjectPointCloud
 
 You need a camera that returns both images and point clouds. Common choices:
 
-- Intel RealSense D400 series (through the [RealSense module](https://github.com/viamrobotics/viam-camera-realsense))
+- Intel RealSense D415, D435 and D435i (through the [RealSense module](https://github.com/viamrobotics/viam-camera-realsense))
 - Luxonis OAK-D series (through the [OAK camera module](https://github.com/viamrobotics/viam-camera-oak))
 - Orbbec cameras (through the [Orbbec module](https://github.com/viam-modules/orbbec))
 - The `fake` camera for testing (returns synthetic but structurally correct point clouds)
@@ -47,7 +47,7 @@ Verify the camera reports `supports_pcd: true` by calling [`GetProperties`](/ref
 
 The segmenter reuses an existing 2D detection vision service. Configure one if you do not have it already:
 
-- For ML-based detection, follow [Deploy an ML model from the registry](/vision/deploy-and-maintain/deploy-from-registry/) or [Deploy a custom ML model](/vision/deploy-and-maintain/deploy-custom-model/).
+- For ML-based detection, follow [Configure a vision pipeline](/vision/configure/).
 - For color-based detection, see [Detect by color](/vision/object-detection/detect-by-color/).
 
 Name the detector something memorable, for example `person_detector` or `red_block_detector`. You will reference this name from the segmenter config.

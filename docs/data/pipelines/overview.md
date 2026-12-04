@@ -27,7 +27,7 @@ Pipelines are not necessary when:
 - You need real-time results with sub-minute latency. Pipelines run on a cron schedule with at least a 2-minute execution delay.
 
 {{< alert title="Pipelines don't reduce data transfer" color="note" >}}
-Pipelines run in the cloud against data that has already been synced. They reduce query time, not bandwidth or storage volume. To reduce what gets sent from the machine, see [Filter at the edge](/data/filter-at-the-edge/).
+Pipelines run in the cloud against data that has already been synced. They reduce query time, not bandwidth or storage volume. To reduce what gets sent from the machine, see the [Capture and sync overview](/data/capture-sync/overview/).
 {{< /alert >}}
 
 ## How pipelines work
@@ -59,7 +59,11 @@ Each run processes exactly one time window with no gaps and no overlaps between 
 When you enable backfill on a pipeline, Viam processes historical time windows that the pipeline missed. This is useful in two scenarios:
 
 - **Late-arriving data.** If a machine syncs data with a delay (for example, it was offline and synced a backlog), the pipeline automatically reruns the affected time windows to include the late data.
-- **New pipeline on existing data.** When you create a pipeline with backfill enabled, it processes historical data backward from the creation time to the earliest available data.
+  Windows that ended less than 7 days ago rerun right away; older windows rerun in a weekly batch.
+  See [Backfill behavior](/data/pipelines/reference/#backfill-behavior).
+- **New pipeline on existing data.** When you create a pipeline with backfill enabled, it processes historical data backward from the creation time to the creation date of your organization's oldest location.
+  Backfill incurs compute costs for each historical time window.
+  See [Backfill behavior](/data/pipelines/reference/#backfill-behavior).
 
 When backfill is disabled, each time window is processed exactly once. Late-arriving data is not incorporated into past summaries.
 

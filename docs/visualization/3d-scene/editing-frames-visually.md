@@ -1,7 +1,7 @@
 ---
 linkTitle: "Editing frames visually"
 title: "Editing frames visually"
-weight: 30
+weight: 50
 layout: "docs"
 type: "docs"
 description: "Add, edit, and attach geometry to frames directly in the 3D scene."
@@ -14,7 +14,7 @@ aliases:
 
 The **3D SCENE** tab can serve as a configuration editor: you can add, move, re-parent, and reshape frames without writing JSON.
 
-Visual editing is most useful while you are still figuring out where things go. Edits render in the viewport as you type, so you can position a frame by eye and read off the values. The trade-off is that the visual editor edits only a subset of the frame JSON (parent, translation, orientation, and a single geometry), so it is less suited to bulk changes or cross-machine-part frames. Changes flow back to the machine configuration, and you save them from the 3D scene itself with **Save** or `⌘/Ctrl+S`.
+Visual editing is most useful while you are still figuring out where things go. Edits render in the viewport as you type, so you can position a frame by eye and read off the values. The trade-off is that the visual editor edits only a subset of the frame JSON (parent, translation, orientation, and a single geometry), so it is less suited to bulk changes. Changes flow back to the machine configuration, and you save them from the 3D scene itself with **Save** or `⌘/Ctrl+S`.
 
 ## Prerequisites
 
@@ -23,9 +23,9 @@ Visual editing is most useful while you are still figuring out where things go. 
 
 ## Switch to build mode
 
-The tab opens in **Monitor** mode, which watches live data and keeps every field read-only. Editing lives in **Build** mode: click **Build** (hammer icon) in the mode toggle at the top right.
+In **Monitor** mode, every field is read-only. Editing lives in **Build** mode: click **Build** (hammer icon) in the mode toggle at the top right.
 
-Build mode pauses live updates so the poses you edit hold still, and a **Live updates paused** banner appears with **Undo** and **Redo** buttons for stepping back through your frame edits. Switch back to **Monitor** to resume live data.
+In Build mode, an editing banner appears with **Undo** and **Redo** buttons for stepping back through your frame edits. The scene keeps following the machine's live state while you edit.
 
 ## Add a frame to a component
 
@@ -37,12 +37,34 @@ Build mode pauses live updates so the poses you edit hold still, and a **Live up
 The component appears in the scene at the world frame origin with default values (zero translation, identity orientation, no geometry).
 You can then reposition it using the Details panel.
 
+## Add an obstacle
+
+To add an obstacle that motion planning avoids without leaving the tab:
+
+In the **World** panel header, click **Add object** (**+**), select **Obstacle**, choose a type, and name it:
+
+- **Simple**: a single shape.
+- **Bounds**: walls enclosing a box-shaped space. You set the interior size and wall thickness, and can turn individual walls, such as the floor or ceiling, on or off.
+- **Complex**: a group of shapes.
+
+The scene switches to build mode, adds a `generic` component with the built-in `obstacle` model (`rdk:builtin:obstacle`), and selects it.
+The obstacle's shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame.
+
+Edit the shapes in the Details panel, then [save your changes](#save-your-changes).
+
+The `obstacle` model requires `viam-server` v1.12.0 or later.
+To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
+
+To copy an obstacle, select it and click **Duplicate** in the Details panel, or press Shift+D.
+The copy is named `<name>-copy` (or `<name>-copy-2`, and so on, if that name is taken) and is selected once it appears.
+For a Complex obstacle, select one or more of its shapes instead to duplicate just those shapes within the same obstacle.
+
 ## Edit a frame's position and orientation
 
 1. Select the component in the **World** panel on the upper-left, or by clicking it in the 3D viewport.
 2. The Details panel (upper-right) shows the entity's current values. In build mode, the **local position** and **local orientation** fields of any configurable frame are editable inputs.
 3. Edit the position values (`x`, `y`, `z` in mm) to set the translation relative to the parent frame.
-4. Edit the orientation values. The **OV (deg)** tab takes an orientation vector (`x`, `y`, `z` unit-vector components and `th` in degrees); the **Euler** tab takes roll, pitch, and yaw. Either way, the frame JSON stores an orientation vector.
+4. Edit the orientation values. The **Euler (deg)** tab, which the panel opens on until you pick the other tab, takes rotations in degrees about the `X`, `Y`, and `Z` axes (roll, pitch, and yaw), applied in `ZYX` order. The **OV (deg)** tab takes an orientation vector (`X`, `Y`, `Z` unit-vector components and `Th` in degrees). The scene remembers the tab you last picked. Either way, the frame JSON stores an orientation vector.
 
 Changes appear immediately in the 3D viewport as you type.
 The values you enter here correspond directly to the `translation` and `orientation` fields in the frame JSON configuration.
@@ -71,37 +93,37 @@ All children of this frame move with it.
 
 To remove a geometry, click **None**.
 
+## Edit several frames at once
+
+1. Select a frame, then Shift+click other objects in the 3D viewport to add them to the selection. Shift+click a selected object to remove it from the selection.
+2. The Details panel's title shows how many objects are selected. Each field shows the value the selected objects share, or a dash where their values differ.
+3. Type a value into a field to set it on every selected frame. Fields you don't edit keep each frame's own value.
+
+The transform tools move, rotate, and scale every selected object together.
+With local axes, they pivot on the first object you selected; with world axes, on the center of the selection.
+
+For a Complex obstacle, select several of its shapes to edit their offset and geometry together.
+
+## Delete a frame or obstacle
+
+Select it in build mode, then in the Details panel:
+
+- **Delete frame** removes the component's frame. The component stays in your configuration, without a frame.
+- **Delete obstacle** removes the whole obstacle component.
+- **Delete shape** removes the selected shapes from a Complex obstacle. An obstacle must keep at least one shape.
+
+With several items selected, the buttons read, for example, **Delete 3 frames**.
+Deletions are unsaved edits like any other: [save your changes](#save-your-changes) to apply them.
+
 ## Save your changes
 
 Edits are held locally until you save. The **Save** button in the machine's header shows unsaved changes and works from the 3D scene, so you do not have to leave the tab; `⌘/Ctrl+S` saves as well. If you navigate away first, the edits are lost.
 
-To delete a frame, remove it from the component's configuration on the CONFIGURE tab (there is no **Delete frame** button in the embedded **3D SCENE** tab).
-
 ## Edit frames with AI
 
-The **3D SCENE** tab includes an AI scene builder that lets you edit frames using natural language instead of entering values manually.
-Type a prompt describing the change you want, and the AI interprets your request and applies the frame updates to the scene.
-
-You can use natural language to:
-
-- Move components ("move the camera 50 mm to the left")
-- Rotate components ("rotate the gripper 90 degrees around the z-axis")
-- Re-parent frames ("attach the sensor to the arm instead of the base")
-- Add, resize, or change collision geometry ("add a 100 mm box to the sensor", "make the arm's capsule wider")
-
-The AI edits only the frames of existing components.
-It cannot add new components to or remove components from the machine configuration.
-
-After the AI applies changes, save or discard buttons appear in the **3D SCENE** tab.
+To describe a frame change in words instead of entering values, use the **LLM Scene Builder**. See [Build mode](/visualization/3d-scene/build-mode/#edit-frames-with-ai).
 
 ## When to edit JSON instead
 
-Visual editing covers most cases, but a few are faster in JSON:
-
-- **Bulk changes** (renaming many frames, regenerating a layout): JSON
-  edits are easier in a text editor.
-- **Frames that reference components on a different machine part**:
-  the visual editor's parent dropdown only shows local frames.
-- **Complex orientations** (rotations expressed in `axis_angles` or
-  `quaternion` rather than `ov_degrees`): the visual editor shows
-  only the orientation vector form.
+Visual editing covers most cases, but bulk changes, such as renaming many frames or
+regenerating a layout, are easier in a text editor.

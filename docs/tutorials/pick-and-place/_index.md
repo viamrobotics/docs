@@ -3,6 +3,7 @@ title: "Vision-guided pick-and-place with the xArm6"
 linkTitle: "Pick-and-place Workshop"
 type: "docs"
 weight: 50
+date: "2026-07-10"
 description: "Build a vision-guided robot that detects blocks by shape and places them into a bin with motion planning, from manual control to programming an autonomous workflow in Python."
 capabilities: ["motion-planning", "vision-service", "hw-arm", "docs"]
 diataxis: overview
@@ -33,7 +34,7 @@ The workshop is structured as six sequential phases, each ending with checkpoint
 
 <!-- ASSET P0 hero-hardware-overview (PHOTO): complete rig staged (xArm6 + gripper + wrist RealSense + blocks + bin + Meerkat). See plans/2026-07-02-pick-and-place-shot-list.md -->
 
-{{<imgproc src="/tutorials/pick-and-place/hero-hardware-overview.jpeg" resize="1200x" declaredimensions=true alt="The staged pick-and-place workstation: a uFactory xArm6 arm with a two-finger gripper and a wrist-mounted RealSense camera, colored blocks, and a bin.">}}
+{{<imgproc src="/tutorials/pick-and-place/hero-hardware-overview.jpeg" resize="1200x" declaredimensions=true alt="The pick-and-place workstation: a uFactory xArm6 arm mounted at the edge of a desk, with a two-finger gripper and a wrist-mounted camera, reaching over colored blocks and a wooden board.">}}
 
 You will configure an xArm6 robotic arm fitted with a two-finger gripper and a wrist-mounted Intel RealSense depth camera. A shape-detection vision service finds blocks, and the motion service plans collision-free picks that place each block in the bin. By the end, you will have a Python script you run from your laptop and a deployable module that drives the full detect-pick-place loop.
 
@@ -68,7 +69,7 @@ All supporting files for this workshop live in the [viam-devrel/pick-and-place](
 
 This is a self-serve workshop, so confirm each of the following before you start:
 
-- **Python 3.10 or newer.** Install it with [uv](https://docs.astral.sh/uv/getting-started/installation/) (recommended) or from [python.org](https://www.python.org/downloads/).
+- **Python 3.10 or newer.** Install it with [uv](https://docs.astral.sh/uv/getting-started/installation/): `uv python install 3.10` (recommended) or from [python.org](https://www.python.org/downloads/).
 - **The Viam Python SDK.** The companion `scripts/` project already declares `viam-sdk`, so `uv run` installs it for you in Phase 4. See the [Python SDK docs](https://python.viam.dev/) for reference. Pip works too if you prefer it.
 - **A working terminal** on the machine you will run the Phase 4 and Phase 5 scripts from, typically your personal computer rather than the robot's Meerkat.
 - **A Viam account with an online machine.** Log in at [app.viam.com](https://app.viam.com), [create a machine](https://docs.viam.com/set-up-a-machine/first-machine/), and confirm the green **Live** indicator before you begin. "Online" means `viam-server` is running on the machine and reachable from the Viam app, so the app can deliver config and you can reach it from your own computer; the green **Live** indicator is how you confirm that connection.

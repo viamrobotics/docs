@@ -52,7 +52,7 @@ You can configure a reference frame within the frame system for each of your mac
 | `parent`  | **Required** | The name of the reference frame you want to act as the parent of this frame. <br> Default: `world`. |
 | `translation` | **Required** | The coordinates that the origin of this component's reference frame has within its parent reference frame. <br> Units: Millimeters. <br> Default: `(0, 0, 0)`. |
 | `orientation`  | **Required** | The [orientation vector](/motion-planning/reference/orientation-vectors/) that yields the axes of the component's reference frame when applied as a rotation to the axes of the parent reference frame. <br> Types: Orientation vector in degrees (`ov_degrees`), orientation vector in radians (`ov_radians`), Euler angles (`euler_angles`), and quaternion (`quaternion`). <br> Default: `(0, 0, 1), 0`. |
-| `geometry`  | Optional | Collision geometries for defining bounds in the environment of the machine. <br> Units: Millimeters. <br> Types: `sphere`, `box`, `capsule`, and `cylinder`. <br> Default: `none`. |
+| `geometry`  | Optional | Collision geometries for defining bounds in the environment of the machine. <br> Units: Millimeters. <br> Types: `sphere`, `box`, `capsule`, and `cylinder` (`cylinder` requires `viam-server` v1.18.0 or later). <br> Default: `none`. |
 
 {{< tabs >}}
 {{% tab name="JSON Template" %}}
@@ -197,9 +197,12 @@ If the camera finds an apple or an orange, you can command the arm to move to th
 
 The frame system uses the supplemental transform to determine where the arm should move to pick up the fruit.
 
+A [pose tracker](/reference/apis/components/pose-tracker/) component is another source of these poses.
+Its `GetPoses` method returns the pose of each body it tracks, such as an AprilTag, in a reference frame like that of the camera that sees it.
+
 ### Transform usage
 
-- You can pass a detected object's frame information to the `supplemental_transforms` parameter in your calls to Viam's motion service's [`GetPose`](/reference/apis/services/motion/#getpose) method.
+- You can pass a detected object's frame information to the `supplemental_transforms` parameter in your calls to the machine client's [`GetPose`](/reference/apis/robot/#getpose) method.
 - Functions of some services and components also take in a `WorldState` parameter, which includes a `transforms` property.
 - [`TransformPose`](/reference/apis/robot/#transformpose) has the option to take in these additional transforms.
 

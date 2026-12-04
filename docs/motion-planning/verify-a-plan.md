@@ -49,6 +49,7 @@ you want to plan from, and give the goal as a pose for a named frame.
 import (
     "github.com/golang/geo/r3"
     "go.viam.com/rdk/components/arm"
+    "go.viam.com/rdk/motionplan"
     "go.viam.com/rdk/motionplan/armplanning"
     "go.viam.com/rdk/referenceframe"
     "go.viam.com/rdk/spatialmath"
@@ -111,7 +112,8 @@ plan, _, err := armplanning.PlanMotion(ctx, logger, &armplanning.PlanRequest{
 If `PlanMotion` returns without an error, the goal is feasible from the start
 state: the planner found a complete, collision-free trajectory. `plan.Trajectory()`
 is that trajectory, a sequence of joint configurations the arm would pass
-through.
+through. It's yours to inspect, log, compare against an expected path, or hand
+to the arm for execution once you are satisfied.
 
 ```go
 if err != nil {
@@ -126,9 +128,54 @@ for i, step := range traj {
 }
 ```
 
-An error means no plan was found within the timeout, which is your feasibility
-answer. A returned trajectory is yours to inspect, log, compare against an
-expected path, or hand to the arm for execution once you are satisfied.
+If `PlanMotion` returns an error, one of two things happened:
+
+- **No plan was found within the timeout.** This is your feasibility answer.
+- **The request is invalid.** Since RDK v1.17.0, `PlanMotion` checks each
+  joint-configuration goal before it plans. It returns an error if a goal names
+  a frame that isn't in the frame system, gives the wrong number of joint values
+  for its frame, or puts a joint outside its
+  [joint limits](/motion-planning/reference/kinematics/#joint-limits).
+
+### Joint limit errors
+
+A joint limit error names the goal, frame, and joint, counting from 0, and shows
+the goal's value and the limits it falls outside:
+
+```text
+goal 0 frame "my-arm" joint 1 is 3.50000, outside its limits [-3.14159, 3.14159]
+```
+
+The values are in the planner's internal units: radians for revolute joints and
+millimeters for prismatic joints. Kinematics files set revolute limits in
+degrees, so this example is the second joint of the first goal, limited to -180
+to 180 degrees, with a goal value of about 200.5 degrees.
+
+Only goals are checked against the limits, not the start state, so you can
+still plan for an arm that is parked outside them.
+
+### Follow a frame through the plan
+
+A trajectory holds joint values. To see where a particular frame goes, such as a
+gripper or a tool frame mounted on the arm, convert each step to that frame's
+pose. `motionplan.GetFramePosesFromTrajectory` returns the frame's pose in the
+world frame at each step. It works for any frame in the frame system, including
+static frames such as a tool tip that have no joints of their own.
+
+To measure how far the frame travels, pass those poses to
+`spatialmath.PathLengthMm`. It sums the straight-line distances between
+consecutive poses, in millimeters, and ignores orientation. It returns 0 for
+fewer than two poses.
+
+```go
+poses, err := motionplan.GetFramePosesFromTrajectory(traj, fs, "my-gripper")
+if err != nil {
+    logger.Fatal(err)
+}
+logger.Infof("gripper ends at %v after %.1f mm", poses[len(poses)-1].Point(), spatialmath.PathLengthMm(poses))
+```
+
+Both helpers are available in RDK v1.18.0 and later.
 
 ## Plan from a remote client
 
@@ -138,16 +185,41 @@ sending the plan request through the service's `DoCommand` method. The
 built-in motion service handles a `"plan"` command that runs the same planner as
 `Move` and returns the trajectory without moving the arm.
 
-This is done by building a `MoveRequest`, serializing it, and sending it under the key
-`"plan"`.
+From Go, put a `motion.MoveReq` under the `motion.DoPlan` key. Since RDK v1.18.0,
+the Go motion service client encodes the request for you and decodes the response
+into a `motionplan.Trajectory`, the same type you get in process:
 
 ```go
-import "google.golang.org/protobuf/encoding/protojson"
-
 req := motion.MoveReq{
     ComponentName: "my-gripper",
     Destination:   destination,
 }
+
+resp, err := motionService.DoCommand(ctx, map[string]interface{}{
+    motion.DoPlan: req,
+})
+if err != nil {
+    logger.Fatal(err)
+}
+
+traj, ok := resp[motion.DoPlan].(motionplan.Trajectory)
+if !ok {
+    logger.Fatal("response did not decode to a trajectory")
+}
+logger.Infof("feasible: %d steps", len(traj))
+```
+
+Check `ok`. A motion service other than the built-in one can handle `"plan"`
+its own way, and the client then leaves its response as raw map data.
+
+Clients in other languages, and Go code built against an RDK earlier than v1.18.0, use the
+`MoveRequest` serialized as protojson, sent under the lowercase string key
+`"plan"`:
+
+```go
+import "google.golang.org/protobuf/encoding/protojson"
+
+// req is the motion.MoveReq from the previous example.
 pbReq, err := req.ToProto("builtin")
 if err != nil {
     logger.Fatal(err)
@@ -157,28 +229,38 @@ if err != nil {
     logger.Fatal(err)
 }
 
-// The key must be the lowercase string "plan".
 resp, err := motionService.DoCommand(ctx, map[string]interface{}{
     "plan": string(payload),
 })
 if err != nil {
     logger.Fatal(err)
 }
-// resp carries the planned trajectory under the "plan" key.
+// resp carries the planned trajectory under the "plan" key as untyped map data.
 ```
+
+With the protojson form, the trajectory comes back as generic map data whose
+exact shape depends on the transport, so you parse it by hand.
+
+If the request sets `return_partial_plan` to `true` in `Extra`, the planner can
+return a trajectory that reaches only some of the goals. The response then also
+carries `"plan_partialwp"` (`motion.DoPlanPartialWaypoint`), the number of goals
+the trajectory reaches. A response without that key is a complete plan.
+Some earlier viam-server releases return partial plans without marking them, so
+with a viam-server release before v1.18.0, a response without the key may still
+be a partial plan.
 
 The trade-offs versus the in-process call:
 
-- The response is untyped. The trajectory comes back as generic map data, and
-  its exact shape depends on the transport, so you parse it by hand rather than
-  receiving a typed `Plan`.
-- You drive it with string keys instead of typed parameters, which can be tricky to get right.
-- It works for any remote client of the motion service, with no need to
-  assemble the frame system or pull the planner into your process.
+- You need only the motion service, with no need to assemble the frame system
+  or pull the planner into your process.
+- Anything beyond the component and destination, such as planner options, a
+  start state, or extra waypoints, goes in the request's `Extra` map under
+  string keys (`return_partial_plan`, `start_state`, `waypoints`) instead of in
+  typed fields, which can be tricky to get right.
 
-Use the in-process `PlanMotion` when you have Go access to the machine and want
-the plan as typed data. Use the `"plan"` `DoCommand` when you are a remote client
-and the motion service is all you have.
+Use the in-process `PlanMotion` when you have Go access to the machine's frame
+system and want the plan from typed parameters. Use the `"plan"` `DoCommand`
+when you are a remote client and the motion service is all you have.
 
 ## What's next
 

@@ -127,7 +127,7 @@
 
 [[redirects]]
   from = "/data/capture-sync/"
-  to = "/data/capture-sync/capture-and-sync-data/"
+  to = "/data/capture-sync/overview/"
   status = 301
   force = true
 
@@ -304,15 +304,28 @@
   to = "/"
   status = 301
 
+# Keep `aliases:` entries under /dev/reference/apis/ out of docs/reference/apis/ pages. Hugo writes a
+# meta-refresh stub file for each alias, and Netlify serves an existing file before an unforced
+# redirect, so tools that fetch pages without running a browser (AI agents) would get an empty
+# document instead of the 301 below. These rules also set force = true as a guard in case a stub is
+# added back.
 [[redirects]]
   from = "/dev/reference/apis/components/encode/*"
   to = "/reference/apis/components/encoder/:splat"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/dev/reference/apis/*"
   to = "/reference/apis/:splat"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/dev/tools/mcp/"
+  to = "/reference/mcp/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/dev/reference/sdks/*"
@@ -375,12 +388,12 @@
 
 [[redirects]]
   from = "/operate/hello-world/problems-viam-solves/"
-  to = "/what-is-viam/"
+  to = "/overview/"
   status = 301
 
 [[redirects]]
   from = "/operate/hello-world/what-is-viam/"
-  to = "/what-is-viam/"
+  to = "/overview/"
   status = 301
 
 # operate/mobility/
@@ -584,7 +597,7 @@
 # Old IA paths from previous site versions
 [[redirects]]
   from = "/architecture/*"
-  to = "/what-is-viam/"
+  to = "/overview/"
   status = 301
 
 [[redirects]]

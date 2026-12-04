@@ -67,8 +67,9 @@ func (s *visualizer) ListUUIDs(
 ```
 
 `GetTransform` is a map lookup by UUID. `StreamTransformChanges` hands the caller a
-stream backed by a fresh subscriber channel, and the poll loop pushes each change
-onto every subscriber through a small `emit` helper:
+stream backed by a fresh subscriber channel and removes the subscriber when that
+stream ends. The poll loop pushes each change onto every subscriber through a
+small `emit` helper:
 
 ```go
 func (s *visualizer) GetTransform(
@@ -86,30 +87,59 @@ func (s *visualizer) GetTransform(
 func (s *visualizer) StreamTransformChanges(
     ctx context.Context, extra map[string]any,
 ) (*worldstatestore.TransformChangeStream, error) {
-    ch := make(chan worldstatestore.TransformChange, 32)
+    // Size the buffer to hold at least the most changes one poll can emit.
+    ch := make(chan worldstatestore.TransformChange, 256)
     s.mu.Lock()
     s.subscribers = append(s.subscribers, ch)
     s.mu.Unlock()
+    // Forget the subscriber when its stream ends, such as when a client
+    // closes the 3D SCENE tab.
+    context.AfterFunc(ctx, func() { s.unsubscribe(ch) })
     return worldstatestore.NewTransformChangeStreamFromChannel(ctx, ch), nil
 }
 
-// emit fans one change out to every stream subscriber.
+func (s *visualizer) unsubscribe(ch chan worldstatestore.TransformChange) {
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    for i, sub := range s.subscribers {
+        if sub == ch {
+            s.subscribers = append(s.subscribers[:i], s.subscribers[i+1:]...)
+            return
+        }
+    }
+}
+
+// emit fans one change out to every stream subscriber. A subscriber whose
+// buffer is full has fallen behind, so emit closes its channel, which ends
+// its stream, instead of skipping the change.
 func (s *visualizer) emit(
     tf *commonpb.Transform, kind pb.TransformChangeType, updated []string,
 ) {
     change := worldstatestore.TransformChange{
         ChangeType: kind, Transform: tf, UpdatedFields: updated,
     }
-    s.mu.RLock()
-    defer s.mu.RUnlock()
+    s.mu.Lock()
+    defer s.mu.Unlock()
+    live := s.subscribers[:0]
     for _, ch := range s.subscribers {
         select {
         case ch <- change:
-        default: // skip a subscriber whose buffer is full
+            live = append(live, ch)
+        default:
+            close(ch)
         }
     }
+    s.subscribers = live
 }
 ```
+
+Never skip a change for a slow subscriber. A skipped change leaves that client's
+visuals stale, with no error, until the next change to the same visual happens
+to correct them. Ending the stream is safe: the 3D scene reopens it and reloads
+every transform from `ListUUIDs` and `GetTransform`. Ending it often is
+wasteful, though, so size each subscriber's buffer for your largest poll: a
+first poll that adds more transforms than the buffer holds ends every stream it
+reaches.
 
 ## Build transforms with the draw library
 
@@ -211,7 +241,7 @@ type Config struct {
     ObstacleSensor string `json:"obstacle_sensor"`
 }
 
-func (cfg *Config) Validate(path string) ([]string, []string, error) {
+func (cfg Config) Validate(path string) ([]string, []string, error) {
     if cfg.ObstacleSensor == "" {
         return nil, nil,
             resource.NewConfigValidationFieldRequiredError(path, "obstacle_sensor")
@@ -222,7 +252,7 @@ func (cfg *Config) Validate(path string) ([]string, []string, error) {
 }
 
 func newVisualizer(deps resource.Dependencies, conf resource.Config) (worldstatestore.Service, error) {
-    cfg, err := resource.NativeConfig[*Config](conf)
+    cfg, err := resource.NativeConfig[Config](conf)
     if err != nil {
         return nil, err
     }

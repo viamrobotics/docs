@@ -243,7 +243,7 @@ const addInkeepWidget = ({
           ) {
             tabs = ["SDK Docs"];
           } else if (source.url.includes("https://docs.viam.com/tutorials/")) {
-            tabs = ["Tutorials"];
+            tabs = ["Workshops"];
           } else {
             tabs = ["Docs"];
             openInNewTab = false;
@@ -315,7 +315,7 @@ const addInkeepWidget = ({
         "Modules",
         "SDK Docs",
         "GitHub",
-        "Tutorials",
+        "Workshops",
         "Codelab",
         "Blog",
         "viam.com",
@@ -340,7 +340,13 @@ addInkeepWidget({
   isShortcutKeyEnabled: true,
 });
 
-// Initialize the Ask AI dropdown after the page is loaded
-document.addEventListener("DOMContentLoaded", function () {
+// Initialize the Ask AI dropdown after the page is loaded. This script is
+// injected dynamically after embed.js loads, so DOMContentLoaded may have
+// already fired by the time it runs.
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", function () {
+    initializeAskAIDropdown(searchBarWidget);
+  });
+} else {
   initializeAskAIDropdown(searchBarWidget);
-});
+}

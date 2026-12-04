@@ -11,7 +11,7 @@ Get the list of operations currently running on the machine.
 
 **Returns:**
 
-- ([List[viam.proto.robot.Operation]](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.Operation)): :   The list of operations currently running on a given machine.
+- (List[[viam.proto.robot.Operation](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.Operation)]): The list of operations currently running on a given machine.
 
 **Example:**
 
@@ -30,7 +30,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<[Operation](https://ts.viam.dev/classes/robotApi.Operation.html)[]>)
+- (Promise\<[Operation](https://ts.viam.dev/classes/robotApi.Operation.html)[]>)
 
 **Example:**
 
@@ -56,7 +56,7 @@ Get status information about the machine including the status of the machine and
 
 **Returns:**
 
-- ([viam.proto.robot.GetMachineStatusResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetMachineStatusResponse)): :   current status of the machine (initializing or running), current status of the resources (List[ResourceStatus]), the revision of the config of the machine, the status of modules (List[ModuleStatus]), and the status of packages (List[PackageStatus]).
+- ([viam.proto.robot.GetMachineStatusResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetMachineStatusResponse)): current status of the machine (initializing or running), current status of the resources (List[ResourceStatus]), the revision of the config of the machine, the status of modules (List[ModuleStatus]), and the status of packages (List[PackageStatus]).
 
 **Example:**
 
@@ -95,7 +95,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[GetMachineStatusResponse](https://ts.viam.dev/classes/robotApi.GetMachineStatusResponse.html)>)
+- (Promise\<[GetMachineStatusResponse](https://ts.viam.dev/classes/robotApi.GetMachineStatusResponse.html)>)
 
 **Example:**
 
@@ -140,7 +140,7 @@ Get the list of sessions currently connected to the robot.
 
 **Returns:**
 
-- (Promise<[Session](https://ts.viam.dev/classes/robotApi.Session.html)[]>)
+- (Promise\<[Session](https://ts.viam.dev/classes/robotApi.Session.html)[]>)
 
 **Example:**
 
@@ -204,7 +204,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[commonApi](https://ts.viam.dev/modules/commonApi.html).[ResourceName](https://ts.viam.dev/classes/commonApi.ResourceName.html)[]>)
+- (Promise\<[PlainMessage](https://ts.viam.dev/types/PlainMessage.html)\<[commonApi](https://ts.viam.dev/modules/commonApi.html).[ResourceName](https://ts.viam.dev/classes/commonApi.ResourceName.html)>[]>)
 
 **Example:**
 
@@ -230,7 +230,7 @@ Get a list of all resource types.
 
 **Returns:**
 
-- (Promise<[ResourceRPCSubtype](https://ts.viam.dev/classes/robotApi.ResourceRPCSubtype.html)[]>)
+- (Promise\<[ResourceRPCSubtype](https://ts.viam.dev/classes/robotApi.ResourceRPCSubtype.html)[]>)
 
 **Example:**
 
@@ -275,7 +275,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -321,7 +321,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -343,11 +343,11 @@ Get the configuration of the frame system of a given machine.
 
 **Parameters:**
 
-- `additional_transforms` ([List[viam.proto.common.Transform]](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Transform)) (optional): Any additional transforms.
+- `additional_transforms` (List[[viam.proto.common.Transform](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Transform)]) (optional): Any additional transforms.
 
 **Returns:**
 
-- ([List[viam.proto.robot.FrameSystemConfig]](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.FrameSystemConfig)): :   The configuration of a given machine’s frame system.
+- (List[[viam.proto.robot.FrameSystemConfig](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.FrameSystemConfig)]): The configuration of a given machine’s frame system.
 
 **Example:**
 
@@ -360,15 +360,29 @@ print(f"frame system configuration: {frame_system}")
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.get_frame_system_config).
 
 {{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+
+**Returns:**
+
+- [(*Config)](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#Config): The configuration of the given machine’s frame system.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
 
-- `transforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)) (required)
+- `transforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)[]) (required)
 
 **Returns:**
 
-- (Promise<[FrameSystemConfig](https://ts.viam.dev/classes/robotApi.FrameSystemConfig.html)[]>)
+- (Promise\<[FrameSystemConfig](https://ts.viam.dev/classes/robotApi.FrameSystemConfig.html)[]>)
 
 **Example:**
 
@@ -377,6 +391,25 @@ const frameSystemConfig = await machine.frameSystemConfig();
 ```
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/Client.html#framesystemconfig).
+
+{{% /tab %}}
+{{% tab name="Flutter" %}}
+
+**Parameters:**
+
+- `supplementalTransforms` [List](https://api.flutter.dev/flutter/dart-core/List-class.html)<[Transform](https://flutter.viam.dev/viam_protos.common.common/Transform-class.html)>? (optional)
+
+**Returns:**
+
+- [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<[List](https://api.flutter.dev/flutter/dart-core/List-class.html)<[FrameSystemConfig](https://flutter.viam.dev/viam_protos.robot.robot/FrameSystemConfig-class.html)>\>
+
+**Example:**
+
+```dart {class="line-numbers linkable-line-numbers"}
+var frameSystem = await machine.frameSystemConfig();
+```
+
+For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/RobotClient/frameSystemConfig.html).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -392,11 +425,11 @@ Transform a given source Pose from the original reference frame to a new destina
 
 - `query` ([viam.proto.common.PoseInFrame](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.PoseInFrame)) (required): The pose that should be transformed.
 - `destination` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The name of the reference frame to transform the given pose to.
-- `additional_transforms` ([List[viam.proto.common.Transform]](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Transform)) (optional): Any additional transforms.
+- `additional_transforms` (List[[viam.proto.common.Transform](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Transform)]) (optional): Any additional transforms.
 
 **Returns:**
 
-- ([viam.proto.common.PoseInFrame](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.PoseInFrame)): :   The pose and the reference frame for the new destination.
+- ([viam.proto.common.PoseInFrame](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.PoseInFrame)): The pose and the reference frame for the new destination.
 
 **Example:**
 
@@ -424,19 +457,49 @@ transformed_pose = await machine.transform_pose(pose_in_frame, "world")
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.transform_pose).
 
 {{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `pose` [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): The pose that should be transformed.
+- `dst` [(string)](https://pkg.go.dev/builtin#string): The name of the reference pose to transform the given pose to.
+- `supplementalTransforms` [([]*referenceframe.LinkInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#LinkInFrame): Transforms used to augment the machine’s frame system while computing the pose.
+
+**Returns:**
+
+- [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): Transformed pose in frame.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Define a Pose coincident with the world reference frame
+firstPose := spatialmath.NewZeroPose()
+
+// Establish the world as the reference for firstPose
+firstPoseInFrame := referenceframe.NewPoseInFrame(referenceframe.World, firstPose)
+
+// Calculate firstPoseInFrame from the perspective of the origin frame of myArm
+transformedPoseInFrame, err := machine.TransformPose(context.Background(), firstPoseInFrame, "myArm", nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
 
 - `source` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[PoseInFrame](https://ts.viam.dev/classes/commonApi.PoseInFrame.html)) (required)
 - `destination` (string) (required): The name of the reference frame to transform the given.
-- `supplementalTransforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)) (required): Pose information on any additional reference frames that are
+- `supplementalTransforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)[]) (required): Pose information on any additional reference frames that are
   needed to perform the transform.
 - `callOptions` (CallOptions) (optional)
 
 **Returns:**
 
-- (Promise<[commonApi](https://ts.viam.dev/modules/commonApi.html).[PoseInFrame](https://ts.viam.dev/classes/commonApi.PoseInFrame.html)>)
+- (Promise\<[commonApi](https://ts.viam.dev/modules/commonApi.html).[PoseInFrame](https://ts.viam.dev/classes/commonApi.PoseInFrame.html)>)
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/Client.html#transformpose).
 
@@ -448,19 +511,95 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/
 Get the pose of a component in the frame system of the machine, relative to a specified destination frame.
 
 {{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `component_name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The name of the component whose pose should be returned.
+- `destination_frame` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (optional): The name of the reference frame to express the pose in. An empty string defaults to world.
+- `supplemental_transforms` (List[[viam.proto.common.Transform](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Transform)]) (optional): Transforms used to augment the machine’s frame system while computing the pose.
+- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- ([viam.proto.common.PoseInFrame](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.PoseInFrame)): The pose of the component and the reference frame it is expressed in.
+
+**Example:**
+
+```python {class="line-numbers linkable-line-numbers"}
+# Get the pose of "my_gripper" relative to the "world" reference frame.
+gripper_pose = await machine.get_pose("my_gripper")
+print(f"gripper pose in world: {gripper_pose}")
+
+# Get the same pose relative to the origin frame of "my_arm".
+gripper_pose_in_arm = await machine.get_pose("my_gripper", destination_frame="my_arm")
+```
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.get_pose).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `componentName` [(string)](https://pkg.go.dev/builtin#string): The name of the component whose pose should be returned.
+- `destinationFrame` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame to express the pose in. An empty string defaults to world.
+- `supplementalTransforms` [([]*referenceframe.LinkInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#LinkInFrame): Transforms used to augment the machine’s frame system while computing the pose.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): The pose of the component, expressed in the destination frame.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Get the pose of a gripper relative to the world frame
+myGripperPose, err := machine.GetPose(context.Background(), "my_gripper", referenceframe.World, nil, nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
 
 - `componentName` (string) (required)
 - `destinationFrame` (string) (required)
-- `supplementalTransforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)) (required)
+- `supplementalTransforms` ([commonApi](https://ts.viam.dev/modules/commonApi.html).[Transform](https://ts.viam.dev/classes/commonApi.Transform.html)[]) (required)
 
 **Returns:**
 
-- (Promise<[commonApi](https://ts.viam.dev/modules/commonApi.html).[PoseInFrame](https://ts.viam.dev/classes/commonApi.PoseInFrame.html)>)
+- (Promise\<[commonApi](https://ts.viam.dev/modules/commonApi.html).[PoseInFrame](https://ts.viam.dev/classes/commonApi.PoseInFrame.html)>)
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/Client.html#getpose).
+
+{{% /tab %}}
+{{% tab name="Flutter" %}}
+
+**Parameters:**
+
+- `componentName` [String](https://api.flutter.dev/flutter/dart-core/String-class.html) (required)
+- `destinationFrame` [String](https://api.flutter.dev/flutter/dart-core/String-class.html) (optional)
+- `supplementalTransforms` [List](https://api.flutter.dev/flutter/dart-core/List-class.html)<[Transform](https://flutter.viam.dev/viam_protos.common.common/Transform-class.html)>? (optional)
+- `extra` [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html)<[String](https://api.flutter.dev/flutter/dart-core/String-class.html), dynamic>? (optional)
+
+**Returns:**
+
+- [Future](https://api.flutter.dev/flutter/dart-async/Future-class.html)<[PoseInFrame](https://flutter.viam.dev/viam_sdk/PoseInFrame-class.html)>
+
+**Example:**
+
+```dart {class="line-numbers linkable-line-numbers"}
+var poseInWorld = await machine.getPose('my_arm');
+var poseInCamera = await machine.getPose('my_arm', destinationFrame: 'my_camera');
+```
+
+For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/RobotClient/getPose.html).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -481,7 +620,7 @@ Do not move the robot between the generation of the initial pointcloud and the r
 
 **Returns:**
 
-- ([bytes](https://docs.python.org/3/library/stdtypes.html#bytes-objects)): :   The point cloud data relative to the destination reference frame.
+- ([bytes](https://docs.python.org/3/library/stdtypes.html#bytes-objects)): The point cloud data relative to the destination reference frame.
 
 **Example:**
 
@@ -493,6 +632,35 @@ transformed_pcd = await machine.transform_pcd(pcd, "my_camera", "world")
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.transform_pcd).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `srcpc` [(pointcloud.PointCloud)](https://pkg.go.dev/go.viam.com/rdk/pointcloud#PointCloud): The source `PointCloud` to transform.
+- `srcName` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame the point cloud came from, for example a camera resource.
+- `dstName` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame to transform the point cloud to. An empty string defaults to world.
+
+**Returns:**
+
+- [(pointcloud.PointCloud)](https://pkg.go.dev/go.viam.com/rdk/pointcloud#PointCloud): The transformed `PointCloud`.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myCamera, err := camera.FromProvider(machine, "my_camera")
+
+// Get a point cloud in the camera's reference frame
+pointCloud, err := myCamera.NextPointCloud(context.Background(), nil)
+
+// Transform it from the camera's frame to the world frame
+transformed, err := machine.TransformPointCloud(context.Background(), pointCloud, "my_camera", referenceframe.World)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
 
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
@@ -509,7 +677,7 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- (Promise<Uint8Array<ArrayBufferLike>>)
+- (Promise\<Uint8Array\<ArrayBufferLike>>)
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/Client.html#transformpcd).
 
@@ -530,7 +698,7 @@ This includes models that are not currently configured on the machine.
 
 **Returns:**
 
-- ([List[viam.proto.robot.ModuleModel]](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.ModuleModel)): :   A list of discovered models.
+- (List[[viam.proto.robot.ModuleModel](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.ModuleModel)]): A list of discovered models.
 
 **Example:**
 
@@ -571,7 +739,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[ModuleModel](https://ts.viam.dev/classes/robotApi.ModuleModel.html)[]>)
+- (Promise\<[ModuleModel](https://ts.viam.dev/classes/robotApi.ModuleModel.html)[]>)
 
 **Example:**
 
@@ -612,7 +780,7 @@ Cancel all current and outstanding operations for the machine and stop all actua
 
 **Parameters:**
 
-- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (required): Extra options to pass to the underlying RPC call.
+- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
 
 **Returns:**
 
@@ -657,7 +825,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -717,14 +885,14 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Parameters:**
 
-- `moduleId` (string) (optional): The id matching the module\_id field of the registry module in your part
+- `moduleId` (string) (optional): The id matching the module_id field of the registry module in your part
   configuration.
 - `moduleName` (string) (optional): The name matching the name field of the local/registry module in your part
   configuration.
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -791,13 +959,13 @@ Upload data from a file or folder path on the machine to the Viam cloud.
 **Parameters:**
 
 - `path` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): File or folder path on the robot to upload.
-- `upload_metadata` ([viam.proto.app.datasync.UploadMetadata](https://python.viam.dev/autoapi/viam/gen/app/datasync/v1/data_sync_pb2/index.html#viam.gen.app.datasync.v1.data_sync_pb2.UploadMetadata)) (optional): Optional metadata to apply to uploaded files.
+- `upload_metadata` ([viam.proto.app.datasync.UploadMetadata](https://python.viam.dev/autoapi/viam/proto/app/datasync/index.html#viam.proto.app.datasync.UploadMetadata)) (optional): Optional metadata to apply to uploaded files.
 - `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
 - `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
 
 **Returns:**
 
-- ([viam.proto.robot.UploadDataFromPathResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.UploadDataFromPathResponse)): :   Response containing files\_uploaded, files\_failed, bytes\_uploaded, bytes\_total, and ids.
+- ([viam.proto.robot.UploadDataFromPathResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.UploadDataFromPathResponse)): Response containing files\_uploaded, files\_failed, bytes\_uploaded, bytes\_total, and ids.
 
 **Example:**
 
@@ -826,7 +994,7 @@ Get app-related information about the robot.
 
 **Returns:**
 
-- ([viam.proto.robot.GetCloudMetadataResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetCloudMetadataResponse)): :   App-related metadata.
+- ([viam.proto.robot.GetCloudMetadataResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetCloudMetadataResponse)): App-related metadata.
 
 **Example:**
 
@@ -873,7 +1041,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[GetCloudMetadataResponse](https://ts.viam.dev/classes/robotApi.GetCloudMetadataResponse.html)>)
+- (Promise\<[GetCloudMetadataResponse](https://ts.viam.dev/classes/robotApi.GetCloudMetadataResponse.html)>)
 
 **Example:**
 
@@ -918,7 +1086,7 @@ Return version information about the machine.
 
 **Returns:**
 
-- ([viam.proto.robot.GetVersionResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetVersionResponse)): :   Machine version related information.
+- ([viam.proto.robot.GetVersionResponse](https://python.viam.dev/autoapi/viam/proto/robot/index.html#viam.proto.robot.GetVersionResponse)): Machine version related information.
 
 **Example:**
 
@@ -954,7 +1122,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[GetVersionResponse](https://ts.viam.dev/classes/robotApi.GetVersionResponse.html)>)
+- (Promise\<[GetVersionResponse](https://ts.viam.dev/classes/robotApi.GetVersionResponse.html)>)
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/Client.html#getversion).
 
@@ -976,7 +1144,7 @@ Pass these options to [`AtAddress`](#ataddress).
 
 **Returns:**
 
-- (Self): :   the RobotClient.Options.
+- (Self): the RobotClient.Options.
 
 **Raises:**
 
@@ -1083,7 +1251,7 @@ Any machines created using this method will NOT automatically close the channel 
 
 **Parameters:**
 
-- `channel` ([grpclib.client.Channel | viam.rpc.dial.ViamChannel](https://python.viam.dev/autoapi/viam/rpc/dial/index.html#viam.rpc.dial.ViamChannel)) (required): The channel that is connected to a machine, obtained by viam.rpc.dial.
+- `channel` (grpclib.client.Channel | [viam.rpc.dial.ViamChannel](https://python.viam.dev/autoapi/viam/rpc/dial/index.html#viam.rpc.dial.ViamChannel)) (required): The channel that is connected to a machine, obtained by viam.rpc.dial.
 - `options` ([Options](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.Options)) (required): Options for refreshing. Any connection options will be ignored.
 
 **Returns:**

@@ -6,7 +6,7 @@ slug: "configure-resources"
 weight: 20
 description: "Add the gripper and camera to the arm from Phase 1, connect the three with frames, then verify each one from the control and 3D scene tabs."
 capabilities: ["frame-system", "discovery", "hw-camera", "docs"]
-diataxis: tutorial
+diataxis: workshop
 workshop: "pick-and-place"
 toc_hide: true
 phase: 2
@@ -21,7 +21,7 @@ You configured the arm in Phase 1. In this phase you add the two resources that 
 
 ## The target state
 
-By the end of this phase your Configure tab holds all three components: `arm-1` from Phase 1, plus the gripper and camera you add here.
+By the end of this phase your **CONFIGURE** tab holds all three components: `arm-1` from Phase 1, plus the gripper and camera you add here.
 
 | Name        | API                     | Model                   |
 | ----------- | ----------------------- | ----------------------- |
@@ -31,7 +31,7 @@ By the end of this phase your Configure tab holds all three components: `arm-1` 
 
 ## Configure the gripper
 
-Start with the gripper. On the **Configure** tab, click the **+** icon and select **Blocks**. Search for `gripper` and select the `ufactory/gripper` result. Name it `gripper-1`.
+Start with the gripper. On the **CONFIGURE** tab, click the **+** icon and select **Blocks**. Search for `gripper` and select the `ufactory/gripper` result. Name it `gripper-1`.
 
 {{< alert title="One module, two models" color="note" >}}
 The `viam:ufactory` module you downloaded in Phase 1 provides both the arm model and this gripper model, so `viam-server` already has the code it needs. No second download happens here.
@@ -108,7 +108,7 @@ world
 
 ### Frame the arm
 
-Open the `arm-1` card on the **Configure** tab and select **Frame**. The default frame already describes what you want: parent `world`, translation `(0, 0, 0)`, no rotation. That places the arm's base at the origin of the world, and every other frame is measured from there. Leave the defaults and save.
+Open the `arm-1` card on the **CONFIGURE** tab and select **Frame**. The default frame already describes what you want: parent `world`, translation `(0, 0, 0)`, no rotation. That places the arm's base at the origin of the world, and every other frame is measured from there. Leave the defaults and save.
 
 <!-- ASSET P1 configure-arm-frame (UI): arm-1 card Frame editor, parent world, translation 0,0,0 -->
 
@@ -186,14 +186,14 @@ The camera card shows a live color stream from `cam-1`. Because you configured b
 The next section moves the physical arm using joint control. Before you run a move, confirm the workspace is clear, keep the e-stop within reach, and change one joint a small amount at a time. Large or combined joint moves can drive the arm into the table, the camera, or itself.
 {{< /alert >}}
 
-The arm card shows the arm's current joint positions, and provides two different control methods to test the arm, Joint Control and Cartesian control. Joint Control lets you manually set a joint's desired position and click execute, while the cartesian control lets you move the arm to a specific pose in space. Before using either, it is always a good idea to press **Current position** to set the desired values to match the arm's current state. Try moving the last two joints, joint 4 and joint 5 (the xArm6's six joints are numbered 0 through 5 in this UI), with the **MoveToJointPositions** sliders and press **Execute** and watch the end of the arm move. Then, under **MoveToPosition**, press **Current position** and confirm the **Pose Values** populate with the arm's current x, y, and z.
+The arm card shows the arm's current joint positions, and provides two different control methods to test the arm, Joint Control and Cartesian control. Joint Control lets you manually set a joint's desired position and click execute, while the cartesian control lets you move the arm to a specific pose in space. Before using either, it is always a good idea to press **Current position** to set the desired values to match the arm's current state. Try moving the last two joints, joint 4 and joint 5 (the xArm6's six joints are numbered 0 through 5 in this UI): **MoveToJointPositions** opens in **Jogging** mode, so tap the **+** or **−** button next to each joint and watch the end of the arm move. Each tap moves the joint by the **Jog step** (5 degrees by default) as soon as you release the button. To set exact angles with sliders and **Execute** instead, switch to **Joint Positions** mode. Then, under **MoveToPosition**, press **Current position** and confirm the **Pose Values** populate with the arm's current x, y, and z.
 
-<!-- ASSET P1 control-arm-card (UI+): MoveToJointPositions sliders + Execute, and the MoveToPosition "Current position" button boxed -->
+<!-- ASSET P1 control-arm-card (UI+): MoveToJointPositions in Jogging mode with the per-joint jog buttons, and the MoveToPosition "Current position" button -->
 
-{{<imgproc src="/tutorials/pick-and-place/control-arm-card.png" resize="1200x" declaredimensions=true alt="The arm Control card with joint sliders, Execute, and the MoveToPosition Current position button.">}}
+{{<imgproc src="/tutorials/pick-and-place/control-arm-card.png" resize="1200x" declaredimensions=true alt="The arm Control card with MoveToJointPositions in Jogging mode, showing minus and plus 5 degree buttons for each joint, and MoveToPosition with its Current position and Execute buttons.">}}
 
 {{< checkpoint >}}
-Pressing **Execute** after setting a joint slider moves the physical arm, and pressing **Current position** under **MoveToPosition** fills the Pose Values. If nothing moves or you see an error message, confirm `arm-1` shows as online in the Configure tab and that the Logs tab has no connection errors for it.
+Tapping a joint's jog button moves the physical arm, and pressing **Current position** under **MoveToPosition** fills the Pose Values. If nothing moves or you see an error message, confirm `arm-1` shows as online in the **CONFIGURE** tab and that the Logs tab has no connection errors for it.
 {{< /checkpoint >}}
 
 ### Control the gripper
@@ -205,7 +205,7 @@ The gripper test card lets you open and close a gripper, check whether the gripp
 {{<imgproc src="/tutorials/pick-and-place/control-gripper-grab.jpeg" resize="1200x" declaredimensions=true alt="The two-finger gripper holding a block.">}}
 
 {{< checkpoint >}}
-With a block between the fingers, **Grab** closes the fingers and the gripper holds the block without dropping it. **Open** releases the block. If nothing moves, confirm `gripper-1` shows as online in the Configure tab and that the Logs tab has no connection errors for it.
+With a block between the fingers, **Grab** closes the fingers and the gripper holds the block without dropping it. **Open** releases the block. If nothing moves, confirm `gripper-1` shows as online in the **CONFIGURE** tab and that the Logs tab has no connection errors for it.
 {{< /checkpoint >}}
 
 ## The 3D scene tab
@@ -216,7 +216,7 @@ Open the **3D scene** tab. It uses the resources and frames you configured to bu
 
 {{<imgproc src="/tutorials/pick-and-place/3d-scene-tab.png" resize="1200x" declaredimensions=true alt="The 3D scene tab showing the arm at the world origin with coordinate frames for cam-1 and gripper-1 near the wrist.">}}
 
-Jog joint 1 with the arm card's sliders and watch the 3D scene as the arm turns. The `cam-1` frame moves with the arm, because the camera is mounted on the wrist rather than fixed in the workspace.
+Jog joint 1 with the **+** or **−** buttons on the arm card and watch the 3D scene as the arm turns. The `cam-1` frame moves with the arm, because the camera is mounted on the wrist rather than fixed in the workspace.
 
 {{< alert title="Why this matters later" color="note" >}}
 Because the camera is wrist-mounted, every detection it makes is relative to wherever the arm happens to be pointed at that moment. In Phase 5 you will detect from one fixed observation pose, the home pose you save in Phase 3, so that "camera space" always means the same thing. Notice that pose here; you will meet it again as the "detect from home" rule.

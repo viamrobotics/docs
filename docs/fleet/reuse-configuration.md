@@ -81,7 +81,7 @@ viam machines part fragments add \
   --fragment=<fragment-name-or-id>
 ```
 
-To find your part ID, run `viam machines part list --machine=<machine-id>`. Pass either the fragment's name (visible on its page in the Viam app) or its ID (in the URL of the page). Names created in the Viam app contain only letters, numbers, and dashes, so they don't need shell quoting.
+To find your part ID, run `viam machines part list --machine=<machine-id>`. Pass either the fragment's name (visible on its page in the Viam app) or its ID. To copy the ID, click the **...** menu at the top of the fragment's page, or the **...** menu on a fragment added to a machine's **CONFIGURE** tab, and select **Copy fragment ID**. The ID is also in the URL of the fragment's page. Names created in the Viam app contain only letters, numbers, and dashes, so they don't need shell quoting.
 
 If you omit `--fragment`, the CLI prompts you to pick a fragment interactively from the ones available to you.
 
@@ -123,7 +123,8 @@ In the fragment's JSON editor, replace a value with a variable object:
       "attributes": {
         "trigger_pin": {
           "$variable": {
-            "name": "trigger-pin"
+            "name": "trigger-pin",
+            "default_value": "37"
           }
         },
         "echo_int_pin": {
@@ -137,7 +138,14 @@ In the fragment's JSON editor, replace a value with a variable object:
 }
 ```
 
-When you apply this fragment to a machine, set the variable values in the fragment card's **Variables** section. Any variables you don't set use the placeholder value as a default.
+When you apply this fragment to a machine, set the variable values in the fragment card's **Variables** section.
+
+The `$variable` object takes these fields:
+
+- `name` (string, required): the variable's name, which you set on each machine.
+- `default_value` (any JSON type, optional): the value to use when a machine doesn't set the variable. It's used as-is, so a number, object, or array stays that type.
+
+A variable the machine doesn't set uses its `default_value`, so in the example above `trigger_pin` is `"37"` unless the machine sets `trigger-pin`. If a variable has no `default_value` and the machine doesn't set it, the machine's configuration fails to load, with an error that lists the missing variables (`variable(s) not defined: sensor-name, echo-pin`).
 
 ## Override specific settings
 
@@ -166,6 +174,8 @@ In JSON mode, overrides use the `fragment_mods` array with [MongoDB update opera
 
 Supported operators: `$set` (change or add a value), `$unset` (remove a value).
 
+If you added the fragment with a [prefix](#avoid-resource-name-conflicts-with-a-prefix), use the prefixed resource name in the path. For example, with the prefix `front`, the path to `motor1`'s `max_rpm` is `components.front-motor1.attributes.max_rpm`.
+
 ## Version and tag fragments for staged rollouts
 
 Every time you save a fragment, Viam creates a new revision. You can pin machines to a specific revision or use tags to control rollouts.
@@ -186,6 +196,25 @@ On the machine's **CONFIGURE** tab, find the fragment card and look for the **Up
 - **Latest version**: the machine always uses the newest fragment revision. This is the default.
 - **Pin to version**: the machine stays on a specific revision number and never updates automatically.
 - **Pin to tag**: the machine uses whichever revision the tag currently points to. When you move the tag to a new revision, the machine updates.
+
+### Delete a tag
+
+You can delete a tag only when nothing pins it. Before you delete one, find what uses it and move it to another version or tag:
+
+- **Machines**: on the **Versions** page, the tag's **Org deployments** and **Machine deployments** counts show how many use it, including through nested fragments. To see which machines, open the fragment from the **Fragments in use** tab (see [Find which machines use a fragment](#find-which-machines-use-a-fragment)). The **Source** column shows each machine's pin, and **Nested** marks a pin that comes through another fragment. That list only includes machines in your organization. If **Org deployments** is above 1, machines in other organizations also pin the tag, and they must move off it first.
+- **Fragments**: another fragment can import this one pinned to the tag. The Viam app doesn't list these, so check the imports of fragments that use this one.
+
+Disabled fragment imports don't count.
+
+To delete the tag:
+
+1. Navigate to your fragment's page.
+1. Click **Versions** in the navigation bar.
+1. In the tag's row, click the delete icon.
+   The icon only appears if you have write access to the fragment, and it's disabled while **Org deployments** or **Machine deployments** is above zero.
+1. In the **Delete tag?** dialog, click **Delete tag**. You can't undo this.
+
+If another fragment still pins the tag, Viam rejects the delete with an error like `tag "stable" is pinned by 0 machine part(s) and 1 fragment(s); move them to another version first`. Update that fragment's import, then try again.
 
 ### Staged rollout workflow
 

@@ -54,6 +54,12 @@ are the most commonly used:
 | **Point**    | `"point"`    | (none, position only)                  | Single points in space.                                                                                                                          |
 | **Mesh**     | `"mesh"`     | `mesh_data`, `mesh_content_type`       | Complex shapes from STL/PLY files when no primitive fits. More expensive to collision-check; use a primitive bounding shape if accuracy permits. |
 
+Cylinders need `viam-server` v1.18.0 or later.
+Earlier versions can't send a cylinder over the API, so a cylinder in a frame or obstacle breaks `GetGeometries`, config delivery from the cloud, and the configs of modules on the machine.
+If a module built with RDK v1.18.0 or later reports a cylinder to an older `viam-server`, the server leaves the geometry out of planning.
+If the cylinder is in an arm's, gantry's, or gripper's kinematic model, the server leaves the whole component out of the frame system.
+A module built with an earlier RDK fails to read kinematics that contain a cylinder.
+
 For irregular objects, use a Box that fully encloses the object (over-approximation is safer than under-approximation, even though it shrinks the planner's solution space).
 
 Each geometry has a center point (pose) relative to a reference frame, typically the world frame. Geometry configs also support `translation` and `orientation` offsets to shift the shape relative to the frame origin. Capsule length must be at least twice the radius; a capsule whose length equals exactly twice the radius becomes a sphere.
@@ -113,6 +119,12 @@ to the motion service at call time. It contains:
   for this call only
 
 You construct a WorldState in your code and pass it to the `Move` call.
+
+An obstacle is placed in world coordinates once, when planning starts, even if
+you express it in a moving frame such as the gripper's. It stays where it was
+for the whole plan. To model something that moves with a component, such as an
+object in a gripper, add it as a transform parented to that component instead.
+See [Attach and detach geometries at runtime](/motion-planning/obstacles/attach-detach-geometries/).
 
 Transforms merge into the frame system by addition only. The motion
 service builds a fresh frame system for each call, appends the configured

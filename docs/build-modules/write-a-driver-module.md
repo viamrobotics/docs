@@ -82,27 +82,31 @@ The generator creates a complete project with the following files:
 {{< tabs >}}
 {{% tab name="Python" %}}
 
-| File                           | Purpose                                       |
-| ------------------------------ | --------------------------------------------- |
-| `src/main.py`                  | Entry point -- starts the module server       |
-| `src/models/my_sensor.py`      | Resource class skeleton -- you will edit this |
-| `requirements.txt`             | Python dependencies                           |
-| `meta.json`                    | Module metadata for the registry              |
-| `setup.sh`                     | Installs dependencies into a virtualenv       |
-| `build.sh`                     | Packages the module for upload                |
-| `.github/workflows/deploy.yml` | CI workflow for cloud builds                  |
+| File                           | Purpose                                                                     |
+| ------------------------------ | --------------------------------------------------------------------------- |
+| `src/main.py`                  | Entry point -- starts the module server                                     |
+| `src/models/my_sensor.py`      | Resource class skeleton -- you will edit this                               |
+| `requirements.txt`             | Python dependencies                                                         |
+| `pyproject.toml`               | Lint settings for `ruff`                                                    |
+| `meta.json`                    | Module metadata for the registry                                            |
+| `setup.sh`                     | Installs dependencies into a virtualenv                                     |
+| `build.sh`                     | Packages the module for upload                                              |
+| `.github/workflows/ci.yaml`    | Lints and byte-compiles the module on every pull request and push to `main` |
+| `.github/workflows/deploy.yml` | Starts a cloud build when you push a version tag                            |
 
 {{% /tab %}}
 {{% tab name="Go" %}}
 
-| File                           | Purpose                                                |
-| ------------------------------ | ------------------------------------------------------ |
-| `cmd/module/main.go`           | Entry point -- starts the module server                |
-| `module.go`                    | Resource implementation skeleton -- you will edit this |
-| `go.mod`                       | Go module definition                                   |
-| `Makefile`                     | Build targets                                          |
-| `meta.json`                    | Module metadata for the registry                       |
-| `.github/workflows/deploy.yml` | CI workflow for cloud builds                           |
+| File                           | Purpose                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------- |
+| `cmd/module/main.go`           | Entry point -- starts the module server                                      |
+| `module.go`                    | Resource implementation skeleton -- you will edit this                       |
+| `go.mod`                       | Go module definition                                                         |
+| `Makefile`                     | Build targets                                                                |
+| `.golangci.yml`                | Lint settings for `golangci-lint`                                            |
+| `meta.json`                    | Module metadata for the registry                                             |
+| `.github/workflows/ci.yaml`    | Lints, builds, and tests the module on every pull request and push to `main` |
+| `.github/workflows/deploy.yml` | Starts a cloud build when you push a version tag                             |
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -191,13 +195,16 @@ Find `validate_config` in your class and add validation:
 Find the `Validate` method on your `Config` struct and add validation:
 
 ```go
-func (cfg *Config) Validate(path string) ([]string, []string, error) {
+func (cfg Config) Validate(path string) ([]string, []string, error) {
     if cfg.SourceURL == "" {
         return nil, nil, fmt.Errorf("source_url is required")
     }
     return nil, nil, nil // No required or optional dependencies
 }
 ```
+
+`Validate` has a value receiver, so it gets a copy of the config. Changes it
+makes to `cfg` are discarded; set default values in your constructor instead.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -243,13 +250,13 @@ needs custom handling.
 
 The generator produces two constructor functions: a private
 `newMySensorModuleMySensor` that unpacks the raw config and delegates to a
-public `NewMySensor` that takes a typed `*Config`. The split lets tests call
+public `NewMySensor` that takes a typed `Config`. The split lets tests call
 `NewMySensor` directly with a typed config. Leave
 `newMySensorModuleMySensor` alone and update `NewMySensor` to initialize any
 state your module needs:
 
 ```go
-func NewMySensor(ctx context.Context, deps resource.Dependencies, name resource.Name, conf *Config, logger logging.Logger) (sensor.Sensor, error) {
+func NewMySensor(ctx context.Context, deps resource.Dependencies, name resource.Name, conf Config, logger logging.Logger) (sensor.Sensor, error) {
     cancelCtx, cancelFunc := context.WithCancel(context.Background())
 
     timeout := time.Duration(conf.PollInterval) * time.Second
@@ -278,7 +285,7 @@ type mySensorModuleMySensor struct {
     name resource.Name
 
     logger logging.Logger
-    cfg    *Config
+    cfg    Config
 
     cancelCtx  context.Context
     cancelFunc func()
@@ -525,7 +532,7 @@ type Config struct {
     PollInterval float64 `json:"poll_interval"`
 }
 
-func (cfg *Config) Validate(path string) ([]string, []string, error) {
+func (cfg Config) Validate(path string) ([]string, []string, error) {
     if cfg.SourceURL == "" {
         return nil, nil, fmt.Errorf("source_url is required")
     }
@@ -534,7 +541,7 @@ func (cfg *Config) Validate(path string) ([]string, []string, error) {
 
 func init() {
     resource.RegisterComponent(sensor.API, MySensor,
-        resource.Registration[sensor.Sensor, *Config]{
+        resource.Registration[sensor.Sensor, Config]{
             Constructor: newMySensorModuleMySensor,
         },
     )
@@ -546,7 +553,7 @@ type mySensorModuleMySensor struct {
     name resource.Name
 
     logger logging.Logger
-    cfg    *Config
+    cfg    Config
 
     cancelCtx  context.Context
     cancelFunc func()
@@ -554,14 +561,14 @@ type mySensorModuleMySensor struct {
 }
 
 func newMySensorModuleMySensor(ctx context.Context, deps resource.Dependencies, rawConf resource.Config, logger logging.Logger) (sensor.Sensor, error) {
-    conf, err := resource.NativeConfig[*Config](rawConf)
+    conf, err := resource.NativeConfig[Config](rawConf)
     if err != nil {
         return nil, err
     }
     return NewMySensor(ctx, deps, rawConf.ResourceName(), conf, logger)
 }
 
-func NewMySensor(ctx context.Context, deps resource.Dependencies, name resource.Name, conf *Config, logger logging.Logger) (sensor.Sensor, error) {
+func NewMySensor(ctx context.Context, deps resource.Dependencies, name resource.Name, conf Config, logger logging.Logger) (sensor.Sensor, error) {
     cancelCtx, cancelFunc := context.WithCancel(context.Background())
 
     timeout := time.Duration(conf.PollInterval) * time.Second
@@ -645,11 +652,12 @@ You typically do not need to modify it.
 
 ```python
 import asyncio
+
 from viam.module.module import Module
-from models.my_sensor import MySensor as MySensorModel
 
+from models.my_sensor import MySensor as MySensorModel  # noqa: F401
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     asyncio.run(Module.run_from_registry())
 ```
 
@@ -675,7 +683,7 @@ import (
 
 func main() {
     // ModularMain can take multiple APIModel arguments, if your module implements multiple models.
-    module.ModularMain(resource.APIModel{sensor.API, mysensormodule.MySensor})
+    module.ModularMain(resource.APIModel{API: sensor.API, Model: mysensormodule.MySensor})
 }
 ```
 
@@ -837,7 +845,7 @@ var TempConverter = resource.NewModel("my-org", "my-sensor-module", "temp-conver
 
 func init() {
     resource.RegisterComponent(sensor.API, TempConverter,
-        resource.Registration[sensor.Sensor, *ConverterConfig]{
+        resource.Registration[sensor.Sensor, ConverterConfig]{
             Constructor: newMySensorModuleTempConverter,
         },
     )
@@ -847,7 +855,7 @@ type ConverterConfig struct {
     SourceSensor string `json:"source_sensor"`
 }
 
-func (cfg *ConverterConfig) Validate(path string) ([]string, []string, error) {
+func (cfg ConverterConfig) Validate(path string) ([]string, []string, error) {
     if cfg.SourceSensor == "" {
         return nil, nil, fmt.Errorf("source_sensor is required")
     }
@@ -861,7 +869,7 @@ type mySensorModuleTempConverter struct {
     name resource.Name
 
     logger logging.Logger
-    cfg    *ConverterConfig
+    cfg    ConverterConfig
 
     cancelCtx  context.Context
     cancelFunc func()
@@ -874,7 +882,7 @@ func newMySensorModuleTempConverter(
     rawConf resource.Config,
     logger logging.Logger,
 ) (sensor.Sensor, error) {
-    conf, err := resource.NativeConfig[*ConverterConfig](rawConf)
+    conf, err := resource.NativeConfig[ConverterConfig](rawConf)
     if err != nil {
         return nil, err
     }
@@ -885,7 +893,7 @@ func NewTempConverter(
     ctx context.Context,
     deps resource.Dependencies,
     name resource.Name,
-    conf *ConverterConfig,
+    conf ConverterConfig,
     logger logging.Logger,
 ) (sensor.Sensor, error) {
     cancelCtx, cancelFunc := context.WithCancel(context.Background())
@@ -980,12 +988,17 @@ The directory is created automatically by `viam-server` at
 `$VIAM_HOME/module-data/<machine-id>/<module-name>/` (where `VIAM_HOME`
 defaults to `~/.viam`) and persists across module
 restarts and reconfigurations.
+If you remove the module from the machine's configuration, even temporarily,
+`viam-server` deletes the directory and its contents when it applies the new
+configuration, so keep data that must outlive the module somewhere else.
 
 ### 7. Add multiple models to one module (optional)
 
 A single module can provide multiple models, even across different APIs
 (for example, a sensor and a camera). There is no limit on the number of models
 per module.
+
+If one device needs to serve several APIs as a single resource, such as a camera with a built-in IMU, build one [composite model](/build-modules/composite-models/) instead of a model per API.
 
 To add a second model, run [`viam module add-model`](/cli/reference/#module-add-model) from within the module directory:
 
@@ -1005,11 +1018,13 @@ discovers all imported resource classes:
 
 ```python
 import asyncio
-from viam.module.module import Module
-from models.my_sensor import MySensor as MySensorModel
-from models.my_camera import MyCamera as MyCameraModel
 
-if __name__ == '__main__':
+from viam.module.module import Module
+
+from models.my_camera import MyCamera as MyCameraModel  # noqa: F401
+from models.my_sensor import MySensor as MySensorModel  # noqa: F401
+
+if __name__ == "__main__":
     asyncio.run(Module.run_from_registry())
 ```
 
@@ -1033,8 +1048,8 @@ import (
 func main() {
     // ModularMain can take multiple APIModel arguments, if your module implements multiple models.
     module.ModularMain(
-        resource.APIModel{sensor.API, mysensormodule.MySensor},
-        resource.APIModel{camera.API, mysensormodule.MyCamera},
+        resource.APIModel{API: sensor.API, Model: mysensormodule.MySensor},
+        resource.APIModel{API: camera.API, Model: mysensormodule.MyCamera},
     )
 }
 ```

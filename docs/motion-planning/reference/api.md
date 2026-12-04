@@ -40,7 +40,7 @@ Navigate mobile bases and manage the resulting plans. The builtin motion service
 
 ### GetPose (deprecated)
 
-Returns a component's pose. Deprecated in favor of the robot service's `GetPose`. Python callers still use this motion-service method today; see the [Frame system API reference](/motion-planning/reference/frame-system-api/).
+Returns a component's pose. Deprecated in favor of the machine client's [`GetPose`](/reference/apis/robot/#getpose), which takes the same parameters and returns the same result: `machine.get_pose` in Python (SDK v0.83.0 and later), `machine.GetPose` in Go, `machine.getPose` in TypeScript, and `machine.getPose` in Flutter (SDK v0.25.0 and later). See the [Frame system API reference](/motion-planning/reference/frame-system-api/).
 
 ### DoCommand
 

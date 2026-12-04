@@ -37,16 +37,23 @@ single motion request.
 Forces the end effector to stay close to a straight line between the start and
 goal poses. Use this for straight-line tool paths.
 
-| Parameter                    | Type             | Description                                                                                 |
-| ---------------------------- | ---------------- | ------------------------------------------------------------------------------------------- |
-| `line_tolerance_mm`          | float (optional) | Maximum deviation from the straight line, in millimeters. Only checked when greater than 0. |
-| `orientation_tolerance_degs` | float (optional) | Maximum orientation deviation during motion, in degrees. Only checked when greater than 0.  |
+| Parameter                    | Type                        | Description                                                                                 |
+| ---------------------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
+| `line_tolerance_mm`          | float (optional, default 0) | Maximum deviation from the straight line, in millimeters. Only checked when greater than 0. |
+| `orientation_tolerance_degs` | float (optional, default 0) | Maximum orientation deviation during motion, in degrees. Only checked when greater than 0.  |
 
 When `line_tolerance_mm` is set, the planner keeps the end effector within
 that distance of the line segment between start and goal. When
 `orientation_tolerance_degs` is set, the planner keeps the end effector
-orientation within that angular distance of whichever is closer: the start
-orientation or the goal orientation.
+orientation within that angular distance of the direct rotation from the start
+orientation to the goal orientation, measured the same way as in an
+OrientationConstraint (described below) with `ignore_theta` off. The arm can make a reorientation of
+any size between start and goal, as long as it stays close to that direct
+rotation.
+
+A tolerance of 0 means opposite things in the two constraints. In a
+LinearConstraint, 0 turns that check off. In an OrientationConstraint, 0 is the
+strictest setting and rejects any deviation.
 
 ### OrientationConstraint
 
@@ -54,9 +61,10 @@ Forces the end effector to maintain a consistent orientation throughout the
 motion. Use this when the end effector must stay level or keep a fixed
 orientation (for example, carrying a liquid).
 
-| Parameter                    | Type                        | Description                                                                                                                                                                                                            |
-| ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `orientation_tolerance_degs` | float (optional, default 0) | Maximum angular distance, in degrees, between the end effector's orientation and the direct rotation from the start orientation to the goal orientation. A value of 0 rejects any deviation from that direct rotation. |
+| Parameter                    | Type                           | Description                                                                                                                                                                                                                                                       |
+| ---------------------------- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `orientation_tolerance_degs` | float (optional, default 0)    | Maximum angular distance, in degrees, between the end effector's orientation and the direct rotation from the start orientation to the goal orientation. A value of 0 rejects any deviation from that direct rotation.                                            |
+| `ignore_theta`               | bool (optional, default false) | When true, deviation is measured between orientation vectors alone, disregarding rotation about the component's own pointing axis. Set this for payloads that are symmetric about that axis, such as an open container that spills when tipped but not when spun. |
 
 The planner treats the direct rotation from the start orientation to the
 goal orientation as a path: the shortest (geodesic) arc between them. At
@@ -73,10 +81,10 @@ while staying close to the most direct way of getting there.
 Like LinearConstraint but uses proportional tolerances instead of fixed values.
 The actual tolerance scales with the distance between start and goal.
 
-| Parameter                      | Type             | Description                                                                                         |
-| ------------------------------ | ---------------- | --------------------------------------------------------------------------------------------------- |
-| `line_tolerance_factor`        | float (optional) | Proportional factor. Actual tolerance = factor x distance(start, goal).                             |
-| `orientation_tolerance_factor` | float (optional) | Proportional factor for orientation. Actual tolerance = factor x orientation_distance(start, goal). |
+| Parameter                      | Type             | Description                                                                                                                                                                                                         |
+| ------------------------------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `line_tolerance_factor`        | float (optional) | Proportional factor. Actual tolerance = factor x distance(start, goal).                                                                                                                                             |
+| `orientation_tolerance_factor` | float (optional) | Proportional factor for orientation. Actual tolerance = factor x orientation_distance(start, goal). Deviation is measured from the direct rotation between the start and goal orientations, as in LinearConstraint. |
 
 Use this when you want the constraint to adapt to the length of the motion. A
 short move gets a tight tolerance; a long move gets a proportionally larger one.

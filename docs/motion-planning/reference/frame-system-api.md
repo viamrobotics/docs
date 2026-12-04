@@ -9,7 +9,7 @@ capabilities: ["frame-system", "motion-planning"]
 diataxis: reference
 ---
 
-The RPCs for querying and transforming frame system poses live on the robot service, not on a dedicated `FrameSystemService`. New users often look for a separate service matching the concept; the public API has none. All four methods below belong to `RobotService` in `api/proto/viam/robot/v1/robot.proto`. (Go module authors are the one exception: see [Service names](#service-names).)
+The RPCs for querying and transforming frame system poses live on the robot service, not on a dedicated `FrameSystemService`. New users often look for a separate service matching the concept; the public API has none. All four methods below belong to `RobotService` in `api/proto/viam/robot/v1/robot.proto`. (Go and C++ module authors are the exception: see [Service names](#service-names).)
 
 | Method              | Purpose                                                                 |
 | ------------------- | ----------------------------------------------------------------------- |
@@ -20,15 +20,20 @@ The RPCs for querying and transforming frame system poses live on the robot serv
 
 Call these methods directly on the robot or machine client
 (`machine.transform_pose`, `machine.transform_pcd`, and so on).
-Method availability varies by SDK: Go exposes all four, while Python
-reaches `GetPose` through the motion service (see
-[GetPose](#getpose) below).
+The Python, Go, TypeScript, and C++ clients expose all four. Python
+exposes `GetPose` on the machine client from v0.83.0 (see
+[GetPose](#getpose) below), and C++ exposes `transform_pcd` from v0.42.0.
+The Flutter SDK exposes `frameSystemConfig` and `getPose` on its robot client from v0.25.0,
+but not `TransformPose` or `TransformPCD`.
 
 ## Service names
 
 These names appear in error messages and module configuration: inside RDK, the frame system is registered under `builtin` (the default instance included with `viam-server`) and `$framesystem` (the name modules use to resolve a dependency on it). The RPCs on the robot/machine client hit the frame system transparently.
 
-Go module authors can go one step further: declare a dependency on the frame system by the `$framesystem` name (`framesystem.PublicServiceName` in the RDK) and call the returned `framesystem.Service` directly. This gives module code the same frame-system queries with a resource dependency in place of a robot client connection.
+Go and C++ module authors can go one step further and call the frame system as a resource dependency, in place of a robot client connection:
+
+- **Go:** declare a dependency on the frame system by the `$framesystem` name (`framesystem.PublicServiceName` in the RDK) and call the returned `framesystem.Service` directly.
+- **C++ (SDK v0.42.0 and later):** every modular resource receives the frame system in its dependencies under `FrameSystem::public_name()` (`$framesystem`), without listing it in `validate`. It is present only when the module runs under a `viam-server` parent, so check that the dependency exists, then `std::dynamic_pointer_cast` it to `FrameSystem` and call `get_frame_system_config`, `get_pose`, `transform_pose`, or `transform_pcd`.
 
 ## FrameSystemConfig
 
@@ -81,14 +86,10 @@ Returns a `PoseInFrame`.
 {{< tabs >}}
 {{% tab name="Python" %}}
 
-The Python `RobotClient` does not expose `GetPose`. Call `get_pose` on
-the motion service client instead:
+`RobotClient.get_pose` is available in Python SDK v0.83.0 and later:
 
 ```python
-from viam.services.motion import MotionClient
-
-motion_service = MotionClient.from_robot(machine, "builtin")
-gripper_in_world = await motion_service.get_pose(
+gripper_in_world = await machine.get_pose(
     component_name="my-gripper",
     destination_frame="world",
 )
@@ -110,9 +111,9 @@ gripperInWorld, err := machine.GetPose(
 {{% /tab %}}
 {{< /tabs >}}
 
-### Python goes through the motion service, Go through the robot service
+### Robot service and motion service versions
 
-`GetPose` exists on two services in the proto: the robot service (current) and the motion service (older, deprecated, same parameter shape). The Go SDK exposes the robot service version as `RobotClient.GetPose`; Go callers go through the robot service. The Python SDK never wrapped the robot service version, so Python callers use `MotionClient.get_pose` and hit the deprecated motion service path.
+`GetPose` exists on two services in the proto: the robot service (current) and the motion service (older, deprecated, same parameter shape). The Go SDK exposes the robot service version as `RobotClient.GetPose`, and the Python SDK exposes it as `RobotClient.get_pose` from v0.83.0, and the Flutter SDK as `RobotClient.getPose` from v0.25.0. Python SDK versions before v0.83.0 have no robot service version, so callers on those versions use `MotionClient.get_pose` and the deprecated motion service path.
 
 The two paths return equivalent results. The CLI's `print-status`,
 `get-pose`, and `set-pose` commands also invoke the deprecated
@@ -171,7 +172,7 @@ compute poses involving that object.
 Supplemental transforms apply only to the current call. They do not
 modify the stored frame system configuration.
 
-**Python kwarg naming.** In Python, `MotionClient.get_pose` takes `supplemental_transforms`; `RobotClient.transform_pose` and `RobotClient.get_frame_system_config` take `additional_transforms`. The proto field and all Go methods use `supplemental_transforms`. Pass the kwarg that matches the client class you call.
+**Python kwarg naming.** In Python, `RobotClient.get_pose` and `MotionClient.get_pose` take `supplemental_transforms`; `RobotClient.transform_pose` and `RobotClient.get_frame_system_config` take `additional_transforms`. The proto field and all Go methods use `supplemental_transforms`. Pass the kwarg that matches the client class you call.
 
 #### Worked example: transform a detected object to the world frame
 
@@ -197,8 +198,8 @@ detected_box = Transform(
     ),
 )
 
-# 2. Ask the motion service where the box sits in the world frame.
-box_in_world = await motion_service.get_pose(
+# 2. Ask the machine where the box sits in the world frame.
+box_in_world = await machine.get_pose(
     component_name="detected-box",
     destination_frame="world",
     supplemental_transforms=[detected_box],

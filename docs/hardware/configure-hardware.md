@@ -65,7 +65,7 @@ For the full JSON structure and dependencies, see [Machine configuration](/hardw
 
 When you add a component, you search for a **model** that matches your hardware. A model is an implementation of a component API for one piece of hardware (or class of hardware). Some models ship with `viam-server` (like `webcam` for USB cameras or `gpio` for motors wired to GPIO pins). Most hardware-specific models (arms, grippers, specialized sensors, motor controllers) come from **modules** in the [Viam registry](https://app.viam.com/registry); a module is a code package that provides one or more models.
 
-You don't need to think about where a model comes from. The Viam app shows all available models in one search, and they all work the same way: same API, same data capture, same test sections, same SDKs.
+You don't need to think about where a model comes from. The Viam app shows all available models in one search, and they all work the same way: same API, same data capture, same test sections in the Viam app, same SDKs.
 
 If no model exists for your hardware, you can [write your own module](/build-modules/write-a-driver-module/) that provides a model implementing the component API.
 
@@ -111,7 +111,13 @@ If it shows as offline, verify that `viam-server` is running on your machine.
    motor", "xArm6"). The search covers all available models and fragments.
 4. Give your component a **name** and click **Add to machine**. The name is how
    you reference it in code and configuration, so keep it short,
-   descriptive, and unique on this machine.
+   descriptive, and unique on this machine. See [Resource names](#resource-names).
+
+#### Resource names
+
+Starting with `viam-server` v1.6.0, every component and service on a machine needs a name that is unique across the whole machine, even when two resources use different APIs. For example, you can't name both a camera and a sensor `billing`. This includes resources from [remote parts](/hardware/multi-machine/add-a-remote-part/) and fragments. The name `builtin` is reserved for the default services.
+
+If names collide, `viam-server` logs an error and doesn't build the conflicting local resources. Anything that depends on them is also unavailable until you rename one. If a remote resource has the same name as a local resource, the local resource wins and the remote one is hidden from the machine's resource list. If two remotes export the same name, both are hidden. To avoid collisions with remote resources, [set a prefix](/hardware/multi-machine/add-a-remote-part/#3-optional-set-a-prefix) on the remote.
 
 ### 3. Configure attributes
 
@@ -153,12 +159,14 @@ initializes the new component. You do not need to restart anything.
 
 ### 6. Test the component
 
-Every component in Viam has a **test** section on its component card in the **CONFIGURE** tab. The test section uses the same API your code will use, so if the component works here, it will work in your programs.
+Most component types have a **Test** section on their configuration card in the **CONFIGURE** tab. The Test section uses the same API your code will use, so if the component works here, it will work in your programs.
+
+The Test section's controls work only while the machine part is online and the component is ready. Generic components don't have a Test section; their card has top-level **DoCommand** and **GetStatus** sections instead.
 
 1. Find your component in the configuration view.
-2. Expand the **test** section at the bottom of the component card.
+2. Expand the **Test** section at the bottom of the component card.
 3. Interact with the component:
-   - **Camera**: toggle the stream or capture an image.
+   - **Camera**: start the feed, choose a refresh rate, or take a screenshot.
    - **Motor**: set power or move to a position.
    - **Sensor**: view live readings.
    - **Servo**: move to an angle.
@@ -166,6 +174,16 @@ Every component in Viam has a **test** section on its component card in the **CO
 
 If the test section shows expected results, your component is configured
 correctly.
+
+To keep a resource's controls at hand while you work on other cards or tabs, pin them to
+the **Quick test** tray. Click **Add to quick test** in the header of the resource's
+**Control**, **DoCommand**, or **GetStatus** section. When a **Control** section has more
+than one widget, **Add to quick test** opens a menu where you choose which ones to pin.
+
+Pinned controls appear in the **Quick test** tray at the bottom of the machine page, on
+every tab. You can collapse and resize the tray, remove one item, or click **Clear all**.
+The tray's contents are saved in your browser for each machine, so they stay after a page
+refresh.
 
 ## Troubleshooting
 

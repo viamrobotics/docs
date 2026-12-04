@@ -13,6 +13,7 @@ go_resource_overrides = {
     "input_controller": "input",
     "movement_sensor": "movementsensor",
     "power_sensor": "powersensor",
+    "pose_tracker": "posetracker",
     "generic_service": "generic",
     "base_remote_control": "baseremotecontrol",
     "data_manager": "datamanager",
@@ -143,14 +144,32 @@ class GoParser:
                     continue
 
                 ## Get a raw dump of all go methods by interface for each resource:
-                go_methods_raw = soup.find_all(
-                    lambda tag: tag.name == 'div'
-                    and tag.get('class') == ['Documentation-declaration']
-                    and tag.pre.text.startswith('type')
-                    and "interface {" in tag.pre.text)
+                def find_interfaces(page_soup):
+                    return page_soup.find_all(
+                        lambda tag: tag.name == 'div'
+                        and tag.get('class') == ['Documentation-declaration']
+                        and tag.pre.text.startswith('type')
+                        and "interface {" in tag.pre.text)
+
+                ## Each entry is (interface, page URL, page soup), so that method links and code samples
+                ## come from the page the interface is declared on:
+                go_interfaces = [(i, url, soup) for i in find_interfaces(soup)]
+
+                ## robot.Robot embeds framesystem.RobotFrameSystem, whose methods (GetPose, TransformPose,
+                ## FrameSystemConfig, TransformPointCloud) pkg.go.dev shows only on the framesystem package page,
+                ## not inline in robot.Robot. Scrape that one interface from there too:
+                if type == "robot" and resource == "robot":
+                    framesystem_url = f"{self.scrape_url}/go.viam.com/rdk/robot/framesystem"
+                    framesystem_soup = make_soup(framesystem_url)
+                    if framesystem_soup:
+                        for i in find_interfaces(framesystem_soup):
+                            if i.find('pre').text.startswith('type RobotFrameSystem interface {'):
+                                go_interfaces.append((i, framesystem_url, framesystem_soup))
+                    else:
+                        print(f"DEBUG: No soup for {framesystem_url}, skipping RobotFrameSystem methods for {resource}")
 
                 # some resources have more than one interface:
-                for resource_interface in go_methods_raw:
+                for resource_interface, interface_url, interface_soup in go_interfaces:
 
                     ## Determine the interface name, which we need for the method_link:
                     interface_name = resource_interface.find('pre').text.splitlines()[0].removeprefix('type ').removesuffix(' interface {')
@@ -217,12 +236,12 @@ class GoParser:
                                 ## Not possible to link to the specific functions, so we link to the parent resource instead.
                                 ## If we are scraping from a local staging instance, replace host and port with upstream link target URL:
                                 if self.staging:
-                                    this_method_dict["method_link"] = str(url + '#' + interface_name).replace(self.scrape_url, 'https://pkg.go.dev')
+                                    this_method_dict["method_link"] = str(interface_url + '#' + interface_name).replace(self.scrape_url, 'https://pkg.go.dev')
                                 else:
-                                    this_method_dict["method_link"] = url + '#' + interface_name
+                                    this_method_dict["method_link"] = interface_url + '#' + interface_name
 
                                 ## Check for code sample for this method.
-                                go_code_samples_raw = soup.find_all(
+                                go_code_samples_raw = interface_soup.find_all(
                                     lambda code_sample_tag: code_sample_tag.name == 'p'
                                     and code_sample_tag.text.startswith(method_name)
                                     and code_sample_tag.text.endswith(method_name + ' example:\n'))
@@ -252,6 +271,22 @@ class GoParser:
                                 ## describes (rdk services/worldstatestore/world_state_store.go, TransformChangeStream.Next):
                                 if resource == "world_state_store" and method_name == "StreamTransformChanges":
                                     this_method_dict["code_sample"] = 'changes, err := myWorldStateStoreService.StreamTransformChanges(ctx, nil)\nif err != nil {\n  logger.Fatal(err)\n}\nfor {\n  change, err := changes.Next()\n  if err == io.EOF {\n    break\n  }\n  if err != nil {\n    logger.Fatal(err)\n  }\n  fmt.Printf("Change: %v\\n", change)\n}\n'
+
+                                ## HACK: RDK's TransformPose doc comment example assigns spatialmath.NewZeroPose without calling it,
+                                ## so firstPose is a func, not a Pose, and the example does not compile. Add the call:
+                                if resource == "robot" and method_name == "TransformPose" and "code_sample" in this_method_dict:
+                                    this_method_dict["code_sample"] = this_method_dict["code_sample"].replace("spatialmath.NewZeroPose\n", "spatialmath.NewZeroPose()\n")
+
+                                ## HACK: RDK's GetPose doc comment example passes gripperName, which it never defines, and starts
+                                ## with a stray space. Replace it with the component name as a literal, matching the Python tab:
+                                if resource == "robot" and method_name == "GetPose":
+                                    this_method_dict["code_sample"] = '// Get the pose of a gripper relative to the world frame\nmyGripperPose, err := machine.GetPose(context.Background(), "my_gripper", referenceframe.World, nil, nil)\n'
+
+                                ## HACK: RDK's TransformPointCloud doc comment example calls it on fsService (a framesystem.Service),
+                                ## indexes an empty slice (a runtime panic), and passes World as the source frame. Replace it with
+                                ## a point cloud from a camera, transformed from the camera's frame to the world frame:
+                                if resource == "robot" and method_name == "TransformPointCloud":
+                                    this_method_dict["code_sample"] = 'myCamera, err := camera.FromProvider(machine, "my_camera")\n\n// Get a point cloud in the camera\'s reference frame\npointCloud, err := myCamera.NextPointCloud(context.Background(), nil)\n\n// Transform it from the camera\'s frame to the world frame\ntransformed, err := machine.TransformPointCloud(context.Background(), pointCloud, "my_camera", referenceframe.World)\n'
 
                                 self.go_methods[type][resource][method_name] = this_method_dict
 
@@ -345,20 +380,31 @@ class GoParser:
                             ## Similarly, if the resource being considered inherits from resource.Actuator (Servo, for example),
                             ## then add the two inherited methods manually: IsMoving() and Stop():
                             if '\tresource.Actuator' in resource_interface.text:
+                                ## The upstream resource.Actuator IsMoving and Stop examples use an arm. Like DoCommand,
+                                ## build a per-resource example so each page shows its own component:
+                                actuator_var = 'my' + resource.title().replace("_", "")
+                                actuator_from_provider = actuator_var + ', err := ' + go_resource_overrides.get(resource, resource) + '.FromProvider(machine, "my_' + resource + '")\n\n'
+                                actuator_name = resource.replace("_", " ")
                                 self.go_methods[type][resource]['IsMoving'] = {'proto': 'IsMoving', \
                                     'description': 'IsMoving returns whether the resource is moving or not', \
                                     'usage': 'IsMoving(ctx <a href="/context">context</a>.<a href="/context#Context">Context</a>) (<a href="/builtin#bool">bool</a>, <a href="/builtin#error">error</a>)', \
                                     'method_link': 'https://pkg.go.dev/go.viam.com/rdk/resource#Actuator'}
                                 code_sample = resource_soup.find_all(lambda code_sample_tag: code_sample_tag.name == 'p' and "IsMoving example:" in code_sample_tag.text)
                                 if code_sample:
-                                    self.go_methods[type][resource]['IsMoving']['code_sample'] = code_sample[0].find_next('pre').text.replace("\t", "  ")
+                                    if type == "component":
+                                        self.go_methods[type][resource]['IsMoving']['code_sample'] = actuator_from_provider + '// Log if the ' + actuator_name + ' is currently moving.\nisMoving, err := ' + actuator_var + '.IsMoving(context.Background())\nlogger.Info(isMoving)\n'
+                                    else:
+                                        self.go_methods[type][resource]['IsMoving']['code_sample'] = code_sample[0].find_next('pre').text.replace("\t", "  ")
                                 self.go_methods[type][resource]['Stop'] = {'proto': 'Stop', \
                                     'description': 'Stop stops all movement for the resource', \
                                     'usage': 'Stop(ctx <a href="/context">context</a>.<a href="/context#Context">Context</a>, extra map[<a href="/builtin#string">string</a>]interface{}) <a href="/builtin#error">error</a>', \
                                     'method_link': 'https://pkg.go.dev/go.viam.com/rdk/resource#Actuator'}
                                 code_sample = resource_soup.find_all(lambda code_sample_tag: code_sample_tag.name == 'p' and "Stop example:" in code_sample_tag.text)
                                 if code_sample:
-                                    self.go_methods[type][resource]['Stop']['code_sample'] = code_sample[0].find_next('pre').text.replace("\t", "  ")
+                                    if type == "component":
+                                        self.go_methods[type][resource]['Stop']['code_sample'] = actuator_from_provider + '// Stop all motion of the ' + actuator_name + '.\nerr = ' + actuator_var + '.Stop(context.Background(), nil)\n'
+                                    else:
+                                        self.go_methods[type][resource]['Stop']['code_sample'] = code_sample[0].find_next('pre').text.replace("\t", "  ")
 
                             ## Similarly, if the resource being considered inherits from resource.Shaped (Base, for example),
                             ## then add the one inherited method manually: Geometries():

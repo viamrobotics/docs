@@ -26,16 +26,23 @@ An arm component controls a multi-jointed robotic arm. The API provides:
   (Viam handles the inverse kinematics).
 - **Motion planning integration**: the motion service can plan
   collision-free paths for the arm.
+- **Manual mode**: on arms that support it, release the arm so you can
+  move it into position by hand, for example to teach poses.
+
+Not every arm model supports every feature. Manual mode and direct
+end-effector commands depend on the model; call
+[`GetProperties`](/reference/apis/components/arm/#getproperties) to check
+which ones your arm supports.
 
 Arm models almost always come from **modules in the registry** because each arm manufacturer has its own communication protocol.
 See the Registry modules list below for Viam-maintained arm modules.
 
 The `fake` built-in model is useful for testing code without physical hardware.
-It supports kinematics for several arm models (ur5e, ur20, xarm6, xarm7, lite6).
+It supports kinematics for several arm models (ur5e, ur7e, ur20, xarm6, xarm7, lite6, dofbot).
 
 ### Built-in models
 
-- [`fake`](/reference/components/arm/fake/) — A model used for testing, with no physical hardware.
+- [`fake`](/reference/components/arm/fake/): a model used for testing, with no physical hardware.
 
 ### Registry modules
 
@@ -111,7 +118,7 @@ To attach a gripper, camera, or other tool to the end effector, set the attached
 See [Add a gripper](/hardware/common-components/add-a-gripper/#3-configure-a-frame) for a worked example.
 
 If you're writing a driver module for an arm that isn't in the registry, the module implements the arm's `Kinematics` method to return the arm's kinematic model.
-See [Kinematics](/motion-planning/reference/kinematics/) for the URDF and SVA JSON formats Viam accepts, and [Write a driver module](/build-modules/write-a-driver-module/) for the module-code side.
+See [Kinematics](/motion-planning/reference/kinematics/) for the URDF, SVA, and kinematic model formats Viam accepts, and [Write a driver module](/build-modules/write-a-driver-module/) for the module-code side.
 
 See [Frame System](/motion-planning/frame-system/) for the full frame configuration reference.
 
@@ -119,9 +126,18 @@ See [Frame System](/motion-planning/frame-system/) for the full frame configurat
 
 Click **Save**, then expand the **Test** section.
 
-- Use the joint position controls to move individual joints.
+- Under **MoveToJointPositions**, which opens in **Jogging** mode, tap the
+  **+** or **−** button next to a joint to move it by the **Jog step**. To set
+  exact angles instead, switch to **Joint Positions** mode and press **Execute**.
 - Verify each joint moves in the expected direction.
 - Start with slow speeds until you're confident in the configuration.
+- If the arm supports manual mode, a **ManualMode** row appears at the top
+  of the card. Press **Enter** to move the arm by hand and **Exit** to
+  return it to software control.
+
+{{< alert title="Support the arm before you enter manual mode" color="caution" >}}
+Depending on the model, an arm in manual mode either holds its own weight or releases its joints entirely. An arm that releases its joints can drop as soon as manual mode turns on. Until you know how your arm behaves, hold it before you press **Enter**.
+{{< /alert >}}
 
 ## Try it with a fake arm
 
@@ -134,7 +150,7 @@ model:
 }
 ```
 
-The fake arm simulates kinematics for the specified model. Set `arm-model` to `ur5e`, `ur20`, `xarm6`, `xarm7`, or `lite6`. It responds to all API calls and reports joint positions, but doesn't move anything physical.
+The fake arm simulates kinematics for the specified model. Set `arm-model` to `ur5e`, `ur7e`, `ur20`, `xarm6`, `xarm7`, `lite6`, or `dofbot`. It responds to all API calls and reports joint positions, but doesn't move anything physical.
 
 ## Control your arm from code
 

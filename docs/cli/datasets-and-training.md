@@ -30,11 +30,14 @@ To list datasets and find dataset IDs:
 viam dataset list --org-id=<org-id>
 ```
 
-To list training containers and find valid container versions:
+To list training containers and find container IDs, including your organization's custom containers:
 
 ```sh {class="command-line" data-prompt="$"}
-viam train containers list
+viam train containers list --org-id=<org-id>
 ```
+
+The `--org-id` flag is optional.
+Without it, the command lists only Viam-managed containers.
 
 ## Manage datasets
 
@@ -44,13 +47,20 @@ viam train containers list
 viam dataset create --org-id=<org-id> --name=my-dataset
 ```
 
-The CLI prints the new dataset's name and ID:
+The CLI prints the new dataset's type, name, and ID:
 
 ```sh {class="command-line" data-prompt="$" data-output="1"}
-Created dataset my-dataset with dataset ID: abcdef12-3456-7890-abcd-ef1234567890
+Created binary dataset my-dataset with dataset ID: abcdef12-3456-7890-abcd-ef1234567890
 ```
 
 Save the dataset ID for subsequent commands.
+
+This creates a binary dataset, which holds images.
+To create a [sequence dataset](/train/create-a-dataset/#choose-a-dataset-type), which holds [sequences](/data/sequences/), add `--type=sequence`:
+
+```sh {class="command-line" data-prompt="$"}
+viam dataset create --org-id=<org-id> --name=my-sequence-dataset --type=sequence
+```
 
 ### List datasets
 
@@ -65,6 +75,8 @@ List specific datasets by ID:
 ```sh {class="command-line" data-prompt="$"}
 viam dataset list --dataset-ids=abc,def
 ```
+
+Each line shows the dataset's name, ID, organization ID, and type, `binary` or `sequence`.
 
 ### Add images to a dataset
 
@@ -109,6 +121,28 @@ viam dataset data remove ids \
   --binary-data-ids=aaa,bbb
 ```
 
+### Add and remove sequences
+
+A sequence dataset holds sequences, not images.
+Add sequences by ID:
+
+```sh {class="command-line" data-prompt="$"}
+viam dataset sequence add \
+  --dataset-id=<dataset-id> \
+  --sequence-ids=aaa,bbb
+```
+
+Remove them:
+
+```sh {class="command-line" data-prompt="$"}
+viam dataset sequence remove \
+  --dataset-id=<dataset-id> \
+  --sequence-ids=aaa,bbb
+```
+
+To create, update, and delete sequences, use `viam data sequence`.
+See [Sequences](/data/sequences/) and the [CLI reference](/cli/reference/#data-sequence-create).
+
 ### Export a dataset
 
 Download all data from a dataset to a local directory.
@@ -128,6 +162,10 @@ viam dataset export \
   --destination=./my-dataset \
   --only-jsonl
 ```
+
+For a sequence dataset, `export` starts an export job, waits for it, and writes `<dataset-id>.zip` (three Parquet files) plus a `binary_data/` folder of images to the destination.
+Add `--only-parquet` to skip the images.
+See [Export a sequence dataset](/train/create-a-dataset/#export-a-sequence-dataset).
 
 ### Merge datasets
 
@@ -186,8 +224,10 @@ viam train submit custom from-registry \
   --org-id=<org-id> \
   --script-name=<training-script-name> \
   --version=<script-version> \
-  --container-version=<container-version>
+  --container-id=<container-id>
 ```
+
+`--version` is the version of the training script, not of the model. To set the model version, pass `--model-version`; it defaults to the current timestamp. To pass arguments to the training script, use `--args` with a comma-separated list of `key=value` pairs, for example `--args=num_epochs=3,model_type=multi_label`.
 
 Submit a custom script by uploading it directly:
 
@@ -199,7 +239,7 @@ viam train submit custom with-upload \
   --script-name=my-training-script \
   --path=./my-training-script/ \
   --framework=tflite \
-  --container-version=<container-version>
+  --container-id=<container-id>
 ```
 
 ### Monitor training jobs
@@ -253,20 +293,46 @@ viam training-script update \
   --visibility=public
 ```
 
-Test a training script locally before uploading (use `viam train containers list` to find valid container versions).
+Test a training script locally before uploading (use `viam train containers list --org-id=<org-id>` to find container IDs).
+Run it from the directory you ran `viam dataset export` from, so the image paths in `dataset.jsonl` resolve.
 Local testing runs in a Docker container that mirrors the cloud training environment.
 The container validates that your script directory contains `setup.py` and `model/training.py`.
 
 {{< alert title="Note" color="note" >}}
-Local testing uses Google Vertex AI containers, which are linux/x86_64 only.
+Training containers are linux/x86_64 only.
 On ARM Macs, Docker runs them through Rosetta emulation, which may be slower.
 {{< /alert >}}
 
 ```sh {class="command-line" data-prompt="$"}
 viam training-script test-local \
-  --dataset-root=./my-dataset/ \
+  --dataset-root=. \
+  --dataset-file=my-dataset/dataset.jsonl \
   --training-script-directory=./my-training-script/ \
-  --container-version=<container-version>
+  --container-id=<container-id> \
+  --model-output-directory=./output/
+```
+
+## Manage training containers
+
+For requirements and how custom containers work, see [Custom training containers](/train/custom-containers/).
+To list containers, see [Find your IDs](#find-your-ids).
+
+Register an image:
+
+```sh {class="command-line" data-prompt="$"}
+viam train containers register \
+  --uri=docker.io/<your-username>/<image>:<tag> \
+  --description="My training environment" \
+  --org-id=<org-id>
+```
+
+The CLI prints the new container's ID.
+Pass that ID as `--container-id` when you submit a training job or test a script locally.
+
+Delete a custom container:
+
+```sh {class="command-line" data-prompt="$"}
+viam train containers delete --id=<container-id>
 ```
 
 ## Run inference

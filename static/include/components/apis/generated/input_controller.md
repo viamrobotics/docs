@@ -12,7 +12,7 @@ Get a list of the [Controls](/reference/apis/components/input-controller/#contro
 
 **Returns:**
 
-- ([List[viam.components.input.input.Control]](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Control)): :   List of controls provided by the Controller.
+- (List[[viam.components.input.input.Control](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Control)]): List of controls provided by the Controller.
 
 **Example:**
 
@@ -71,7 +71,7 @@ This method returns the current state of the controller as a map of [Event Objec
 
 **Returns:**
 
-- ([Dict[viam.components.input.input.Control, viam.components.input.input.Event]](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Control)): :   The most recent event for each input.
+- (Dict[[viam.components.input.input.Control](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Control), [viam.components.input.input.Event](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Event)]): The most recent event for each input.
 
 **Example:**
 
@@ -118,12 +118,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/c
 
 **Parameters:**
 
-- `extra` (None) (optional)
+- `extra` ({}) (optional)
 - `callOptions` (CallOptions) (optional)
 
 **Returns:**
 
-- (Promise<[Event](https://ts.viam.dev/classes/inputControllerApi.Event.html)[]>)
+- (Promise\<[Event](https://ts.viam.dev/classes/inputControllerApi.Event.html)[]>)
 
 **Example:**
 
@@ -153,7 +153,7 @@ This method is currently only supported for input controllers of model `webgamep
 
 **Parameters:**
 
-- `event` ([viam.components.input.input.Event](https://python.viam.dev/autoapi/viam/components/input/index.html#viam.components.input.Event)) (required): The event to trigger.
+- `event` ([viam.components.input.input.Event](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Event)) (required): The event to trigger.
 - `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
 - `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
 
@@ -200,12 +200,12 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/c
 **Parameters:**
 
 - `event` ([InputControllerEvent](https://ts.viam.dev/types/InputControllerEvent.html)) (required)
-- `extra` (None) (optional)
+- `extra` ({}) (optional)
 - `callOptions` (CallOptions) (optional)
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -243,7 +243,7 @@ The [motion](/reference/services/motion/) and [navigation](/reference/services/n
 
 **Returns:**
 
-- ([List[viam.proto.common.Geometry]](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Geometry)): :   The geometries associated with the Component.
+- (List[[viam.proto.common.Geometry](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Geometry)]): The geometries associated with the Component.
 
 **Example:**
 
@@ -257,6 +257,27 @@ if geometries:
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/input/client/index.html#viam.components.input.client.ControllerClient.get_geometries).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<[commonApi](https://ts.viam.dev/modules/commonApi.html).[Geometry](https://ts.viam.dev/classes/commonApi.Geometry.html)[]>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const controller = new VIAM.InputControllerClient(machine, 'my_controller');
+const geometries = await controller.getGeometries();
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/InputControllerClient.html#getgeometries).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -280,9 +301,9 @@ Doing so registers the same callback to both `ButtonPress` and `ButtonRelease`, 
 
 **Parameters:**
 
-- `control` ([viam.components.input.input.Control](https://python.viam.dev/autoapi/viam/components/input/index.html#viam.components.input.Control)) (required): The control to register the function for.
-- `triggers` ([List[viam.components.input.input.EventType]](https://python.viam.dev/autoapi/viam/components/input/index.html#viam.components.input.EventType)) (required): The events that will trigger the function.
-- `function` ([viam.components.input.input.ControlFunction](https://python.viam.dev/autoapi/viam/components/input/index.html#viam.components.input.ControlFunction)) (optional): The function to run on specific triggers.
+- `control` ([viam.components.input.input.Control](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.Control)) (required): The control to register the function for.
+- `triggers` (List[[viam.components.input.input.EventType](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.EventType)]) (required): The events that will trigger the function.
+- `function` ([viam.components.input.input.ControlFunction](https://python.viam.dev/autoapi/viam/components/input/input/index.html#viam.components.input.input.ControlFunction)) (required): The function to run on specific triggers.
 - `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
 
 **Returns:**
@@ -415,12 +436,12 @@ If you are implementing your own input controller and want to add features that 
 
 **Parameters:**
 
-- `command` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), ValueTypes]) (required): The command to execute.
+- `command` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]) (required): The command to execute.
 - `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
 
 **Returns:**
 
-- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), viam.utils.ValueTypes]): :   Result of the executed command.
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]): Result of the executed command.
 
 **Raises:**
 
@@ -476,7 +497,7 @@ Get the current status of the input controller as a map of key-value pairs descr
 
 **Returns:**
 
-- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), viam.utils.ValueTypes]): :   The status of the component.
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]): The status of the component.
 
 **Example:**
 
@@ -517,7 +538,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 
 **Returns:**
 
-- (Promise<[JsonValue](https://ts.viam.dev/types/JsonValue.html)>)
+- (Promise\<[JsonValue](https://ts.viam.dev/types/JsonValue.html)>)
 
 For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/InputControllerClient.html#getstatus).
 
@@ -537,7 +558,7 @@ Get the `ResourceName` for this input controller.
 
 **Returns:**
 
-- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): :   The ResourceName of this Resource.
+- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): The ResourceName of this Resource.
 
 **Example:**
 

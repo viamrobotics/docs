@@ -13,7 +13,7 @@ Take an already ordered input tensor as an array, make an inference on the model
 
 **Returns:**
 
-- (Dict[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [typing.NDArray](https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray)]): :   A dictionary of output flat tensors as specified in the metadata.
+- (Dict[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [typing.NDArray](https://numpy.org/doc/stable/reference/typing.html#numpy.typing.NDArray)]): A dictionary of output flat tensors as specified in the metadata.
 
 **Example:**
 
@@ -87,7 +87,7 @@ Get the metadata: name, data type, expected tensor/array shape, inputs, and outp
 
 **Returns:**
 
-- (viam.services.mlmodel.mlmodel.Metadata): :   The metadata.
+- ([viam.services.mlmodel.mlmodel.Metadata](https://python.viam.dev/autoapi/viam/services/mlmodel/index.html#viam.services.mlmodel.Metadata)): The metadata.
 
 **Example:**
 
@@ -146,40 +146,6 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/r
 {{% /tab %}}
 {{< /tabs >}}
 
-### DoCommand
-
-Execute model-specific commands that are not otherwise defined by the service API.
-Most models do not implement `DoCommand`.
-Any available model-specific commands should be covered in the model's documentation.
-If you are implementing your own ML model service and want to add features that have no corresponding built-in API method, you can implement them with [`DoCommand`](/reference/sdks/docommand/).
-
-{{< tabs >}}
-{{% tab name="Go" %}}
-
-**Parameters:**
-
-- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
-- `cmd` [(map[string]interface{})](https://go.dev/blog/maps): The command to execute.
-
-**Returns:**
-
-- [(map[string]interface{})](https://pkg.go.dev/builtin#string): The command response.
-- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
-
-**Example:**
-
-```go {class="line-numbers linkable-line-numbers"}
-myMlmodelSvc, err := mlmodel.FromProvider(machine, "my_mlmodel_svc")
-
-command := map[string]interface{}{"cmd": "test", "data1": 500}
-result, err := myMlmodelSvc.DoCommand(context.Background(), command)
-```
-
-For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/resource#Resource).
-
-{{% /tab %}}
-{{< /tabs >}}
-
 ### GetStatus
 
 Get the current status of the ML model service as a map of key-value pairs describing its state.
@@ -193,7 +159,7 @@ Get the current status of the ML model service as a map of key-value pairs descr
 
 **Returns:**
 
-- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), viam.utils.ValueTypes]): :   The status of the service.
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.utils.ValueTypes](https://python.viam.dev/autoapi/viam/utils/index.html#viam.utils.ValueTypes)]): The status of the service.
 
 **Example:**
 
@@ -241,7 +207,7 @@ Get the `ResourceName` for this instance of the ML model service.
 
 **Returns:**
 
-- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): :   The ResourceName of this Resource.
+- ([viam.proto.common.ResourceName](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.ResourceName)): The ResourceName of this Resource.
 
 **Example:**
 

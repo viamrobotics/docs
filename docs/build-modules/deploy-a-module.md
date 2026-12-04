@@ -75,7 +75,7 @@ The target machine must be online (visible in the Viam app). The CLI connects ov
 **Useful flags:**
 
 - `--file <path>` uploads a pre-built tarball without running the build step or requiring `build.path` in `meta.json`. Use this when you build the archive outside the CLI (for example, in CI or with a custom script).
-- `--no-build` skips the build step if you already built the archive manually with `bash build.sh`. Unlike `--file`, this still requires `build.path` in `meta.json` to locate the archive.
+- `--no-build` skips the build step if you already built the archive manually (for example, with `bash build.sh` or `make module.tar.gz`). Unlike `--file`, this still requires `build.path` in `meta.json` to locate the archive.
 - `--local` runs the module from source files on your laptop instead of shipping a tarball. Use this only when the target machine is your laptop. In `--local` mode, `viam module restart` picks up Python source edits without a rebuild.
 
 For the full hot-reload walkthrough including how it fits into the development loop, see [Test locally](/build-modules/write-a-driver-module/#3-test-locally) on the driver-module page.
@@ -112,27 +112,24 @@ For the full `meta.json` field reference, see [Module reference](/build-modules/
 
 ### Review the build scripts
 
-The generator creates build and setup scripts. The defaults work for typical Python and Go modules. Review and customize them if you need additional build steps (for example, compiling native extensions or installing system packages).
+The generator creates build and setup files. The defaults work for typical Python and Go modules. Review and customize them if you need additional build steps (for example, compiling native extensions or installing system packages).
 
 {{< tabs >}}
 {{% tab name="Python" %}}
 
-| File       | Purpose                                              |
-| ---------- | ---------------------------------------------------- |
-| `setup.sh` | Installs Python dependencies from `requirements.txt` |
-| `build.sh` | Packages the module into a `.tar.gz` archive         |
-| `run.sh`   | Entrypoint script that starts the module             |
+| File       | Purpose                                                                                  |
+| ---------- | ---------------------------------------------------------------------------------------- |
+| `setup.sh` | Installs Python dependencies from `requirements.txt`                                     |
+| `build.sh` | Builds a standalone executable with PyInstaller and packages it into a `.tar.gz` archive |
 
 {{% /tab %}}
 {{% tab name="Go" %}}
 
-| File       | Purpose                                                               |
-| ---------- | --------------------------------------------------------------------- |
-| `setup.sh` | Installs build dependencies (Go modules are typically self-contained) |
-| `build.sh` | Cross-compiles the binary and packages it into a `.tar.gz` archive    |
-| `Makefile` | Local build targets                                                   |
+| File       | Purpose                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------------------------- |
+| `Makefile` | `make setup` runs `go mod tidy`; `make module.tar.gz` cross-compiles the binary and packages it into an archive |
 
-The generated `build.sh` uses `GOOS` and `GOARCH` environment variables to cross-compile for the target platform. Cloud build sets these automatically.
+The generated `meta.json` runs `make setup` and `make module.tar.gz` as its build commands. The `Makefile` passes `VIAM_BUILD_OS` and `VIAM_BUILD_ARCH` to `go build` as `GOOS` and `GOARCH`. Cloud build sets these automatically.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -346,7 +343,7 @@ That's the first deploy. To release new versions, pin a machine to a specific ve
 
 - Check the **Actions** tab in your GitHub repository for the build log.
 - If your repository's default branch is not `main` (for example, it uses `master`), pass `--ref master` to `viam module build start`.
-- Verify your `setup.sh` and `build.sh` scripts work locally.
+- Verify your build works locally (`./setup.sh && ./build.sh` for Python, `make setup && make module.tar.gz` for Go).
 - Confirm the `build.path` in `meta.json` matches the actual output location.
 - Ensure the GitHub secrets are set and not expired.
 
@@ -451,6 +448,91 @@ If your model implements DoCommand, document each supported command.
   "offset": 1.5
 }
 ```
+````
+
+{{< /expand >}}
+
+{{< expand "Composite model README template" >}}
+
+A [composite model](/build-modules/composite-models/) serves several APIs, so its README also tells users that it's one device, which APIs it serves, and how its shared methods behave.
+`markdown_link` is set per model, so a composite gets one README section, not one per API.
+In the **Data capture** table, list every method of every API that users can capture from your model, including shared methods such as `GetWorldPose` and `DoCommand`.
+
+````md
+# Model `my-org:my-device-module:my-device`
+
+A camera with a built-in IMU.
+This model serves two APIs from one device:
+
+- `rdk:component:camera`
+- `rdk:component:movement_sensor`
+
+Requires `viam-server` v1.17.0 or later.
+
+## Configuration
+
+Add this model to your machine once.
+Set `api` to either of the APIs above; the machine serves both.
+Don't add a second entry for the other API: each entry is a separate instance that opens the same hardware.
+
+```json
+{
+  "name": "my-device",
+  "api": "rdk:component:camera",
+  "model": "my-org:my-device-module:my-device",
+  "attributes": {}
+}
+```
+
+### Attributes
+
+| Name | Type | Required | Description |
+| ---- | ---- | -------- | ----------- |
+
+## Methods
+
+| API             | Implemented methods                                     |
+| --------------- | ------------------------------------------------------- |
+| Camera          | `GetImages`, `GetProperties`                            |
+| Movement sensor | `GetOrientation`, `GetAngularVelocity`, `GetProperties` |
+
+Methods not listed return an error.
+`GetProperties` returns the camera's properties through the camera API and the IMU's through the movement sensor API.
+
+## DoCommand
+
+`DoCommand` behaves the same whether you call it through the camera or the movement sensor API.
+
+### Example DoCommand
+
+```json
+{
+  "command": "set_exposure",
+  "exposure_ms": 10
+}
+```
+
+## Frame
+
+The device has one frame, set in this entry's `frame` field.
+
+## Data capture
+
+Configure capture on this one entry.
+Each captured method is tagged with the API in the **Captured under** column.
+
+| Method                           | Captured under                            |
+| -------------------------------- | ----------------------------------------- |
+| `GetImages`                      | Camera                                    |
+| `Orientation`, `AngularVelocity` | Movement sensor                           |
+| `GetWorldPose`, `DoCommand`      | The API in the config entry's `api` field |
+
+To capture `GetWorldPose` or `DoCommand` under another API, set the capture method's `name` to that API and the resource name, for example `rdk:component:movement_sensor/my-device`.
+
+## Use from code
+
+Get the device with each API's usual getter, for example the camera and movement sensor getters in the Go and Python SDKs.
+In Go, `resource.NamedFromProvider` returns one handle that serves both APIs.
 ````
 
 {{< /expand >}}

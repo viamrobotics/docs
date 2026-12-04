@@ -8,7 +8,6 @@ capabilities: ["sdks", "ml-training"]
 diataxis: reference
 tags: ["cloud", "sdk", "viam-server", "networking", "apis", "ml model", "ml"]
 aliases:
-  - /dev/reference/apis/ml-training-client/
   - /program/apis/ml_training-client/
   - /build/program/apis/ml-training-client/
   - /appendix/apis/ml-training-client/
@@ -21,6 +20,8 @@ The ML training API allows you to get information about and cancel ML training j
 The ML training client API supports the following methods:
 
 {{< readfile "/static/include/app/apis/generated/mltraining-table.md" >}}
+
+To train on a [sequence dataset](/train/create-a-dataset/), use `SubmitCustomTrainingJob`. `SubmitTrainingJob` rejects sequence datasets.
 
 ## Establish a connection
 

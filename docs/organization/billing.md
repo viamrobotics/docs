@@ -17,13 +17,16 @@ aliases:
 The billing page shows your organization's current usage, payment method, and invoice history.
 You must be an organization owner to access it.
 
-To open the billing page, click the organization name in the top navigation bar and select **Payment and billing**.
+To open the billing page, click the organization name in the top navigation bar and select **Payment & Billing**.
+The page has two tabs: **Overview**, which holds every section on this page except data usage, and [**Data usage**](#check-data-usage).
 
 ## Understand your usage
 
 The billing page displays three sections about your current and upcoming charges:
 
-**Current month usage**: your total charges so far for the current billing period.
+**Monthly usage**, headed with the month's name (for example, **December usage**): your total charges so far for the current billing period.
+If your organization is on a Pro or Max plan, a **Pro** or **Max** label next to this heading shows which plan it's on.
+Organizations on other plans don't see a label.
 
 **Next invoice**: the date and estimated amount of your next invoice.
 
@@ -38,7 +41,16 @@ Resource types include:
 | Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                              |
 | Other         | Remote control sessions, per-machine charges, trigger notifications                                                        |
 
-For pricing details, see [Viam pricing](https://www.viam.com/product/pricing).
+For pricing details, see [Viam pricing](https://www.viam.com/pricing).
+
+## Check data usage
+
+The **Data usage** tab shows how much data the machines in your organization have synced to Viam in the last 48 hours:
+
+- **Binary Upload - 48hr** and **Tabular Upload - 48hr**: the total binary and tabular data uploaded, in MB.
+- **Binary data sync - 48 hours** and **Tabular data sync - 48 hours**: hourly charts of the same uploads.
+
+The statistics update every hour.
 
 ## Manage your payment method
 
@@ -60,6 +72,23 @@ To replace the payment method on file, remove the existing one and add a new one
 
 Add the new payment method immediately after removing the old one.
 Organizations without a valid payment method may experience service limitations.
+
+## Apply a promo code
+
+A promo code adds a one-time credit to your organization's balance.
+You can apply each promo code to an organization once.
+Codes are not case-sensitive.
+
+1. On the billing page, under **Payment method**, enter the code in the **Promo code** field.
+1. Click **Apply**.
+
+A confirmation shows the amount of credit added.
+If the code was already applied to this organization, has expired, or does not exist, an error appears under the field instead.
+
+Viam takes the one-time credit off each monthly invoice until the balance runs out.
+The credit applies after any recurring credit and before sales tax.
+If the credit covers the whole invoice, no payment is due for it.
+While you have a balance, the monthly usage section shows how much one-time credit applies this month and how much remains, and invoice PDFs list it as a **One-time credit** line.
 
 ## View and download invoices
 
@@ -91,7 +120,7 @@ You can receive an email notification when your monthly spend exceeds a threshol
 1. Click **Set amount**.
 1. Enter a monthly threshold in dollars.
 
-When your current month's usage exceeds this amount, you receive an email notification.
+When your usage for the current month, after any one-time credit from a [promo code](#apply-a-promo-code), exceeds this amount, you receive an email notification.
 
 ## Free credits
 

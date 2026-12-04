@@ -9,11 +9,11 @@ Create a new dataset.
 
 - `name` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The name of the dataset being created.
 - `organization_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization where the dataset is being created. To find your organization ID, visit the organization settings page.
-- `type` (viam.proto.app.dataset.DatasetType.ValueType) (optional): The membership kind for the new dataset. Defaults to DATASET_TYPE_BINARY_DATA when unset.
+- `type` ([viam.proto.app.dataset.DatasetType.ValueType](https://python.viam.dev/autoapi/viam/proto/app/dataset/index.html#viam.proto.app.dataset.DatasetType)) (optional): The membership kind for the new dataset. Defaults to DATASET_TYPE_BINARY_DATA when unset.
 
 **Returns:**
 
-- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): :   The dataset ID of the created dataset.
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The dataset ID of the created dataset.
 
 **Example:**
 
@@ -53,7 +53,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<string>): The ID of the dataset.
+- (Promise\<string>): The ID of the dataset.
 
 **Example:**
 
@@ -152,7 +152,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -251,7 +251,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<void>)
+- (Promise\<void>)
 
 **Example:**
 
@@ -309,11 +309,11 @@ Get the datasets in an organization.
 **Parameters:**
 
 - `organization_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the organization you’d like to retrieve datasets from. To find your organization ID, visit the organization settings page.
-- `dataset_type` (viam.proto.app.dataset.DatasetType.ValueType) (optional): Optional filter on dataset type. If not provided, all dataset types will be returned.
+- `dataset_type` ([viam.proto.app.dataset.DatasetType.ValueType](https://python.viam.dev/autoapi/viam/proto/app/dataset/index.html#viam.proto.app.dataset.DatasetType)) (optional): Optional filter on dataset type. If not provided, all dataset types will be returned.
 
 **Returns:**
 
-- ([Sequence[viam.proto.app.dataset.Dataset]](https://python.viam.dev/autoapi/viam/gen/app/data/v1/data_pb2/index.html#viam.gen.app.data.v1.data_pb2.Sequence)): :   The list of datasets in the organization.
+- (Sequence[[viam.proto.app.dataset.Dataset](https://python.viam.dev/autoapi/viam/proto/app/dataset/index.html#viam.proto.app.dataset.Dataset)]): The list of datasets in the organization.
 
 **Example:**
 
@@ -351,7 +351,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Returns:**
 
-- (Promise<Dataset[]>): The list of datasets in the organization.
+- (Promise\<Dataset[]>): The list of datasets in the organization.
 
 **Example:**
 
@@ -413,7 +413,7 @@ Get a list of datasets using their IDs.
 
 **Returns:**
 
-- ([Sequence[viam.proto.app.dataset.Dataset]](https://python.viam.dev/autoapi/viam/gen/app/data/v1/data_pb2/index.html#viam.gen.app.data.v1.data_pb2.Sequence)): :   The list of datasets.
+- (Sequence[[viam.proto.app.dataset.Dataset](https://python.viam.dev/autoapi/viam/proto/app/dataset/index.html#viam.proto.app.dataset.Dataset)]): The list of datasets.
 
 **Example:**
 
@@ -446,11 +446,11 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 
 **Parameters:**
 
-- `ids` (string) (required): The list of IDs of the datasets.
+- `ids` (string[]) (required): The list of IDs of the datasets.
 
 **Returns:**
 
-- (Promise<Dataset[]>): The list of datasets.
+- (Promise\<Dataset[]>): The list of datasets.
 
 **Example:**
 
@@ -492,6 +492,91 @@ _viam = await Viam.withApiKey(
 ```
 
 For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/DataClient/listDatasetsByIDs.html).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### StartSequenceDatasetExport
+
+Start an asynchronous export of a sequence dataset. Returns a job ID to poll with GetSequenceDatasetExport.
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `dataset_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The ID of the sequence dataset to export.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)): The job ID of the export job.
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/data_client/index.html#viam.app.data_client.DataClient.start_sequence_dataset_export).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `datasetId` (string) (required): The ID of the sequence dataset to export.
+
+**Returns:**
+
+- (Promise\<string>): The job ID of the export job.
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const jobId = await dataClient.startSequenceDatasetExport('12ab3de4f56a7bcd89ef0ab1');
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/DataClient.html#startsequencedatasetexport).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### GetSequenceDatasetExport
+
+Get the status of a sequence dataset export job. When the job completes, the response includes a short-lived URL for downloading a zip of Parquet files.
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `job_id` ([str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str)) (required): The job ID returned by start_sequence_dataset_export.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- ([viam.proto.app.dataset.GetSequenceDatasetExportResponse](https://python.viam.dev/autoapi/viam/proto/app/dataset/index.html#viam.proto.app.dataset.GetSequenceDatasetExportResponse)): The export job status and details, including:
+    :   * job\_id: The ID of the export job.
+        * status: The current status (UNSPECIFIED, RUNNING, COMPLETED, or FAILED).
+        * download\_url: A short-lived signed URL for downloading the export (only when COMPLETED).
+        * expires\_at: When the download\_url expires (only when COMPLETED).
+        * error\_message: Error description if the job failed (only when FAILED).
+        * created\_at: When the job was created.
+        * completed\_at: When the job completed (if applicable).
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/data_client/index.html#viam.app.data_client.DataClient.get_sequence_dataset_export).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `jobId` (string) (required): The ID of the export job.
+
+**Returns:**
+
+- (Promise\<[GetSequenceDatasetExportResponse](https://ts.viam.dev/interfaces/GetSequenceDatasetExportResponse.html)>): The current status of the export job.
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const status = await dataClient.getSequenceDatasetExport('job-id');
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfaces/DataClient.html#getsequencedatasetexport).
 
 {{% /tab %}}
 {{< /tabs >}}

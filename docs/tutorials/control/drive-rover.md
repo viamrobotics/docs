@@ -4,7 +4,7 @@ linkTitle: "Drive your rover"
 type: "docs"
 description: "Use a Viam SDK to program a rover to move in a square."
 capabilities: ["hw-mobility", "sdks", "docs"]
-diataxis: tutorial
+diataxis: workshop
 videos:
   ["/tutorials/try-viam-sdk/image1.webm", "/tutorials/try-viam-sdk/image1.mp4"]
 videoAlt: "A Viam Rover driving in a square"
@@ -37,7 +37,7 @@ You will learn:
 - How to use the base API to move a rover in a square
 
 {{< alert title="No hardware?" color="alert" >}}
-If you are new to Viam, we recommend taking our free [Viam 101 course](https://www.viam.com/viam-101) to try Viam in a simulation environment, no hardware required.
+If you are new to Viam, we recommend taking our free [Viam 101 course](https://www.viam.com/education) to try Viam in a simulation environment, no hardware required.
 You can also try the [Quality Inspection tutorial](/try/quality-inspection/overview/), which uses a Gazebo simulation.
 {{< /alert >}}
 
@@ -753,13 +753,13 @@ int main() {
 
     // TODO: Replace "<MACHINE-ADDRESS>" with address from the CONNECT tab.
     std::string host("<MACHINE-ADDRESS>");
-    DialOptions dial_opts;
+    ViamChannel::Options dial_opts;
     // TODO: Replace "<API-KEY-ID>" with your machine's API key ID
     dial_opts.set_entity(std::string("<API-KEY-ID>"));
     // TODO: Replace "<API-KEY>" with your machine's API key
     Credentials credentials("api-key", "<API-KEY>");
     dial_opts.set_credentials(credentials);
-    boost::optional<DialOptions> opts(dial_opts);
+    std::optional<ViamChannel::Options> opts(dial_opts);
     Options options(0, opts);
 
     auto machine = RobotClient::at_address(host, options);
@@ -1184,7 +1184,7 @@ class _RobotScreenState extends State<RobotScreen> {
 {{% tab name="C++" %}}
 
 ```cpp {class="line-numbers linkable-line-numbers"}
-#include <boost/optional.hpp>
+#include <optional>
 #include <string>
 #include <vector>
 #include <iostream>
@@ -1220,13 +1220,13 @@ int main() {
 
     // TODO: Replace "<MACHINE-ADDRESS>" with address from the CONNECT tab.
     std::string host("<MACHINE-ADDRESS>");
-    DialOptions dial_opts;
+    ViamChannel::Options dial_opts;
     // TODO: Replace "<API-KEY-ID>" with your machine's API key ID
     dial_opts.set_entity(std::string("<API-KEY-ID>"));
     // TODO: Replace "<API-KEY>" with your machine's API key
     Credentials credentials("api-key", "<API-KEY>");
     dial_opts.set_credentials(credentials);
-    boost::optional<DialOptions> opts(dial_opts);
+    std::optional<ViamChannel::Options> opts(dial_opts);
     Options options(0, opts);
 
     auto machine = RobotClient::at_address(host, options);
