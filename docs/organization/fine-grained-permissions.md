@@ -158,10 +158,6 @@ Because a sub-part's policy doesn't limit what the main part forwards, control a
 Give resources on different parts different names.
 If the main part and a sub-part both have a resource with the same name, the main part logs a name collision error, and the sub-part's resource is hidden behind the main part's own.
 
-<!-- TODO(verify, DOCS-4936): the multi-part behavior above was observed on a test machine on 2026-11-06 (viam-server v1.15.0, a main part and a sub-part; see the "Cloud, multi-part" items in the test plan in PR 5429). A name collision was observed too: the main part logged "Resource name collision with a remote resource; the remote resource will be hidden until the collision is fixed. Rename the resource or add a prefix to the remote", and which camera answered a call was inferred, not proven. Still open: a remote configured by hand with a prefix, where `<sub-part>:<name>` could be the real name, and a fragment imported with a prefix. -->
-
-<!-- TODO(verify, DOCS-4936): the cloud behavior in this section was checked on 2026-11-06 in the viam-dev org (flag on); the checked items are in the test plan in PR 5429. The schema is read from the app's data/access_policy.go on main. Version behavior is from the app source (access_policy_render.go) and the app UI: a part below viam-server v1.14.0, or with an unknown version, is sent no rules, and the Caution at the top of this section says so. Revisit the Caution if APP-18554 lands, which would treat a part that reports no version as enforcing after the global flag flip; the page deliberately doesn't say what happens with no version. Still unchecked: that a v1.14.0 release candidate counts as too old, that grants from fragments combine as the page says, operators as distinct from owners, a member viewing video, removing a grant closing open streams, and turning the flag off. Delete this comment when those pass. -->
-
 ## Define permissions in a local configuration file
 
 If you run `viam-server` from a local configuration file instead of managing the machine in the Viam app, you write the rules `viam-server` enforces directly, in the `auth` section of the file.
@@ -270,7 +266,3 @@ A `default` entry covers any authenticated caller that has no entry of its own:
 
 A caller's own entry replaces the `default` entry, it doesn't add to it.
 The Viam app's access policy has no `default` entry.
-
-<!-- TODO(verify, DOCS-4936): the local-config behavior was checked on 2026-11-06 against a local viam-server v1.15.0 (see the "Local config file" items in the test plan in PR 5429). Still unverified: whether an `app-user-id` entry matches an app user, the signaling and reflection exemptions, that `user_permissions` takes no wildcards, and that an older viam-server skips an entry that has only `users`. -->
-
-<!-- TODO(DOCS-4936): content from the closed docs PR 5389 not carried over yet. (1) Where to find the IDs a grant needs: an API key ID from the API keys page, a user ID from the `user_id` field of `ListOrganizationMembers` (`GetUserIDByEmail` is Viam-staff only). (2) A caution that app pages such as the CONTROL tab connect as your user, so a member opening them needs grants for the methods those pages call; the `unauthorized request` logs list them. (3) The claim that calls from modules running on the machine aren't checked, which was never verified. (4) Fragments, left out on purpose: a fragment can carry an `access_policy` (the Machine settings block in the fragment builder has an access policy tab); grants from a fragment and the part are unioned; the scalar `allow_legacy_location_secret` is overridden by the part's own value; the fragment UI is behind the same flag. None of it was tested. -->
