@@ -6,6 +6,7 @@ layout: "docs"
 weight: 75
 date: "2026-11-03"
 description: "Teach an xArm6 to stack blocks with robot learning: record demonstrations with an SO-ARM101 leader, train an ACT policy in the cloud, and deploy it."
+# The imgproc on 08-wrap-up.md publishes this image. Keep it there, or this card image 404s.
 images: ["/tutorials/xarm-act-stacking/hero-rollout.jpg"]
 imageAlt: "The xArm6 lowering the red block onto the green block while running the trained policy, with the SO-ARM101 leader arm idle behind it."
 capabilities:

@@ -16,6 +16,8 @@ prev: "/tutorials/xarm-act-stacking/evaluate-and-iterate/"
 
 You've finished the Teach an xArm6 to Stack Blocks workshop. Starting from a leader arm and a follower arm, you recorded your own demonstrations, trained a policy on them, and watched the xArm6 stack the red block on the green one on its own.
 
+{{< imgproc src="/tutorials/xarm-act-stacking/hero-rollout.jpg" resize="1200x" declaredimensions=true alt="The xArm6 lowering the red block onto the green block while running the trained policy, with the SO-ARM101 leader arm idle behind it." >}}
+
 ## What you built {#what-you-built}
 
 - **Milestone one.** You trained an ACT (Action Chunking with Transformers) model version from your own demonstrations, and it's now in the registry as `xarm-stacking`.
