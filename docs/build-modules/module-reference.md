@@ -298,6 +298,21 @@ if __name__ == '__main__':
     asyncio.run(Module.run_from_registry())
 ```
 
+The default `new()` on `EasyResource` only creates the instance and sets its name.
+Before Python SDK v0.60.0, it also called `reconfigure(config, dependencies)` on the new
+instance. If your module was written for an earlier version and reads its configuration in
+`reconfigure()`, that method no longer runs when the resource is created. Override `new()`
+and call `reconfigure()` from it yourself:
+
+```python
+@classmethod
+def new(cls, config: ComponentConfig,
+        dependencies: Mapping[ResourceName, ResourceBase]) -> Self:
+    instance = cls(config.name)
+    instance.reconfigure(config, dependencies)
+    return instance
+```
+
 ### Useful functions
 
 | Function                          | Description                                                      |
