@@ -59,7 +59,7 @@ Your trained model is in the registry, so you can add it from the Blocks dialog.
 
    `viam-server` replaces `${packages.ml_model.xarm-stacking}` with the real path to the downloaded model before the module sees the config. `device` defaults to `auto`, which tries `cuda`, then `mps`, then `cpu`. Add it only to force one.
 
-   The module's LeRobot version has to match the one that trained your model. `viam-labs:vla` 0.6.0 runs LeRobot 02655292c, the same as the training container from Phase 5. If the module card shows a newer version, pin it to 0.6.0. The module needs `git` and `curl` on the machine. Without them, its setup fails, and `viam-server` keeps running your previous configuration until you install them.
+   The module's LeRobot version has to match the one that trained your model. `viam-labs:vla` 0.6.0 runs LeRobot 02655292c, the same as the training container from [Phase 5](/tutorials/xarm-act-stacking/train-a-policy/). If the module card shows a newer version, pin it to 0.6.0. The module needs `curl` and `git` on the machine. Without `curl`, the module's setup fails. Without `git`, setup succeeds, but `act-policy` reports `"state": "failed"` with an error naming `git` when it tries to install LeRobot.
 
 4. Save. The model downloads and loads in the background. The first time the policy loads, it also installs PyTorch and LeRobot, which takes several minutes and needs network access. Later loads skip the install. In the `act-policy` DoCommand test panel, send this until `state` is `ready`:
 
@@ -165,7 +165,7 @@ Add the controller service from the same module:
 
 The policy returns 20 actions at a time, 2 seconds of motion at 10 Hz. The controller places each action on a timeline: action 1 is due one tick after the camera frame it came from, action 2 two ticks after, and so on. Each tick, the arm moves to whichever action is due.
 
-The controller asks for the next chunk before the current one runs out. It measures how long inference takes and fires the next request early enough that the new chunk lands while the arm is still moving, then blends it in over two ticks. Actions whose moment has passed are skipped, never run late.
+The controller asks for the next chunk before the current one runs out. It measures how long inference takes and fires the next request early enough that the new chunk lands while the arm is still moving, then blends it in over two ticks. When chunks land in time, actions whose moment has passed are skipped, never run late.
 
 If inference takes too long, the next chunk can't land in time. When twice the inference time, plus four ticks, reaches the 2-second chunk, the controller switches to the `sequential` regime: the arm finishes each chunk, stops, waits for the next one, then moves again.
 

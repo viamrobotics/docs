@@ -42,13 +42,13 @@ A capture control sensor tells the data management service what to capture and w
 
 The sensor turns on capture configs that already exist on each component. `cell.json` gives each of the four components a `data_manager` capture config at 10 Hz, disabled, so nothing is captured until the sensor turns it on. The gripper's config also carries the `DoCommand` input `{"get": true}`, which returns the gripper's state, because a capture control entry can't carry an input. For the capture config fields, see the [data capture reference](/data/reference/#capture-and-sync-configuration).
 
-Every listed resource runs at the same 10 Hz, because training rejects sequences with mixed rates. While the sensor lists a component, the sensor's frequency overrides that component's own capture frequency. It leaves the rest of your component configuration unchanged. The webapp sends the rate from its **FPS** (frames per second) session setting, which defaults to 10; leave it there. Don't set `default_capture_frequency_hz` on the sensor: a nonzero default captures continuously, even between episodes.
+Every listed resource runs at the same 10 Hz, so each frame lines up across the arm, gripper, and both cameras. Training works best when every sequence shares the same rate. While the sensor lists a component, the sensor's frequency overrides that component's own capture frequency. It leaves the rest of your component configuration unchanged. The webapp sends the rate from its **FPS** (frames per second) session setting, which defaults to 10; leave it there. Don't set `default_capture_frequency_hz` on the sensor: a nonzero default captures from when the machine starts until your first episode ends.
 
 For every attribute and command, see [Start and stop capture on demand](/data/capture-sync/capture-on-demand/).
 
 ## Connect it to the data manager {#connect-it-to-the-data-manager}
 
-Your machine has no data management service yet, so add one. Point it at the sensor with `capture_control_sensor`:
+Your machine has no data management service yet, so add one. In JSON mode, add this to the `services` array. It points the service at the sensor with `capture_control_sensor`:
 
 ```json
 {
@@ -75,7 +75,7 @@ The app always signals through `app.viam.com`, so the machine and your browser n
 Under **Robot setup**, choose the home set: `follower-home` and `leader-home`. The app finds the teleop service on its own: it uses any generic service that answers `{"command": "status"}` with a boolean `running`, and it needs exactly one. Your `teleop` service from [Phase 2](/tutorials/xarm-act-stacking/configure-the-cell/) qualifies.
 
 {{< checkpoint >}}
-Under **Robot setup**, the app lists `teleop` as the teleop service, and pressing **T** starts and stops teleop. If the app finds no teleop service, or more than one, check that exactly one generic service answers `status`.
+The **Teleop** pill is enabled, and pressing **T** turns teleop on and off. If the app finds no teleop service, or more than one, check that exactly one generic service answers `status`.
 {{< /checkpoint >}}
 
 ## Add the task {#add-the-task}

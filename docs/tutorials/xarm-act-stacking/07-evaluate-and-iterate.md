@@ -18,7 +18,7 @@ capabilities: ["ml-training", "sequences", "datasets", "docs"]
 diataxis: workshop
 ---
 
-This phase is optional. Phase 6 already gave you a working policy that stacks a block with no human input; here you make it measurably better. You run a batch of scored rollouts, find where the policy fails, record demonstrations aimed at those failures, retrain, and compare.
+This phase is optional. [Phase 6](/tutorials/xarm-act-stacking/deploy-the-policy/) already gave you a working policy that stacks a block with no human input; here you make it measurably better. You run a batch of scored rollouts, find where the policy fails, record demonstrations aimed at those failures, retrain, and compare.
 
 ## Add the episode runner {#add-the-episode-runner}
 
@@ -99,7 +99,7 @@ Sort your failures by start and by type. To see why a rollout failed, open **Epi
 
 ## Record targeted demonstrations {#record-targeted-demonstrations}
 
-Record 15 to 20 more episodes aimed at your failure cases. For example, if both rollouts near the base failed, record several episodes that start near the base. Use the same task, `stack the red block on the green block`, and leave **FPS** at 10, so the new episodes match the old ones. Training rejects sequences with mixed rates.
+Record 15 to 20 more episodes aimed at your failure cases. For example, if both rollouts near the base failed, record several episodes that start near the base. Use the same task, `stack the red block on the green block`, and leave **FPS** at 10, so the new episodes match the old ones. Training works best when every sequence shares the same rate.
 
 End the policy session with **Esc**, so only one thing drives the xArm. Then press **T** to start teleop. Follow [Phase 3](/tutorials/xarm-act-stacking/record-demonstrations/) to record, and review the new episodes the way you did in [Phase 4](/tutorials/xarm-act-stacking/review-and-build-a-dataset/#review-in-the-webapp): tag each one `review:keep` or discard it.
 

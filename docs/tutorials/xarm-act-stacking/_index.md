@@ -3,9 +3,11 @@ title: "Teach an xArm6 to Stack Blocks"
 linkTitle: "Teach an xArm6 to Stack Blocks"
 type: "docs"
 layout: "docs"
-weight: 70
+weight: 75
 date: "2026-11-03"
-description: "A hands-on robot learning workshop: teleoperate an xArm6 with an SO-ARM101 leader, record demonstrations, train an ACT policy in the cloud, and deploy it so the arm stacks blocks on its own."
+description: "Teach an xArm6 to stack blocks with robot learning: record demonstrations with an SO-ARM101 leader, train an ACT policy in the cloud, and deploy it."
+images: ["/tutorials/xarm-act-stacking/hero-rollout.jpg"]
+imageAlt: "The xArm6 lowering the red block onto the green block while running the trained policy, with the SO-ARM101 leader arm idle behind it."
 capabilities:
   [
     "teleop",
