@@ -126,7 +126,7 @@ The leader's base doesn't face the same way as the world frame.
 Turn the leader so its base faces the same way as the follower's, then engage again.
 {{% /expand %}}
 
-{{% expand "Engaging fails with the teleop pipeline reports an error" %}}
+{{% expand `Engaging fails with "the teleop pipeline reports an error"` %}}
 The service won't engage while the motion service's teleop pipeline reports an error, such as an arm fault or an emergency stop.
 The text after `not starting:` says what's wrong.
 Clear the fault on the follower, then engage again.

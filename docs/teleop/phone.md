@@ -61,6 +61,8 @@ Make sure that gripper is mounted on the arm you chose, or the other arm moves.
    The arm moves by as much as your phone has moved and turned since you pressed.
 1. Let go to stop.
    The arm stops where it is.
+   The arm also stops if AR tracking drops for more than half a second or you leave the app.
+   Press the control area again to continue.
 
 To move the arm farther than you can reach in one hold, let go, move your phone back, and press again.
 Each new hold starts from where the arm is.

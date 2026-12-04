@@ -87,7 +87,7 @@ Either way, the machine and your browser need internet access.
 
 In the app, choose the home set (the arm-position-saver switches that **H** sends home) and your capture control sensor as the **Controller**.
 Then set the session's FPS, number of episodes, episode length and reset time, and add a task for each thing you'll demonstrate, such as "put the block in the box".
-Use the same FPS for every session you'll train on together: training samples every episode at one rate, so an episode recorded at a lower rate loses frames.
+Use the same FPS for every session you'll train on together: training converts every episode at one FPS, so an episode recorded at a different FPS gets the wrong timing.
 Each episode's task becomes its instruction in the dataset.
 
 ## 4. Record episodes {#record-episodes}

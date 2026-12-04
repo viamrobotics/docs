@@ -88,14 +88,14 @@ A leader arm with five joints can't copy its joint angles onto a follower with s
 Even arms with the same number of joints differ in link lengths and joint layout, so the same angles put their tools in different places.
 Mapping the tool's pose and solving for the follower's joints is what lets one arm drive another.
 
-|             | Joint mirroring                       | Pose mirroring                                                                          |
-| ----------- | ------------------------------------- | --------------------------------------------------------------------------------------- |
-| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller                                     |
-| Arms        | Identical leader and follower         | Any leader or hand onto a six-joint follower with a frame                               |
-| Path        | Straight to the follower's joints     | Motion service planning                                                                 |
-| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                                                    |
-| Latency     | Lowest                                | Planning adds some                                                                      |
-| Stops when  | 10 consecutive errors, or you stop it | `viam:teleop`: see [When teleop fails](#when-teleop-fails). Mobile app: when you let go |
+|             | Joint mirroring                       | Pose mirroring                                                                                                              |
+| ----------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Used by     | `devrel:so101:teleop`                 | `viam:teleop`, the Viam mobile app's arm controller                                                                         |
+| Arms        | Identical leader and follower         | Any leader or hand onto a six-joint follower with a frame                                                                   |
+| Path        | Straight to the follower's joints     | Motion service planning                                                                                                     |
+| Speed limit | None once streaming                   | 250 mm/s and 180°/s in `viam:teleop`                                                                                        |
+| Latency     | Lowest                                | Planning adds some                                                                                                          |
+| Stops when  | 10 consecutive errors, or you stop it | `viam:teleop`: see [When teleop fails](#when-teleop-fails). Mobile app: when you let go, lose AR tracking, or leave the app |
 
 Pose mirroring needs a follower with six or more joints.
 A five-joint follower such as the SO-101 can reach a point from only a few orientations, so most poses a leader or hand produces have no inverse kinematics solution, and the session stops with a `zero IK solutions produced` error.
