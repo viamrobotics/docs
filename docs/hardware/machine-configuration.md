@@ -131,10 +131,10 @@ dialog. The dialog shows how the saved configuration differs from your edits
   configuration.
 
 In either view, you can also describe a change in plain language and have the
-[AI assistant](/hardware/ai-assistant/) stage it for you to review and save.
+[AI assistant](/hardware/ai-assistant/) make and save it for you.
 
 ## Related
 
-- [Configure a machine with the AI assistant](/hardware/ai-assistant/): describe a change and review the staged edit the assistant proposes.
+- [Configure a machine with the AI assistant](/hardware/ai-assistant/): describe a change and check what the assistant saves.
 - [Add a component](/hardware/common-components/): find the right type and follow step-by-step guides for each component.
 - [Fragments](/hardware/fragments/): save and reuse working configurations.
