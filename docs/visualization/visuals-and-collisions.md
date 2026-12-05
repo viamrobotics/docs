@@ -29,7 +29,7 @@ A `Transform` carries four things that together place and style a visual:
 
 - **Reference frame and pose**: the visual's origin.
 - **Geometry** (the `physical_object` field): the shape to draw (a box, sphere,
-  capsule, mesh, or point cloud).
+  capsule, cylinder, mesh, or point cloud).
 - **Metadata**: styling such as color and opacity.
 - **UUID**: a stable identifier for this specific visual.
 
@@ -99,6 +99,7 @@ The supported types are:
 - **box**: dimensions in millimeters
 - **sphere**: a radius
 - **capsule**: a radius and length
+- **cylinder**: a radius and length, with flat ends (requires `viam-server` v1.18.0 or later)
 - **mesh**: an arbitrary triangle mesh
 - **point cloud**: a set of points
 
@@ -109,8 +110,8 @@ sensor data. For guidance on matching a geometry type to a physical object, see 
 
 You build a geometry as a `Geometry` proto, the same type a world state store
 transform and a `WorldState` obstacle both carry. The Python SDK and the Go SDK
-construct that proto directly, with no helper library. The box, sphere, and
-capsule primitives also have a machine config (JSON) form. The transform you
+construct that proto directly, with no helper library. The box, sphere,
+capsule, and cylinder primitives also have a machine config (JSON) form. The transform you
 attach the geometry to supplies its reference frame and pose.
 
 For the constructor for each type, in JSON, Python, and Go, see
