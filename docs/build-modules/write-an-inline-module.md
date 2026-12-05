@@ -68,6 +68,18 @@ Both paths open the same dialog and land you in the same editor.
 The browser opens the code editor with a working template that includes all
 necessary imports and method stubs.
 
+If you create a Generic service module on a machine or fragment whose saved
+configuration already has other components or services, the template also
+includes example code that uses them. For the first enabled resource of each
+API that has a code sample, such as one arm and one camera, the template
+declares an attribute and a required dependency for it, gets the resource in the
+constructor, and calls one of its methods in `do_command` (`DoCommand` in Go).
+The new service's configuration gets those attributes set to the resource names,
+for example `"arm": "my-arm"`. The AI assistant adds the same example when it
+creates a Generic service module. Keep, change, or delete the example code; the
+steps below start from a template without it. A module created from
+**FLEET** > **Modules** has no machine to draw on, so it gets no example.
+
 The editor runs in a cloud sandbox that provides code checking. The sandbox
 starts automatically when the editor opens, and you can edit the code while it
 connects.
