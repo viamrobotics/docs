@@ -4,33 +4,35 @@ title: "Configure a machine with the AI assistant"
 weight: 11
 layout: "docs"
 type: "docs"
-description: "Configure components, services, and modules by describing the change to the AI assistant, then review and save each staged edit."
+description: "Configure components, services, and modules by describing the change to the AI assistant, which saves each configuration edit as it makes it."
 capabilities: ["machine-config"]
 diataxis: how-to
 date: "2026-07-15"
 ---
 
 On any tab of your machine's page in the Viam app, you can describe a
-configuration change in plain language and have the **AI assistant** propose it
+configuration change in plain language and have the **AI assistant** make it
 for you, instead of adding each resource through the form fields or writing the
 JSON by hand. You type a request such as "Add a fake sensor named test-sensor",
-and the assistant replies in a panel and stages the change for you to review.
-The change takes effect on your machine only when you click **Save**.
+and the assistant replies in a panel and saves the change to your machine's
+configuration. Your machine applies the change the next time it fetches its
+configuration.
 
-This page shows how to configure resources with the AI assistant, review each
-staged edit, use the assistant on a fragment, and decide when to reach for it.
+This page shows how to configure resources with the AI assistant, check what it
+saved, use the assistant on a fragment, and decide when to reach for it.
 
 ## What the AI assistant does
 
-The **AI assistant** turns a plain-language request into a proposed
-configuration change that you review before it takes effect.
+The **AI assistant** turns a plain-language request into a configuration
+change and saves it.
 
 - **Where it lives.** The assistant is available on any tab of your machine's
   page and on the [fragment](/hardware/fragments/) configuration page. Open it
   from the **AI assistant** button (sparkle icon) at the bottom right. The
   assistant opens in a panel on the right side of the page.
 - **What it can change.** From your request, the assistant adds, updates, or
-  deletes components, services, modules, remotes, and triggers.
+  deletes components, services, modules, remotes, and triggers, and saves each
+  change as it makes it.
 - **What it can write.** The assistant can create an
   [inline module](/build-modules/write-an-inline-module/) in Python (the
   default) or Go. The module can implement any component or service API that
@@ -38,11 +40,16 @@ configuration change that you review before it takes effect.
   service. If you don't name an API, the assistant creates a Generic service.
   The panel confirms each one with a step such as
   `Created inline module rdk:component:sensor (python)`. The assistant can also
-  read and edit the code of an existing inline module, including changes not
-  yet saved in the editor. A new module is staged like any other edit and is
-  deployed when you save.
+  read and edit the code of an inline module in the saved configuration. It
+  works on the module's saved code, not on unsaved changes in an open code
+  editor. Like configuration edits, a new module and each code change are saved
+  as the assistant makes them. A Go module then starts a cloud build. On a
+  machine, a Python module is deployed to the machine, which restarts the module
+  with the new code when it next fetches its configuration (Windows machines are
+  skipped). On a fragment, a saved Python module is not deployed: the fragment's
+  machines run the module's published versions.
 - **What it can run.** On a machine page (not a fragment), the assistant can
-  propose shell commands for diagnostics such as checking network
+  propose and, after you approve, run shell commands for diagnostics such as checking network
   connectivity, listing USB devices, or reading system information. Each
   command requires your explicit approval before it runs. See
   [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics).
@@ -50,12 +57,13 @@ configuration change that you review before it takes effect.
   unsaved edits and resolved fragments), your machine's status, its logs,
   validation errors, Viam documentation, the module registry, and your
   machine's metadata (operating system, location, and organization), and uses
-  them when it generates a proposal. For example, when you ask it to fix a
-  problem, it reads the error the machine reported and proposes a change that
+  them when it makes a change. For example, when you ask it to fix a
+  problem, it reads the error the machine reported and makes a change that
   addresses it.
 
-The assistant stages every proposal for your review, and you save it or discard
-it (see [Review each staged edit](#review-each-staged-edit-then-save-or-discard)).
+The assistant saves its configuration edits without asking first, so check
+what it changed after each request (see
+[Check what the assistant saved](#check-what-the-assistant-saved)).
 
 The panel also has these controls:
 
@@ -84,29 +92,36 @@ instead of typing your own.
 You can also ask a question rather than request a change. For example, ask the
 assistant to explain what a component does before you add it.
 
-After you send a request, the assistant replies in the panel and stages the
-change: the new or updated resource appears in the Builder marked as modified,
-ready for you to review.
+After you send a request, the assistant saves the change and tells you in the
+panel what it saved. The Builder then shows the saved configuration.
 
-## Review each staged edit, then save or discard
+## Check what the assistant saved
 
-A staged edit is a change the assistant has prepared for your review. You decide
-whether it takes effect.
+The assistant's configuration edits are saved as it makes them, with no
+**Save** step. `viam-server` applies a saved change the next time it fetches its
+configuration. You do not need to restart anything.
 
-When the assistant stages a change, the config toolbar shows **Unsaved changes**
-with **Save** and **Discard** controls:
+1. Read the assistant's reply, which says what it saved.
+2. Review the new or changed resource in the Builder. Confirm the model, name,
+   and attributes match what you asked for.
+3. To change the result, edit the resource by hand, or ask the assistant for
+   another change.
+4. To undo a change, ask the assistant to reverse it, or restore an earlier
+   version from the configuration
+   [history](/monitor/troubleshoot/#revert-to-an-earlier-configuration).
 
-1. Review the modified resource in the Builder. Confirm the model, name, and
-   attributes match what you asked for.
-2. To apply the change, click **Save** (or press **Cmd + S** / **Ctrl + S**).
-   `viam-server` reloads the configuration and initializes the change. You do
-   not need to restart anything.
-3. To reject the change, click **Discard**. The staged edit reverts and your
-   saved configuration is unchanged.
+If you have unsaved edits of your own in the Builder when the assistant saves,
+the page combines the two:
 
-Because every proposal waits for you to save or discard it, you review each
-change before it reaches your machine. You can also edit a staged resource by
-hand in the Builder or in JSON before you save.
+- If your edits and the assistant's change don't conflict, the page adds the
+  saved change to your unsaved edits, and the panel says
+  `Added the saved change to your unsaved edits`. Your edits stay unsaved until
+  you click **Save**.
+- If they conflict, the page leaves your unsaved edits as they are, the Builder
+  shows **Config out of date**, and the panel tells you to review your edits
+  from the out-of-date banner. The assistant can't change your unsaved edits.
+  Choose what to keep as described in
+  [Editing configuration](/hardware/machine-configuration/#editing-configuration).
 
 ## Run shell commands for diagnostics
 
@@ -132,7 +147,8 @@ only on machine pages, not on fragment pages.
 If the machine does not have the shell service configured, the assistant adds
 the
 [`ViamShellDanger` fragment](https://app.viam.com/fragment/b511adfa-80ab-4a70-9bd5-fbb14696b17e/json)
-to enable it and asks you to save the configuration before continuing.
+to enable it, saves the configuration, and checks that the machine has applied
+it before it proposes a command.
 
 ## Use the assistant on a fragment
 
@@ -142,11 +158,12 @@ every machine that uses it.
 
 1. Open the fragment on the **CONFIGURE** tab.
 2. Open the **AI assistant** and describe the change you want, the same way you
-   would for a machine. The assistant stages the edit for you to review.
+   would for a machine. The assistant saves the edit to the fragment.
 
-Changes you save to a fragment apply to every machine that uses the fragment on
-its next config sync, so you can make a shared change once and let it propagate
-across the machines that share the fragment.
+A change saved to a fragment applies to every machine that uses the fragment
+without pinning a version, on its next config sync, so you can make a shared
+change once and let it propagate across the machines that share the fragment.
+Before the assistant edits a fragment that machines use, it tells you so.
 
 ## When to use the assistant instead of editing the configuration directly
 
@@ -156,7 +173,7 @@ Reach for the **AI assistant** when:
   example, "add a webcam" rather than searching for the `webcam` model yourself.
 - You want to add more than one related resource in a single request.
 - You want to fix an error the machine reported. The assistant reads the
-  validation error or log and proposes a change that addresses it.
+  validation error or log and makes a change that addresses it.
 - You want to troubleshoot a connectivity or hardware issue. The assistant
   can run diagnostic commands on the machine to check network settings, USB
   devices, or system information.
@@ -170,9 +187,8 @@ when:
 - You are copying a configuration between machines or making bulk edits, which
   are faster in [JSON mode](/hardware/machine-configuration/#editing-configuration).
 
-Because the assistant stages every change for review, you can start with a
-request and then refine the result by hand before you save. The two approaches
-edit the same configuration.
+You can start with a request and then refine the saved result by hand. The two
+approaches edit the same configuration.
 
 ## What's next
 
