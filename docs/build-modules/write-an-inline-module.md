@@ -61,7 +61,8 @@ You can also reach this dialog from your machine's **CONNECT** tab by selecting
 
 You can also ask the [AI assistant](/hardware/ai-assistant/) to create the
 module, for example "Create a Python inline module that implements the sensor
-API". It stages the module for you to review and save.
+API". The assistant creates the module, adds it to your configuration, and
+saves it, with no review step.
 Both paths open the same dialog and land you in the same editor.
 
 The browser opens the code editor with a working template that includes all

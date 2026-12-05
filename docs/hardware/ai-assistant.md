@@ -40,10 +40,14 @@ change and saves it.
   service. If you don't name an API, the assistant creates a Generic service.
   The panel confirms each one with a step such as
   `Created inline module rdk:component:sensor (python)`. The assistant can also
-  read and edit the code of an existing inline module, including changes not
-  yet saved in the editor. Unlike configuration edits, a new module and
-  changes to a module's code are not saved for you: the panel asks
-  **Save changes?**, and the module is deployed when you click **Save**.
+  read and edit the code of an inline module in the saved configuration. It
+  works on the module's saved code, not on unsaved changes in an open code
+  editor. Like configuration edits, a new module and each code change are saved
+  as the assistant makes them. A Go module then starts a cloud build. On a
+  machine, a Python module is deployed to the machine, which restarts the module
+  with the new code when it next fetches its configuration (Windows machines are
+  skipped). On a fragment, a saved Python module is not deployed: the fragment's
+  machines run the module's published versions.
 - **What it can run.** On a machine page (not a fragment), the assistant can
   propose shell commands for diagnostics such as checking network
   connectivity, listing USB devices, or reading system information. Each
