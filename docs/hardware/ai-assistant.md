@@ -49,7 +49,7 @@ change and saves it.
   skipped). On a fragment, a saved Python module is not deployed: the fragment's
   machines run the module's published versions.
 - **What it can run.** On a machine page (not a fragment), the assistant can
-  propose shell commands for diagnostics such as checking network
+  propose and, after you approve, run shell commands for diagnostics such as checking network
   connectivity, listing USB devices, or reading system information. Each
   command requires your explicit approval before it runs. See
   [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics).
@@ -117,10 +117,10 @@ the page combines the two:
   saved change to your unsaved edits, and the panel says
   `Added the saved change to your unsaved edits`. Your edits stay unsaved until
   you click **Save**.
-- If they conflict, the assistant tries to fix your unsaved edits so they work
-  with its change, and tells you what it changed.
-- If the conflict remains, the Builder shows **Config out of date**. Review your
-  edits from there, as described in
+- If they conflict, the page leaves your unsaved edits as they are, the Builder
+  shows **Config out of date**, and the panel tells you to review your edits
+  from the out-of-date banner. The assistant can't change your unsaved edits.
+  Choose what to keep as described in
   [Editing configuration](/hardware/machine-configuration/#editing-configuration).
 
 ## Run shell commands for diagnostics
