@@ -17,26 +17,21 @@ Configure system-level settings for deployed machines. These settings are manage
 
 Control which versions of `viam-agent` and `viam-server` run on each machine.
 
-Manage version selection in the Viam app, not in your machine's JSON configuration. In the machine settings card, open **Settings** and expand **Software Updates**:
+Versions are set in the `version_control` object of the agent config, stored as `agent.version_control` in the machine configuration.
+To edit it in the Viam app, open the machine part's settings card on the **CONFIGURE** tab, then open **Settings** and expand **Software Updates**, which is a JSON editor for `version_control`:
 
-- **Agent version**: choose a release channel, a specific semver release such as `1.4.0`, or a URL to a custom binary.
-  To use a binary already on the machine, give its path as a `file://` URL, such as `file:///home/myuser/viam-agent` or `file://C:\Users\myuser\viam-agent.exe`.
-  The Viam app won't save a bare path such as `/home/myuser/viam-agent`.
-- **viam-server version**: same options as agent.
+```json
+{
+  "agent": "stable",
+  "viam-server": "1.4.0"
+}
+```
 
-The available release channels are:
-
-<!-- prettier-ignore -->
-| Channel | Description |
-| -------- | --------------------------------------------------------- |
-| `stable` | Newest tested release. The default; use it in production. |
-| `rc` | Newest release candidate. |
-| `dev` | Newest build off `main`. Use for debugging only. |
-
-To pin to a specific build, use its exact published version, for example `1.4.0`, `1.5.0-rc0`, or `1.4.1-dev.16-c2c9600c6`. The version must exist for the machine's platform.
+Each key takes a release channel (`stable`, `rc`, or `dev`), an exact published version such as `1.4.0`, or a URL to a custom binary.
+For the full list of accepted values, see [viam-agent version control](/reference/viam-agent/#version-control).
 
 If Viam deprecates a version that a machine is pinned to, that version can no longer be installed, and Viam adds a warning to the machine's logs.
-To fix this, choose a different version in **Software Updates**.
+To fix this, change the version in **Software Updates**.
 
 When you change a version, the cloud sends an update instruction to viam-agent on the machine. The agent downloads and installs the new version on its next check cycle. To control when the new version actually starts, configure a [maintenance window](/fleet/manage-versions/#maintenance-windows). To verify the new version landed across the fleet, see [verify a rollout across the fleet](/fleet/manage-versions/#verify-a-rollout-across-the-fleet).
 
