@@ -59,10 +59,6 @@ substitute your own attributes, dependencies, and command behavior.
 You can also reach this dialog from your machine's **CONNECT** tab by selecting
 **Control code sample** from the sidebar and clicking **Create inline module**.
 
-You can also ask the [AI assistant](/hardware/ai-assistant/) to create the
-module, for example "Create a Python inline module that implements the sensor
-API". The assistant creates the module, adds it to your configuration, and
-saves it, with no review step.
 Both paths open the same dialog and land you in the same editor.
 
 The browser opens the code editor with a working template that includes all
@@ -75,8 +71,7 @@ API that has a code sample, such as one arm and one camera, the template
 declares an attribute and a required dependency for it, gets the resource in the
 constructor, and calls one of its methods in `do_command` (`DoCommand` in Go).
 The new service's configuration gets those attributes set to the resource names,
-for example `"arm": "my-arm"`. The AI assistant adds the same example when it
-creates a Generic service module. Keep, change, or delete the example code; the
+for example `"arm": "my-arm"`. Keep, change, or delete the example code; the
 steps below start from a template without it. A module created from
 **FLEET** > **Modules** has no machine to draw on, so it gets no example.
 
@@ -85,6 +80,12 @@ starts automatically when the editor opens, and you can edit the code while it
 connects.
 The sandbox disconnects after 5 minutes of inactivity. Your code stays in the
 editor, and **Reconnect** starts a new sandbox.
+
+You can also ask the [AI assistant](/hardware/ai-assistant/) to create the
+module, for example "Create a Python inline module that implements the sensor
+API." It creates the module, adds it to your configuration, and saves it. If
+you don't name an API or language, it creates a Python Generic service module,
+with the same example code as the dialog.
 
 ### 2. Understand the template
 
