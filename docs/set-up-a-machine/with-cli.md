@@ -177,7 +177,7 @@ The install script downloads `viam-agent`, uses the credentials in `/etc/viam.js
 viam machines status --machine=<machine-id>
 ```
 
-If the machine is connected, the CLI prints its part list and status. If not, see [Troubleshoot problems](/monitor/troubleshoot/).
+Check that **Last Access** is recent. If it isn't, see [Troubleshoot problems](/monitor/troubleshoot/).
 
 ## 7. Apply a baseline configuration (optional)
 

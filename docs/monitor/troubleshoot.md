@@ -72,10 +72,24 @@ Or restart `viam-server` manually with debug logging to a file:
 1. Run `viam-server` with debug logging:
 
    ```sh {class="command-line" data-prompt="$"}
-   /opt/viam/bin/viam-server -debug -config /etc/viam.json -log-file logs.txt
+   sudo /opt/viam/bin/viam-server -debug -config /etc/viam.json -log-file logs.txt
    ```
 
 1. Check the log file for errors.
+
+1. Stop the debug `viam-server` with Ctrl+C, then start `viam-agent` again:
+
+   - Linux:
+
+     ```sh {class="command-line" data-prompt="$"}
+     sudo systemctl start viam-agent
+     ```
+
+   - macOS (Apple Silicon):
+
+     ```sh {class="command-line" data-prompt="$"}
+     sudo launchctl bootstrap system /Library/LaunchDaemons/com.viam.agent.plist
+     ```
 
 {{% /tab %}}
 {{% tab name="Manual install (Linux)" %}}
