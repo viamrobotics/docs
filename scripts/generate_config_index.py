@@ -2,6 +2,7 @@
 """Generate the machine config field index, or check its notes.
 
     python3 scripts/generate_config_index.py --rdk <rdk clone> --app <viam-app clone>
+    python3 scripts/generate_config_index.py --render
     python3 scripts/generate_config_index.py --check
 
 Generate mode rewrites data/config_fields.json: every top-level machine config
@@ -16,16 +17,22 @@ declares it. Neither source is complete on its own:
     exported as JSON Schema by scripts/config_index/app_schema.mjs. Needs the
     app clone's ui/node_modules (`pnpm install --filter ui`).
 
-Review changes with `git diff data/config_fields.json`.
+It then renders the page body (see --render).
+
+Render mode needs no clones. It rewrites
+static/include/reference/generated/machine-config-fields.md, the body of
+docs/reference/machine-config-fields.md, from data/config_fields.json and the
+hand-written data/config_field_notes.yaml. Run it after editing a note.
 
 Check mode needs no clones. It compares data/config_fields.json against the
 hand-written data/config_field_notes.yaml and exits 1 when a block or field has
-no note, or a note matches nothing. A field is covered by a note keyed by its
+no note, a note matches nothing, a note links to a page that doesn't exist,
+or the page body is out of date. A field is covered by a note keyed by its
 path (`components[].ui_folder`, `network.bind_address`, or a top-level key such
 as `network`) or by a `shared:` note for its name.
 
-The reference page (docs/reference/machine-config-fields.md) renders from both
-files. Model-specific `attributes` are out of scope: they live on model pages.
+Render and check need PyYAML. Model-specific `attributes` are out of scope:
+they live on model pages.
 """
 import argparse
 import json
@@ -38,6 +45,8 @@ DOCS_ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS_FILE = DOCS_ROOT / "data" / "config_fields.json"
 NOTES_FILE = DOCS_ROOT / "data" / "config_field_notes.yaml"
 APP_EXPORTER = DOCS_ROOT / "scripts" / "config_index" / "app_schema.mjs"
+PAGE_FILE = DOCS_ROOT / "static" / "include" / "reference" / "generated" / "machine-config-fields.md"
+CONTENT_DIR = DOCS_ROOT / "docs"
 
 # RDK package directories that config structs are read from, by Go import name.
 RDK_PACKAGES = {
@@ -366,13 +375,156 @@ def field_path(block, field):
     return f"{block['key']}[].{field}" if block["repeated"] else f"{block['key']}.{field}"
 
 
+# ---------------------------------------------------------------- render
+#
+# The page body, static/include/reference/generated/machine-config-fields.md,
+# is included into docs/reference/machine-config-fields.md with readfile. Each
+# H2 section is kept short on purpose: docs search returns passages of at most
+# 1,500 characters, so a field listed far down a long section is invisible to
+# the in-app assistant. Fields many blocks share get their own H3s under "Fields
+# many blocks accept"; block sections name them in one line instead.
+
+STATUS_TAG = {"cloud": "set by Viam, don't edit", "deprecated": "deprecated", "legacy": "legacy form"}
+BLOCK_STATUS = {
+    "cloud": "Viam sets every field in this block. Don't set them by hand.",
+    "deprecated": "This block is deprecated.",
+    "legacy": "This block is a legacy form.",
+}
+
+
+def load_notes():
+    import yaml  # render and check need PyYAML; nothing else does
+
+    return yaml.safe_load(NOTES_FILE.read_text(encoding="utf-8")) or {}
+
+
+def page_url(link):
+    """Turn a note's link (a docs/ file path, optional #anchor) into the page's
+    URL. Raises ValueError when the file doesn't exist, so a dead link fails
+    render and check. Anchors aren't checked."""
+    path, _, anchor = link.partition("#")
+    f = CONTENT_DIR / path
+    if not f.is_file():
+        raise ValueError(f"link {link!r}: docs/{path} doesn't exist")
+    head = f.read_text(encoding="utf-8").split("\n---", 1)[0]
+    m = re.search(r"^url:\s*[\"']?([^\"'\s]+)", head, re.M)
+    if m:
+        url = m.group(1)
+    else:
+        rel = re.sub(r"(^|/)(_?index)\.md$", r"\1", path)
+        rel = re.sub(r"\.md$", "/", rel)
+        url = "/" + rel
+    return url + (f"#{anchor}" if anchor else "")
+
+
+def _details(link):
+    return f" [Details]({page_url(link)})." if link else ""
+
+
+def _line(field, note, block_status=None):
+    tags = [f"`{field['shape']}`"]
+    if field.get("required_by_app"):
+        tags.append("required")
+    if "rdk" not in field.get("sources", []) and (note.get("status") or block_status) != "deprecated":
+        tags.append("not read by `viam-server`")
+    if note.get("status"):
+        tags.append(STATUS_TAG[note["status"]])
+    meaning = note.get("meaning") or "Not yet described."
+    return f"- `{field['name']}` ({'; '.join(tags)}): {meaning}{_details(note.get('link'))}"
+
+
+def render(data, notes):
+    field_notes = notes.get("fields") or {}
+    shared = notes.get("shared") or {}
+    block_notes = notes.get("blocks") or {}
+    by_key = {b["key"]: b for b in data["blocks"]}
+    order = [k for k in notes.get("order") or [] if k in by_key]
+    order += [b["key"] for b in data["blocks"] if b["key"] not in order]
+
+    shared_blocks = {}
+    for k in order:
+        for f in by_key[k]["fields"]:
+            if f["name"] in shared:
+                shared_blocks.setdefault(f["name"], []).append(k)
+
+    out = [
+        "<!-- Generated by scripts/generate_config_index.py from data/config_fields.json",
+        "     and data/config_field_notes.yaml. Don't edit by hand: edit the notes and run",
+        "     python3 scripts/generate_config_index.py --render -->",
+        "",
+        "## Fields many blocks accept",
+        "",
+        "These fields mean the same thing in every block that accepts them.",
+        "",
+    ]
+    for name in sorted(shared):
+        n = shared[name] or {}
+        shape = next((f["shape"] for b in data["blocks"] for f in b["fields"] if f["name"] == name), "")
+        accepted = ", ".join(f"`{k}`" for k in shared_blocks.get(name, []))
+        out += [f"### `{name}`", "", f"Shape: `{shape}`. Accepted by: {accepted}.", "",
+                f"{n.get('meaning') or 'Not yet described.'}{_details(n.get('link'))}", ""]
+
+    out += ["## Top-level keys", "",
+            "A machine part's config is a JSON object with these keys. "
+            "Blocks with fields are described in their own sections.", ""]
+    for e in data["top_level"]:
+        if e["name"] in by_key:
+            bn = block_notes.get(e["name"]) or {}
+            title = (bn.get("title") or e["name"]).strip()
+            f = dict(e, shape="object") if e["shape"].startswith("{") else e
+            out.append(_line(f, {"meaning": f"See [{title}](#{e['name']}).", "status": bn.get("status")}))
+        else:
+            out.append(_line(e, field_notes.get(e["name"]) or {}))
+    out.append("")
+
+    for k in order:
+        b = by_key[k]
+        bn = block_notes.get(k) or {}
+        status = bn.get("status")
+        out += [f"## {bn.get('title') or k} (`{k}`) {{#{k}}}", ""]
+        if bn.get("intro"):
+            out += [f"{bn['intro']}{_details(bn.get('link'))}", ""]
+        if status:
+            out += [BLOCK_STATUS[status], ""]
+        grouped = {f for g in bn.get("groups") or [] for f in g.get("fields") or []}
+        own, lines, shared_here = [], {}, []
+        for f in b["fields"]:
+            n = field_notes.get(field_path(b, f["name"]))
+            if f["name"] in shared and not n:
+                shared_here.append(f"[`{f['name']}`](#{f['name']})")
+                continue
+            n = dict(n or {})
+            if status and n.get("status") == status:
+                n["status"] = None  # stated once for the whole block, above
+            lines[f["name"]] = _line(f, n, status)
+            if f["name"] not in grouped:
+                own.append(lines[f["name"]])
+        intro = f"Each entry in `{k}`" if b["repeated"] else f"The `{k}` object"
+        out += [f"{intro} accepts:", ""] + own
+        if shared_here:
+            out += ["", f"Also accepts the shared fields {', '.join(shared_here)}."]
+        out.append("")
+        for g in bn.get("groups") or []:
+            out += [f"### {g['title']}", ""]
+            if g.get("intro"):
+                out += [g["intro"], ""]
+            out += [lines[f] for f in g.get("fields") or [] if f in lines]
+            out.append("")
+    return "\n".join(out).rstrip("\n") + "\n"
+
+
+def write_page():
+    data = json.loads(FIELDS_FILE.read_text(encoding="utf-8"))
+    PAGE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    PAGE_FILE.write_text(render(data, load_notes()), encoding="utf-8")
+    print(f"wrote {PAGE_FILE.relative_to(DOCS_ROOT)}")
+
+
 # ---------------------------------------------------------------- check
 
 def check():
-    import yaml  # only check mode needs PyYAML
-
     data = json.loads(FIELDS_FILE.read_text(encoding="utf-8"))
-    notes = yaml.safe_load(NOTES_FILE.read_text(encoding="utf-8")) or {}
+    notes = load_notes()
     shared = notes.get("shared") or {}
     fields = notes.get("fields") or {}
     block_notes = notes.get("blocks") or {}
@@ -415,6 +567,16 @@ def check():
             for f in g.get("fields") or []:
                 if f not in block_fields:
                     problems.append(f"group {g.get('title')!r} in block {k!r} names unknown field {f!r}")
+    links = [n.get("link") for n in list(fields.values()) + list(shared.values()) + list(block_notes.values()) if n]
+    for link in filter(None, links):
+        try:
+            page_url(link)
+        except ValueError as e:
+            problems.append(str(e))
+    if not problems:
+        current = PAGE_FILE.read_text(encoding="utf-8") if PAGE_FILE.exists() else ""
+        if render(data, notes) != current:
+            problems.append(f"{PAGE_FILE.relative_to(DOCS_ROOT)} is out of date: run with --render")
     for line in problems:
         print(line)
     if problems:
@@ -428,13 +590,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rdk", help="path to a viamrobotics/rdk clone")
     ap.add_argument("--app", help="path to a viamrobotics/app clone with ui/node_modules installed")
-    ap.add_argument("--check", action="store_true", help="check notes against the committed field index")
+    ap.add_argument("--render", action="store_true", help="rewrite the page body from the committed field index and notes")
+    ap.add_argument("--check", action="store_true", help="check notes and the page body against the committed field index")
     args = ap.parse_args()
 
     if args.check:
         return check()
+    if args.render:
+        write_page()
+        return 0
     if not (args.rdk and args.app):
-        ap.error("generate mode needs both --rdk and --app (or use --check)")
+        ap.error("generate mode needs both --rdk and --app (or use --render or --check)")
 
     rdk = GoRepo(args.rdk, RDK_PACKAGES, "rdk")
     app_go = GoRepo(args.app, APP_GO_PACKAGES, "app")
@@ -449,8 +615,12 @@ def main():
     n = sum(len(b["fields"]) for b in blocks)
     print(f"wrote {FIELDS_FILE.relative_to(DOCS_ROOT)}: {len(top_level)} top-level keys, "
           f"{len(blocks)} blocks, {n} block fields")
+    write_page()
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except ValueError as e:  # a note's dead link, raised by page_url
+        sys.exit(f"error: {e}")

@@ -1,7 +1,8 @@
 # Hand-written notes for the machine config field index
 # (docs/reference/machine-config-fields.md). data/config_fields.json is
 # generated; this file adds what code can't: what each field means and which
-# page explains it. Check it with `python3 scripts/generate_config_index.py --check`.
+# page explains it. After editing, rerender the page body with
+# `python3 scripts/generate_config_index.py --render`, then run `--check`.
 #
 #   order:   section order on the page; blocks not listed come last.
 #   blocks:  per block: title, intro (one sentence), optional link, optional
@@ -12,7 +13,7 @@
 #   fields:  per field path: top-level key that isn't a block (`debug`), `block[].field` for
 #            array blocks, `block.field` for object blocks.
 #            meaning: one sentence. link: page path relative to docs/, with an
-#            optional #anchor (relref checks the page at build time, not the anchor).
+#            optional #anchor (render and --check fail on a missing page, not a missing anchor).
 #            status: cloud (Viam sets it) | deprecated | legacy (older form).
 
 order:

@@ -22,4 +22,4 @@ Tags on each field:
 - **set by Viam, don't edit**: Viam writes it; don't set it by hand.
 - **deprecated** and **legacy form**: accepted for older configs; use the replacement the field's description names.
 
-{{% config-fields %}}
+{{< readfile "/static/include/reference/generated/machine-config-fields.md" >}}
