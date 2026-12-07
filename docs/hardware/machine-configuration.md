@@ -133,6 +133,16 @@ dialog. The dialog shows how the saved configuration differs from your edits
 In either view, you can also describe a change in plain language and have the
 [AI assistant](/hardware/ai-assistant/) make and save it for you.
 
+### Folders
+
+To group resources in the builder sidebar, drag them onto a folder or use **Move to folder** in a resource's menu, then save. This sets a `ui_folder` field on that resource's block:
+
+```json
+"ui_folder": { "name": "obstacles" }
+```
+
+`ui_folder` only affects how the Viam app displays the configuration. `viam-server` ignores it. Components, services, modules, remotes, jobs, and triggers accept it.
+
 ## Related
 
 - [Configure a machine with the AI assistant](/hardware/ai-assistant/): describe a change and check what the assistant saves.
