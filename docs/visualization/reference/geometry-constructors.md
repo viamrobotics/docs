@@ -141,8 +141,8 @@ capsule := &commonpb.Geometry{
 
 A cylinder takes a radius and a length in millimeters. Unlike a capsule, its ends are
 flat, and the length runs end to end along the geometry's local z axis. Cylinders
-require `viam-server` v1.18.0 or later; an older `viam-server` fails to load a config
-that contains one. A module that sends cylinders needs RDK v1.18.0 or later.
+require `viam-server` v1.18.0 or later; older versions accept the config but fail at
+runtime. A module that sends cylinders needs RDK v1.18.0 or later.
 
 {{< tabs >}}
 {{% tab name="JSON" %}}
