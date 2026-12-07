@@ -32,6 +32,7 @@ fields:
 | `attributes` | Model-specific settings that control how to connect to the hardware and how it should behave.                                                                                        |
 | `depends_on` | Other components this one requires (for example, a motor depends on a board).                                                                                                        |
 | `frame`      | Optional spatial relationship to a parent component, used by the motion service.                                                                                                     |
+| `ui_folder`  | Optional. Puts the resource in a folder in the builder sidebar, for example `{ "name": "hardware" }`. Display only: `viam-server` ignores it.                                        |
 
 ### Example: a motor controlled by a board
 
@@ -132,16 +133,6 @@ dialog. The dialog shows how the saved configuration differs from your edits
 
 In either view, you can also describe a change in plain language and have the
 [AI assistant](/hardware/ai-assistant/) make and save it for you.
-
-### Folders
-
-To group resources in the builder sidebar, drag them onto a folder or use **Move to folder** in a resource's menu, then save. This sets a `ui_folder` field on that resource's block:
-
-```json
-"ui_folder": { "name": "obstacles" }
-```
-
-`ui_folder` only affects how the Viam app displays the configuration. `viam-server` ignores it. Components, services, modules, remotes, jobs, and triggers accept it.
 
 ## Related
 
