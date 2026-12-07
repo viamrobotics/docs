@@ -16,6 +16,8 @@ toc_hide: true
 
 Your wall of 24 simulated arms tells the time, redraws itself every minute, and drops a block every second, all from configuration you checked in the Viam app and Python code you wrote.
 
+{{< video webm_src="/tutorials/arm-clock/clock.webm" mp4_src="/tutorials/arm-clock/clock.mp4" alt="24 arms moving together on a wall to tell the time, with an orange block falling once a second." poster="/tutorials/arm-clock/hero-arm-clock.jpg" >}}
+
 ## What you built {#what-you-built}
 
 - A MuJoCo world running on your computer, with a wall, 24 wall-mounted Lite6 arms, a camera, and props for the colon, the 8s and the seconds.

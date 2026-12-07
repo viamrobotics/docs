@@ -33,16 +33,16 @@ In this workshop you build a digital clock out of robot arms. Kind of like a dig
 Twenty-four simulated arms hang on a wall in four groups of six, and each group lays its arms flat to draw one digit, like a seven-segment display.
 Two white blocks make the colon, the arms redraw the time when the minute changes, and an orange block drops in front of the wall every second.
 
-If you have 24 UFactory arms laying around, you could build this in real life too :P
+If you have 24 UFactory arms laying around, you could build this in real life too!
 
 {{< imgproc src="/tutorials/arm-clock/hero-arm-clock.jpg" resize="1200x" declaredimensions=true alt="A simulated grey wall with 24 white robot arms in four groups of six showing 10:09, two white blocks forming the colon, and an orange block falling in front." >}}
 
-Everything runs in MuJoCo, a physics simulator, on your own computer, so you don't need any robot hardware.
+Everything runs in MuJoCo, a physics simulator, on your own computer (or on Viam's simulated cloud machine), so you don't need any robot hardware.
 The arms are UFactory Lite6 models that Viam treats exactly like real arms: the same configuration, the same test controls in the Viam app, and the same Python SDK.
 
 You'll learn how to:
 
-- Run a MuJoCo simulation on your machine with the `mujoco-sim` module
+- Run a MuJoCo simulation on your machine with the [`mujoco-sim` module](https://github.com/viam-labs/viam-mujoco-sim)
 - Place components in the world with frames, including mounting an arm on a wall
 - Move an arm to joint positions from the Viam app
 - Use the Viam AI assistant or Claude Code to write repetitive configuration for you

@@ -130,8 +130,10 @@ What each attribute means:
 
 The frame puts the camera 6.8 m in front of the wall, at the same height as its target, so it looks straight at the wall.
 
+{{< imgproc src="/tutorials/arm-clock/checkpoint-nothing.png" resize="1200x" declaredimensions=true alt="A simulated black sky on a simulated black floor" >}}
+
 {{< checkpoint >}}
-The `front-camera` card's **TEST** section shows an almost black image: a black sky above a very dark floor, with a faint horizon across the middle.
+The `front-camera` card's **TEST** section shows an almost black image: a black sky above a very dark floor, with a faint horizon across the middle. The horizon might be very hard to see or near impossible depending on frame rate.
 The floor is dark because the light shines level with it; the wall you add next catches the light.
 If something's off, see [Troubleshooting](#troubleshooting).
 {{< /checkpoint >}}
@@ -180,6 +182,8 @@ What each attribute means:
 In the frame, `geometry` is the wall's shape: a box 6000 mm wide along x, 100 mm thick along y, and 2800 mm tall along z.
 A box is centered on its position, so the geometry's own `translation` moves it 50 mm back and 1400 mm up.
 That puts the wall's front face at y = 0 and its bottom on the floor.
+
+{{< imgproc src="/tutorials/arm-clock/checkpoint-wall.png" resize="1200x" declaredimensions=true alt="A simulated black sky and floor with a grey wall" >}}
 
 {{< checkpoint >}}
 The camera image shows a grey wall filling most of the picture.
@@ -231,6 +235,8 @@ In the frame, the `translation` mounts the arm on the wall's face, 2500 mm left 
 The `orientation` is an orientation vector in degrees.
 `"x": 0, "y": -1, "z": 0` points the arm's base out of the wall toward the camera, instead of up from the floor.
 `"th": -90` turns the arm about that direction, so that its joint 0 angles match the directions in [Phase 2](/tutorials/arm-clock/pose-an-arm-as-a-segment/).
+
+{{< imgproc src="/tutorials/arm-clock/checkpoint-arm.png" resize="1200x" declaredimensions=true alt="A simulated black sky and floor with a grey wall and one arm on the top left" >}}
 
 {{< checkpoint >}}
 The camera image shows one white arm near the top-left corner of the wall, bent out from the wall in its home position.
