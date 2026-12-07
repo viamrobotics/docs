@@ -101,6 +101,16 @@ The docs health dashboard (`viamrobotics/docs-health`, a private repo) rebuilds 
 - **Not covered by the standard pre-PR checks above.** `prettier-lint.yml` only checks `docs/**/*.md`, and `markdown-lint.yml` explicitly excludes `static/`. `make build-prod` still applies.
 - **Table has two columns on purpose—name and category, no description.** Each tool's own description is written for the model calling it, not for a human skimming a table; it isn't included here.
 
+## Machine config field index
+
+`docs/reference/machine-config-fields.md` lists every top-level machine config key and every field of each config block, rendered by the `config-fields` shortcode (`layouts/partials/config-fields.html`) from two data files:
+
+- **`data/config_fields.json` is generated. Don't hand-edit it.** `scripts/generate_config_index.py --rdk <rdk clone> --app <viam-app clone>` merges RDK's JSON-tagged config structs with the app's save-time zod schema (exported by `scripts/config_index/app_schema.mjs`). Neither source is complete alone. The app clone needs `pnpm install --filter ui`. `viam-app` is private, so CI can't run the generator: the daily docs agent (`viamrobotics/docs-agent`, `playbook-config-index.md`) reruns it when either repo's config code changes and opens a PR.
+- **`data/config_field_notes.yaml` is hand-written**: a one-line meaning, an optional link, and an optional `status` (`cloud`, `deprecated`, `legacy`) per field, a `shared:` entry for fields many blocks accept, and per-block titles. A field without a note renders as "Not yet described." rather than failing. `python3 scripts/generate_config_index.py --check` lists fields with no note and notes that match no field.
+- **Links go through `relref`**, so a note linking to a missing page fails `make build-prod`. Anchors aren't checked.
+- **Keep each section short.** Docs search returns passages of at most 1,500 characters, so a field far down a long section is invisible to the in-app assistant. That's why shared fields get their own H3s and block sections only name them.
+- **Not covered by prettier or markdownlint**, since the page body is shortcode output. `make build-prod` still applies.
+
 ## Markdown mirror
 
 Every published page also serves a Markdown version (append `.md` to the URL, minus any trailing slash). Templates: `layouts/_default/single.md`, `list.markdown.md`, and per-shortcode `.md` variants alongside their `.html` counterparts (`tab.md`, `alert.md`, `table.md`, `tablestep.md`, etc.).
