@@ -26,6 +26,12 @@ Use these pages when you are writing a JSON configuration, debugging a config va
 
 The following arm models ship with `viam-server`:
 
-| Model           | Description                                          |
-| --------------- | ---------------------------------------------------- |
-| [`fake`](fake/) | A model used for testing, with no physical hardware. |
+| Model                     | Description                                                                               |
+| ------------------------- | ----------------------------------------------------------------------------------------- |
+| [`fake`](fake/)           | A model used for testing, with no physical hardware.                                      |
+| [`simulated`](simulated/) | A model used for testing, with no physical hardware, that moves over time at a set speed. |
+
+{{< alert title="Not available on Windows" color="note" >}}
+The Windows build of `viam-server` doesn't include any built-in arm models.
+On a Windows machine, use an arm model from a [registry module](https://app.viam.com/registry) instead.
+{{< /alert >}}

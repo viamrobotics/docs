@@ -44,11 +44,11 @@ The favorite machine tools (`list_favorite_machines`, `add_favorite_machine`, an
 
 The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_dataset`, `list_sequences`, `read_sequence`, `update_sequence`, `delete_sequences`, `add_sequences_to_dataset`, and `remove_sequences_from_dataset`) manage [datasets](/train/create-a-dataset/) and their sequences. Deleting a dataset or removing sequences from it keeps the captured images, readings, and sequences; only their membership in the dataset is removed. `delete_sequences` deletes the sequences themselves but keeps the data captured during them.
 
-The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job, billed to the dataset's organization for its GPU time, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation is billed.
+The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
 
 The machine and fragment config item tools also add, re-pin, and remove entries in a configuration's `packages` section, such as an ML model at a pinned version. They check that the package exists and that the version is published or `latest`, and they refuse to remove or rename a package that a resource or module still uses.
 
-The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) manage a [cloud simulation](/set-up-a-machine/simulate-a-machine/) of a machine part. Starting a simulation is billed by the minute to the machine's organization, so `stop_simulation` ends the charges.
+The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) manage a [cloud simulation](/set-up-a-machine/simulate-a-machine/) of a machine part. Starting a simulation counts toward the usage of the machine's organization by the minute, so `stop_simulation` stops that usage.
 
 ## Skills
 
@@ -59,6 +59,7 @@ Other clients read them with the `retrieve_skill` tool.
 
 The server currently serves these skills:
 
+- `using-viam`: the basics an assistant needs before other Viam tasks: how a fleet is organized (organizations, locations, machines, and parts), when to use the MCP tools or the `viam` CLI, how to log in and find IDs, and the usual steps for common jobs, such as checking a machine's health, debugging a machine from its status and logs, changing its configuration, publishing a module, and exporting data, with the safety rules for each.
 - `deploy-ml-model`: deploys a trained ML model to a machine or fragment: a `packages` entry for the model, an ML model service that reads it, and, for classification and detection models, a vision service. Also covers re-pinning a model to another version and removing it.
 - `set-up-obstacles`: configures static obstacles, such as tables, walls, and bins, for motion planning to avoid.
 - `resource-notes`: sets or clears a resource's notes, the **Scratchpad** on its card in the builder, including on a resource that comes from a fragment.

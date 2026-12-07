@@ -20,7 +20,6 @@ tags:
     "data",
   ]
 aliases:
-  - /dev/reference/apis/data-client/
   - /program/apis/data-client/
   - /build/program/apis/data-client/
   - /appendix/apis/data-client/

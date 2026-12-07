@@ -185,6 +185,10 @@ Use the menu next to a favorite to **Rename** or **Delete** it, and drag a favor
 Favorites are saved for your user account, for each machine and resource.
 The same list appears in the resource's DoCommand section on the **CONTROL** tab, on the resource's test card on the **CONFIGURE** tab, and in the **Quick test** tray.
 
+The **Do Command** widget in the Viam mobile app shows the same list.
+In the mobile app, **Add to favorites** asks you to name the favorite before it saves it.
+Tap a favorite to load its command, use its menu to **Rename** or **Delete** it, and drag it by its handle to reorder the list (version 1.32.0 and later).
+
 ## More examples
 
 For an example that implements `DoCommand` in a generic API Python module, see [Add control logic to your module](/build-modules/write-a-logic-module/#5-implement-docommand).

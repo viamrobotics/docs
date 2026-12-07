@@ -9,7 +9,6 @@ capabilities: ["sdks", "slam"]
 diataxis: reference
 date: "2022-01-01"
 aliases:
-  - /dev/reference/apis/services/slam/
   - /appendix/apis/services/slam/
 build:
   render: always
