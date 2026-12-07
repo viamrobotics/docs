@@ -9,8 +9,4 @@
 {{- /* site.Home, not `.` -- see CLAUDE.md for why. */ -}}
 {{- $sitetreeJSON := resources.Get "sitetree.json" | resources.ExecuteAsTemplate "sitetree.json" site.Home -}}
 {{- $llmsTXT := resources.Get "llms.txt" | resources.ExecuteAsTemplate "llms.txt" site.Home -}}
-{{- /* Machine config JSON Schema; nothing links it from <head>, so dereference
-     it here to make Hugo publish it. */ -}}
-{{- $configSchema := resources.Get "schemas/machine-config.schema.json" | resources.ExecuteAsTemplate "schemas/machine-config.schema.json" site.Home -}}
-{{- $_ := $configSchema.RelPermalink -}}
-{{- return (dict "sitetreeJSON" $sitetreeJSON "llmsTXT" $llmsTXT "configSchema" $configSchema) -}}
+{{- return (dict "sitetreeJSON" $sitetreeJSON "llmsTXT" $llmsTXT) -}}

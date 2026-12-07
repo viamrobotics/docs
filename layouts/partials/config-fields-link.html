@@ -1,6 +1,0 @@
-{{- /* " [Details](url)" for a config field note's link, or "" when it has none. Used by config-fields.html. */ -}}
-{{- $out := "" -}}
-{{- with .link -}}
-  {{- $out = printf " [Details](%s)." (relref $.page (printf "/%s" (strings.TrimPrefix "/" .))) -}}
-{{- end -}}
-{{- return $out -}}
