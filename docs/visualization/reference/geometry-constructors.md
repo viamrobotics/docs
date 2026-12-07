@@ -152,6 +152,20 @@ that contains one. A module that sends cylinders needs RDK v1.18.0 or later.
 ```
 
 {{% /tab %}}
+{{% tab name="Python" %}}
+
+```python
+from viam.proto.common import Cylinder, Geometry
+
+cylinder = Geometry(
+    label="cylinder",
+    cylinder=Cylinder(radius_mm=50, length_mm=200),
+)
+```
+
+The Python `Cylinder` type requires Python SDK v0.86.0 or later.
+
+{{% /tab %}}
 {{% tab name="Go" %}}
 
 ```go
@@ -167,8 +181,6 @@ cylinder := &commonpb.Geometry{
 
 {{% /tab %}}
 {{< /tabs >}}
-
-The Python SDK has no `Cylinder` type in its current release (v0.85.2).
 
 ## Mesh
 
