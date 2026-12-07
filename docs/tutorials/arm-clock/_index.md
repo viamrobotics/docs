@@ -26,14 +26,14 @@ companion_repo: "https://github.com/viam-devrel/robot-arm-clock"
 no_list: true
 ---
 
-In this workshop you build a digital clock out of robot arms. Kind of like a digital clock being build out of analog clocks like so:
+In this workshop you build a digital clock out of robot arms. Kind of like a digital clock being built out of analog clocks like so:
 
-{{< imgproc src="/tutorials/arm-clock/clock-example.jpg" resize="400x" declaredimensions=true alt="Three examples of anolog clocks showing digital time. The first displays 20:34, the next is just spinning, the last shows 20:35" >}}
+{{< imgproc src="/tutorials/arm-clock/clock-example.jpg" resize="400x" declaredimensions=true alt="Three examples of analog clocks showing digital time. The first displays 20:34, the next is just spinning, the last shows 20:35" >}}
 
 Twenty-four simulated arms hang on a wall in four groups of six, and each group lays its arms flat to draw one digit, like a seven-segment display.
 Two white blocks make the colon, the arms redraw the time when the minute changes, and an orange block drops in front of the wall every second.
 
-If you have 24 $10,000 UFactory arms laying around, you could do this in real life too :P
+If you have 24 UFactory arms laying around, you could build this in real life too :P
 
 {{< imgproc src="/tutorials/arm-clock/hero-arm-clock.jpg" resize="1200x" declaredimensions=true alt="A simulated grey wall with 24 white robot arms in four groups of six showing 10:09, two white blocks forming the colon, and an orange block falling in front." >}}
 
@@ -54,7 +54,7 @@ You'll learn how to:
 ### Hardware {#hardware}
 
 - Optional: An Apple silicon Mac, or a Linux computer with a 64-bit x86 processor.
-  The `mujoco-sim` module is built for these two platforms, and the simulation runs on the computer's CPU. If you do not have this we can run the simulator in the cloud.
+  The `mujoco-sim` module is built for these two platforms, and the simulation runs on the computer's CPU. If you do not have this we can run the simulator in the cloud (when you create your machine, instead of setting viam-server up locally, click "simulate").
 
 ### Software {#software}
 

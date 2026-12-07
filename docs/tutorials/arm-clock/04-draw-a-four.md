@@ -29,7 +29,7 @@ Your code is a Python script that runs on your computer, separate from `viam-ser
 It connects to your machine over the internet with the Viam Python SDK, the same way an app or a robot controller would, so it can drive the simulated arms wherever the machine runs.
 To connect, the script needs your machine's address and an API key, which you copy from the [Viam app](https://app.viam.com) and paste into the code.
 
-The [companion repo](https://github.com/viam-devrel/robot-arm-clock) holds the starter file, `clock.py`, which you fill in over this phase, [Phase 5](/tutorials/arm-clock/draw-any-digit/) and [Phase 7](/tutorials/arm-clock/tell-the-time/).
+The [companion repo](https://github.com/viam-devrel/robot-arm-clock) holds the starter file, `clock.py`, which you fill in over these phases: [Phase 4](/tutorials/arm-clock/draw-a-four/) to [Phase 7](/tutorials/arm-clock/tell-the-time/).
 For now, it only connects to your machine and lists what's on it.
 The repo also holds `solution.py`, the finished code, if you want to check your work or catch up.
 
