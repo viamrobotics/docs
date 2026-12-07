@@ -16,7 +16,12 @@ declares it. Neither source is complete on its own:
     exported as JSON Schema by scripts/config_index/app_schema.mjs. Needs the
     app clone's ui/node_modules (`pnpm install --filter ui`).
 
-Review changes with `git diff data/config_fields.json`.
+It also writes data/config_schema.json: the app's JSON Schema with the keys
+only RDK or the app's Go structs declare added. Hugo publishes it, with
+descriptions from the notes file, at /schemas/machine-config.schema.json
+(assets/schemas/machine-config.schema.json).
+
+Review changes with `git diff data/config_fields.json data/config_schema.json`.
 
 Check mode needs no clones. It compares data/config_fields.json against the
 hand-written data/config_field_notes.yaml and exits 1 when a block or field has
@@ -36,6 +41,8 @@ import sys
 
 DOCS_ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS_FILE = DOCS_ROOT / "data" / "config_fields.json"
+SCHEMA_FILE = DOCS_ROOT / "data" / "config_schema.json"
+SCHEMA_ID = "https://docs.viam.com/schemas/machine-config.schema.json"
 NOTES_FILE = DOCS_ROOT / "data" / "config_field_notes.yaml"
 APP_EXPORTER = DOCS_ROOT / "scripts" / "config_index" / "app_schema.mjs"
 
@@ -210,6 +217,53 @@ class GoRepo:
             keys = [f for f, _, _ in self.fields(qpkg, name)]
             return _object_shape(keys)
         return "object" if name[:1].isupper() else "any"
+
+
+GO_NAMED_SCHEMA = {
+    "goutils.Duration": {"type": "string", "description": "Go duration string, such as `10s`."},
+    "time.Duration": {"type": "integer"},
+    "API": {"type": "string"},
+    "resource.API": {"type": "string"},
+    "Model": {"type": "string"},
+    "resource.Model": {"type": "string"},
+    "ModuleType": {"type": "string"},
+    "PackageType": {"type": "string"},
+    "utils.AttributeMap": {"type": "object"},
+    "rutils.AttributeMap": {"type": "object"},
+}
+
+
+def go_json_schema(repo, go_type, pkg, seen=()):
+    """JSON Schema for a Go type. Permissive: unknown keys are allowed."""
+    t = go_type.strip()
+    if t.startswith("*"):
+        return go_json_schema(repo, t[1:], pkg, seen)
+    if t.startswith("[]"):
+        return {"type": "array", "items": go_json_schema(repo, t[2:], pkg, seen)}
+    if t.startswith("map["):
+        return {"type": "object"}
+    if t in ("string",):
+        return {"type": "string"}
+    if t == "bool":
+        return {"type": "boolean"}
+    if t in ("float32", "float64"):
+        return {"type": "number"}
+    if re.fullmatch(r"u?int\d*", t):
+        return {"type": "integer"}
+    if t in GO_NAMED_SCHEMA:
+        return dict(GO_NAMED_SCHEMA[t])
+    qpkg, name = repo._qualify(pkg, t)
+    if qpkg and name in repo.structs(qpkg) and (qpkg, name) not in seen:
+        return struct_json_schema(repo, qpkg, name, seen)
+    return {}
+
+
+def struct_json_schema(repo, pkg, name, seen=()):
+    seen = seen + ((pkg, name),)
+    return {
+        "type": "object",
+        "properties": {f: go_json_schema(repo, t, p, seen) for f, t, p in repo.fields(pkg, name)},
+    }
 
 
 def _object_shape(keys):
@@ -424,6 +478,55 @@ def check():
     return 0
 
 
+def build_schema(rdk, app_schema_doc, app_go):
+    """The app's part config JSON Schema, plus what only RDK or app Go structs declare.
+
+    Permissive like the app's schema: keys it doesn't list are allowed. For an
+    array block whose items are a union (modules, fragment imports), every
+    field is also listed in an outer `properties` so tools can describe it;
+    that adds no constraint.
+    """
+    import copy
+
+    schema = copy.deepcopy(app_schema_doc)
+    props = schema.setdefault("properties", {})
+    for key, go_type, pkg in rdk.fields(*RDK_TOP_LEVEL):
+        if key in RDK_BLOCKS:
+            bpkg, bname = RDK_BLOCKS[key]
+            rdk_item = struct_json_schema(rdk, bpkg, bname)
+            for f, sh in RDK_UNTAGGED_FIELDS.get(key, {}).items():
+                rdk_item["properties"].setdefault(f, {"type": "string"})
+        else:
+            rdk_item = None
+        if key not in props:
+            if rdk_item is not None:
+                props[key] = {"type": "array", "items": rdk_item} if go_type.startswith("[]") else rdk_item
+            else:
+                props[key] = go_json_schema(rdk, go_type, pkg)
+            continue
+        if rdk_item is None:
+            continue
+        target = props[key].get("items", props[key]) if props[key].get("type") == "array" else props[key]
+        if _alternatives(target):
+            outer = target.setdefault("properties", {})
+            branch_props, _ = _object_props(target)
+            for f in branch_props:
+                outer.setdefault(f, {})
+        else:
+            outer = target.setdefault("properties", {})
+        for f, sub in rdk_item["properties"].items():
+            outer.setdefault(f, sub)
+    for key, (pkg, name) in APP_GO_BLOCKS.items():
+        props.setdefault(key, struct_json_schema(app_go, pkg, name))
+    out = {
+        "$schema": schema.pop("$schema", "https://json-schema.org/draft/2020-12/schema"),
+        "$id": SCHEMA_ID,
+        "title": "Viam machine part configuration",
+    }
+    out.update(schema)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rdk", help="path to a viamrobotics/rdk clone")
@@ -438,7 +541,8 @@ def main():
 
     rdk = GoRepo(args.rdk, RDK_PACKAGES, "rdk")
     app_go = GoRepo(args.app, APP_GO_PACKAGES, "app")
-    top_level, blocks = merge(rdk_config(rdk), app_config(app_schema(args.app), app_go))
+    app_doc = app_schema(args.app)
+    top_level, blocks = merge(rdk_config(rdk), app_config(app_doc, app_go))
     out = {
         "_generated_by": "scripts/generate_config_index.py; do not edit by hand",
         "sources": {"rdk": git_head(args.rdk), "app": git_head(args.app)},
@@ -446,6 +550,9 @@ def main():
         "blocks": blocks,
     }
     FIELDS_FILE.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    SCHEMA_FILE.write_text(
+        json.dumps(build_schema(rdk, app_doc, app_go), indent=2) + "\n", encoding="utf-8"
+    )
     n = sum(len(b["fields"]) for b in blocks)
     print(f"wrote {FIELDS_FILE.relative_to(DOCS_ROOT)}: {len(top_level)} top-level keys, "
           f"{len(blocks)} blocks, {n} block fields")

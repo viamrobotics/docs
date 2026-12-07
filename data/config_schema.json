@@ -1,0 +1,3024 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.viam.com/schemas/machine-config.schema.json",
+  "title": "Viam machine part configuration",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "object",
+      "properties": {
+        "version_control": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        },
+        "advanced_settings": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        },
+        "network_configuration": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        },
+        "additional_networks": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          }
+        },
+        "system_configuration": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {}
+        }
+      },
+      "additionalProperties": {}
+    },
+    "billing": {
+      "type": "object",
+      "properties": {
+        "cost_per_month": {
+          "type": "object",
+          "properties": {
+            "per_machine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "history_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "cost_per_year": {
+          "type": "object",
+          "properties": {
+            "per_machine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "history_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "tier_name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tier_credit": {
+          "type": "number"
+        },
+        "in_arrears": {
+          "type": "boolean"
+        },
+        "free_trial_duration_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": {}
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "bind_address": {
+          "type": "string"
+        },
+        "sessions": {
+          "type": "object",
+          "properties": {
+            "heartbeat_window": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {}
+        },
+        "fqdn": {
+          "type": "string"
+        },
+        "tls_cert_file": {
+          "type": "string"
+        },
+        "tls_key_file": {
+          "type": "string"
+        },
+        "no_tls": {
+          "type": "boolean"
+        },
+        "traffic_tunnel_endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      },
+      "additionalProperties": {}
+    },
+    "maintenance": {
+      "type": "object",
+      "properties": {
+        "maintenance_allowed_key": {
+          "type": "string"
+        },
+        "sensor_name": {
+          "type": "string"
+        },
+        "follow_part": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string"
+            },
+            "auth": {
+              "type": "object",
+              "properties": {
+                "credentials": {},
+                "entity": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": {}
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "api": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "default": "world",
+                "type": "string"
+              },
+              "translation": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "y": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                }
+              },
+              "orientation": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "euler_angles"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "roll": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "pitch": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "yaw": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "quaternion"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_radians"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_degrees"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "box",
+                        "type": "string",
+                        "const": "box"
+                      },
+                      "x": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "z": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "capsule",
+                        "type": "string",
+                        "const": "capsule"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "cylinder",
+                        "type": "string",
+                        "const": "cylinder"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "capped": {
+                        "type": "boolean"
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "sphere",
+                        "type": "string",
+                        "const": "sphere"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "capture_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "Analogs",
+                              "AngularVelocity",
+                              "CompassHeading",
+                              "Current",
+                              "EndPosition",
+                              "GetAudio",
+                              "GetWorldPose",
+                              "GetImages",
+                              "Gpios",
+                              "IsHoldingSomething",
+                              "IsPowered",
+                              "JointPositions",
+                              "Lengths",
+                              "LinearAcceleration",
+                              "LinearVelocity",
+                              "NextPointCloud",
+                              "Orientation",
+                              "PointCloudMap",
+                              "Position",
+                              "Power",
+                              "ReadImage",
+                              "Readings",
+                              "TicksCount",
+                              "Voltage",
+                              "CaptureAllFromCamera",
+                              "DoCommand"
+                            ]
+                          },
+                          "capture_frequency_hz": {
+                            "type": "number"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          },
+                          "additional_params": {
+                            "type": "object",
+                            "properties": {
+                              "mime_type": {
+                                "type": "string"
+                              },
+                              "camera_name": {
+                                "type": "string"
+                              },
+                              "pin_name": {
+                                "type": "string"
+                              },
+                              "reader_name": {
+                                "type": "string"
+                              },
+                              "filter_source_names": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "additionalProperties": {}
+                          },
+                          "recent_data_store": {
+                            "type": "object",
+                            "properties": {
+                              "stored_hours": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "capture_frequency_hz"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "retention_policy": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "binary_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "tabular_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "api": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "delete_data_on_part_deletion": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": {}
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "capture_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "Analogs",
+                              "AngularVelocity",
+                              "CompassHeading",
+                              "Current",
+                              "EndPosition",
+                              "GetAudio",
+                              "GetWorldPose",
+                              "GetImages",
+                              "Gpios",
+                              "IsHoldingSomething",
+                              "IsPowered",
+                              "JointPositions",
+                              "Lengths",
+                              "LinearAcceleration",
+                              "LinearVelocity",
+                              "NextPointCloud",
+                              "Orientation",
+                              "PointCloudMap",
+                              "Position",
+                              "Power",
+                              "ReadImage",
+                              "Readings",
+                              "TicksCount",
+                              "Voltage",
+                              "CaptureAllFromCamera",
+                              "DoCommand"
+                            ]
+                          },
+                          "capture_frequency_hz": {
+                            "type": "number"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          },
+                          "additional_params": {
+                            "type": "object",
+                            "properties": {
+                              "mime_type": {
+                                "type": "string"
+                              },
+                              "camera_name": {
+                                "type": "string"
+                              },
+                              "pin_name": {
+                                "type": "string"
+                              },
+                              "reader_name": {
+                                "type": "string"
+                              },
+                              "filter_source_names": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "additionalProperties": {}
+                          },
+                          "recent_data_store": {
+                            "type": "object",
+                            "properties": {
+                              "stored_hours": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "capture_frequency_hz"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "retention_policy": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "binary_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "tabular_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "type",
+                "attributes"
+              ]
+            }
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "translation": {},
+              "orientation": {},
+              "geometry": {},
+              "geometries": {
+                "type": "array",
+                "items": {}
+              },
+              "parent": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "registry"
+              },
+              "name": {
+                "type": "string"
+              },
+              "module_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "reload_path": {
+                "type": "string"
+              },
+              "reload_enabled": {
+                "type": "boolean"
+              },
+              "reload_user": {
+                "type": "string"
+              },
+              "reload_time": {
+                "type": "string"
+              },
+              "reload_annotation": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "log_level": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "module_id",
+              "version"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "local"
+              },
+              "name": {
+                "type": "string"
+              },
+              "executable_path": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "log_level": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "executable_path"
+            ],
+            "additionalProperties": {}
+          }
+        ],
+        "properties": {
+          "type": {},
+          "name": {},
+          "module_id": {},
+          "version": {},
+          "reload_path": {},
+          "reload_enabled": {},
+          "reload_user": {},
+          "reload_time": {},
+          "reload_annotation": {},
+          "disabled": {},
+          "notes": {},
+          "ui_folder": {},
+          "log_level": {},
+          "executable_path": {},
+          "env": {
+            "type": "object"
+          },
+          "tcp_mode": {
+            "type": "boolean"
+          },
+          "first_run_timeout": {
+            "type": "string",
+            "description": "Go duration string, such as `10s`."
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "remotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "insecure": {
+            "type": "boolean"
+          },
+          "auth": {
+            "type": "object",
+            "properties": {
+              "credentials": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "payload": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "entity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {}
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "default": "world",
+                "type": "string"
+              },
+              "translation": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "y": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                }
+              },
+              "orientation": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "euler_angles"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "roll": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "pitch": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "yaw": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "quaternion"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_radians"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_degrees"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "box",
+                        "type": "string",
+                        "const": "box"
+                      },
+                      "x": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "z": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "capsule",
+                        "type": "string",
+                        "const": "capsule"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "cylinder",
+                        "type": "string",
+                        "const": "cylinder"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "capped": {
+                        "type": "boolean"
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "sphere",
+                        "type": "string",
+                        "const": "sphere"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "managed_by": {
+            "type": "string"
+          },
+          "connection_check_interval": {
+            "type": "string"
+          },
+          "reconnect_interval": {
+            "type": "string"
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            }
+          },
+          "secret": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "log": {
+            "type": "boolean"
+          },
+          "one_shot": {
+            "type": "boolean"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "package": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "name",
+          "package",
+          "type"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "fragments": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "variables": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        ]
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "default": "",
+            "type": "string"
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "data_ingested": {
+                "type": "object",
+                "properties": {
+                  "data_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "conditional": {
+                "type": "object",
+                "properties": {
+                  "data_capture_method": {
+                    "type": "string"
+                  },
+                  "condition": {
+                    "type": "object",
+                    "properties": {
+                      "evals": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "operator": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "$ref": "#/$defs/__schema0"
+                            }
+                          },
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "log_levels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {}
+          },
+          "notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "webhook"
+                    },
+                    {
+                      "type": "string",
+                      "const": "email"
+                    },
+                    {
+                      "type": "string",
+                      "const": "push"
+                    },
+                    {
+                      "type": "string",
+                      "const": "do_command"
+                    }
+                  ]
+                },
+                "value": {
+                  "type": "string"
+                },
+                "command": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "application": {
+                  "type": "string"
+                },
+                "seconds_between_notifications": {
+                  "type": "number"
+                },
+                "auth": {
+                  "type": "object",
+                  "properties": {
+                    "basic": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "password": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "additionalProperties": {}
+            }
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "additionalProperties": {}
+      }
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "command": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {}
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "disabled": {
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "fragment_mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fragment_id": {
+            "type": "string"
+          },
+          "mods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "$set",
+                  "$unset"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "(^(components|services|modules|remotes|processes|packages|triggers|jobs)\\.([a-zA-Z0-9-_]{1,59})\\.(?!name)[a-zA-Z0-9-_]{1,59}(\\.[a-zA-Z0-9-_]{1,59})*)|(^(network|agent|maintenance)((\\.[a-zA-Z0-9-_]{1,59})*))"
+                },
+                "additionalProperties": {}
+              }
+            }
+          },
+          "prefix": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fragment_id",
+          "mods"
+        ],
+        "additionalProperties": {}
+      }
+    },
+    "cloud": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "app_address": {
+          "type": "string"
+        },
+        "api_key": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            }
+          }
+        },
+        "location_id": {
+          "type": "string"
+        },
+        "primary_org_id": {
+          "type": "string"
+        },
+        "machine_id": {
+          "type": "string"
+        },
+        "managed_by": {
+          "type": "string"
+        },
+        "fqdn": {
+          "type": "string"
+        },
+        "local_fqdn": {
+          "type": "string"
+        },
+        "signaling_address": {
+          "type": "string"
+        },
+        "signaling_insecure": {
+          "type": "boolean"
+        },
+        "refresh_interval": {
+          "type": "string"
+        },
+        "tls_certificate": {
+          "type": "string"
+        },
+        "tls_private_key": {
+          "type": "string"
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "handlers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {},
+              "config": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "tls_auth_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_auth_config": {
+          "type": "object",
+          "properties": {
+            "jwks": {
+              "type": "object"
+            }
+          }
+        },
+        "user_permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "users": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "user": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "permissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "allowed_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "debug": {
+      "type": "boolean"
+    },
+    "enable_web_profile": {
+      "type": "boolean"
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "revision": {
+      "type": "string"
+    },
+    "disable_log_deduplication": {
+      "type": "boolean"
+    },
+    "tracing": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "disk": {
+          "type": "boolean"
+        },
+        "console": {
+          "type": "boolean"
+        },
+        "otlpendpoint": {
+          "type": "string"
+        }
+      }
+    },
+    "access_policy": {
+      "type": "object",
+      "properties": {
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "basic_connection": {
+                "type": "boolean"
+              },
+              "permissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "allowed_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "allow_legacy_location_secret": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "additionalProperties": {},
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      ]
+    }
+  }
+}

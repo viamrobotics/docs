@@ -19,6 +19,9 @@
 {{- else }}
 {{- warnf "data/llms_pages.yaml: no page found at %q" .path -}}
 {{- end }}{{ end }}
+{{- if .config_schema_link }}
+- [Machine config JSON Schema]({{ "schemas/machine-config.schema.json" | absURL }}): JSON Schema for a machine part's configuration, with a description and docs link on every top-level key and block field. Use it to check config JSON before you save it. It describes what the Viam app accepts on save and allows keys it doesn't list; `attributes` depend on the model and aren't described.
+{{- end }}
 {{- if .sitetree_link }}
 - [Full site structure (JSON)]({{ "sitetree.json" | absURL }}): every page reachable from the site's main navigation, with hierarchy, always current. Pages hidden from navigation (`toc_hide: true`) are not included -- tutorials are the main case, listed in the catalog below instead. Anything else hidden from navigation isn't intended to be part of the site's structure. Each node has a `title`, and either a `path` (real content, safe to fetch) or a `redirect` (a signpost pointing to the page a human actually lands on -- skip fetching this one); an optional `description`; and an optional `children` array of nested nodes in this same shape.
 {{- end }}

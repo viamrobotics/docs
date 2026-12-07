@@ -19,6 +19,9 @@
 # editorial call, not an enforced rule -- flip it either way as real usage
 # shows what's actually helpful.
 #
+# `config_schema_link: true` on a section adds the machine config JSON Schema
+# (/schemas/machine-config.schema.json) pointer line after that section's pages.
+#
 # `sitetree_link: true` on a section adds the /sitetree.json pointer line
 # after that section's pages. Keyed on this flag, not the section's
 # title string, so renaming a section can't silently drop the link.
@@ -51,6 +54,7 @@ sections:
         full: true
   - title: "Reference"
     sitetree_link: true
+    config_schema_link: true
     description: "Two distinct reference types share this section: **API reference** (client library methods called from code, e.g. \"Component APIs overview\") and **configuration reference** (JSON used to configure a resource on a machine, e.g. \"Services reference\"). Match the entry to what you're actually doing."
     pages:
       - path: /reference/apis/components/overview/
@@ -68,6 +72,7 @@ sections:
       # would be silently shadowed by this same forced redirect.
       - path: /reference/components/
       - path: /reference/services/
+      - path: /reference/machine-config-fields/
   - title: "Guides"
     pages:
       - path: /set-up-a-machine/first-machine/

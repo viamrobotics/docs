@@ -14,6 +14,7 @@ This page lists its top-level keys and the fields each config block accepts, wit
 Use it to find a field's exact name and shape when you edit config JSON directly or write a fragment.
 
 The list is generated from the configuration code in `viam-server` and the Viam app, and updated when either changes.
+The same fields are available as a [JSON Schema](/schemas/machine-config.schema.json) for checking config JSON in an editor or a script.
 It doesn't cover `attributes`, which depend on the model: see the page for that model.
 Tags on each field:
 

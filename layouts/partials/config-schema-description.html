@@ -1,0 +1,11 @@
+{{- /* A config field note as a JSON Schema description: its meaning, then its docs URL. Used by assets/schemas/machine-config.schema.json. */ -}}
+{{- $out := .meaning | default "" -}}
+{{- with .link -}}
+  {{- $parts := split . "#" -}}
+  {{- with site.GetPage (printf "/%s" (strings.TrimPrefix "/" (index $parts 0))) -}}
+    {{- $url := .Permalink -}}
+    {{- if gt (len $parts) 1 -}}{{- $url = printf "%s#%s" $url (index $parts 1) -}}{{- end -}}
+    {{- $out = printf "%s See %s" $out $url | strings.TrimSpace -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
