@@ -31,8 +31,12 @@
 | `add_sequences_to_dataset` | Write |
 | `create_dataset` | Write |
 | `create_fragment` | Write |
+| `create_fragment_inline_module` | Write |
 | `create_machine` | Write |
+| `create_machine_inline_module` | Write |
+| `edit_inline_module_code` | Write |
 | `start_simulation` | Write |
+| `update_inline_module_code` | Write |
 | `cancel_training_job` | Write (destructive) |
 | `delete_dataset` | Write (destructive) |
 | `delete_fragment_config_item` | Write (destructive) |
