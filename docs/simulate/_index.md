@@ -29,7 +29,7 @@ Both implement the standard Viam component APIs, so the code you write doesn't d
 | --- | --- | --- |
 | **What it is** | [MuJoCo](https://mujoco.org/), a physics simulator that runs on the CPU | [Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/), NVIDIA's simulator with RTX rendering |
 | **Runs on** | An Apple Silicon Mac or a Linux computer, with `viam-server` installed | Ubuntu with an NVIDIA RTX GPU, your own or a Viam cloud container |
-| **Cost** | Free | Free on your own GPU; billed per minute in the cloud |
+| **Cost** | Free | Free on your own GPU; counts toward usage per minute in the cloud |
 | **Download and first start** | About 250MB, installed the first time the module starts | An Isaac Sim download of over 10 GB; the world's first start takes minutes while Isaac Sim boots and builds its caches |
 | **Cameras** | OpenGL rendering, color and depth images | RTX rendering for realistic color images |
 | **Robots included** | UFactory Lite6 and Universal Robots UR5e arms, several grippers, mobile bases, LIDARs and other sensors, and conveyor and scale parts; see the [README's models table](https://github.com/viam-labs/viam-mujoco-sim#models) | Several Universal Robots arms, a Franka arm, and a Jetbot base; see the [README's models table](https://github.com/viam-modules/viam-isaac-sim#models) |
@@ -54,9 +54,9 @@ Every simulation runs on a Viam machine, and where `viam-server` runs depends on
   Don't choose **No hardware yet • Simulate it** in the machine's setup wizard: that option starts an Isaac Sim simulation in the Viam cloud.
 - **Isaac Sim on a Viam cloud GPU:** nothing to install.
   Create a machine in the Viam app, add the simulation's config, and then start the simulation, as [Set up a simulation](/simulate/set-up-a-simulation/) describes.
-  Starting it before the config is done bills you while you configure.
+  Starting it before the config is done uses simulation time while you configure.
   Viam starts a container with a GPU, Isaac Sim, and `viam-server`, which runs as one of your machine's parts.
-  It's billed per minute while it runs, after any monthly cloud credit your organization has is used, and it stops after 60 minutes in which the machine doesn't actuate.
+  It counts toward your organization's usage by the minute while it runs, after any monthly credit your organization has applies, and it stops after 60 minutes in which the machine doesn't actuate.
 
 If a coding agent does any of the setup, connect it to the [Viam MCP server](/reference/mcp/) and [install the Viam CLI](/cli/overview/#install) where the agent runs.
 The MCP server configures the machine from the agent, and the CLI runs commands on the machine from a shell.
@@ -103,5 +103,5 @@ Once a simulation runs, [Build a simulated scene](/simulate/build-a-scene/) cove
 
 ## Manage a cloud simulation {#manage-a-cloud-simulation}
 
-A cloud Isaac Sim simulation bills per minute while it runs.
+A cloud Isaac Sim simulation counts toward your organization's usage by the minute while it runs.
 [Check its status, stop it, or restart it](/simulate/set-up-a-simulation/#manage-the-simulation) from the Viam app, ask the [AI assistant](/hardware/ai-assistant/) on the machine's page, or use the [Viam MCP server's simulation tools](/reference/mcp/#simulation-tools).

@@ -515,7 +515,7 @@ To restart the module:
 1. On the **CONFIGURE** tab, find the Isaac Sim module.
 1. Open its **...** menu and click **Restart**.
 
-Isaac Sim takes minutes to start again, and in the cloud those minutes are billed like any other simulation time.
+Isaac Sim takes minutes to start again, and in the cloud those minutes count toward your organization's usage like any other simulation time.
 
 {{% /tab %}}
 {{< /tabs >}}

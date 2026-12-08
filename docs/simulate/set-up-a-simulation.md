@@ -18,7 +18,7 @@ aliases:
 
 Run simulated hardware on a Viam machine, and control it from the Viam app and your code as you would real hardware.
 
-Viam supports two simulators: MuJoCo, which runs free on your own Mac or Linux computer, and NVIDIA Isaac Sim, which renders realistic camera images on a Viam cloud GPU, billed per minute.
+Viam supports two simulators: MuJoCo, which runs free on your own Mac or Linux computer, and NVIDIA Isaac Sim, which renders realistic camera images on a Viam cloud GPU, which counts toward your organization's usage by the minute.
 To choose between them, see [Choose a simulator](/simulate/#choose-a-simulator).
 
 You set up either one the same way: create a machine, add the simulator's world, your hardware, and a camera to its config, start the simulation, and check it from the Viam app or your code.
@@ -62,7 +62,7 @@ Create a new machine in the [Viam app](https://app.viam.com) and install `viam-s
 See [Set up your first machine](/set-up-a-machine/first-machine/) for the Viam app, or [Set up a machine with the CLI](/set-up-a-machine/with-cli/) from a shell.
 The install command needs `sudo`, so a coding agent following these steps may need to ask you to run it.
 
-In the machine's setup wizard, don't choose **No hardware yet • Simulate it**: that option starts an Isaac Sim simulation on a Viam cloud GPU, billed per minute.
+In the machine's setup wizard, don't choose **No hardware yet • Simulate it**: that option starts an Isaac Sim simulation on a Viam cloud GPU, which counts toward your organization's usage by the minute.
 
 **Done when:** the machine shows as live in the Viam app.
 
@@ -657,7 +657,7 @@ To see them there, [add a world state store service](/simulate/build-a-scene/#sh
 The 3D scene draws what's in the store, but the motion planner never reads it.
 
 MuJoCo applies a scene change when you save it.
-Isaac Sim applies changes to the world, or to where a component spawns, only after the module restarts, which takes minutes and, in the cloud, is billed.
+Isaac Sim applies changes to the world, or to where a component spawns, only after the module restarts, which takes minutes and, in the cloud, counts toward your organization's usage.
 See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-scene-after-you-edit-it).
 
 [Build a simulated scene](/simulate/build-a-scene/) covers each task for both simulators:
@@ -682,7 +682,7 @@ A lifetime limit doesn't always apply, so stop a simulation when you're done wit
   On a machine with more than one simulated part, the button is **Stop all sims**; to stop one part, use **Stop sim** in that part's actions menu.
   Deleting the machine also ends its simulation.
 - **Restart it:** after a simulation stops, click **Restart sim** on the machine's page.
-  The simulation starts again from the machine's saved config, billed per minute.
+  The simulation starts again from the machine's saved config, and counts toward your organization's usage by the minute again.
   As with the first start, approve a restart yourself before a coding agent makes one with the MCP server's `start_simulation`.
 
 You can also check, start, and stop a simulation from the Config AI assistant or the Viam MCP server.

@@ -27,13 +27,23 @@ Configure a `fake` power sensor to test implementing a power sensor component on
   "name": "<your-sensor-name>",
   "model": "fake",
   "api": "rdk:component:power_sensor",
-  "attributes": {}
+  "attributes": {
+    "battery_percent": <float>,
+    "is_charging": <boolean>
+  }
 }
 ```
 
 {{% /tab %}}
 {{< /tabs >}}
 
-No attributes are available for `fake` power sensors.
+The following attributes are available for `fake` power sensors.
+Both require `viam-server` v1.18.0 or later.
+
+<!-- prettier-ignore -->
+| Attribute | Type | Required? | Description |
+| --------- | ---- | --------- | ----------- |
+| `battery_percent` | float | Optional | The battery charge the sensor reports, from 0 to 100. Default: `76.5`. |
+| `is_charging` | boolean | Optional | The charging state the sensor reports. If you omit it, the sensor reports that it doesn't support a charging state. |
 
 {{< readfile "/static/include/components/test-control/power-sensor-control.md" >}}

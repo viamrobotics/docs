@@ -26,7 +26,7 @@ For MuJoCo, the `mujoco-sim` Claude Code plugin in the [MuJoCo module's reposito
   - For MuJoCo, an Apple Silicon Mac or a Linux x86_64 computer.
     Check with `uname -sm`, which prints `Darwin arm64` or `Linux x86_64`.
     See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites).
-  - For Isaac Sim, a Viam cloud GPU, billed per minute, or your own RTX Linux computer.
+  - For Isaac Sim, a Viam cloud GPU, which counts toward your organization's usage by the minute, or your own RTX Linux computer.
     See the prerequisites in [Set up a simulation](/simulate/set-up-a-simulation/#prerequisites), or, for your own GPU, the machine requirements in the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim).
 - For hardware the simulator doesn't include, the [Viam CLI](/cli/overview/#install), installed and logged in, to upload its model files.
 - If a coding agent does any of the setup, the [Viam MCP server](/reference/mcp/) connected to the agent, and the [Viam CLI](/cli/overview/#install) installed where it runs.
@@ -91,7 +91,7 @@ The machine shows as online in the Viam app, `viam machines status --machine=<ma
 
 Start the new machine in the Viam cloud, as in [Start the simulation](/simulate/set-up-a-simulation/#start-the-simulation), or on your own GPU, as the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim) describes.
 
-A cloud simulation is billed per minute to the machine's organization until it stops or goes idle, so decide on starting it yourself.
+A cloud simulation counts toward the usage of the machine's organization by the minute until it stops or goes idle, so decide on starting it yourself.
 The CLI and the SDKs can't start one.
 With the Viam MCP server, ask your MCP client something like:
 

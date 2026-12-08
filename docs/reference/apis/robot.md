@@ -8,7 +8,6 @@ capabilities: ["sdks"]
 diataxis: reference
 tags: ["robot state", "sdk", "apis", "robot api"]
 aliases:
-  - /dev/reference/apis/robot/
   - /program/apis/robot/
   - /build/program/apis/robot/
   - /appendix/apis/robot/

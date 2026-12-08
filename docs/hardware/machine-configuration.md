@@ -24,14 +24,14 @@ issues by reading the raw config.
 Every component in your machine's configuration is a JSON block with these
 fields:
 
-| Field        | What it does                                                                                                                                                                     |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`       | A name for this component, unique across the machine ([details](/hardware/configure-hardware/#resource-names)). Your code references the component by this name.                 |
-| `api`        | The component type, in the form `rdk:component:<type>` (for example, `rdk:component:arm`).                                                                                       |
-| `model`      | The specific implementation, in the form `namespace:family:name` (for example, `viam:ufactory:xArm6`). Built-in models use `rdk:builtin:name` (for example, `rdk:builtin:gpio`). |
-| `attributes` | Model-specific settings that control how to connect to the hardware and how it should behave.                                                                                    |
-| `depends_on` | Other components this one requires (for example, a motor depends on a board).                                                                                                    |
-| `frame`      | Optional spatial relationship to a parent component, used by the motion service.                                                                                                 |
+| Field        | What it does                                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `name`       | A name for this component, unique across the machine ([details](/hardware/configure-hardware/#resource-names)). Your code references the component by this name.                     |
+| `api`        | The component type, in the form `rdk:component:<type>` (for example, `rdk:component:arm`). For a [composite model](/build-modules/composite-models/), any one of the APIs it serves. |
+| `model`      | The specific implementation, in the form `namespace:family:name` (for example, `viam:ufactory:xArm6`). Built-in models use `rdk:builtin:name` (for example, `rdk:builtin:gpio`).     |
+| `attributes` | Model-specific settings that control how to connect to the hardware and how it should behave.                                                                                        |
+| `depends_on` | Other components this one requires (for example, a motor depends on a board).                                                                                                        |
+| `frame`      | Optional spatial relationship to a parent component, used by the motion service.                                                                                                     |
 
 ### Example: a motor controlled by a board
 
@@ -131,10 +131,10 @@ dialog. The dialog shows how the saved configuration differs from your edits
   configuration.
 
 In either view, you can also describe a change in plain language and have the
-[AI assistant](/hardware/ai-assistant/) stage it for you to review and save.
+[AI assistant](/hardware/ai-assistant/) make and save it for you.
 
 ## Related
 
-- [Configure a machine with the AI assistant](/hardware/ai-assistant/): describe a change and review the staged edit the assistant proposes.
+- [Configure a machine with the AI assistant](/hardware/ai-assistant/): describe a change and check what the assistant saves.
 - [Add a component](/hardware/common-components/): find the right type and follow step-by-step guides for each component.
 - [Fragments](/hardware/fragments/): save and reuse working configurations.

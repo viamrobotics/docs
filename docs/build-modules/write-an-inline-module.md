@@ -59,13 +59,21 @@ substitute your own attributes, dependencies, and command behavior.
 You can also reach this dialog from your machine's **CONNECT** tab by selecting
 **Control code sample** from the sidebar and clicking **Create inline module**.
 
-You can also ask the [AI assistant](/hardware/ai-assistant/) to create the
-module, for example "Create a Python inline module that implements the sensor
-API". It stages the module for you to review and save.
 Both paths open the same dialog and land you in the same editor.
 
 The browser opens the code editor with a working template that includes all
 necessary imports and method stubs.
+
+If you create a Generic service module on a machine or fragment whose saved
+configuration already has other components or services, the template also
+includes example code that uses them. For the first enabled resource of each
+API that has a code sample, such as one arm and one camera, the template
+declares an attribute and a required dependency for it, gets the resource in the
+constructor, and calls one of its methods in `do_command` (`DoCommand` in Go).
+The new service's configuration gets those attributes set to the resource names,
+for example `"arm": "my-arm"`. Keep, change, or delete the example code; the
+steps below start from a template without it. A module created from
+**FLEET** > **Modules** has no machine to draw on, so it gets no example.
 
 The editor runs in a cloud sandbox that provides code checking. The sandbox
 starts automatically when the editor opens, and you can edit the code while it
@@ -73,10 +81,20 @@ connects.
 The sandbox disconnects after 5 minutes of inactivity. Your code stays in the
 editor, and **Reconnect** starts a new sandbox.
 
+You can also ask the [AI assistant](/hardware/ai-assistant/) to create the
+module, for example "Create a Python inline module that implements the sensor
+API." It creates the module, adds it to your configuration, and saves it. If
+you don't name an API or language, it creates a Python Generic service module,
+with the same example code as the dialog.
+
 ### 2. Understand the template
 
-The editor opens a single file -- your module's main source file. The template
-includes three methods you need to fill in:
+The editor shows a single file: your module's main source file. It has no file
+tree or terminal, and you can't open or add other files, such as
+`requirements.txt`. Viam generates the module's other files for you. For the
+Python packages your code can import, see [Python packages](#python-packages).
+
+The template includes three methods you need to fill in:
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -448,10 +466,11 @@ invocations; the DoCommand payload can vary with each call.
 
 ### 6. Save and deploy
 
-Edit your code in the module's code card on the machine's **CONFIGURE** tab,
-then save the machine's configuration. Each save creates a new version in your
-module's history. You can switch between versions using the version dropdown in
-the editor toolbar.
+On the machine's **CONFIGURE** tab, edit your code in the **Source Code**
+section of the module's card. The same section also appears on the card of
+each resource that uses the module. Then save the machine's configuration. Each
+save creates a new version in your module's history. You can switch between
+versions using the version dropdown in the editor toolbar.
 
 What happens next depends on the module's language:
 
@@ -553,7 +572,41 @@ it run automatically:
 5. Execute a DoCommand and verify the response.
 6. Set up a scheduled job to run the logic continuously.
 
+## Python packages
+
+A Python inline module can import:
+
+- The Python standard library.
+- The [Viam Python SDK](https://python.viam.dev/) (`viam`), installed with its
+  `mlmodel` extra, which adds NumPy.
+- `typing-extensions`.
+
+You can't add other packages. Viam regenerates the module's
+`requirements.txt` every time you save, pinning the SDK to the version the
+editor checks your code against. When the module starts on a machine, it
+installs these packages into its own virtual environment, so packages
+installed on the machine itself aren't available to it either.
+
+If your code needs another package, write an externally managed module instead,
+where you control `requirements.txt`. See
+[Write a driver module](/build-modules/write-a-driver-module/) or
+[Write a logic module](/build-modules/write-a-logic-module/).
+
 ## Troubleshooting
+
+{{< expand "No module named viam, or another missing Python module" >}}
+
+You don't need to add the Viam SDK: every Python inline module already
+includes it. For the list of packages a Python inline module can use, see
+[Python packages](#python-packages).
+
+- If the missing module is the Viam SDK, the package install probably didn't
+  finish when the module started. Check the machine's **LOGS** tab for errors
+  after `Installing Python packages...`.
+- If the missing module is any other package, the module can't install it.
+  Remove the import, or move the code to an externally managed module.
+
+{{< /expand >}}
 
 {{< expand "Build fails after saving" >}}
 
@@ -597,10 +650,10 @@ version** on the **FLEET** > **Modules** page.
 - On the machine's **CONFIGURE** tab, the module's card shows **BUILDING…** while
   the build runs and **DEPLOYING** until the machine picks up the new version.
   See [Check resource health](/monitor/monitor/#check-resource-health).
-- For a Python module, make your edits in the module's code card on the
-  machine's **CONFIGURE** tab and save there. Code saved in the standalone code
-  editor reaches the machine only after another edit is saved from
-  **CONFIGURE**.
+- For a Python module, make your edits in the **Source Code** section of the
+  module's card on the machine's **CONFIGURE** tab and save there. Code saved
+  in the standalone code editor reaches the machine only after another edit is
+  saved from **CONFIGURE**.
 - The machine must be online to receive the updated module. Check the machine's
   status in the Viam app.
 - By default, modules are configured with version `latest`, which means every
