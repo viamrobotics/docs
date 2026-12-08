@@ -40,9 +40,10 @@ The assistant is available on any tab of your machine's page and on the
   configuration. These changes save immediately too. A Go module then starts a
   cloud build. On a machine, a Python module is deployed to the machine.
 - **The live machine.** On a machine page, it can run shell commands for
-  diagnostics and call the machine's API. It waits for you to approve each
-  command or call. See
-  [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics).
+  diagnostics and call the machine's API. It runs each command or call as soon
+  as it decides to, without asking you to approve it. See
+  [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics) and
+  [Call the machine's API](#call-the-machines-api).
 
 Because the assistant saves without asking, check what it changed after each
 request. See [Check or undo what it saved](#check-or-undo-what-it-saved).
@@ -81,10 +82,18 @@ If you have unsaved edits of your own in the Builder when the assistant saves:
 
 ## Run shell commands for diagnostics
 
-When you ask the assistant to troubleshoot a machine, it may propose a shell
+When you ask the assistant to troubleshoot a machine, it may run a shell
 command to gather information, such as `lsusb` for "Why can't my camera
-connect?" It shows the exact command and runs it, as root, only if you click
-**Approve**, every time. It then uses the output to continue troubleshooting.
+connect?" It runs the command as soon as it decides to, usually as root, with
+no **Approve** step, and uses the output to continue troubleshooting. It runs
+destructive commands, such as deleting files or changing network settings, only
+when you explicitly ask for that command.
+
+Each command appears in the panel as a line such as **Ran** followed by the
+command, or **Shell command failed** if it couldn't run. Click the line to see
+the command and its output. If a command hasn't finished after 45 seconds, the
+assistant continues with the output so far. The output never includes the
+command's exit code.
 
 The assistant uses commands for the machine's operating system (Linux, macOS,
 or Windows PowerShell). Shell commands are available only on machine pages, not
@@ -95,6 +104,26 @@ If the machine has no shell service, the assistant adds the
 and saves it. It can run commands once the machine applies the saved
 configuration. The fragment stays in the machine's configuration until you
 remove it.
+
+## Call the machine's API
+
+On a machine page, the assistant can also call the machine's API directly, for
+example to read a sensor, move an arm, or send a `DoCommand`. It reads with
+methods that don't change anything, such as `GetReadings`, and calls methods
+that can move hardware, such as `MoveToPosition`, as soon as it decides to,
+with no **Approve** step. It calls only the machine whose page the panel is
+open on, and only if your account can control that machine.
+
+Each call appears in the panel with its status: **Requested** while it runs,
+then **Called**, or **Couldn't call** if it failed. Click the line to see the
+request the assistant sent and the machine's response or error.
+
+Each call opens its own session with the machine and closes it when the call
+returns. On a machine with sessions enabled, which is the default, a
+continuous command, such as setting a motor's power, stops about two seconds
+after the call ends. To keep something running after the call, such as
+a gripper's grip, the assistant can make the call without a session. The
+machine then keeps doing what the call started until a later call stops it.
 
 ## Use the assistant on a fragment
 
