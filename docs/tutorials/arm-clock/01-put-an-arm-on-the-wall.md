@@ -18,7 +18,7 @@ next: "/tutorials/arm-clock/pose-an-arm-as-a-segment/"
 toc_hide: true
 ---
 
-At the end of this phase, a simulated robot arm hangs on a wall in a MuJoCo world on your computer, and a camera shows it.
+At the end of this phase, a simulated robot arm hangs on a wall in a MuJoCo world, and a camera shows it.
 You move the arm from the [Viam app](https://app.viam.com) the same way you would move a real one.
 The wall and camera are the full size of the finished clock, so nothing in this phase changes later.
 
