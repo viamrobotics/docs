@@ -37,7 +37,7 @@ If you have 24 UFactory arms laying around, you could build this in real life to
 
 {{< imgproc src="/tutorials/arm-clock/hero-arm-clock.jpg" resize="1200x" declaredimensions=true alt="A simulated grey wall with 24 white robot arms in four groups of six showing 10:09, two white blocks forming the colon, and an orange block falling in front." >}}
 
-Everything runs in MuJoCo, a physics simulator, on your own computer (or on Viam's simulated cloud machine), so you don't need any robot hardware.
+Everything runs in MuJoCo, a physics simulator, on your own computer or on a cloud machine that Viam runs for you, so you don't need any robot hardware.
 The arms are UFactory Lite6 models that Viam treats exactly like real arms: the same configuration, the same test controls in the Viam app, and the same Python SDK.
 
 You'll learn how to:
