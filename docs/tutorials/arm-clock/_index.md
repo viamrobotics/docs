@@ -90,7 +90,7 @@ uv --version
 The output starts with `uv` and its version, such as `uv 0.13.9`.
 
 Then open your machine's page in the [Viam app](https://app.viam.com) and check that it shows **Live**.
-If it shows **Offline**, check that `viam-server` is running on your computer.
+If it shows **Offline** and `viam-server` runs on your computer, check that it's running. For a cloud simulation, check that the simulation is still running.
 
 ## Phases {#phases}
 
