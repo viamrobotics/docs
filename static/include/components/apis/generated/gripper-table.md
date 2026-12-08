@@ -3,6 +3,9 @@
 | ----------- | ----------- |
 | [`Open`](/reference/apis/components/gripper/#open) | Opens the gripper. |
 | [`Grab`](/reference/apis/components/gripper/#grab) | Closes the gripper until it grabs something or closes completely, and returns whether it grabbed something or not. |
+| [`SetPercentOpen`](/reference/apis/components/gripper/#setpercentopen) | Move the gripper to an opening from 0.0 (closed, where `Grab` moves it) to 1.0 (open, where `Open` moves it), and block until the move completes or `Stop` cancels it. |
+| [`GetPercentOpen`](/reference/apis/components/gripper/#getpercentopen) | Get the gripper's measured opening, from 0.0 (closed) to 1.0 (open), on the same scale as `SetPercentOpen`. |
+| [`GetProperties`](/reference/apis/components/gripper/#getproperties) | Get whether the gripper supports `SetPercentOpen` and `GetPercentOpen`. |
 | [`IsMoving`](/reference/apis/components/gripper/#ismoving) | Returns whether the gripper is actively moving (or attempting to move) under its own power. |
 | [`IsHoldingSomething`](/reference/apis/components/gripper/#isholdingsomething) | Return if the gripper is holding something. |
 | [`Stop`](/reference/apis/components/gripper/#stop) | Stops the gripper. |
