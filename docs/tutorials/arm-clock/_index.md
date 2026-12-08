@@ -58,7 +58,7 @@ You'll learn how to:
 
 ### Software {#software}
 
-- A Viam account and a machine running `viam-server` on your computer (or in the cloud).
+- A Viam account and a machine running `viam-server` on your computer or in the cloud.
   See [Set up your first machine](/set-up-a-machine/first-machine/).
 - Optional: [Claude Code](https://claude.com/claude-code), if you want to use it instead of the Viam AI assistant in [Phase 3](/tutorials/arm-clock/build-a-digit-with-ai/) and [Phase 6](/tutorials/arm-clock/build-the-four-digit-display/).
 
