@@ -143,9 +143,9 @@ Check that `DIGITS` lists four digits, and send four characters, such as `12:34`
 {{% /expand %}}
 
 {{% expand "The arms move more slowly than before" %}}
-MuJoCo runs on your computer's CPU, and 24 arms take more work to simulate than six.
+MuJoCo runs on the CPU of the computer that runs `viam-server`, and 24 arms take more work to simulate than six.
 In the `sim-world` card, send `{"command": "status"}` from **DoCommand**: `real_time_factor` near `1.0` means the simulation keeps up with real time, and a lower number means it's running slower.
-Close other programs that use a lot of CPU.
+If `viam-server` runs on your computer, close other programs that use a lot of CPU.
 {{% /expand %}}
 
 In the next phase, the clock reads the time and redraws itself every minute.
