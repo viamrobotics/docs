@@ -450,7 +450,8 @@ Your script may not be using the GPU.
 Jobs in a custom training container, or in the Viam-managed `tf:2.21` container, log a GPU check before your script starts: the output of `nvidia-smi`, then, if PyTorch or TensorFlow is installed, whether it ran an operation on the GPU.
 Jobs in older Viam-managed containers don't run the check.
 Look for lines that start with `WARNING: GPU check:` near the start of the job logs.
-They mean the NVIDIA driver isn't usable in the container, or the framework can't use the GPU, for example because it's a CPU-only build.
+They mean the NVIDIA driver isn't usable in the container, or the framework can't use the GPU, for example because it's a CPU-only build, in which case install a GPU build of the framework.
+A line that starts with `GPU check: neither torch nor tensorflow is importable` means only `nvidia-smi` ran, so if your script uses another framework or another Python environment, log your own check at the start of training.
 The check doesn't stop the job, so training continues on the CPU or fails later.
 If you use your own container, see [Give your script access to the GPU](/train/custom-containers/#give-your-script-access-to-the-gpu).
 {{% /expand %}}
