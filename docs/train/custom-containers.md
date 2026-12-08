@@ -77,7 +77,9 @@ ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH} \
     LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/nvidia/lib:/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
 
-To confirm your script sees the GPU, log the result of a check such as `torch.cuda.is_available()` at the start of training and read it in the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+To confirm your script sees the GPU, read the lines that contain `GPU check:` near the start of the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+Viam runs this check before your script starts; see [Troubleshooting](/train/custom-training-scripts/#troubleshooting) for what the lines mean.
+The check imports PyTorch or TensorFlow with the image's `python3`, so if your script uses another framework or another Python environment, log your own check at the start of training, such as `torch.cuda.is_available()`.
 
 ## Register the container
 
