@@ -25,6 +25,7 @@
 | `read_training_job_logs` | Read (billable) |
 | `get_world_state` | Live machine (read-only) |
 | `read_machine_api` | Live machine (read-only) |
+| `read_machine_status` | Live machine (read-only) |
 | `add_favorite_machine` | Write |
 | `add_fragment_config_item` | Write |
 | `add_machine_config_item` | Write |
@@ -53,3 +54,4 @@
 | `update_sequence` | Write (destructive) |
 | `call_machine_api` | Live machine (destructive) |
 | `run_docommand` | Live machine (destructive) |
+| `run_shell_command` | Live machine (destructive) |
