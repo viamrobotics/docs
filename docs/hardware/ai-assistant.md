@@ -81,15 +81,16 @@ If you have unsaved edits of your own in the Builder when the assistant saves:
 
 ## Follow a step-by-step guide with Assisted Setup
 
-**Assisted Setup** offers guides for common projects, such as setting up pick
-and place with an arm, that the assistant walks you through one step at a time.
+**Assisted Setup** offers guides for common projects, such as setting up and
+calibrating an arm or running pick and place, that the assistant walks you
+through one step at a time.
 
 1. Open the guides in either of these ways:
    - In the Builder on the **CONFIGURE** tab, click **+** and select
      **Assisted Setup**.
    - On a machine page, open the assistant before you start a conversation and
      click the **Assisted Setup** banner.
-1. Search the guides, for example for "robot arm" or "vision", and select one.
+1. Search the guides, for example for "arm" or "pick and place", and select one.
    The guide shows what you'll learn and its requirements, including the
    hardware it needs.
 1. Click **Start Assisted Setup**.
