@@ -8,12 +8,16 @@
 #   blocks:  per block: title, intro (one sentence), optional link, optional
 #            status (applies to every field), optional groups: H3 subsections
 #            ({title, intro, fields}) that keep each section short for search.
+#            Docs search returns passages of at most 1,500 characters, so a
+#            field far down a long section is invisible to the in-app assistant.
+#            That's also why shared fields get their own H3s.
 #   shared:  notes for a field name, used in every block with that name unless
 #            fields: has an entry for that block's path.
 #   fields:  per field path: top-level key that isn't a block (`debug`), `block[].field` for
 #            array blocks, `block.field` for object blocks.
 #            meaning: one sentence. link: page path relative to docs/, with an
-#            optional #anchor (render and --check fail on a missing page, not a missing anchor).
+#            optional #anchor (render and --check fail on a missing page, not a missing anchor;
+#            make build-prod doesn't check these links).
 #            status: cloud (Viam sets it) | deprecated | legacy (older form).
 
 order:

@@ -19,7 +19,10 @@ declares it. Neither source is complete on its own:
     installed with install scripts on, which also builds its protos
     (`pnpm install --frozen-lockfile --filter '@viamrobotics/ui...'`).
 
-It then renders the page body (see --render).
+It then renders the page body (see --render). viam-app is private, so CI can't
+run generate mode: the daily docs agent (viamrobotics/docs-agent,
+playbook-config-index.md) reruns it when either repo's config code changes and
+opens a PR.
 
 Render mode needs no clones. It rewrites
 static/include/reference/generated/machine-config-fields.md, the body of
@@ -34,7 +37,8 @@ path (`components[].ui_folder`, `network.bind_address`, or a top-level key such
 as `network`) or by a `shared:` note for its name.
 
 Render and check need PyYAML. Model-specific `attributes` are out of scope:
-they live on model pages.
+they live on model pages. The page body lives under static/, so prettier and
+markdownlint don't check it; `make build-prod` does.
 """
 import argparse
 import json
