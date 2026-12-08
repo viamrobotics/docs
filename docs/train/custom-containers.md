@@ -77,7 +77,12 @@ ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH} \
     LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/nvidia/lib:/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
 
-To confirm your script sees the GPU, log the result of a check such as `torch.cuda.is_available()` at the start of training and read it in the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+To confirm your script sees the GPU, read the GPU check at the start of the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+Before your script starts, Viam runs `nvidia-smi` in your container and, if PyTorch or TensorFlow is installed, runs a small operation on the GPU.
+A line such as `GPU check: torch 2.7.0+cu128 ran on 2 GPU(s): Tesla T4` means the framework used the GPU.
+A line that starts with `WARNING: GPU check:` means the driver or the framework can't use the GPU, and training may run on the CPU or fail.
+The check never stops the job.
+If your script uses another framework, or imports PyTorch or TensorFlow from a separate Python environment, the check covers only `nvidia-smi`, so log your own check, such as `torch.cuda.is_available()`, at the start of training.
 
 ## Register the container
 
