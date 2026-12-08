@@ -25,7 +25,7 @@ The wall and camera are the full size of the finished clock, so nothing in this 
 ## Add the simulation world {#add-the-simulation-world}
 
 The simulation comes from the [`mujoco-sim` module](https://app.viam.com/module/viam-labs/mujoco-sim) in the Viam registry.
-It runs [MuJoCo](https://mujoco.org), a physics engine, inside `viam-server` on your computer, and gives you simulated components that use the same APIs as real hardware.
+It runs [MuJoCo](https://mujoco.org), a physics engine, inside `viam-server`, and gives you simulated components that use the same APIs as real hardware.
 The world component owns the simulation: the floor, the lighting, gravity, and loose objects called props.
 Every other simulated component names the world it belongs to in its `world` attribute.
 
