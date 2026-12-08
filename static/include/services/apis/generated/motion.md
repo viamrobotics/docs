@@ -1212,7 +1212,7 @@ If you are implementing your own motion service and want to add features that ha
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_motion_svc = MotionClient.from_robot(robot=machine, "builtin")
+my_motion_svc = MotionClient.from_robot(robot=machine, name="builtin")
 
 my_command = {
   "cmnd": "dosomething",
