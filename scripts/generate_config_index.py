@@ -14,8 +14,10 @@ declares it. Neither source is complete on its own:
     RDK_BLOCKS below).
   * app: the zod schema the Viam app validates a part config against on save
     (RawPartConfigSchema in ui/src/lib/robot-config/config-schemas.ts),
-    exported as JSON Schema by scripts/config_index/app_schema.mjs. Needs the
-    app clone's ui/node_modules (`pnpm install --filter ui`).
+    exported as JSON Schema by scripts/config_index/app_schema.spec.ts, which
+    runs under the app's own vitest. Needs the app clone's ui dependencies
+    installed with install scripts on, which also builds its protos
+    (`pnpm install --frozen-lockfile --filter '@viamrobotics/ui...'`).
 
 It then renders the page body (see --render).
 
@@ -36,15 +38,18 @@ they live on model pages.
 """
 import argparse
 import json
+import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 DOCS_ROOT = pathlib.Path(__file__).resolve().parent.parent
 FIELDS_FILE = DOCS_ROOT / "data" / "config_fields.json"
 NOTES_FILE = DOCS_ROOT / "data" / "config_field_notes.yaml"
-APP_EXPORTER = DOCS_ROOT / "scripts" / "config_index" / "app_schema.mjs"
+APP_EXPORTER = DOCS_ROOT / "scripts" / "config_index" / "app_schema.spec.ts"
 PAGE_FILE = DOCS_ROOT / "static" / "include" / "reference" / "generated" / "machine-config-fields.md"
 CONTENT_DIR = DOCS_ROOT / "docs"
 
@@ -259,13 +264,22 @@ def git_head(path):
 # ---------------------------------------------------------------- app schema
 
 def app_schema(app_root):
-    proc = subprocess.run(
-        ["node", str(APP_EXPORTER), str(app_root)], capture_output=True, text=True
-    )
-    if proc.returncode != 0:
-        sys.stderr.write(proc.stderr)
-        sys.exit("error: app schema export failed")
-    return json.loads(proc.stdout)
+    ui = pathlib.Path(app_root) / "ui"
+    spec = ui / "src" / "docs-config-index-export.spec.ts"
+    out = pathlib.Path(tempfile.mkdtemp()) / "app-schema.json"
+    shutil.copyfile(APP_EXPORTER, spec)
+    try:
+        proc = subprocess.run(
+            ["pnpm", "exec", "vitest", "run", "--project", "jsdom", str(spec.relative_to(ui))],
+            cwd=ui, env={**os.environ, "OUT": str(out)}, capture_output=True, text=True,
+        )
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stdout + proc.stderr)
+            sys.exit("error: app schema export failed")
+        return json.loads(out.read_text(encoding="utf-8"))
+    finally:
+        spec.unlink(missing_ok=True)
+        shutil.rmtree(out.parent, ignore_errors=True)
 
 
 def _alternatives(s):
@@ -589,7 +603,7 @@ def check():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--rdk", help="path to a viamrobotics/rdk clone")
-    ap.add_argument("--app", help="path to a viamrobotics/app clone with ui/node_modules installed")
+    ap.add_argument("--app", help="path to a viamrobotics/app clone with ui dependencies installed")
     ap.add_argument("--render", action="store_true", help="rewrite the page body from the committed field index and notes")
     ap.add_argument("--check", action="store_true", help="check notes and the page body against the committed field index")
     args = ap.parse_args()
