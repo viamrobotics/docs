@@ -20,7 +20,7 @@ Your wall of 24 simulated arms tells the time, redraws itself every minute, and 
 
 ## What you built {#what-you-built}
 
-- A MuJoCo world running on your computer, with a wall, 24 wall-mounted Lite6 arms, a camera, and props for the colon, the 8s and the seconds.
+- A MuJoCo world with a wall, 24 wall-mounted Lite6 arms, a camera, and props for the colon, the 8s and the seconds.
 - A Python script that draws any four characters by moving every arm at once, in an order that keeps the arms from colliding.
 - A clock in that script that shows the time in 12-hour format with no leading zero, while a block falls every second.
 
