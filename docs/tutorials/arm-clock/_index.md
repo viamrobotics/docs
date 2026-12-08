@@ -42,7 +42,7 @@ The arms are UFactory Lite6 models that Viam treats exactly like real arms: the 
 
 You'll learn how to:
 
-- Run a MuJoCo simulation on your machine with the [`mujoco-sim` module](https://github.com/viam-labs/viam-mujoco-sim)
+- Run a MuJoCo simulation on your machine with the [`mujoco-sim` module](https://app.viam.com/module/viam-labs/mujoco-sim)
 - Place components in the world with frames, including mounting an arm on a wall
 - Move an arm to joint positions from the Viam app
 - Use the Viam AI assistant or Claude Code to write repetitive configuration for you
