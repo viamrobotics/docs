@@ -44,7 +44,7 @@ When the selected frame is an arm, a stop button sits beside **Move** and a save
 
 A plan is a list of waypoints: joint positions the arm passes through. How many waypoints a plan has depends on the move. An unconstrained move often plans as just a start and an end. A move with a linear constraint can have hundreds of closely spaced waypoints.
 
-The preview's **Each frame is** setting shows the plan in one of two ways:
+The preview's **Each frame is** setting shows the plan in one of two ways. It starts on **Waypoints** and remembers the setting you last picked.
 
 - **Waypoints** shows only the planned waypoints. A two-waypoint plan jumps from start to end.
 - **Interpolated** adds frames between widely spaced waypoints, so you can see how the arm sweeps from one to the next. For a plan whose waypoints are already close together, the two views look the same.
