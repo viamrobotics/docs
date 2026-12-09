@@ -79,7 +79,7 @@ If its config has a `fragments` array, remove each fragment that configures real
 {{% tab name="MuJoCo" %}}
 
 On the Mac or Linux computer that will run the simulation, install `viam-server` as the new machine.
-See [Set up your first machine](/set-up-a-machine/first-machine/), or [Set up a machine with the CLI](/set-up-a-machine/with-cli/#4-install-viam-agent-on-the-device) from a shell.
+See [Set up your first machine](/set-up-a-machine/first-machine/), or [Set up a machine with the CLI](/set-up-a-machine/with-cli/#5-install-and-start-viam-on-the-device) from a shell.
 This step runs on that computer, so the Viam MCP server can't do it.
 A coding agent running on that computer can, but the install command needs `sudo`, so the agent may need to ask you to run it.
 If that computer already runs the original machine, see [Troubleshooting](#troubleshooting) first.
