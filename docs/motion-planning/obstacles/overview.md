@@ -120,6 +120,11 @@ to the motion service at call time. It contains:
 
 You construct a WorldState in your code and pass it to the `Move` call.
 
+Every geometry label in a WorldState's obstacles must be unique, across all
+frames. A duplicate label fails the call with `cannot specify multiple
+geometries with the same name: <label>`. A geometry with no label gets a
+generated one, `unnamedWorldStateGeometry_<n>`.
+
 An obstacle is placed in world coordinates once, when planning starts, even if
 you express it in a moving frame such as the gripper's. It stays where it was
 for the whole plan. To model something that moves with a component, such as an

@@ -133,6 +133,19 @@ maintenance : {
 | `maintenance_allowed_key` | string | Required unless `follow_part` is set | The key of the key value pair for the reading returned by the sensor. |
 | `follow_part` | object | Optional | Instead of `sensor_name` and `maintenance_allowed_key`, follow another part's maintenance window: an object with the part's `address` and `auth`, in the same form as a remote part's. Requires `viam-server` v1.18.0 or later. See [Follow another part's maintenance window](/fleet/manage-versions/#follow-another-parts-maintenance-window). |
 
+`viam-server` decides whether maintenance is allowed as follows:
+
+- **No maintenance window:** reconfiguring is always allowed. Configuration changes apply as soon as the machine receives them.
+- **Sensor returns `true` or `false`:** reconfiguring is allowed or held, respectively.
+- **Sensor errors:** if the sensor's `Readings` call returns an error or takes longer than 5 seconds, the readings don't contain `maintenance_allowed_key`, or the value isn't a boolean, reconfiguring is held. `viam-server` logs `Reconfigure NOT allowed due to error` with the reason.
+- **Sensor not found:** if `sensor_name` isn't in a supported format or names a sensor that isn't on the machine, reconfiguring is allowed, and `viam-server` logs the problem.
+
+`viam-server` checks the maintenance window in the incoming configuration, not the one it's running. If you remove the maintenance window, or point it at a sensor that allows maintenance, the configuration that makes that change applies right away.
+While reconfiguring is held, `viam-server` still applies cloud, authentication, and network changes, and blocks [module restarts](/fleet/manage-versions/#maintenance-windows) that you request.
+
+`viam-agent` restarts `viam-server`, for example to update it, only when reconfiguring is allowed and `viam-server` isn't in the middle of a reconfiguration.
+This applies with or without a maintenance window.
+
 ### Shutdown
 
 During machine shutdown, `viam-server` handles modular resource instances similarly to built-in resource instances - it signals them for shutdown in topological (dependency) order.
@@ -362,6 +375,7 @@ sudo /bin/sh -c "FORCE=1 VIAM_API_KEY_ID=<KEY_ID> VIAM_API_KEY=<KEY> VIAM_PART_I
 
 The `viam-agent` and `viam-server` binaries are installed at <FILE>/opt/viam/bin/viam-agent</FILE> and <FILE>/opt/viam/bin/viam-server</FILE>.
 If `/etc/viam.json` is already present on the machine, you can omit the `VIAM_*` variables.
+The `systemd` service is named `viam-agent`, and it starts `viam-server`, so restart or stop `viam-agent` (`sudo systemctl restart viam-agent`), not `viam-server`. See [Restart viam-agent](/reference/viam-agent/#restart-viam-agent).
 
 To run `viam-server` directly without `viam-agent` (for example, in a container without `systemd`), download the standalone binary and start it with your downloaded `viam.json`:
 
@@ -381,6 +395,7 @@ sudo /bin/sh -c "FORCE=1 VIAM_API_KEY_ID=<KEY_ID> VIAM_API_KEY=<KEY> VIAM_PART_I
 
 The `viam-agent` and `viam-server` binaries are installed at <FILE>/opt/viam/bin/viam-agent</FILE> and <FILE>/opt/viam/bin/viam-server</FILE>.
 If `/etc/viam.json` is already present on the machine, you can omit the `VIAM_*` variables.
+The `systemd` service is named `viam-agent`, and it starts `viam-server`, so restart or stop `viam-agent` (`sudo systemctl restart viam-agent`), not `viam-server`. See [Restart viam-agent](/reference/viam-agent/#restart-viam-agent).
 
 To run `viam-server` directly without `viam-agent` (for example, in a container without `systemd`), download the standalone binary and start it with your downloaded `viam.json`:
 
@@ -415,6 +430,14 @@ brew services start viam-server
 ```
 
 The service restarts `viam-server` if it exits and writes logs to <FILE>$(brew --prefix)/var/log/viam-server.log</FILE>.
+To restart or stop the service:
+
+```sh {class="command-line" data-prompt="$"}
+brew services restart viam-server
+brew services stop viam-server
+```
+
+If you installed `viam-agent` instead, restart or stop `viam-agent`, not `viam-server`. See [Restart viam-agent](/reference/viam-agent/#restart-viam-agent).
 Upgrade Homebrew installs yourself with `brew upgrade viam-server`; nothing updates them from the cloud.
 
 On Apple Silicon Macs, [`viam-agent`](/reference/viam-agent/) is also available if you want cloud-managed version updates and a system-level `launchd` daemon (`com.viam.agent`). Intel Macs are not supported by `viam-agent`:
@@ -450,6 +473,7 @@ This command fetches the machine credentials, downloads the installer, and insta
 Use Cmd, not PowerShell.
 
 The `viam-agent` and `viam-server` binaries are installed at <FILE>C:\opt\viam\cache</FILE>.
+`viam-agent` runs as a Windows service named `viam-agent`, which starts `viam-server`. There is no separate `viam-server` service. See [Restart viam-agent](/reference/viam-agent/#restart-viam-agent).
 
 {{% /tab %}}
 {{< /tabs >}}
