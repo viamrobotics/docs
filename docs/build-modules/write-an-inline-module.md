@@ -479,19 +479,20 @@ What happens next depends on the module's language:
   version. If the build fails, click **View Logs** to see what went wrong. A
   save from a machine builds only for the platforms of that machine's parts
   that run the module. A save from a fragment or the standalone code editor
-  builds for Linux (arm64 and amd64), Apple silicon macOS, and Windows (amd64).
+  builds for every supported platform.
 - **Python:** There is no cloud build. Viam uploads your source, and the
   machine restarts the module with the new code. Python code isn't deployed to
   Windows machines.
 
 The standalone code editor has a **Save & Deploy** button that also saves a new
-version and starts a cloud build, for Python modules as well as Go modules. The
-editor page also has an [AI assistant](/hardware/ai-assistant/) column for
-working on that module's code. When the assistant saves an edit there, it also
-publishes the new version. A
+version and starts a cloud build, for Python modules as well as Go modules. A
 Python build targets Linux and Apple silicon Macs, not Windows or Intel Macs. Saving a Python module in a
 fragment stores a new version without building it or deploying it to machines
 that use the fragment.
+
+The standalone editor page also has an [AI assistant](/hardware/ai-assistant/)
+column for working on the module's code. When the assistant saves an edit there,
+it also starts a build, as **Save & Deploy** does.
 
 If the newest saved version of a module hasn't been built, for example because
 you saved a Python module only from a machine's **CONFIGURE** tab, the module's
