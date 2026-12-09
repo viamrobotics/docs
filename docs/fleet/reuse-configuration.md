@@ -67,7 +67,7 @@ If you already have a machine that works the way you want, you can use its confi
 There is no single action for this in the Viam app: you copy the machine's JSON into a new fragment, then replace the copied resources on the original machine with the fragment.
 
 1. Copy the machine's configuration from the **JSON** view of its **CONFIGURE** tab, or run `viam machines part config --part=<part-id>`.
-   Neither includes the contents of fragments the machine already imports.
+   Both list the fragments the machine already imports, but not their contents.
 1. [Create a fragment](#create-a-fragment), switch to its **JSON** view, and paste the configuration.
 1. Before you save, decide what every machine shares and what stays per-machine, and edit the pasted JSON to match:
 
@@ -77,13 +77,12 @@ There is no single action for this in the Viam app: you copy the machine's JSON 
    - Keep local modules (`"type": "local"`) only if their `executable_path` exists on every machine.
    - Decide whether fragments the machine already imports should be nested in the new fragment or stay on the machine.
    - Prune leftovers you don't need, such as disabled resources.
-   - If the JSON contains a `cloud` section, remove it. Viam ignores it in fragments and generates it for each machine.
    - If the fragment will be public, remove any basic-auth credentials from trigger webhooks. Public fragments can't contain them.
 
-   <!-- VERIFY: the app's JSON view copy had no `cloud` section; check whether `viam machines part config` output includes one, or drop the `cloud` bullet. -->
-   <!-- VERIFY: are the machine's own `fragments` imports included in the app JSON view copy or not? Live test said they weren't carried over; confirm and say so in step 1 if so. -->
-
 1. Save the fragment and copy its ID.
+1. List the fragment's variables in its description, on the fragment's page.
+   The Viam app doesn't show which variables a fragment uses when you add it to a machine, so the description is where the person applying it finds them.
+   The description editor removes text in angle brackets, so write placeholders without them, such as `SERIAL`.
 1. On the original machine, remove the copied resources and add the fragment in the same save.
    In **JSON** view, replace the sections you copied (for example, `components`, `services`, and `modules`) with a `fragments` entry, adding `variables` if the fragment uses any:
 
@@ -93,16 +92,17 @@ There is no single action for this in the Viam app: you copy the machine's JSON 
        {
          "id": "<fragment-id>",
          "variables": {
-           "arm-ip": "192.168.1.10"
+           "follower-port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_SERIAL-if00"
          }
        }
      ]
    }
    ```
 
-   <!-- VERIFY: does the JSON view let you delete sections and add the fragments entry in one save cleanly, and does the Builder offer an equivalent path that's easier to describe? -->
+   Resources that stay on the machine can keep using resources that now come from the fragment, by name.
 
 1. Click **Save**, then [verify the configuration](#verify-the-configuration). **View debug configuration** shows the fragment merged with the machine's own settings.
+   If the merged configuration matches what the machine was already running, its resources keep running without restarting.
 
 {{< alert title="Don't keep the originals" color="caution" >}}
 Viam merges a fragment with the machine's own configuration by combining lists such as `components`, `services`, and `modules`, without removing duplicates.
@@ -110,9 +110,8 @@ If you add the fragment without removing the resources you copied, every resourc
 A [prefix](#avoid-resource-name-conflicts-with-a-prefix) doesn't fix this for modules, packages, or processes, which are never prefixed.
 {{< /alert >}}
 
-<!-- VERIFY: confirm on a live machine what the user sees when duplicates are present (app "multiple resources use name" warning, RDK "cannot add duplicate resource" log) and whether to quote either message here. -->
-
-To change the fragment later, edit it on its page in the Viam app, or edit one of its resources on this machine and write the change back to the fragment (see [Override specific settings](#override-specific-settings)).
+To change the fragment later, edit it on its page in the Viam app.
+If the machine's fragment import doesn't set variables, you can also edit one of the fragment's resources on the machine and merge the change back into the fragment (see [Override specific settings](#override-specific-settings)).
 Changes reach every machine that tracks the fragment's latest revision.
 
 ## Apply a fragment to a machine
