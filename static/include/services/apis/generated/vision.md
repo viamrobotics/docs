@@ -24,7 +24,7 @@ Get a list of detections from the next image from a specified camera using a con
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_detector = VisionClient.from_robot(robot=machine, "my_detector")
+my_detector = VisionClient.from_robot(robot=machine, name="my_detector")
 
 # Get detections for the next image from the specified camera
 detections = await my_detector.get_detections_from_camera("my_camera")
@@ -139,8 +139,8 @@ Get a list of detections from a given image using a configured [detector](/refer
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_camera = Camera.from_robot(robot=machine, "my_camera")
-my_detector = VisionClient.from_robot(robot=machine, "my_detector")
+my_camera = Camera.from_robot(robot=machine, name="my_camera")
+my_detector = VisionClient.from_robot(robot=machine, name="my_detector")
 
 # Get an image from the camera
 images, _ = await my_camera.get_images()
@@ -275,7 +275,7 @@ Get a list of classifications from the next image from a specified camera using 
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_classifier = VisionClient.from_robot(robot=machine, "my_classifier")
+my_classifier = VisionClient.from_robot(robot=machine, name="my_classifier")
 
 # Get the 2 classifications with the highest confidence scores for the next image from the camera
 classifications = await my_classifier.get_classifications_from_camera(
@@ -388,8 +388,8 @@ Get a list of classifications from a given image using a configured [classifier]
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_camera = Camera.from_robot(robot=machine, "my_camera")
-my_classifier = VisionClient.from_robot(robot=machine, "my_classifier")
+my_camera = Camera.from_robot(robot=machine, name="my_camera")
+my_classifier = VisionClient.from_robot(robot=machine, name="my_classifier")
 
 # Get an image from the camera
 images, _ = await my_camera.get_images()
@@ -534,7 +534,7 @@ Prefer `GetDetections3D` when the vision service supports it. Call `GetPropertie
 import numpy as np
 import open3d as o3d
 
-my_segmenter = VisionClient.from_robot(robot=machine, "my_segmenter")
+my_segmenter = VisionClient.from_robot(robot=machine, name="my_segmenter")
 # Get the objects from the camera output
 objects = await my_segmenter.get_object_point_clouds("my_camera")
 # write the first object point cloud into a temporary file
@@ -647,7 +647,7 @@ Get the objects the vision service perceives through a camera, each as a tree of
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_detector = VisionClient.from_robot(robot=machine, "my_detector")
+my_detector = VisionClient.from_robot(robot=machine, name="my_detector")
 
 # Get 3D detections for the next image from the specified camera
 detections_3d = await my_detector.get_detections_3d("my_camera")
@@ -896,7 +896,7 @@ If you are implementing your own vision service and want to add features that ha
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_vision_svc = VisionClient.from_robot(robot=machine, "my_vision_svc")
+my_vision_svc = VisionClient.from_robot(robot=machine, name="my_vision_svc")
 
 my_command = {
   "cmnd": "dosomething",
@@ -1163,7 +1163,7 @@ Fetch information about which vision methods a given vision service supports.
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_detector = VisionClient.from_robot(robot=machine, "my_detector")
+my_detector = VisionClient.from_robot(robot=machine, name="my_detector")
 properties = await my_detector.get_properties()
 detections_supported = properties.detections_supported
 classifications_supported = properties.classifications_supported

@@ -24,26 +24,28 @@ date: "2022-01-01"
 # updated: ""  # When the content was last entirely checked
 ---
 
-We recommend using Viam on a 64-bit Linux distribution.
-Support for older Raspberry Pis running on 32-bit ARM v7 is in beta.
+Use Raspberry Pi Imager to install a 64-bit Raspberry Pi OS on a microSD card, with your hostname, user account, Wi-Fi, and SSH already configured.
+When you finish, you can SSH into the Pi and [install `viam-server`](/set-up-a-machine/first-machine/).
 
-If you already have a Linux distribution installed on your {{< glossary_tooltip term_id="pi" text="Pi" >}}, you can skip ahead to [install `viam-server`](/set-up-a-machine/first-machine/).
+We recommend using Viam on a 64-bit Linux distribution.
+
+If your {{< glossary_tooltip term_id="pi" text="Pi" >}} already runs a 64-bit Linux distribution and you can SSH into it, skip ahead to [install `viam-server`](/set-up-a-machine/first-machine/).
 
 {{% expand "Click to check whether the Linux installation on your Raspberry Pi is 64-bit or 32-bit" %}}
 
-To check whether the Linux installation on your Raspberry Pi is 64-bit or 32-bit, `ssh` into your Pi and then run `lscpu`.
+[SSH into your Pi](#connect-to-your-pi) and run `lscpu`.
 
 Example output:
 
 {{< imgproc alt="Screenshot of a terminal running the 'lscpu' command. The output lists of this command on a Raspberry Pi. A red box highlights the command and the top of the output which reads 'Architecture: aarch64.'" src="/installation/rpi-setup/lscpu-output.png" resize="800x" declaredimensions=true class="shadow" >}}
 
-If the value of "Architecture: _'xxxxxx'_" ends in "64", you can skip ahead to [install `viam-server`](/set-up-a-machine/first-machine/).
+If the value of `Architecture` is `aarch64` or otherwise ends in `64`, your installation is 64-bit and you can skip ahead to [install `viam-server`](/set-up-a-machine/first-machine/).
 
 {{% /expand%}}
 
 ## Hardware requirements
 
-- A [Raspberry Pi single-board computer](https://www.raspberrypi.com/products/raspberry-pi-4-model-b/)
+- A [Raspberry Pi single-board computer](https://www.raspberrypi.com/products/)
 - A microSD card
 - An internet-connected computer
 - A way to connect the microSD card to the computer (microSD slot or microSD reader)
@@ -51,175 +53,128 @@ If the value of "Architecture: _'xxxxxx'_" ends in "64", you can skip ahead to [
 ## Install Raspberry Pi OS
 
 The Raspberry Pi boots from a microSD card.
-You need to install Raspberry Pi OS (formerly called Raspbian) on the microSD card you will use with your Pi:
+Raspberry Pi Imager walks you through a series of setup steps, listed in the left sidebar: **Device**, **OS**, **Storage**, **Customisation**, **Writing**, and **Done**.
 
 1. Connect the microSD card to your computer.
 
-1. Download the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and launch it.
+1. Download [Raspberry Pi Imager](https://www.raspberrypi.com/software/) and launch it.
+   These steps use Imager 2.0.
 
-   {{< imgproc alt="Raspberry Pi Imager launcher window showing a 'Choose OS' and 'Choose Storage' buttons." src="/installation/rpi-setup/imager-launch-screen.png" resize="800x" declaredimensions=true class="shadow" >}}
+1. On the **Device** step, select your model of Raspberry Pi, then click **NEXT**.
 
-1. Click **CHOOSE DEVICE**.
-   Select your model of Pi.
+   {{< imgproc alt="Raspberry Pi Imager on the Device step, titled 'Select your Raspberry Pi device', with Raspberry Pi 4 selected." src="/installation/rpi-setup/imager-choose-device.png" resize="700x" declaredimensions=true class="shadow" >}}
 
-   {{< imgproc alt="Raspberry Pi Imager window showing available pi models." src="/installation/rpi-setup/select-pi-models.png" resize="800x" declaredimensions=true class="shadow" >}}
+1. On the **OS** step, choose a 64-bit Raspberry Pi OS, then click **NEXT**:
 
-1. Click **CHOOSE OS**.
-   Select **Raspberry Pi OS (other)**.
+   - **Raspberry Pi OS (64-bit)**, the first option in the list, includes the Raspberry Pi desktop.
+     Choose it if you plan to connect a monitor, keyboard, and mouse to your Pi.
+   - **Raspberry Pi OS Lite (64-bit)** has no desktop, so it's smaller and uses less memory.
+     Choose it if you'll only access the Pi over SSH, which is common for machines.
+     To find it, select **Raspberry Pi OS (other)**.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing Raspberry Pi OS (Other) is selected." src="/installation/rpi-setup/select-other-custom-os.png" resize="800x" declaredimensions=true class="shadow" >}}
+   {{< imgproc alt="Raspberry Pi Imager on the OS step, titled 'Choose operating system', listing Raspberry Pi OS (64-bit) as recommended, followed by Raspberry Pi OS (32-bit) and Raspberry Pi OS (Legacy, 32-bit)." src="/installation/rpi-setup/imager-choose-os.png" resize="700x" declaredimensions=true class="shadow" >}}
 
-   Select **Raspberry Pi OS Full (64-bit)** or **Raspberry Pi OS Full (32-bit)** from the menu.
+1. On the **Storage** step, select the microSD card you intend to use in your Raspberry Pi, then click **NEXT**.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing Raspberry Pi OS (Legacy, 64-bit) Full is selected." src="/installation/rpi-setup/select-other-rpi.png" resize="800x" declaredimensions=true class="shadow"  >}}
+   If your microSD card isn't listed, check that it's connected to your computer correctly.
 
-   You should be brought back to the initial launch screen.
+1. On the **Customisation** steps, configure how you'll reach your Pi over the network.
+   Click **NEXT** after each one.
 
-1. Click **CHOOSE STORAGE**.
-   From the list of devices, select the microSD card you intend to use in your Raspberry Pi.
+   1. **Hostname**: Enter the name you'll use to find your Pi on your network, such as `my-pi`.
+      Use only letters, numbers, and hyphens.
+      You'll reach the Pi at `<hostname>.local`, for example `my-pi.local`.
 
-   If no devices are listed, make sure your microSD card is connected to your computer correctly.
+      {{< imgproc alt="Raspberry Pi Imager on the Customisation: Choose hostname step, with the hostname set to my-pi." src="/installation/rpi-setup/imager-choose-hostname.png" resize="700x" declaredimensions=true class="shadow" >}}
 
-   {{< imgproc alt="The storage screen is shown with a generic SD card available as an option." src="/installation/rpi-setup/imager-select-storage.png" resize="800x" declaredimensions=true class="shadow"  >}}
+   1. **Localisation**: Select your nearest capital city.
+      Imager suggests a time zone and keyboard layout from your choice, and sets the Wi-Fi regulatory domain for your country.
+      Check that the suggestions are right.
 
-1. Configure your Raspberry Pi for remote access.
-   Click **Next**.
-   When prompted to apply OS customization settings, select **EDIT SETTINGS**.
+   1. **User**: Enter a username and password that you'll use to log into the Pi.
+      The username must be lowercase and contain only letters, numbers, underscores, and hyphens.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing gear-shaped settings icon is selected." src="/installation/rpi-setup/advanced-options.png" resize="800x" declaredimensions=true class="shadow"  >}}
+   1. **Wi-Fi**: Select **Secure network** and enter your Wi-Fi network name (SSID) and password.
+      If your network doesn't broadcast its name, select **Hidden SSID**.
 
-   {{% alert title="Important" color="note" %}}
+      Your Pi uses this network to connect to Viam, so use one that your Pi will be in range of.
 
-   If you are using a non-Raspberry Pi OS, altering the OS customization settings will cause the initial boot to fail.
+   1. **Remote access**: Turn on **Enable SSH**, then choose an authentication mechanism:
 
-   {{% /alert %}}
+      - **Use password authentication**: log in with the username and password from the **User** step.
+        This is the simplest option for learning and hobby projects.
+      - **Use public key authentication**: log in with an SSH key pair instead of a password.
+        This is more secure and recommended for production.
+        Add your public key to the list Imager shows.
+        If you don't have a key, [generate one](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) first.
 
-   Check **Set hostname** and enter the name you would like to access the Pi by in that field:
+   1. **Raspberry Pi Connect**: Optional.
+      You don't need Raspberry Pi Connect to use Viam.
+      Leave it off and click **NEXT**.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing the advanced options menu with set hostname checked and set to my-machine.local." src="/installation/rpi-setup/imager-set-hostname.png" resize="600x" declaredimensions=true class="shadow"  >}}
+   Write down the hostname, username, and password you set.
+   You need them to SSH into your Pi.
 
-   There are two ways you can secure your Raspberry Pi: with an SSH key or with password authentication.
+1. On the **Writing** step, check that the device, operating system, and storage are correct, then click **WRITE**.
+   Imager warns that all data on the microSD card will be erased.
+   Click **I UNDERSTAND, ERASE AND WRITE** to continue.
 
-   - For a learning project or a fun hobby project, we recommend using password authentication because it is easiest to set up for first-time users.
-   - For production use, we recommend using SSH keys for more secure authentication; only someone with the private SSH key will be able to authenticate to your system.
+   Your computer's operating system may ask for an administrator password to allow Imager to write to the card.
 
-   {{< tabs >}}
+   Imager writes the image to the microSD card and then verifies it.
+   This takes several minutes.
 
-{{% tab name="Password" %}}
+   {{< alert title="Tip" color="tip" >}}
+   While Imager writes the card, read [Set up your first machine](/set-up-a-machine/first-machine/).
+   {{< /alert >}}
 
-1. Select the checkbox next to **Set username and password** and set a username (for example, your first name) and a unique password that you will use to log into the Pi:
+1. When Imager shows **Write complete!**, check that **Customisations applied** lists your hostname, user account, Wi-Fi, and SSH.
+   Imager ejects the microSD card automatically.
+   Remove it from your computer and click **FINISH**.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing the 'Set username and password' option is selected. The user has entered username 'Robota' and some hidden password." src="/installation/rpi-setup/imager-set-passwordauthentication.png" resize="550x" declaredimensions=true class="shadow"  >}}
+   {{< imgproc alt="Raspberry Pi Imager on the Done step, titled 'Write complete!', listing customisations applied: hostname, localisation, user account, Wi-Fi, and SSH enabled." src="/installation/rpi-setup/imager-write-complete.png" resize="700x" declaredimensions=true class="shadow" >}}
 
-2. Select the **SERVICES** tab.
-3. Check **Enable SSH**.
+## Boot your Pi
 
-{{% alert title="IMPORTANT" color="note" %}}
+1. Insert the microSD card into your Raspberry Pi.
+1. Connect the Pi to power.
+   A power LED lights up.
 
-Be sure that you remember the `hostname`, `username`, and `password` you set, as you will need them when you SSH into your Pi.
+The first boot applies your customization settings and can take a few minutes, during which the Pi may restart.
 
-Do not use the default username and password on a Raspberry Pi, as this poses a [security risk](https://www.zdnet.com/article/linux-malware-enslaves-raspberry-pi-to-mine-cryptocurrency/).
+## Connect to your Pi
 
-{{% /alert  %}}
+From a computer on the same network as your Pi, open a terminal and SSH into the Pi with the username and hostname you set in Imager:
 
-{{% /tab %}}
-{{% tab name="SSH" %}}
+```sh {class="command-line" data-prompt="$"}
+ssh <username>@<hostname>.local
+```
 
-To set up SSH authentication:
+For example, `ssh robota@my-pi.local`.
+The first time you connect, type `yes` to trust the Pi's host key, then enter your password if you chose password authentication.
 
-1. Select the checkbox for **Set username and password** and set a username (for example, your first name) that you will use to log into the Pi.
-   If you skip this step, the default username will be `pi` (not recommended for security reasons).
-   You do not need to specify a password.
+{{% expand "Can't connect?" %}}
 
-   {{< imgproc alt="Raspberry Pi Imager with username specified as 'Robota' and the password field left blank." src="/installation/rpi-setup/imager-set-username.png" resize="500x" declaredimensions=true class="shadow"  >}}
+- **Wait a few minutes and try again.** The first boot takes longer than later boots.
+- **Check that your computer is on the same network as the Pi.** `<hostname>.local` only resolves on the local network.
+- **Find the Pi's IP address and connect to that instead.** Look in your router's list of connected devices for your hostname, then run `ssh <username>@<ip-address>`.
+- **Check your Wi-Fi settings.** If the Pi doesn't appear on your network, the SSID or password may be wrong, or the network may be out of range or 5 GHz-only on a Pi that only supports 2.4 GHz. Re-flash the microSD card with Imager and check the **Wi-Fi** step.
+- **`Host key verification failed`**: If you re-flashed the card with the same hostname, your computer remembers the old host key. Run `ssh-keygen -R <hostname>.local` and try again.
 
-1. Select the **SERVICES** tab.
-1. Check **Enable SSH**.
-1. Select **Allow public-key authentication only**.
+{{% /expand %}}
 
-   If you select **Allow public-key authentication only**, and the section **Set authorized\_ keys for ''** is pre-populated, that means you have a public SSH key that is ready to use.
-   In that case, you can leave the pre-populated key as-is.
-   If this section is empty, you can either generate a new SSH key using [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent), or you can use password authentication instead.
+When you see a prompt like `robota@my-pi:~ $`, your Pi is set up and online.
+Keep this SSH session open.
 
-   {{< imgproc alt="Raspberry Pi Imager window showing 'Set Hostname' and 'Enable SSH' both selected." src="/installation/rpi-setup/imager-set-ssh.png" resize="500x" declaredimensions=true class="shadow"  >}}
+## Install viam-server
 
-{{% alert title="IMPORTANT" color="note" %}}
+Next, install `viam-server` on your Pi from the setup wizard in the Viam app.
+Run the commands the setup wizard gives you in your SSH session on the Pi.
 
-Be sure that you remember the `hostname` and `username` you set, as you will need this when you SSH into your Pi.
+- **If you came here from the setup wizard**, go back to it and continue to the next step.
+- **Otherwise**, in [the Viam app](https://app.viam.com/), create a machine, then click **Install** in the **Set up your machine** banner to open the setup wizard.
 
-{{% /alert  %}}
-
-{{% /tab %}}
-{{< /tabs >}}
-
-    Lastly, connect your Pi to Wi-Fi so that you can run `viam-server` wirelessly.
-    Check **Configure wireless LAN** and enter your wireless network credentials.
-    SSID (short for Service Set Identifier) is your Wi-Fi network name, and password is the network password.
-    Change the section `Wireless LAN country` to where your router is currently being operated:
-
-    {{< imgproc alt="Raspberry Pi Imager window showing the 'Configure wireless LAN' option selected with SSID and password information for a wireless network." src="/installation/rpi-setup/imager-set-wifi.png" resize="550x" declaredimensions=true class="shadow"  >}}
-
-    Click **SAVE**.
-
-1.  Double check your OS and Storage settings and then click `YES`:
-
-    {{< imgproc alt="Edit image customization options window" src="/installation/rpi-setup/apply-settings-yes.png" resize="800x" declaredimensions=true class="shadow"  >}}
-
-    You will be prompted to confirm erasing your microSD card: select `YES`.
-
-    {{< imgproc alt="Edit image customization options window" src="/installation/rpi-setup/imager-write-confirm.png" resize="800x" declaredimensions=true class="shadow"  >}}
-
-    You may also be prompted by your operating system to enter an administrator password:
-
-    {{< imgproc alt="macOS admin password confirmation screen." src="/installation/rpi-setup/imager-permission.png" resize="300x" declaredimensions=true class="shadow"  >}}
-
-    After granting permissions to the Imager, it will begin writing and then verifying the Linux installation to the MicroSD card.
-
-    Remove the microSD card from your computer when the installation is complete.
-
-    {{< alert title="Tip: How to think about building a machine" color="tip" >}}
-
-While the Imager is flashing your microSD card, we recommend reading [How to think about building a machine](/set-up-a-machine/first-machine/).
-
-    {{< /alert >}}
-
-2.  Place the SD card into your Raspberry Pi and boot the Pi by plugging it in to an outlet.
-    A red LED will turn on to indicate that the Pi is connected to power.
-
-## Update WiFi credentials
-
-If you move your Raspberry Pi to a different WiFi network, you need to update the WiFi credentials.
-
-You can update the WiFi configuration by creating a new `wpa_supplicant.conf` file on the boot partition:
-
-1. Remove the microSD card from the Pi and plug it into your computer.
-1. Create a plain text file called `wpa_supplicant.conf` on the boot partition.
-1. Paste the following into the file, replacing the SSID and password values with your credentials.
-   Use UNIX (LF) line breaks.
-
-   ```bash {class="line-numbers linkable-line-numbers"}
-   ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-   update_config=1
-   country=us
-
-   network={
-    ssid="Name of your wireless LAN"
-    psk="Password for your wireless LAN"
-    priority=10
-   }
-   ```
-
-   You can duplicate the `network` section to add multiple WiFi networks (for example, work and home).
-   The `priority` attribute is optional: higher numbers are preferred when multiple configured networks are available.
-
-1. Save the file and eject the microSD card.
-1. Put the microSD card back into the Pi and boot it.
-
-The Pi reads and removes `wpa_supplicant.conf` on boot, updating the stored WiFi credentials.
-
-## Next steps
-
-Continue setting up `viam-server` on your Raspberry Pi in [the Viam app](https://app.viam.com/):
+For the full walkthrough, see [Set up your first machine](/set-up-a-machine/first-machine/):
 
 {{< cards >}}
 {{% card link="/set-up-a-machine/first-machine/" %}}

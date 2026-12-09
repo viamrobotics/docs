@@ -23,33 +23,28 @@ Selecting a frame that nothing moves, such as a fixed obstacle or a target marke
 
 ## The move controls
 
-In Move mode, the Details panel for the selected frame becomes a form for a `Move` request. These fields apply to both of the panel's tabs:
+In Move mode, the Details panel for the selected frame becomes a form for a `Move` request:
 
-- **motion service**: the motion service that plans the move. It defaults to `builtin`, and resets to it when you select another frame or leave the **3D SCENE** tab. Switching between the **Move** and **Preview** tabs keeps your choice.
+- **motion service**: the motion service that plans the move. It defaults to `builtin`, and resets to it when you select another frame or leave the **3D SCENE** tab. Selecting another frame also discards the target and any drawn plan.
 - **World state** (optional JSON): obstacles and transforms for this request only, in the same shape as the `WorldState` you pass to `Move` in code. See [World state](/visualization/reference/world-state/).
 - **Constraints** (optional JSON): constraints on the path, such as `{"linear_constraint": [{"line_tolerance_mm": 1, "orientation_tolerance_degs": 2}]}` to keep the frame on a straight line. See [Move with constraints](/motion-planning/move-an-arm/move-with-constraints/).
-
-Below them, the **Move** tab sets the target and runs the move:
-
-- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the frame's transform controls in the viewport. **Reset** puts the target back at the frame's current pose.
-- **travel**: the straight-line distance and rotation from the current pose to the target.
+- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the move gizmo in the viewport. To make the gizmo move and turn in fixed steps, turn on **Snapping** (the magnet button) in the Move mode toolbar, and set the step sizes in the Snapping settings.
 - **Collisions**: what the frame is touching now, or would collide with at the target.
-- **Move**: plans the move and runs it in one step.
+- **Move**: runs the move. The line under the button says what a click will do.
 
-The **Preview** tab shows the same **travel** and **Collisions** readouts.
+While you drag the gizmo, a see-through ghost of the arm shows a pose that reaches the target, solved in the browser. It is an estimate, not the planner's answer. The scene labels the target with its **travel**, the straight-line distance and rotation from the current pose, and with **Likely out of reach** when the ghost can't reach the target.
 
 ## Preview, then run
 
-You can plan and run a move in one step with **Move** on the **Move** tab, or preview it first on the **Preview** tab:
+You don't need to ask for a preview. When the target settles, because you let go of the gizmo or stop typing, or when you change **World state**, **Constraints**, or the motion service, the panel plans a move to the target and draws it in the scene without moving the machine. Once a plan is found, you can use the playback controls to watch a preview of the plan before you run it on the machine.
 
-- **Preview move** plans a move to the target you set on the **Move** tab and shows it in the scene without moving the machine. A translucent copy of the machine appears at its current pose. Once a plan is found, playback controls appear, and playing the preview moves the copy along the plan. To plan again, click **Re-plan preview**.
-- **Execute plan** runs the plan you previewed, without planning again.
+**Move** then runs the plan that's drawn, without planning again. If no plan is drawn yet, for example while planning is still running or after it failed, **Move** plans and runs in one step, and the path is not shown first.
 
-**Move** always plans again and runs the new plan, even if you already previewed one.
+When the selected frame is an arm, a stop button sits beside **Move** and a saved pose's **Move to pose**. While the arm is moving, click it to stop the move partway. It calls the arm's `Stop` method, which halts the arm and fails the move request in flight.
 
 A plan is a list of waypoints: joint positions the arm passes through. How many waypoints a plan has depends on the move. An unconstrained move often plans as just a start and an end. A move with a linear constraint can have hundreds of closely spaced waypoints.
 
-The preview can show each frame in one of two ways:
+The preview's **Each frame is** setting shows the plan in one of two ways. It starts on **Waypoints** and remembers the setting you last picked.
 
 - **Waypoints** shows only the planned waypoints. A two-waypoint plan jumps from start to end.
 - **Interpolated** adds frames between widely spaced waypoints, so you can see how the arm sweeps from one to the next. For a plan whose waypoints are already close together, the two views look the same.
@@ -58,13 +53,13 @@ The preview is an approximation. Plans carry no timing, so playback runs at a fi
 
 ## Save an arm pose
 
-When the selected frame is an arm, the **Move** tab also has **Save current pose**. It saves where the arm is now, not the target you set, as an `erh:vmodutils:arm-position-saver` component in the machine's config, and adds the `erh:vmodutils` module if the machine doesn't already run it. Saving requires permission to edit the machine's config.
+When the selected frame is an arm, the move controls also have **Save current pose**. It saves where the arm is now, not the target you set, as an `erh:vmodutils:arm-position-saver` component in the machine's config, and adds the `erh:vmodutils` module if the machine doesn't already run it. Saving requires permission to edit the machine's config.
 
 In Move mode, saved poses appear in the **Saved poses** folder of the World tree. Selecting one draws a ghost of the arm at that pose. From there, **Move to pose** moves the arm back to it, and **Delete** removes it from the config. A saved pose's **motion service** setting picks the motion service that plans the move around obstacles. A new saved pose uses the same default service as the move controls. If a saved pose has no motion service set and the machine has one, choose a service before **Move to pose** is available. On a machine with no motion service, the setting reads **none (direct joint move)**, and the arm moves straight to the saved joint positions without planning around obstacles.
 
 ## Collisions
 
-The **Collisions** readout checks for overlapping geometry in the scene, and lists each colliding pair. It shows what the frame is currently touching, and after a preview, what it would collide with at the target. It checks only visible boxes, capsules, cylinders, and spheres, not meshes or point clouds, and it never checks an arm against its own links or against a gripper mounted on it. Hiding an entity removes it from the check.
+The **Collisions** readout checks for overlapping geometry in the scene, and lists each colliding pair. It shows what the frame is currently touching, and, as you set a target, what it would collide with there. It checks only visible boxes, capsules, cylinders, and spheres, not meshes or point clouds, and it never checks an arm against its own links or against a gripper mounted on it. Hiding an entity removes it from the check.
 
 The readout is a warning, not a gate: you can still run a move it flags. It also checks against geometry the planner never sees, such as box, capsule, cylinder, or sphere visuals published by a module. A plan the planner accepts can still show a collision here, and the reverse is true too: obstacles you add in **World state** affect the plan but are not drawn, so the readout doesn't check them. See [Visuals and collisions](/visualization/visuals-and-collisions/).
 
@@ -89,7 +84,7 @@ Arms with fewer than six joints can't reach every combination of position and or
 
 ## Save plans for replay
 
-Plans from Move mode are saved only if the motion service selected in the move controls is configured to save them. See [Save plans for replay](/motion-planning/visualize-a-motion-plan/#save-plans-for-replay). Every preview writes a plan file, including previews you never run, and a **Move** after a preview writes a second one.
+Plans from Move mode are saved only if the motion service selected in the move controls is configured to save them. See [Save plans for replay](/motion-planning/visualize-a-motion-plan/#save-plans-for-replay). Every plan the panel draws writes a plan file, including plans you never run, so moving a target several times writes several files. A **Move** that plans and runs in one step writes its own plan file.
 
 ## What's next
 

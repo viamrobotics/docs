@@ -51,15 +51,20 @@ The scene switches to build mode, adds a `generic` component with the built-in `
 The obstacle's shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame.
 
 Edit the shapes in the Details panel, then [save your changes](#save-your-changes).
+
 The `obstacle` model requires `viam-server` v1.12.0 or later.
 To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
+
+To copy an obstacle, select it and click **Duplicate** in the Details panel, or press Shift+D.
+The copy is named `<name>-copy` (or `<name>-copy-2`, and so on, if that name is taken) and is selected once it appears.
+For a Complex obstacle, select one or more of its shapes instead to duplicate just those shapes within the same obstacle.
 
 ## Edit a frame's position and orientation
 
 1. Select the component in the **World** panel on the upper-left, or by clicking it in the 3D viewport.
 2. The Details panel (upper-right) shows the entity's current values. In build mode, the **local position** and **local orientation** fields of any configurable frame are editable inputs.
 3. Edit the position values (`x`, `y`, `z` in mm) to set the translation relative to the parent frame.
-4. Edit the orientation values. The **OV (deg)** tab takes an orientation vector (`x`, `y`, `z` unit-vector components and `th` in degrees); the **Euler** tab takes roll, pitch, and yaw. Either way, the frame JSON stores an orientation vector.
+4. Edit the orientation values. The **Euler (deg)** tab, which the panel opens on until you pick the other tab, takes rotations in degrees about the `X`, `Y`, and `Z` axes (roll, pitch, and yaw), applied in `ZYX` order. The **OV (deg)** tab takes an orientation vector (`X`, `Y`, `Z` unit-vector components and `Th` in degrees). The scene remembers the tab you last picked. Either way, the frame JSON stores an orientation vector.
 
 Changes appear immediately in the 3D viewport as you type.
 The values you enter here correspond directly to the `translation` and `orientation` fields in the frame JSON configuration.
@@ -78,21 +83,43 @@ All children of this frame move with it.
 ## Add or change geometry
 
 1. Select the component.
-2. In the Details panel, find the **geometry** row, which has a tab per type: `None`, `Box`, `Sphere`, `Capsule`.
+2. In the Details panel, find the **geometry** row, which has a tab per type: `None`, `Box`, `Sphere`, `Capsule`, `Cylinder`.
+   The **Cylinder** tab is available only when the part runs `viam-server` v1.18 or later.
 3. Select a geometry type.
 4. **Dimensions** fields appear below:
    - **Box**: `x`, `y`, `z` in mm.
    - **Sphere**: `r` (radius) in mm.
    - **Capsule**: `r` (radius) and `l` (length) in mm.
+   - **Cylinder**: `r` (radius) and `l` (length) in mm.
 5. Enter the dimensions. The geometry renders in the scene as you type.
 
 To remove a geometry, click **None**.
 
+## Edit several frames at once
+
+1. Select a frame, then Shift+click other objects in the 3D viewport to add them to the selection. Shift+click a selected object to remove it from the selection.
+2. The Details panel's title shows how many objects are selected. Each field shows the value the selected objects share, or a dash where their values differ.
+3. Type a value into a field to set it on every selected frame. Fields you don't edit keep each frame's own value.
+
+The transform tools move, rotate, and scale every selected object together.
+With local axes, they pivot on the first object you selected; with world axes, on the center of the selection.
+
+For a Complex obstacle, select several of its shapes to edit their offset and geometry together.
+
+## Delete a frame or obstacle
+
+Select it in build mode, then in the Details panel:
+
+- **Delete frame** removes the component's frame. The component stays in your configuration, without a frame.
+- **Delete obstacle** removes the whole obstacle component.
+- **Delete shape** removes the selected shapes from a Complex obstacle. An obstacle must keep at least one shape.
+
+With several items selected, the buttons read, for example, **Delete 3 frames**.
+Deletions are unsaved edits like any other: [save your changes](#save-your-changes) to apply them.
+
 ## Save your changes
 
 Edits are held locally until you save. The **Save** button in the machine's header shows unsaved changes and works from the 3D scene, so you do not have to leave the tab; `⌘/Ctrl+S` saves as well. If you navigate away first, the edits are lost.
-
-To delete a frame, remove it from the component's configuration on the CONFIGURE tab (there is no **Delete frame** button in the embedded **3D SCENE** tab).
 
 ## Edit frames with AI
 

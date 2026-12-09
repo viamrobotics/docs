@@ -51,6 +51,8 @@ The **default control interface** is the CONTROL tab on your machine's page in t
 
 See [Default control interface](/monitor/default-interface/) and [Teleop workspaces](/monitor/teleop-workspaces/).
 
+To drive an arm by hand, by moving your phone or a leader arm, see [Teleoperation](/teleop/overview/).
+
 ## Troubleshoot problems
 
 When something goes wrong, Viam provides a set of debugging tools you can use without physical access to the machine:

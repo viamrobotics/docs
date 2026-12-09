@@ -19,7 +19,6 @@ tags:
     "session management",
   ]
 aliases:
-  - /dev/reference/apis/sessions/
   - /program/apis/sessions/
   - /build/program/apis/sessions/
   - /appendix/apis/sessions/
@@ -63,10 +62,14 @@ If a resource was used by client A and then by client B, and client A disconnect
 
 A disconnected client will attempt to establish a new session immediately prior to the next operation it performs.
 
-### Change the session timeout
+### Change the connection timeout
 
-The default session timeout length is 20 seconds.
-To change this, pass the `timeout` parameter to the `DialOptions` object:
+The connection timeout is how long an SDK client waits for a connection attempt (a dial) to a machine before it gives up.
+It is not the session timeout: it doesn't change how long a machine waits for a client's heartbeat before it ends the session.
+
+In the Python SDK, `DialOptions.timeout` sets the connection timeout in seconds, and defaults to 20 seconds.
+`DialOptions.initial_connection_attempt_timeout` overrides it for the first connection attempts, and defaults to the value of `timeout`.
+The other SDKs set a connection timeout as shown in their tabs:
 
 {{< tabs >}}
 {{% tab name="Python" %}}

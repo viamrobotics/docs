@@ -29,7 +29,7 @@ To change the version strategy, navigate to the machine's **CONFIGURE** tab, fin
 
 A maintenance window tells `viam-server` when it is safe to apply configuration updates. Without a maintenance window, configuration changes (including module version updates) take effect immediately on sync. With a maintenance window, changes are held until the window opens.
 
-Maintenance windows use a sensor-based approach: you configure a sensor that returns a boolean value indicating whether maintenance is allowed. When the sensor returns `true`, `viam-server` applies pending configuration changes. When it returns `false`, changes are deferred.
+Maintenance windows use a sensor-based approach: you configure a sensor that returns a boolean value indicating whether maintenance is allowed, or you have the part [follow another part's window](#follow-another-parts-maintenance-window). When the sensor returns `true`, `viam-server` applies pending configuration changes. When it returns `false`, changes are deferred.
 
 ### Configure a maintenance window
 
@@ -43,6 +43,39 @@ Maintenance windows use a sensor-based approach: you configure a sensor that ret
 While the maintenance window is closed (sensor returns `false`), `viam-server` continues running with its current configuration. This includes a window that closes partway through an update: in `viam-server` v1.12.0 and later, `viam-server` re-checks the sensor before it restarts anything, and if the sensor no longer returns `true` it holds the update and tries again on the next config poll. When the window opens, all pending changes are applied at once.
 
 On machines running `viam-server` v1.17.0 or later, a closed window also blocks module restarts that you request from the CLI. `viam module restart` and hot reloads that restart a module already on the machine, such as `viam module reload-local`, fail right away with an error like `rpc error: code = FailedPrecondition desc = maintenance window blocking module restart`, instead of waiting. The first reload of a module onto a machine doesn't restart anything, so it isn't refused: the CLI waits for the machine to apply the new configuration, which the closed window holds back, and times out after 5 minutes. Earlier versions of `viam-server` didn't check the window for these requests: `viam module restart` restarted the module anyway, and a hot reload reported the restart as successful, then timed out after 5 minutes waiting for the machine to apply the new configuration. To hot-reload a module on a development machine, open the window or remove the maintenance window from the machine's configuration.
+
+### Follow another part's maintenance window
+
+On machines running `viam-server` v1.18.0 or later, a part can follow another part's maintenance window instead of reading a sensor of its own.
+Use this when several machines must reconfigure together, such as the machines on one production line: configure the maintenance window once on a main part, and point the other parts at it.
+
+The app's maintenance card doesn't show this option, so add it in the follower part's JSON configuration.
+`follow_part` takes the followed part's address and an `auth` object in the same form as a [remote part's](/hardware/multi-machine/add-a-remote-part/):
+
+```json
+"maintenance": {
+  "follow_part": {
+    "address": "line-main.abc123.viam.cloud",
+    "auth": {
+      "credentials": {
+        "type": "api-key",
+        "payload": "<api-key-payload>"
+      },
+      "entity": "<api-key-id>"
+    }
+  }
+}
+```
+
+Each time the follower has a configuration change to apply, it asks the followed part for its maintenance status through [`GetMachineStatus`](/reference/apis/robot/#getmachinestatus), which on `viam-server` v1.18.0 and later reports a `maintenance_status` with `allowed` and a `reason`:
+
+- If the followed part allows maintenance, the follower applies its changes.
+- If the followed part doesn't allow maintenance, or the follower can't reach it within 10 seconds, the follower holds its changes and checks again on the next config poll.
+- If the followed part runs a `viam-server` older than v1.18.0, it reports no maintenance status. The follower treats that as allowed and logs an error asking you to upgrade the followed part.
+
+If you set `follow_part` together with `sensor_name` and `maintenance_allowed_key`, `follow_part` wins and the follower logs a warning.
+Follow chains aren't supported: point every follower at the part whose window decides, not at another follower.
+A part that itself follows another part reports maintenance as allowed, and its followers log an error naming the part to follow instead.
 
 ## Staged rollouts with fragment tags
 

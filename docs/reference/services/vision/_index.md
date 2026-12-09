@@ -5,7 +5,7 @@ weight: 10
 type: "docs"
 layout: "docs"
 no_list: true
-description: "Configuration reference for built-in vision service models: mlmodel, color_detector, and detections-to-segments."
+description: "Configuration reference for the built-in mlmodel and color_detector vision service models and the Viam-maintained detections-to-segments module."
 capabilities: ["vision-service", "section-index"]
 diataxis: reference
 date: "2026-04-14"
@@ -13,7 +13,7 @@ aliases:
   - /operate/reference/services/vision/
 ---
 
-The vision service has three built-in models with distinct configuration shapes:
+The vision service has two built-in models, `mlmodel` and `color_detector`, that ship with `viam-server`. The `viam:vision:detections-to-segments` model comes from a Viam-maintained registry module. Each has its own configuration shape:
 
 {{< cards >}}
 {{% card link="/reference/services/vision/mlmodel/" %}}

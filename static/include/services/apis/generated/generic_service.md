@@ -18,7 +18,7 @@ If you are implementing your own generic service and want to add features that h
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-service = Generic.from_robot(robot=machine, "my_generic_service_svc")
+service = Generic.from_robot(robot=machine, name="my_generic_service_svc")
 
 my_command = {
   "cmnd": "dosomething",

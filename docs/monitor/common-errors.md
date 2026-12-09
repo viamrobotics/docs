@@ -107,7 +107,7 @@ This is only required for the first `ssh` connection you make to a newly-imaged 
 **Related Error:** `dlopen(): error loading libfuse.so.2`
 
 **Description:** On 32-bit ARM Linux (armhf), `viam-server` is distributed as an [AppImage](https://appimage.org/), which requires FUSE (Filesystem-in-Userspace) version 2.
-On 64-bit Linux (aarch64, x86_64) and macOS, install `viam-server` using [`viam-agent`](/reference/viam-agent/) instead. You will not encounter this error with `viam-agent`.
+On 64-bit Linux (aarch64, x86_64), install `viam-server` using [`viam-agent`](/reference/viam-agent/) instead. On macOS, install `viam-server` with Homebrew (or `viam-agent` on Apple Silicon). You will not encounter this error with either method.
 
 FUSE version 2 is included in almost all modern Linux distributions by default, but some older Linux distros or minimal installs might not provide it out of the box, and some newer systems may ship with FUSE version 3 installed by default, which is not compatible with the AppImage.
 For example, the latest Raspberry Pi OS (Debian GNU/Linux 12 bookworm) includes FUSE version 3 as its default FUSE installation, and requires FUSE version 2 to be installed as well.

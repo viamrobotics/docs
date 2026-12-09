@@ -77,8 +77,8 @@ model dynamics, timing, or anything in the workspace that isn't modeled.
 To try motion without risking hardware:
 
 - Preview a move in [Move mode](/visualization/3d-scene/move-mode/). The preview plays the
-  planned motion before anything moves. Running the plan, with **Execute plan** or **Move**,
-  moves the machine; see the caution on the Move mode page.
+  planned motion before anything moves. Clicking **Move** runs the plan and moves the
+  machine; see the caution on the Move mode page.
 - Simulated and fake components report poses and accept commands without moving anything
   physical. With a fake arm, the whole scene works without hardware. See
   [Try it with a fake arm](/hardware/common-components/add-an-arm/#try-it-with-a-fake-arm).
@@ -89,7 +89,7 @@ The scene draws four kinds of element, each with its own appearance:
 
 - **Component frames** render as sets of red, green, and blue coordinate axes (X, Y, and
   Z), one per component, positioned by each frame's translation and orientation.
-- **Geometries** render as translucent shapes (a box, sphere, or capsule) at the frame they
+- **Geometries** render as translucent shapes (a box, sphere, capsule, or cylinder) at the frame they
   are attached to.
 - **Point clouds** from depth cameras render as colored point sets.
 - **Custom visuals** render as whatever their transforms describe: markers, arrows, lines,

@@ -25,14 +25,19 @@
 | `read_training_job_logs` | Read (billable) |
 | `get_world_state` | Live machine (read-only) |
 | `read_machine_api` | Live machine (read-only) |
+| `read_machine_status` | Live machine (read-only) |
 | `add_favorite_machine` | Write |
 | `add_fragment_config_item` | Write |
 | `add_machine_config_item` | Write |
 | `add_sequences_to_dataset` | Write |
 | `create_dataset` | Write |
 | `create_fragment` | Write |
+| `create_fragment_inline_module` | Write |
 | `create_machine` | Write |
+| `create_machine_inline_module` | Write |
+| `edit_inline_module_code` | Write |
 | `start_simulation` | Write |
+| `update_inline_module_code` | Write |
 | `cancel_training_job` | Write (destructive) |
 | `delete_dataset` | Write (destructive) |
 | `delete_fragment_config_item` | Write (destructive) |
@@ -49,3 +54,4 @@
 | `update_sequence` | Write (destructive) |
 | `call_machine_api` | Live machine (destructive) |
 | `run_docommand` | Live machine (destructive) |
+| `run_shell_command` | Live machine (destructive) |
