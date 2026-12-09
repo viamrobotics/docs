@@ -61,58 +61,71 @@ Nested fragments let you compose configuration libraries. For example, a `base-r
 
 Click **Save** after adding and configuring your resources.
 
-## Turn a working machine into a fragment
+## Go from a prototype to a fleet
 
-If you already have a machine that works the way you want, you can use its configuration as the starting point for a fragment.
-There is no single action for this in the Viam app: you copy the machine's JSON into a new fragment, then replace the copied resources on the original machine with the fragment.
+Most fleets start with one machine you configured by hand until it worked.
+To scale out from it, turn its configuration into a fragment, switch the prototype over to that fragment, and then add the fragment to each new machine.
+The Viam app has no single action for this: you copy the prototype's JSON into a fragment and edit it.
 
-1. Copy the machine's configuration from the **JSON** view of its **CONFIGURE** tab, or run `viam machines part config --part=<part-id>`.
+### Copy the prototype's configuration into a fragment
+
+1. Copy the prototype's configuration from the **JSON** view of its **CONFIGURE** tab, or run `viam machines part config --part=<part-id>`.
    Both list the fragments the machine already imports, but not their contents.
 1. [Create a fragment](#create-a-fragment), switch to its **JSON** view, and paste the configuration.
-1. Before you save, decide what every machine shares and what stays per-machine, and edit the pasted JSON to match:
+1. Before you save, decide what every machine shares and what each machine sets for itself:
 
-   - Remove settings that belong to one device or user, such as `network`, `auth`, Wi-Fi or agent settings, and `access_policy`. An access policy in a fragment grants access on every machine that imports it.
-   - Replace device-specific values with [variables](#customize-fragments-with-variables), or leave them out so each machine sets them. Look for IP addresses, serial port paths under `/dev/serial/by-id/`, webcam `video_path` values that contain USB serial numbers, and local paths such as `/home/<user>/...`.
-   - Leave environment-specific settings, such as obstacle positions, on the machine if they differ between sites.
-   - Keep local modules (`"type": "local"`) only if their `executable_path` exists on every machine.
-   - Decide whether fragments the machine already imports should be nested in the new fragment or stay on the machine.
-   - Prune leftovers you don't need, such as disabled resources.
-   - If the fragment will be public, remove any basic-auth credentials from trigger webhooks. Public fragments can't contain them.
+   - **Values tied to one device**, such as IP addresses, serial port paths under `/dev/serial/by-id/`, and webcam `video_path` values that contain USB serial numbers: replace them with [variables](#customize-fragments-with-variables).
+   - **Settings tied to one site or user**, such as `access_policy`, `network`, and obstacle positions: remove them from the fragment and keep them on the machine. An access policy in a fragment grants access on every machine that imports it.
+   - **Local modules and file paths**, such as `"type": "local"` modules and paths under `/home/`: keep them only if they exist on every machine.
+   - **Fragments the prototype already imports**: nest them in the new fragment, or leave them on each machine.
+   - **Leftovers**, such as disabled resources you no longer use: remove them.
 
-1. Save the fragment and copy its ID.
+1. Save the fragment.
 1. List the fragment's variables in its description, on the fragment's page.
    The Viam app doesn't show which variables a fragment uses when you add it to a machine, so the description is where the person applying it finds them.
    The description editor removes text in angle brackets, so write placeholders without them, such as `SERIAL`.
-1. On the original machine, remove the copied resources and add the fragment in the same save.
-   In **JSON** view, replace the sections you copied (for example, `components`, `services`, and `modules`) with a `fragments` entry, adding `variables` if the fragment uses any:
 
-   ```json
-   {
-     "fragments": [
-       {
-         "id": "<fragment-id>",
-         "variables": {
-           "follower-port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_SERIAL-if00"
-         }
-       }
-     ]
-   }
-   ```
+### Switch the prototype to the fragment
 
-   Resources that stay on the machine can keep using resources that now come from the fragment, by name.
+On the prototype, remove the resources you copied and add the fragment in the same save.
+In the **JSON** view, replace the copied sections (for example, `components`, `services`, `modules`, and `packages`) with a `fragments` entry that sets the prototype's variables:
 
-1. Click **Save**, then [verify the configuration](#verify-the-configuration). **View debug configuration** shows the fragment merged with the machine's own settings.
-   If the merged configuration matches what the machine was already running, its resources keep running without restarting.
+```json
+{
+  "fragments": [
+    {
+      "id": "<fragment-id>",
+      "variables": {
+        "follower-port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_SERIAL-if00"
+      }
+    }
+  ]
+}
+```
 
-{{< alert title="Don't keep the originals" color="caution" >}}
+Resources that stay on the machine can keep using resources that now come from the fragment, by name.
+Click **Save**, then [verify the configuration](#verify-the-configuration).
+If the merged configuration matches what the prototype was already running, its resources keep running without restarting.
+
+{{< alert title="Remove the originals in the same save" color="caution" >}}
 Viam merges a fragment with the machine's own configuration by combining lists such as `components`, `services`, and `modules`, without removing duplicates.
-If you add the fragment without removing the resources you copied, every resource exists twice, and the machine stops both copies.
-A [prefix](#avoid-resource-name-conflicts-with-a-prefix) doesn't fix this for modules, packages, or processes, which are never prefixed.
+If you add the fragment and keep the resources you copied, every component and service exists twice, and the machine stops both copies.
+A [prefix](#avoid-resource-name-conflicts-with-a-prefix) doesn't help here: it renames the fragment's copies, so the machine runs two of everything, and it never applies to modules, packages, or processes.
 {{< /alert >}}
 
-To change the fragment later, edit it on its page in the Viam app.
-If the machine's fragment import doesn't set variables, you can also edit one of the fragment's resources on the machine and merge the change back into the fragment (see [Override specific settings](#override-specific-settings)).
-Changes reach every machine that tracks the fragment's latest revision.
+### Add machines and keep developing
+
+1. [Apply the fragment](#apply-a-fragment-to-a-machine) to each new machine and set its variables.
+1. Keep the prototype as your development machine.
+   Before you add the second machine, [tag](#create-a-tag) the fragment's current revision `stable` and [pin](#pin-a-machine-to-a-tag-or-revision) every machine except the prototype to that tag.
+   Leave the prototype on the latest version.
+1. To make a change, edit the fragment on its page in the Viam app.
+   The prototype picks it up right away, and the rest of the fleet doesn't.
+   Once the change works on the prototype, move the `stable` tag to the new revision to roll it out.
+   See [Staged rollout workflow](#staged-rollout-workflow).
+
+You can also edit a fragment resource on the prototype and merge the change back into the fragment, if the prototype's fragment import doesn't set variables.
+See [Merge or revert an override](#merge-or-revert-an-override).
 
 ## Apply a fragment to a machine
 

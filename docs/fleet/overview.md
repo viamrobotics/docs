@@ -23,7 +23,7 @@ Viam's fleet deployment is built on three mechanisms that work together:
 
 ### Fragments: configuration templates
 
-A fragment is a reusable block of configuration. You define the components, services, modules, and settings a machine needs in a fragment, then apply that fragment to every machine in your fleet. When you update the fragment, every machine that uses it receives the change.
+A fragment is a reusable block of configuration. You define the components, services, modules, and settings a machine needs in a fragment, then apply that fragment to every machine in your fleet. When you update the fragment, every machine that uses it receives the change. Most fleets start from one working prototype: you turn its configuration into a fragment and apply that fragment to each new machine. See [Go from a prototype to a fleet](/fleet/reuse-configuration/#go-from-a-prototype-to-a-fleet).
 
 Fragments support three customization mechanisms:
 
