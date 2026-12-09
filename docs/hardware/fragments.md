@@ -80,7 +80,8 @@ See [Reuse machine configuration](/fleet/reuse-configuration/) for the full vari
 
 When you add a fragment to a machine, its configuration merges with the
 machine's own configuration. If you update the fragment later, every machine
-using it gets the update automatically on its next config sync.
+that tracks its [latest version](/fleet/reuse-configuration/#version-and-tag-fragments-for-staged-rollouts)
+gets the update automatically on its next config sync.
 
 The merge happens in Viam's cloud, not on the machine. When a machine fetches
 its configuration, Viam loads each fragment the machine uses at its pinned
