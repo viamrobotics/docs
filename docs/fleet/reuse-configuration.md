@@ -61,6 +61,60 @@ Nested fragments let you compose configuration libraries. For example, a `base-r
 
 Click **Save** after adding and configuring your resources.
 
+## Turn a working machine into a fragment
+
+If you already have a machine that works the way you want, you can use its configuration as the starting point for a fragment.
+There is no single action for this in the Viam app: you copy the machine's JSON into a new fragment, then replace the copied resources on the original machine with the fragment.
+
+1. Copy the machine's configuration from the **JSON** view of its **CONFIGURE** tab, or run `viam machines part config --part=<part-id>`.
+   Neither includes the contents of fragments the machine already imports.
+1. [Create a fragment](#create-a-fragment), switch to its **JSON** view, and paste the configuration.
+1. Before you save, decide what every machine shares and what stays per-machine, and edit the pasted JSON to match:
+
+   - Remove settings that belong to one device or user, such as `network`, `auth`, Wi-Fi or agent settings, and `access_policy`. An access policy in a fragment grants access on every machine that imports it.
+   - Replace device-specific values with [variables](#customize-fragments-with-variables), or leave them out so each machine sets them. Look for IP addresses, serial port paths under `/dev/serial/by-id/`, webcam `video_path` values that contain USB serial numbers, and local paths such as `/home/<user>/...`.
+   - Leave environment-specific settings, such as obstacle positions, on the machine if they differ between sites.
+   - Keep local modules (`"type": "local"`) only if their `executable_path` exists on every machine.
+   - Decide whether fragments the machine already imports should be nested in the new fragment or stay on the machine.
+   - Prune leftovers you don't need, such as disabled resources.
+   - If the JSON contains a `cloud` section, remove it. Viam ignores it in fragments and generates it for each machine.
+   - If the fragment will be public, remove any basic-auth credentials from trigger webhooks. Public fragments can't contain them.
+
+   <!-- VERIFY: the app's JSON view copy had no `cloud` section; check whether `viam machines part config` output includes one, or drop the `cloud` bullet. -->
+   <!-- VERIFY: are the machine's own `fragments` imports included in the app JSON view copy or not? Live test said they weren't carried over; confirm and say so in step 1 if so. -->
+
+1. Save the fragment and copy its ID.
+1. On the original machine, remove the copied resources and add the fragment in the same save.
+   In **JSON** view, replace the sections you copied (for example, `components`, `services`, and `modules`) with a `fragments` entry, adding `variables` if the fragment uses any:
+
+   ```json
+   {
+     "fragments": [
+       {
+         "id": "<fragment-id>",
+         "variables": {
+           "arm-ip": "192.168.1.10"
+         }
+       }
+     ]
+   }
+   ```
+
+   <!-- VERIFY: does the JSON view let you delete sections and add the fragments entry in one save cleanly, and does the Builder offer an equivalent path that's easier to describe? -->
+
+1. Click **Save**, then [verify the configuration](#verify-the-configuration). **View debug configuration** shows the fragment merged with the machine's own settings.
+
+{{< alert title="Don't keep the originals" color="caution" >}}
+Viam merges a fragment with the machine's own configuration by combining lists such as `components`, `services`, and `modules`, without removing duplicates.
+If you add the fragment without removing the resources you copied, every resource exists twice, and the machine stops both copies.
+A [prefix](#avoid-resource-name-conflicts-with-a-prefix) doesn't fix this for modules, packages, or processes, which are never prefixed.
+{{< /alert >}}
+
+<!-- VERIFY: confirm on a live machine what the user sees when duplicates are present (app "multiple resources use name" warning, RDK "cannot add duplicate resource" log) and whether to quote either message here. -->
+
+To change the fragment later, edit it on its page in the Viam app, or edit one of its resources on this machine and write the change back to the fragment (see [Override specific settings](#override-specific-settings)).
+Changes reach every machine that tracks the fragment's latest revision.
+
 ## Apply a fragment to a machine
 
 {{< alert title="CLI coverage" color="note" >}}

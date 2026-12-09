@@ -39,8 +39,9 @@ fragment so you can reuse it:
 1. Go to your organization's
    [FRAGMENTS page](https://app.viam.com/fragments) in the Viam app.
 2. Create a new fragment.
-3. Add the components and their attributes. You can copy JSON from a working
-   machine's configuration to get started.
+3. Add the components and their attributes. To start from a machine you
+   already have working, see
+   [Turn a working machine into a fragment](/fleet/reuse-configuration/#turn-a-working-machine-into-a-fragment).
 
 The next time you build a machine with the same hardware, you can add the
 fragment instead of configuring each component from scratch.
