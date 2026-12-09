@@ -77,8 +77,8 @@ model dynamics, timing, or anything in the workspace that isn't modeled.
 To try motion without risking hardware:
 
 - Preview a move in [Move mode](/visualization/3d-scene/move-mode/). The preview plays the
-  planned motion before anything moves. Running the plan, with **Execute plan** or **Move**,
-  moves the machine; see the caution on the Move mode page.
+  planned motion before anything moves. Clicking **Move** runs the plan and moves the
+  machine; see the caution on the Move mode page.
 - Simulated and fake components report poses and accept commands without moving anything
   physical. With a fake arm, the whole scene works without hardware. See
   [Try it with a fake arm](/hardware/common-components/add-an-arm/#try-it-with-a-fake-arm).
