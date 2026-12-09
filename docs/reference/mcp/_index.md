@@ -55,7 +55,18 @@ Each `call_machine_api` call opens its own session with the machine and closes i
 To keep it running, such as a gripper's grip, set `disable_sessions` to `true`: the call is made without a session, and the machine keeps doing what it started until a later call, such as `Stop`, ends it.
 `disable_sessions` defaults to `false`.
 
-The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) manage a [cloud simulation](/set-up-a-machine/simulate-a-machine/) of a machine part. Starting a simulation counts toward the usage of the machine's organization by the minute, so `stop_simulation` stops that usage.
+### Simulation tools {#simulation-tools}
+
+The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) check on, start, and stop a [cloud Isaac Sim simulation](/simulate/set-up-a-simulation/) of a machine part.
+A simulation runs in place of a machine part, which is normally a computer running `viam-server`.
+
+- `read_simulation` reports each part's latest simulation state: `pending` or `provisioning` while it starts, `started` once it runs, or `failed`, `terminated`, or `none`. It reports every part of the machine if you omit the part name.
+- `start_simulation` starts a simulation from the part's saved configuration. If a simulation is already starting or running for the part, it returns that one instead of starting another. It doesn't wait for the part to come online; check with `read_part_status`.
+- `stop_simulation` stops the part's simulation, including one that's still waiting for a GPU (`provisioning`). It returns an error if the part has no simulation starting or running, or if the simulation was only just requested (`pending`); try again a moment later.
+
+The start and stop tools take an optional part name and use the machine's main part if you omit it.
+A simulation counts toward the usage of the machine's organization by the minute, the same as one started in the Viam app, so stop it with `stop_simulation` when you're done.
+Neither the MCP server nor the Config AI assistant asks before it starts a simulation, though your MCP client may ask for confirmation before it runs a write tool.
 
 ## Skills
 

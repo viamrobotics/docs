@@ -44,6 +44,19 @@ The assistant is available on any tab of your machine's page and on the
   as it decides to, without asking you to approve it. See
   [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics) and
   [Call the machine's API](#call-the-machines-api).
+- **Simulation.** On a machine page, it sets up a simulation in your
+  configuration as it sets up any other resource. For example, ask it to add a
+  [MuJoCo simulation](/simulate/set-up-a-simulation/) to a machine running on
+  your own computer, and it saves the world, arm, gripper, and camera to the
+  configuration. Saving is what starts a MuJoCo simulation: `viam-server` on
+  your computer starts the MuJoCo module and runs the scene, so there's no
+  separate start step. For a cloud
+  [Isaac Sim simulation](/simulate/set-up-a-simulation/), it can also check
+  whether a machine part has one running, and start or stop one when you ask,
+  without asking you to approve the start. A cloud simulation counts toward
+  your organization's usage by the minute, and runs from the part's saved
+  configuration, which doesn't include unsaved edits of your own in the
+  Builder.
 - **The web.** When the Viam documentation doesn't answer a question about
   setting up your machine with Viam, it can search the web. The conversation
   then shows **Searched the web**, with the search query when the model provider

@@ -12,6 +12,7 @@ date: "2026-04-17"
 
 When you install Viam on a Linux or Windows computer, two programs land on the machine: `viam-agent` and `viam-server`. They have distinct jobs.
 On macOS, the standard installation installs `viam-server` on its own with Homebrew, though `viam-agent` is also available on Apple Silicon Macs.
+A [cloud Isaac Sim simulation](/simulate/set-up-a-simulation/) also runs `viam-server` without `viam-agent`, in a container that Viam manages.
 
 ## viam-server
 
