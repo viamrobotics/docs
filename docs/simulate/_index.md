@@ -13,6 +13,8 @@ aliases:
   - "/set-up-a-machine/simulate/"
   - "/simulate/how-simulation-works/"
   - "/set-up-a-machine/simulate/how-simulation-works/"
+  - "/simulate/move-to-real-hardware/"
+  - "/set-up-a-machine/simulate/move-to-real-hardware/"
 ---
 
 A simulated machine is a Viam machine whose arm, gripper, and cameras run in a physics simulator instead of on hardware.
