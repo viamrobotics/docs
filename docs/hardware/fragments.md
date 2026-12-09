@@ -18,8 +18,8 @@ set up the next machine.
 A **fragment** captures a working hardware configuration so you don't repeat
 that work. Define the configuration once, including components, attributes,
 and spatial relationships, then apply it to every machine that uses the same
-hardware. When you update the fragment, every machine gets the update
-automatically on its next config sync.
+hardware. When you update the fragment, every machine that tracks its latest
+version gets the update automatically on its next config sync.
 
 ## Use existing fragments
 
