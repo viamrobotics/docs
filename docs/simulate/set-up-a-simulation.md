@@ -492,10 +492,10 @@ The CLI can't add these entries for you: `viam machines part add-resource` adds 
 With MuJoCo on your computer, skip to [Wait for the world](#wait-for-the-world): `viam-server` is already running, and the world started when you saved the config.
 
 With Isaac Sim in the Viam cloud, start the simulation once the config is done.
-Starting it commits your organization to per-minute charges, after any monthly cloud credit, so decide on it yourself even when a coding agent does the rest of the setup.
+Once started, it counts toward your organization's usage by the minute, after any monthly cloud credit, so decide on it yourself even when a coding agent does the rest of the setup.
 
 1. On the machine's **CONFIGURE** tab, in the **Set up your machine** banner, click **Simulate**.
-2. Read the notes about billing and limits, then click **Start simulation**.
+2. Read the notes about usage and limits, then click **Start simulation**.
    The notes show your organization's per-minute rate.
 
 Viam starts a container on a GPU-enabled machine that runs `viam-server` as your machine's part, from its saved config, with Isaac Sim already installed.
@@ -672,13 +672,13 @@ See [Reload the scene after you edit it](/simulate/build-a-scene/#reload-the-sce
 
 With MuJoCo on your computer, the simulation runs as long as `viam-server` runs the module, and costs nothing to leave running.
 
-**Isaac Sim in the Viam cloud only:** a cloud simulation keeps running, and billing, until you stop it or it sits idle for an hour in which no component moves.
+**Isaac Sim in the Viam cloud only:** a cloud simulation keeps running, and counting toward your organization's usage, until you stop it or it sits idle for an hour in which no component moves.
 A lifetime limit doesn't always apply, so stop a simulation when you're done with it.
 
 - **Check its status:** on the machine's page, open the status menu at the top.
   It shows the simulation's state, such as **Simulation provisioning**, **Simulation starting up**, **Simulation started**, or **Simulation terminated**, and why a stopped simulation stopped.
 - **Stop it:** on the machine's page, click **Stop sim**.
-  The status changes to **Simulation terminated**, and the per-minute charges stop.
+  The status changes to **Simulation terminated**, and the simulation stops counting toward usage.
   On a machine with more than one simulated part, the button is **Stop all sims**; to stop one part, use **Stop sim** in that part's actions menu.
   Deleting the machine also ends its simulation.
 - **Restart it:** after a simulation stops, click **Restart sim** on the machine's page.
@@ -704,7 +704,7 @@ Common reasons:
 
 {{% expand "Isaac Sim: the simulation stopped on its own" %}}
 
-A cloud simulation stops automatically after an hour in which no component moves, to stop the charges.
+A cloud simulation stops automatically after an hour in which no component moves, to stop that usage.
 It can also be shut down by its cloud host, for example after a maximum run time.
 The status menu says which happened.
 Click **Restart sim** to start it again.
