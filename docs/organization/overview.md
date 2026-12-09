@@ -129,7 +129,7 @@ You can nest locations up to three levels deep.
 Organization owners and location owners can move machines between locations.
 
 1. Navigate to your machine's page.
-1. Click the **...** button in the upper-right corner.
+1. Click the **...** (**Machine actions**) button next to the machine's name.
 1. Select **Move to a new location**.
 1. Choose the destination location and confirm.
 

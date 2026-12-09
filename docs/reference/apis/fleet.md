@@ -168,6 +168,5 @@ To copy the ID of your machine {{< glossary_tooltip term_id="part" text="part" >
 
 ## Find machine ID
 
-To copy the ID of your {{< glossary_tooltip term_id="machine" text="machine" >}}, click the **...** (Actions) button in the upper-right corner of your machine's page, then click **Copy machine ID**:
-
-{{<imgproc src="/fleet/app-usage/copy-machine-id.png" resize="1000x" class="shadow imgzoom" style="width: 500px" declaredimensions=true alt="Machine ID in the actions dropdown in the web UI.">}}
+To copy the ID of your {{< glossary_tooltip term_id="machine" text="machine" >}}, open the machine's **CONFIGURE** tab and click the copy icon next to **Machine ID** in the machine settings card's **Details** section.
+The ID is also in the page URL, after `/machine/`.
