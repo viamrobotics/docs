@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 724 232" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <style>
+      .layer-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+      .box-label { font-size: 13px; font-weight: 600; }
+      .detail { font-size: 10px; }
+      .arrow-label { font-size: 10px; font-style: italic; }
+    </style>
+  </defs>
+
+  <!-- ==================== MOTION SERVICE PIPELINE CONTAINER ==================== -->
+  <rect x="236" y="24" width="372" height="146" rx="8" fill="#f7f6f3" stroke="#d0d0d0" stroke-width="1.5"/>
+  <text x="422" y="44" text-anchor="middle" class="layer-label" fill="#808080">Motion service teleop pipeline</text>
+
+  <!-- ==================== BOX 1: HAND ==================== -->
+  <rect x="0" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="50" y="80" text-anchor="middle" class="box-label" fill="#252525">Hand</text>
+  <line x1="10" y1="88" x2="90" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="50" y="106" text-anchor="middle" class="detail" fill="#808080">phone</text>
+  <text x="50" y="121" text-anchor="middle" class="detail" fill="#808080">leader arm</text>
+  <text x="50" y="136" text-anchor="middle" class="detail" fill="#808080">pose tracker</text>
+
+  <!-- ==================== BOX 2: MAPPING ==================== -->
+  <rect x="124" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="174" y="80" text-anchor="middle" class="box-label" fill="#252525">Mapping</text>
+  <line x1="134" y1="88" x2="214" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="174" y="106" text-anchor="middle" class="detail" fill="#808080">scale, offsets,</text>
+  <text x="174" y="121" text-anchor="middle" class="detail" fill="#808080">rotation mode</text>
+  <text x="174" y="136" text-anchor="middle" class="detail" fill="#808080">→ target pose</text>
+
+  <!-- ==================== BOX 3: TELEOP_MOVE ==================== -->
+  <rect x="248" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="298" y="80" text-anchor="middle" class="box-label" fill="#252525">teleop_move</text>
+  <line x1="258" y1="88" x2="338" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="298" y="106" text-anchor="middle" class="detail" fill="#808080">stores only the</text>
+  <text x="298" y="121" text-anchor="middle" class="detail" fill="#808080">latest target</text>
+
+  <!-- ==================== BOX 4: PLANNER ==================== -->
+  <rect x="372" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="422" y="80" text-anchor="middle" class="box-label" fill="#252525">Planner</text>
+  <line x1="382" y1="88" x2="462" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="422" y="106" text-anchor="middle" class="detail" fill="#808080">IK from the last</text>
+  <text x="422" y="121" text-anchor="middle" class="detail" fill="#808080">plan to the target</text>
+  <text x="422" y="136" text-anchor="middle" class="detail" fill="#808080">self-collision only</text>
+
+  <!-- ==================== BOX 5: EXECUTOR ==================== -->
+  <rect x="496" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="546" y="80" text-anchor="middle" class="box-label" fill="#252525">Executor</text>
+  <line x1="506" y1="88" x2="586" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="546" y="106" text-anchor="middle" class="detail" fill="#808080">smooths joints,</text>
+  <text x="546" y="121" text-anchor="middle" class="detail" fill="#808080">sends them</text>
+  <text x="546" y="136" text-anchor="middle" class="detail" fill="#808080">to the arm</text>
+
+  <!-- ==================== BOX 6: FOLLOWER ARM ==================== -->
+  <rect x="620" y="58" width="100" height="96" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1.5"/>
+  <text x="670" y="80" text-anchor="middle" class="box-label" fill="#252525">Follower</text>
+  <line x1="630" y1="88" x2="710" y2="88" stroke="#e0e0e0" stroke-width="0.5"/>
+  <text x="670" y="106" text-anchor="middle" class="detail" fill="#808080">moves to the</text>
+  <text x="670" y="121" text-anchor="middle" class="detail" fill="#808080">planned joint</text>
+  <text x="670" y="136" text-anchor="middle" class="detail" fill="#808080">positions</text>
+
+  <!-- ==================== FORWARD ARROWS ==================== -->
+  <line x1="102" y1="106" x2="115" y2="106" stroke="#252525" stroke-width="1.2"/>
+  <polygon points="114,102 122,106 114,110" fill="#252525"/>
+  <line x1="226" y1="106" x2="239" y2="106" stroke="#252525" stroke-width="1.2"/>
+  <polygon points="238,102 246,106 238,110" fill="#252525"/>
+  <line x1="350" y1="106" x2="363" y2="106" stroke="#252525" stroke-width="1.2"/>
+  <polygon points="362,102 370,106 362,110" fill="#252525"/>
+  <line x1="474" y1="106" x2="487" y2="106" stroke="#252525" stroke-width="1.2"/>
+  <polygon points="486,102 494,106 486,110" fill="#252525"/>
+  <line x1="598" y1="106" x2="611" y2="106" stroke="#252525" stroke-width="1.2"/>
+  <polygon points="610,102 618,106 610,110" fill="#252525"/>
+
+  <!-- ==================== STATUS FEEDBACK ARROW ==================== -->
+  <path d="M422,170 L422,196 L174,196 L174,164" fill="none" stroke="#808080" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="170,165 174,157 178,165" fill="#808080"/>
+  <text x="298" y="214" text-anchor="middle" class="arrow-label" fill="#808080">teleop_status: running, timings, last error</text>
+</svg>

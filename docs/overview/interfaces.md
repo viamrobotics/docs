@@ -42,7 +42,7 @@ Here is what you'll find:
 ## Mobile app
 
 The Viam mobile app, available in the App Store and Google Play, is a companion to the web app. It lets you see which machines are online, watch camera feeds, adjust components, and check logs.
-It can also move an arm by moving your phone and upload photos to the cloud.
+It can also [move an arm by moving your phone](/teleop/phone/) and upload photos to the cloud.
 
 - Use it to check on or operate a machine when you're away from a computer.
 - It's best for operating machines, not for setting them up. Switch to the web app to change a machine's configuration.
