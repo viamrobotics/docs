@@ -44,6 +44,10 @@ The assistant is available on any tab of your machine's page and on the
   as it decides to, without asking you to approve it. See
   [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics) and
   [Call the machine's API](#call-the-machines-api).
+- **The web.** When the Viam documentation doesn't answer a question about
+  setting up your machine with Viam, it can search the web. The conversation
+  then shows **Searched the web**, with the search query when the model provider
+  reports it, followed by links to the pages the answer cites.
 
 Because the assistant saves without asking, check what it changed after each
 request. See [Check or undo what it saved](#check-or-undo-what-it-saved).
