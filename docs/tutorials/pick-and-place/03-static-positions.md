@@ -142,6 +142,8 @@ Run the same four save-and-verify steps for each of the four new poses: jog the 
 On an `arm-position-saver` switch, position 1 (update config) saves the current joint positions and position 2 (go to) moves the arm to the saved pose. Position 0 is the idle resting state the switch returns to after a save or a move; it does not clear the saved pose. Always save with position 1 before you attempt position 2. Setting position 2 on an unsaved switch does nothing.
 {{< /alert >}}
 
+The same switch can serve as the home pose for recording a motion by hand and replaying it on command. See [Record and replay arm motions](/teleop/record-and-replay/).
+
 {{< checkpoint >}}
 Working one pose at a time, set each saved switch to position 2 and confirm the arm moves to the pose you saved. Check that `home-pose` still gives the wrist camera a clear view of the blocks. If a switch does nothing when you set it to position 2, you have not saved it yet; set position 1 first, then try position 2 again.
 {{< /checkpoint >}}

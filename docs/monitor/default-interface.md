@@ -99,7 +99,7 @@ The Viam mobile app provides similar access from your phone:
 - Switch between components
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- Move an arm by moving your phone (arm controller)
+- [Move an arm by moving your phone](/teleop/phone/) (arm controller)
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it
@@ -109,8 +109,6 @@ The Viam mobile app provides similar access from your phone:
 - Browse JPEG and PNG images synced from your organization's machines in the **Data** tab, filtered by location, machine, dataset, and tags
 - Add and remove an image's tags, and add the image to or remove it from datasets
 - Create, rename, merge, and delete datasets in the **Data** tab's **DATASETS** view
-
-To use the arm controller, open a machine with an arm, tap **...**, and then tap **Arm controller**. It requires Viam mobile app 1.30.0 or later, camera access, and a phone that supports AR tracking (ARKit on iOS, ARCore on Android). If AR tracking is lost for more than half a second, or the app leaves the foreground, the app releases control and stops the arm.
 
 The mobile app is available on the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) and [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
 

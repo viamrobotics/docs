@@ -37,6 +37,7 @@ Everything above is a foundation you can build on. A few directions, each with a
 - **Add perception.** Replace the fixed staging spot with a camera that finds cubes: [capture and sync images](/data/capture-sync/), [build a dataset and train a model](/train/train-a-model/), then deploy it through the [ML model vision service](/reference/services/vision/mlmodel/) so the arm picks whatever it sees.
 - **Build an interface.** Put a browser UI in front of the cell with a [Viam application](/build-apps/): start a pack and watch progress from a dashboard instead of a terminal.
 - **Operationalize it.** Reuse this configuration across machines with a [fragment](/hardware/fragments/) and [capture data](/data/capture-sync/) from every run.
+- **Teleoperate the arm.** Drive the SO-ARM101, or a larger arm, from a second SO-ARM101 that you move by hand: [drive any arm from a leader arm](/teleop/leader-follower/).
 - **Explore the rest of the platform.** The same patterns work from other [SDKs](/reference/sdks/) (Go, TypeScript, C++, Flutter) and across the full [component and service APIs](/reference/apis/).
 
 When you are ready to build on your own hardware, the [Viam documentation](/) and the [module registry](https://app.viam.com/registry) are where to start.
