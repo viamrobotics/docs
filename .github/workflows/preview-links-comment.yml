@@ -30,7 +30,11 @@ jobs:
         with:
           persist-credentials: false
 
+      # No artifact when collect failed (its job-level continue-on-error still
+      # reports the run as a success): skip the rest instead of failing.
       - uses: actions/download-artifact@v4
+        id: download
+        continue-on-error: true
         with:
           name: preview-links
           path: artifact
@@ -38,6 +42,7 @@ jobs:
           github-token: ${{ github.token }}
 
       - name: Confirm which PR the artifact belongs to
+        if: steps.download.outcome == 'success'
         id: pr
         uses: actions/github-script@v7
         env:
@@ -46,16 +51,21 @@ jobs:
           script: |
             const fs = require("fs");
             const data = JSON.parse(fs.readFileSync("artifact/preview-links.json", "utf8"));
-            if (!Number.isInteger(data.pr)) core.setFailed("No PR number in artifact");
+            if (!Number.isInteger(data.pr)) {
+              core.setFailed("No PR number in artifact");
+              return;
+            }
             const { data: pr } = await github.rest.pulls.get({
               owner: context.repo.owner, repo: context.repo.repo, pull_number: data.pr,
             });
             if (pr.head.sha !== process.env.HEAD_SHA) {
               core.setFailed(`PR #${data.pr} head is ${pr.head.sha}, not ${process.env.HEAD_SHA}`);
+              return;
             }
             core.setOutput("number", String(data.pr));
 
       - name: Render comment
+        if: steps.download.outcome == 'success'
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}
         run: >-
@@ -63,6 +73,7 @@ jobs:
           --data artifact/preview-links.json --pr "$PR_NUMBER" --out comment.md
 
       - name: Post or update comment
+        if: steps.download.outcome == 'success'
         uses: actions/github-script@v7
         env:
           PR_NUMBER: ${{ steps.pr.outputs.number }}

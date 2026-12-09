@@ -13,7 +13,7 @@ Page URLs come from `hugo list all`, so slugs, `url:` overrides, and drafts
 match what Hugo builds. Glossary term files are resources of the one
 /reference/glossary/ page (see CLAUDE.md), so they map there. A changed file
 under static/include/ links the pages that pull it in through `readfile`,
-following includes of includes.
+`read-code-snippet`, or `snippet`, following includes of includes.
 
 Stdlib only.
 """
@@ -33,7 +33,13 @@ MARKER = "<!-- preview-changed-pages -->"
 MAX_PAGES = 25
 MAX_PAGES_PER_INCLUDE = 10
 
-READFILE_RE = re.compile(r'readfile\s+"/?(static/include/[^"]+)"')
+# readfile and read-code-snippet take a path from the repo root; snippet takes
+# a file name under static/include/snippet/ (see layouts/shortcodes/).
+INCLUDE_PATH_RE = re.compile(
+    r'(?:readfile\s+|read-code-snippet\s+file=)"/?(static/include/[^"]+)"'
+)
+SNIPPET_RE = re.compile(r'\bsnippet\s+"([^"/]+)"')
+SNIPPET_DIR = "static/include/snippet/"
 SAFE_FILE_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 SAFE_URL_RE = re.compile(r"^/[A-Za-z0-9._~/-]*$")
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
@@ -57,11 +63,15 @@ def hugo_pages():
 
 
 def include_users():
-    """Map an included file -> the files that readfile it."""
+    """Map an included file -> the files that include it."""
     users = {}
     for root in ("docs", "static/include"):
         for f in Path(root).rglob("*.md"):
-            for target in READFILE_RE.findall(f.read_text(errors="ignore")):
+            text = f.read_text(errors="ignore")
+            targets = INCLUDE_PATH_RE.findall(text) + [
+                SNIPPET_DIR + name for name in SNIPPET_RE.findall(text)
+            ]
+            for target in targets:
                 users.setdefault(target, set()).add(f.as_posix())
     return users
 
@@ -102,9 +112,7 @@ def collect(args):
     }
 
     for status, path in changed:
-        if not path.endswith(".md"):
-            continue
-        if path.startswith("docs/"):
+        if path.startswith("docs/") and path.endswith(".md"):
             if status == "D":
                 result["removed"].append(path)
             elif path.startswith(GLOSSARY_DIR):
