@@ -28,7 +28,7 @@ In Move mode, the Details panel for the selected frame becomes a form for a `Mov
 - **motion service**: the motion service that plans the move. It defaults to `builtin`, and resets to it when you select another frame or leave the **3D SCENE** tab. Selecting another frame also discards the target and any drawn plan.
 - **World state** (optional JSON): obstacles and transforms for this request only, in the same shape as the `WorldState` you pass to `Move` in code. See [World state](/visualization/reference/world-state/).
 - **Constraints** (optional JSON): constraints on the path, such as `{"linear_constraint": [{"line_tolerance_mm": 1, "orientation_tolerance_degs": 2}]}` to keep the frame on a straight line. See [Move with constraints](/motion-planning/move-an-arm/move-with-constraints/).
-- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the move gizmo in the viewport. To make the gizmo move and turn in fixed steps, turn on **Snapping** (the magnet button) in the Move mode toolbar, and set the step sizes, **Move (m)** and **Rotate (°)**, in its settings.
+- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the move gizmo in the viewport. To make the gizmo move and turn in fixed steps, turn on **Snapping** (the magnet button) in the Move mode toolbar, and set the step sizes in the Snapping settings.
 - **Collisions**: what the frame is touching now, or would collide with at the target.
 - **Move**: runs the move. The line under the button says what a click will do.
 
