@@ -131,9 +131,25 @@ frame. Viam supports several orientation formats:
 | `quaternion`   | `w, x, y, z`       | Unit quaternion (auto-normalized)                 |
 
 The default is `ov_degrees` with values `(0, 0, 1), 0`, which leaves the
-component's axes aligned with its parent frame. The vector `(x, y, z)` defines
-the rotation axis, and `th` defines the rotation angle around that axis. The
-axis must be a non-zero vector; Viam normalizes it internally.
+component's axes aligned with its parent frame. The vector `(x, y, z)` is the
+direction the component's +z axis points, expressed in the parent frame, and
+`th` spins the component around that direction. The vector must be non-zero;
+Viam normalizes it internally.
+
+Pointing +z somewhere new also moves the component's +x and +y axes. For
+example, `ov_degrees` with `(0, 1, 0)` and `th: 0` turns the frame's axes like
+this, relative to a parent whose +z points up:
+
+| Component axis | Points along the parent's |
+| -------------- | ------------------------- |
+| +z             | +y                        |
+| +x             | -z (down)                 |
+| +y             | -x                        |
+
+For a camera with this orientation, +z (the viewing direction) points along
+the parent's +y and the camera's +x axis points down. To keep the component's +x
+horizontal, add a spin: with `(0, 1, 0)` and `th: 90`, +x points along the
+parent's -x and +y points up.
 
 For a detailed reference on orientation vectors, see
 [Orientation Vectors](/motion-planning/reference/orientation-vectors/).
@@ -151,6 +167,12 @@ shapes to avoid collisions. Supported types:
 Geometry is centered on the frame's origin by default. You can add a
 `translation` offset and `orientation` offset within the geometry config to shift
 it relative to the frame.
+
+A box's x, y, and z dimensions are measured along the frame's own axes, after
+the frame's orientation is applied, not along the parent's axes. For example,
+a box with `x: 200`, `y: 10`, and `z: 10` on a frame oriented with `(0, 1, 0)`
+and `th: 0` stands 200 mm tall, because the frame's +x points down. With
+`th: 90` instead, the same box lies horizontally along the parent's x axis.
 
 For detailed information about obstacle geometry, see
 [Define obstacles](/motion-planning/obstacles/).
