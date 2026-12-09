@@ -32,12 +32,17 @@ If every machine has a unique configuration with nothing in common, direct per-m
 ## Create a fragment
 
 1. Navigate to [app.viam.com/fragments](https://app.viam.com/fragments) and click **Create fragment**.
-1. Enter a name for the fragment.
-1. Set the visibility:
-   - **Private**: only your organization can see and use this fragment.
-   - **Public**: any Viam user can see and use this fragment. Requires a public namespace for your organization.
-   - **Unlisted**: anyone with a direct link can see and use it, but it does not appear in search results.
-1. Click **Save**.
+1. Enter a name for the fragment and click **Create fragment**.
+
+Viam creates an empty, private fragment and opens it in the fragment editor.
+
+To change who can use the fragment, pick a visibility from the visibility dropdown in the fragment page's header:
+
+- **Private**: only your organization can see and use this fragment. This is the default.
+- **Public**: any Viam user can see and use this fragment.
+- **Unlisted**: anyone with the link can view and use it, but it does not appear in search results.
+
+Both **Public** and **Unlisted** require your organization to have a public namespace. If it doesn't have one, the Viam app prompts you to set one.
 
 The fragment editor works just like the machine configuration editor. You can use the visual **Builder** to add resources, or switch to the **JSON** view to edit the configuration directly.
 
@@ -45,12 +50,12 @@ The fragment editor works just like the machine configuration editor. You can us
 
 In the fragment editor sidebar, click **+** to add:
 
-- Components and services (cameras, motors, sensors, vision services, and so on)
-- Control code modules
-- Nested fragments (fragments can include other fragments, up to 5 levels deep)
-- Maintenance windows
-- Jobs
-- Triggers
+- **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it (fragments can include other fragments, up to 5 levels deep).
+- **Code**: inline control code.
+- **Trigger**
+- **Job**
+- **Folder**
+- **Advanced**: machine settings, a maintenance window, billing, or a remote part.
 
 Nested fragments let you compose configuration libraries. For example, a `base-robot` fragment can include separate `motor-pair` and `camera-array` fragments, so you can swap out the camera array without rewriting the base.
 
@@ -59,7 +64,7 @@ Click **Save** after adding and configuring your resources.
 ## Apply a fragment to a machine
 
 {{< alert title="CLI coverage" color="note" >}}
-The CLI supports applying and removing fragments. Authoring fragments, setting variables when applying, overriding fields, tagging revisions, pinning machines to versions, and listing which machines use a fragment all require the Viam app or the JSON config. There is no top-level `viam fragments` command.
+The CLI can apply fragments to a machine part and remove them, and the [`viam fragment` command](/cli/reference/#fragment-alias-fragments) (alias `fragments`) can list fragments, get a fragment's details, and view its revision history. Editing a fragment's contents, setting variables, overriding fields, tagging revisions, and pinning machines to versions all require the Viam app or the JSON config.
 {{< /alert >}}
 
 ### In the Viam app
@@ -91,17 +96,21 @@ To apply a fragment across many machines, see [Automate with scripts](/cli/autom
 
 If a machine already has a resource with the same name as one in the fragment, or if you apply the same fragment twice, you need a prefix to avoid name collisions.
 
-When you insert a fragment that would cause a conflict, the UI prompts you for a prefix. The prefix is prepended to every resource name from the fragment. For example, a component named `camera-1` in a fragment with prefix `front` becomes `front-camera-1`.
+When you add a fragment that's already on the machine, the Viam app prompts you for a prefix.
+
+A clash between a fragment resource and an existing machine resource doesn't prompt you. Instead, the machine's configuration shows an error such as `multiple resources use name camera-1`. To fix it, open the fragment card's **Prefix** section and click **Add prefix**. To remove a prefix later, click **Remove prefix**.
+
+The prefix is prepended to the name of every component, service, job, remote, and trigger from the fragment. Modules, packages, and processes are never prefixed. For example, a component named `camera-1` in a fragment with prefix `front` becomes `front-camera-1`.
 
 ### Temporarily disable a fragment
 
 To keep a fragment in the machine's configuration but skip loading its resources, disable it:
 
 1. On the machine's **CONFIGURE** tab, find the fragment in the resource list.
-1. Open the fragment's actions menu (**...**) and click **Disable**.
+1. Open the fragment's **...** menu and click **Disable resource**.
 1. Click **Save**.
 
-The fragment stays in your configuration, and the machine skips loading its resources on the next sync. Re-enable it the same way. In JSON mode, set the fragment import's [`disabled` field](#json-reference-fragment-imports) to `true`.
+The fragment stays in your configuration, and the machine skips loading its resources on the next sync. To re-enable it, click **Enable resource** in the same menu. In JSON mode, set the fragment import's [`disabled` field](#json-reference-fragment-imports) to `true`.
 
 ## Customize fragments with variables
 
@@ -145,13 +154,13 @@ The `$variable` object takes these fields:
 - `name` (string, required): the variable's name, which you set on each machine.
 - `default_value` (any JSON type, optional): the value to use when a machine doesn't set the variable. It's used as-is, so a number, object, or array stays that type.
 
-A variable the machine doesn't set uses its `default_value`, so in the example above `trigger_pin` is `"37"` unless the machine sets `trigger-pin`. If a variable has no `default_value` and the machine doesn't set it, the machine's configuration fails to load, with an error that lists the missing variables (`variable(s) not defined: sensor-name, echo-pin`).
+A variable the machine doesn't set uses its `default_value`, so in the example above `trigger_pin` is `"37"` unless the machine sets `trigger-pin`. If a variable has no `default_value` and the machine doesn't set it, Viam can't build the machine's configuration. The machine keeps running its last good configuration and reports an error that lists the missing variables (`variable(s) not defined: sensor-name, echo-pin`).
 
 ## Override specific settings
 
 Sometimes you need to change a single value from a fragment without creating a new fragment. Use fragment overrides (called "fragment mods" in JSON) to modify, add, or remove specific fields.
 
-In the machine's **CONFIGURE** tab, find the fragment card and click the field you want to change. Modified fields are highlighted to show they differ from the fragment's default.
+In the machine's **CONFIGURE** tab, edit the card of a resource that came from the fragment, the same way you edit any other resource. The resource card then shows an "edited from" link to the fragment, and the fragment's card shows a **Modified** badge.
 
 In JSON mode, overrides use the `fragment_mods` array with [MongoDB update operator syntax](https://www.mongodb.com/docs/manual/reference/operator/update/), which may look unfamiliar if you have not used MongoDB:
 
@@ -172,13 +181,23 @@ In JSON mode, overrides use the `fragment_mods` array with [MongoDB update opera
 }
 ```
 
-Supported operators: `$set` (change or add a value), `$unset` (remove a value).
+The most common operators are `$set` (change or add a value) and `$unset` (remove a value). Other MongoDB update operators, such as `$inc`, `$push`, `$pull`, and `$rename`, also work. Overrides can't modify `billing` or `access_policy`.
 
 If you added the fragment with a [prefix](#avoid-resource-name-conflicts-with-a-prefix), use the prefixed resource name in the path. For example, with the prefix `front`, the path to `motor1`'s `max_rpm` is `components.front-motor1.attributes.max_rpm`.
 
+### Merge or revert an override
+
+To undo an override, open the overridden resource's **...** menu and click **Revert changes**.
+
+To make an override part of the fragment itself, open the resource's **...** menu and click **Merge changes**. Review the diff in the **Merge Changes into Fragment** dialog and click **Confirm**. This updates the fragment immediately, so every machine that tracks the fragment's latest version gets the change, and it saves the machine's configuration.
+
+**Merge changes** is available only when the fragment is added to the machine once, with no variables set. It isn't available if the fragment is pinned to a version or tag, or if the fragment contains nested fragments.
+
+The resource's JSON editor also shows a diff of the fragment changes, with the same merge and revert options.
+
 ## Version and tag fragments for staged rollouts
 
-Every time you save a fragment, Viam creates a new revision. You can pin machines to a specific revision or use tags to control rollouts.
+When you save a change to a fragment's configuration, Viam creates a new revision. You can pin machines to a specific revision or use tags to control rollouts.
 
 ### Create a tag
 
@@ -236,16 +255,15 @@ Before changing or removing a fragment, you usually want to know which machines 
 
 ## Set default fragments for an organization
 
-You can configure default fragments at the organization level so that every new machine in the organization automatically uses them. Default fragments are applied when a machine is created, whether manually or through provisioning.
+You can configure default fragments at the organization level so that every new machine part in the organization automatically uses them. Default fragments are added to every new part, including the first part of a new machine, whether you create it manually or through provisioning.
 
-To configure default fragments:
+To configure default fragments, use the fleet management API's `UpdateOrganization` method with the `default_fragments` field.
 
-- **In the Viam app**: go to your organization's **Settings** page and configure default fragments there.
-- **Through the API**: use the fleet management API's `UpdateOrganization` method with the `default_fragments` field.
+Some organizations also have a **Default Fragments** tab on the organization's **Settings** page. This tab is not available to most organizations.
 
 ## JSON reference: fragment imports
 
-In JSON mode on a machine's **CONFIGURE** tab, fragments are listed in the `fragments` array. Each entry supports:
+In JSON mode on a machine's **CONFIGURE** tab, fragments are listed in the `fragments` array. An entry can be a plain fragment ID string, which tracks the latest revision, or an object that supports:
 
 | Field       | Type    | Description                                                                                            |
 | ----------- | ------- | ------------------------------------------------------------------------------------------------------ |
@@ -283,7 +301,7 @@ After applying a fragment to a machine:
 1. Go to the **CONTROL** tab and verify the fragment's components respond (for example, test a camera feed or read sensor values).
 1. Check the **LOGS** tab for any configuration errors.
 
-To see the fully resolved configuration with all fragments expanded, click **...** (actions menu) on the machine page and select **View debug configuration**.
+To see the fully resolved configuration with all fragments expanded, open the part's **...** menu on the **CONFIGURE** tab and select **View debug configuration**.
 
 ## Limitations
 
