@@ -54,7 +54,7 @@ You'll learn how to:
 ### Hardware {#hardware}
 
 - To run the simulation on your own computer: an Apple silicon Mac, or a Linux computer with a 64-bit x86 processor. The `mujoco-sim` module is built for these two platforms.
-- Otherwise, no hardware. When you set up your machine, choose to simulate it in the setup wizard, and `viam-server` runs in the cloud. Simulation counts toward your organization's usage by the minute. See [Simulate a machine](/set-up-a-machine/simulate-a-machine/).
+- Otherwise, no hardware. When you set up your machine, choose to simulate it in the setup wizard, and `viam-server` runs in the cloud. Simulation counts toward your organization's usage by the minute. See [Simulate a machine](/simulate/set-up-a-simulation/).
 
 ### Software {#software}
 
