@@ -84,6 +84,29 @@ If you have unsaved edits of your own in the Builder when the assistant saves:
   what to keep as described in
   [Editing configuration](/hardware/machine-configuration/#editing-configuration).
 
+## Follow a step-by-step guide with Assisted Setup
+
+**Assisted Setup** offers guides for common projects, such as setting up and
+calibrating an arm or running pick and place, that the assistant walks you
+through one step at a time.
+
+1. Open the guides in either of these ways:
+   - In the Builder on the **CONFIGURE** tab, click **+** and select
+     **Assisted Setup**.
+   - On a machine page, open the assistant before you start a conversation and
+     click the **Assisted Setup** banner.
+1. Search the guides, for example for "arm" or "pick and place", and select one.
+   The guide shows what you'll learn and its requirements, including the
+   hardware it needs.
+1. Click **Start Assisted Setup**.
+
+The assistant then works through the guide in the panel, and changes your
+configuration as it goes, the same way it does for any other request. For a
+guide with several steps, it pins a checklist in the panel that
+shows which step you're on. When a step needs you to do something by hand, such
+as wiring a motor or placing an object, the panel lists the actions as
+checkboxes. Check each one and click **Continue**, or click **Skip**.
+
 ## Run shell commands for diagnostics
 
 When you ask the assistant to troubleshoot a machine, it may run a shell
