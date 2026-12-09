@@ -28,7 +28,7 @@ In Move mode, the Details panel for the selected frame becomes a form for a `Mov
 - **motion service**: the motion service that plans the move. It defaults to `builtin`, and resets to it when you select another frame or leave the **3D SCENE** tab. Selecting another frame also discards the target and any drawn plan.
 - **World state** (optional JSON): obstacles and transforms for this request only, in the same shape as the `WorldState` you pass to `Move` in code. See [World state](/visualization/reference/world-state/).
 - **Constraints** (optional JSON): constraints on the path, such as `{"linear_constraint": [{"line_tolerance_mm": 1, "orientation_tolerance_degs": 2}]}` to keep the frame on a straight line. See [Move with constraints](/motion-planning/move-an-arm/move-with-constraints/).
-- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the move gizmo in the viewport. To make the gizmo move and turn in fixed steps, open the **Snapping** controls in the Move mode toolbar, turn on **Increment**, and set **Move (m)** and **Rotate (°)**. **Reset** puts the target back at the frame's current pose.
+- **Target**: the **world position** and **world orientation** of the target pose, starting at the frame's current pose. Type values, or drag the move gizmo in the viewport. To make the gizmo move and turn in fixed steps, turn on **Snapping** (the magnet button) in the Move mode toolbar, and set the step sizes, **Move (m)** and **Rotate (°)**, in its settings.
 - **Collisions**: what the frame is touching now, or would collide with at the target.
 - **Move**: runs the move. The line under the button says what a click will do.
 
@@ -36,11 +36,11 @@ While you drag the gizmo, a see-through ghost of the arm shows a pose that reach
 
 ## Preview, then run
 
-You don't need to ask for a preview. When the target settles, because you let go of the gizmo or stop typing, or when you change **World state**, **Constraints**, or the motion service, the panel plans a move to the target and draws it in the scene without moving the machine. A translucent copy of the machine appears at its current pose. Once a plan is found, playback controls appear, opened on the plan's final frame, and playing the preview moves the copy along the plan.
+You don't need to ask for a preview. When the target settles, because you let go of the gizmo or stop typing, or when you change **World state**, **Constraints**, or the motion service, the panel plans a move to the target and draws it in the scene without moving the machine. Once a plan is found, you can use the playback controls to watch a preview of the plan before you run it on the machine.
 
 **Move** then runs the plan that's drawn, without planning again. If no plan is drawn yet, for example while planning is still running or after it failed, **Move** plans and runs in one step, and the path is not shown first.
 
-When the selected frame is an arm, a stop button sits beside **Move** and a saved pose's **Move to pose**. While the arm is moving, click it to stop the move partway. It calls the arm's `Stop` method, which halts the arm and fails the move request in flight. The motion service has no way to cancel a running move, so the button stops the arm itself.
+When the selected frame is an arm, a stop button sits beside **Move** and a saved pose's **Move to pose**. While the arm is moving, click it to stop the move partway. It calls the arm's `Stop` method, which halts the arm and fails the move request in flight.
 
 A plan is a list of waypoints: joint positions the arm passes through. How many waypoints a plan has depends on the move. An unconstrained move often plans as just a start and an end. A move with a linear constraint can have hundreds of closely spaced waypoints.
 
