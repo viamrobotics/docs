@@ -157,6 +157,7 @@ To run the same hardware in another organization, create a new machine there, co
 1. Check what the configuration depends on.
    Machines in the target organization can't use private modules, private ML models, or private fragments from the original organization, or API keys and other credentials issued for it.
    Make those modules, models, and fragments public or unlisted, or add equivalents to the target organization.
+   Making a module, model, or fragment public or unlisted requires the original organization to have a public namespace, which you set in the organization's **Settings**.
    Create any API keys the configuration needs in the target organization.
 1. In the target organization, [create a new machine](/set-up-a-machine/first-machine/#1-create-a-machine-in-the-viam-app).
 1. Copy the configuration.
@@ -164,12 +165,14 @@ To run the same hardware in another organization, create a new machine there, co
 1. In the new machine's configuration, replace the private resources and credentials you found in the first step.
 1. On the computer that runs the machine, replace its cloud credentials.
    This step assumes a Linux computer running `viam-agent`.
-   On the new machine's page, open the status menu, copy the **Machine cloud credentials**, and save them to <FILE>/etc/viam.json</FILE>, replacing the existing file.
+   At the top of the new machine's page, click the status dropdown, which shows **Awaiting setup** until the machine connects, copy the **Machine cloud credentials**, and save them to <FILE>/etc/viam.json</FILE>, replacing the existing file.
    Then restart `viam-agent`:
 
    ```sh {class="command-line" data-prompt="$"}
    sudo systemctl restart viam-agent
    ```
+
+If the machine has more than one part, repeat steps 3 to 5 for each part.
 
 When the new machine shows as online, the original machine has no computer connected to it.
 You can keep it or delete it.
@@ -182,8 +185,9 @@ In that case, deleting the machine also deletes all of its data in the cloud.
 #### What happens to the machine's data
 
 Data the original machine synced, including datasets and sequences built from it, stays in the original organization.
-To use it in the target organization, [export it](/data/export-data/), then upload it there with the [data upload APIs](/data/capture-sync/upload-other-data/#upload-with-sdks) and rebuild any datasets.
-Sequences can't be recreated from exported files.
+To use it in the target organization, [export it](/data/export-data/), then upload it to the new machine with [`BinaryDataCaptureUpload`](/reference/apis/data-client/#binarydatacaptureupload) or [`TabularDataCaptureUpload`](/reference/apis/data-client/#tabulardatacaptureupload).
+Pass each file's original component name, method name, and capture times from the export's metadata, so the data appears under **Images** or **Sensors** and you can filter it, add it to datasets, and build sequences over it.
+Then rebuild any datasets, and [create sequences over the uploaded data](/data/sequences/#from-existing-data) to recreate any sequences.
 
 Data captured on the computer that hasn't synced yet uploads to the target organization as the new machine's data.
 For example, readings captured while the computer was offline, before you replaced its credentials, sync to the new machine once it's back online.
