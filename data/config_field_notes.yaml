@@ -177,7 +177,7 @@ blocks:
   billing:
     title: Billing
     intro: White-labeled pricing that the fragment owner's organization charges for each machine that
-      imports the fragment; it takes effect only inside a fragment.
+      imports the fragment; set it in a fragment.
     link: organization/white-labeled-billing.md#set-custom-pricing
   access_policy:
     title: Access policy

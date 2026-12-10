@@ -295,7 +295,7 @@ The `agent` object accepts:
 
 ## Billing (`billing`) {#billing}
 
-White-labeled pricing that the fragment owner's organization charges for each machine that imports the fragment; it takes effect only inside a fragment. [Details](/organization/white-labeled-billing/#set-custom-pricing).
+White-labeled pricing that the fragment owner's organization charges for each machine that imports the fragment; set it in a fragment. [Details](/organization/white-labeled-billing/#set-custom-pricing).
 
 The `billing` object accepts:
 
