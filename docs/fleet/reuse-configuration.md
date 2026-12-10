@@ -50,8 +50,8 @@ The fragment editor works just like the machine configuration editor. You can us
 
 In the fragment editor sidebar, click **+** to add:
 
-- **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it (fragments can include other fragments, up to 5 levels deep).
-- **Code**: inline control code.
+- **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it (the Viam app supports nesting up to 5 levels deep).
+- **Code**: control code.
 - **Trigger**
 - **Job**
 - **Folder**
@@ -98,7 +98,7 @@ If a machine already has a resource with the same name as one in the fragment, o
 
 When you add a fragment that's already on the machine, the Viam app prompts you for a prefix.
 
-A clash between a fragment resource and an existing machine resource doesn't prompt you. Instead, the machine's configuration shows an error such as `multiple resources use name camera-1`. To fix it, open the fragment card's **Prefix** section and click **Add prefix**. To remove a prefix later, click **Remove prefix**.
+A clash between a fragment resource and an existing machine resource doesn't prompt you. Instead, the machine's configuration shows an error about duplicate resource names. To fix it, open the fragment card's **Prefix** section and click **Add prefix**. To remove a prefix later, click **Remove prefix**.
 
 The prefix is prepended to the name of every component, service, job, remote, and trigger from the fragment. Modules, packages, and processes are never prefixed. For example, a component named `camera-1` in a fragment with prefix `front` becomes `front-camera-1`.
 
@@ -160,7 +160,7 @@ A variable the machine doesn't set uses its `default_value`, so in the example a
 
 Sometimes you need to change a single value from a fragment without creating a new fragment. Use fragment overrides (called "fragment mods" in JSON) to modify, add, or remove specific fields.
 
-In the machine's **CONFIGURE** tab, edit the card of a resource that came from the fragment, the same way you edit any other resource. The resource card then shows an "edited from" link to the fragment, and the fragment's card shows a **Modified** badge.
+In the machine's **CONFIGURE** tab, edit a resource that came from the fragment the same way you edit any other resource. Viam saves your change as an override on this machine; the fragment itself doesn't change.
 
 In JSON mode, overrides use the `fragment_mods` array with [MongoDB update operator syntax](https://www.mongodb.com/docs/manual/reference/operator/update/), which may look unfamiliar if you have not used MongoDB:
 
@@ -191,7 +191,7 @@ To undo an override, open the overridden resource's **...** menu and click **Rev
 
 To make an override part of the fragment itself, open the resource's **...** menu and click **Merge changes**. Review the diff in the **Merge Changes into Fragment** dialog and click **Confirm**. This updates the fragment immediately, so every machine that tracks the fragment's latest version gets the change, and it saves the machine's configuration.
 
-**Merge changes** is available only when the fragment is added to the machine once, with no variables set. It isn't available if the fragment is pinned to a version or tag, or if the fragment contains nested fragments.
+**Merge changes** appears only when the fragment is added to the machine once and its import sets no variables. If the import is pinned to a version or tag, or the fragment contains nested fragments, the Viam app explains why it can't merge.
 
 The resource's JSON editor also shows a diff of the fragment changes, with the same merge and revert options.
 
@@ -255,7 +255,7 @@ Before changing or removing a fragment, you usually want to know which machines 
 
 ## Set default fragments for an organization
 
-You can configure default fragments at the organization level so that every new machine part in the organization automatically uses them. Default fragments are added to every new part, including the first part of a new machine, whether you create it manually or through provisioning.
+You can configure default fragments at the organization level so that every new machine part in the organization automatically uses them. Default fragments are added to every new part, including the first part of a new machine.
 
 To configure default fragments, use the fleet management API's `UpdateOrganization` method with the `default_fragments` field.
 
@@ -265,13 +265,13 @@ Some organizations also have a **Default Fragments** tab on the organization's *
 
 In JSON mode on a machine's **CONFIGURE** tab, fragments are listed in the `fragments` array. An entry can be a plain fragment ID string, which tracks the latest revision, or an object that supports:
 
-| Field       | Type    | Description                                                                                            |
-| ----------- | ------- | ------------------------------------------------------------------------------------------------------ |
-| `id`        | string  | The fragment ID. Required.                                                                             |
-| `version`   | string  | Pin to a specific revision number or tag name. Omit to track the latest revision.                      |
-| `prefix`    | string  | A string prepended to all resource names from this fragment. Use to avoid name collisions.             |
-| `variables` | object  | A map of variable names to values, overriding the defaults defined in the fragment.                    |
-| `disabled`  | boolean | Set to `true` to keep the fragment in your config but skip loading its resources. Defaults to `false`. |
+| Field       | Type    | Description                                                                                                                            |
+| ----------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`        | string  | The fragment ID. Required.                                                                                                             |
+| `version`   | string  | Pin to a specific revision number or tag name. Omit to track the latest revision.                                                      |
+| `prefix`    | string  | A string prepended to the names of components, services, jobs, remotes, and triggers from this fragment. Use to avoid name collisions. |
+| `variables` | object  | A map of variable names to values, overriding the defaults defined in the fragment.                                                    |
+| `disabled`  | boolean | Set to `true` to keep the fragment in your config but skip loading its resources. Defaults to `false`.                                 |
 
 Example:
 
@@ -305,7 +305,7 @@ To see the fully resolved configuration with all fragments expanded, open the pa
 
 ## Limitations
 
-- Fragments can be nested up to 5 levels deep. Deeper nesting produces an error.
+- The Viam app supports nesting fragments up to 5 levels deep.
 - Circular fragment references (fragment A includes fragment B which includes fragment A) are detected and rejected.
 - You cannot add the same fragment to a machine twice without using a prefix.
 - Fragment overrides use MongoDB update operator syntax, which may be unfamiliar. The visual editor handles common overrides without requiring JSON.
