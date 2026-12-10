@@ -50,7 +50,7 @@ The fragment editor works just like the machine configuration editor. You can us
 
 In the fragment editor sidebar, click **+** to add:
 
-- **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it (the Viam app supports nesting up to 5 levels deep).
+- **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it.
 - **Code**: control code.
 - **Trigger**
 - **Job**
@@ -371,7 +371,6 @@ To see the fully resolved configuration with all fragments expanded, open the pa
 
 ## Limitations
 
-- The Viam app supports nesting fragments up to 5 levels deep.
 - Circular fragment references (fragment A includes fragment B which includes fragment A) are detected and rejected.
 - You cannot add the same fragment to a machine twice without using a prefix.
 - Fragment overrides use MongoDB update operator syntax, which may be unfamiliar. The visual editor handles common overrides without requiring JSON.
