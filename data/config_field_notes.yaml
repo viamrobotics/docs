@@ -65,18 +65,26 @@ blocks:
     link: fleet/manage-versions.md#maintenance-windows
   cloud:
     title: Cloud connection
-    intro: Credentials and addresses that connect the machine to the Viam app; machine setup and the Viam
-      app write this block, so don't edit it.
+    intro: Credentials and addresses that connect the machine to the Viam app. The first list comes from
+      the machine's `viam.json` file, which machine setup downloads from the Viam app; don't edit it,
+      except `refresh_interval`. The subsections list what the Viam cloud adds.
     link: organization/api-keys.md#use-a-viamjson-file-instead
-    status: cloud
     groups:
-    - title: Addresses and certificates
+    - title: Sent by the Viam cloud
+      intro: The Viam cloud sends these with the config and `viam-server` caches them. Read them to check
+        what the machine received; don't set them.
       fields:
-      - app_address
+      - location_id
+      - primary_org_id
+      - machine_id
+      - managed_by
       - fqdn
       - local_fqdn
       - signaling_address
       - signaling_insecure
+    - title: TLS certificate
+      intro: The Viam cloud issues these and `viam-server` caches them on the machine; don't set them.
+      fields:
       - tls_certificate
       - tls_private_key
   components:
@@ -316,8 +324,8 @@ fields:
       development app instances.
     status: cloud
   cloud.refresh_interval:
-    meaning: Go duration string for how often `viam-server` checks the Viam app for config changes.
-    status: cloud
+    meaning: How often `viam-server` checks the Viam app for config changes, as a Go duration string
+      such as `30s`; defaults to `10s`. Set it in `viam.json`.
   cloud.tls_certificate:
     meaning: TLS certificate the Viam app issues for this part, cached by `viam-server`.
     status: cloud

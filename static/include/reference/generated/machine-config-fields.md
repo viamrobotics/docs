@@ -36,7 +36,7 @@ Groups this entry under a named folder in the Viam app's resource sidebar, as `{
 
 A machine part's config is a JSON object with these keys. Blocks with fields are described in their own sections.
 
-- `cloud` (`object`; set by Viam, don't edit): See [Cloud connection](#cloud).
+- `cloud` (`object`): See [Cloud connection](#cloud).
 - `modules` (`array of object`): See [Modules](#modules).
 - `remotes` (`array of object`): See [Remotes](#remotes).
 - `components` (`array of object`): See [Components](#components).
@@ -326,27 +326,32 @@ Also accepts the shared fields [`disabled`](#disabled), [`notes`](#notes), [`ui_
 
 ## Cloud connection (`cloud`) {#cloud}
 
-Credentials and addresses that connect the machine to the Viam app; machine setup and the Viam app write this block, so don't edit it. [Details](/organization/api-keys/#use-a-viamjson-file-instead).
-
-Viam sets every field in this block. Don't set them by hand.
+Credentials and addresses that connect the machine to the Viam app. The first list comes from the machine's `viam.json` file, which machine setup downloads from the Viam app; don't edit it, except `refresh_interval`. The subsections list what the Viam cloud adds. [Details](/organization/api-keys/#use-a-viamjson-file-instead).
 
 The `cloud` object accepts:
 
-- `id` (`string`): ID of this machine part.
-- `secret` (`string`): Part secret that older setups use to authenticate the part to the Viam app instead of `api_key`.
-- `api_key` (`{id, key}`): Part API key, an object with `id` and `key`, that `viam-server` uses to authenticate to the Viam app. [Details](/organization/api-keys/#use-a-viamjson-file-instead).
-- `location_id` (`string`): ID of the location the machine belongs to.
-- `primary_org_id` (`string`): ID of the organization that owns the machine's location.
-- `machine_id` (`string`): ID of the machine this part belongs to.
-- `managed_by` (`string`): Domain of the Viam cloud deployment that manages this machine.
-- `refresh_interval` (`string`): Go duration string for how often `viam-server` checks the Viam app for config changes.
+- `id` (`string`; set by Viam, don't edit): ID of this machine part.
+- `secret` (`string`; set by Viam, don't edit): Part secret that older setups use to authenticate the part to the Viam app instead of `api_key`.
+- `app_address` (`string`; set by Viam, don't edit): Address of the Viam app that `viam-server` connects to for its config.
+- `api_key` (`{id, key}`; set by Viam, don't edit): Part API key, an object with `id` and `key`, that `viam-server` uses to authenticate to the Viam app. [Details](/organization/api-keys/#use-a-viamjson-file-instead).
+- `refresh_interval` (`string`): How often `viam-server` checks the Viam app for config changes, as a Go duration string such as `30s`; defaults to `10s`. Set it in `viam.json`.
 
-### Addresses and certificates
+### Sent by the Viam cloud
 
-- `app_address` (`string`): Address of the Viam app that `viam-server` connects to for its config.
-- `fqdn` (`string`): Fully qualified domain name clients use to reach this part through Viam's cloud.
-- `local_fqdn` (`string`): Fully qualified domain name clients use to reach this part on the local network.
-- `signaling_address` (`string`): Address of the WebRTC signaling server `viam-server` registers with so clients can connect.
-- `signaling_insecure` (`boolean`): When `true`, `viam-server` connects to the signaling server without TLS; used with local development app instances.
-- `tls_certificate` (`string`): TLS certificate the Viam app issues for this part, cached by `viam-server`.
-- `tls_private_key` (`string`): Private key for `tls_certificate`, cached by `viam-server`.
+The Viam cloud sends these with the config and `viam-server` caches them. Read them to check what the machine received; don't set them.
+
+- `location_id` (`string`; set by Viam, don't edit): ID of the location the machine belongs to.
+- `primary_org_id` (`string`; set by Viam, don't edit): ID of the organization that owns the machine's location.
+- `machine_id` (`string`; set by Viam, don't edit): ID of the machine this part belongs to.
+- `managed_by` (`string`; set by Viam, don't edit): Domain of the Viam cloud deployment that manages this machine.
+- `fqdn` (`string`; set by Viam, don't edit): Fully qualified domain name clients use to reach this part through Viam's cloud.
+- `local_fqdn` (`string`; set by Viam, don't edit): Fully qualified domain name clients use to reach this part on the local network.
+- `signaling_address` (`string`; set by Viam, don't edit): Address of the WebRTC signaling server `viam-server` registers with so clients can connect.
+- `signaling_insecure` (`boolean`; set by Viam, don't edit): When `true`, `viam-server` connects to the signaling server without TLS; used with local development app instances.
+
+### TLS certificate
+
+The Viam cloud issues these and `viam-server` caches them on the machine; don't set them.
+
+- `tls_certificate` (`string`; set by Viam, don't edit): TLS certificate the Viam app issues for this part, cached by `viam-server`.
+- `tls_private_key` (`string`; set by Viam, don't edit): Private key for `tls_certificate`, cached by `viam-server`.
