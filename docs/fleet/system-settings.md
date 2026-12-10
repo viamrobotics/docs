@@ -18,7 +18,8 @@ Configure system-level settings for deployed machines. These settings are manage
 Control which versions of `viam-agent` and `viam-server` run on each machine.
 
 Versions are set in the `version_control` object of the agent config, stored as `agent.version_control` in the machine configuration.
-To edit it in the Viam app, open the machine part's settings card on the **CONFIGURE** tab, then open **Settings** and expand **Software Updates**, which is a JSON editor for `version_control`:
+To edit it in the Viam app, go to the machine's **CONFIGURE** tab and select the machine part in the builder sidebar to open its settings card.
+Then open **Settings** and expand **Software Updates**, which is a JSON editor for `version_control`:
 
 ```json
 {

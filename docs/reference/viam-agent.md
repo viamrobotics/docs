@@ -82,9 +82,9 @@ The available release channels are:
 | `dev` | Newest build off `main`. Use for debugging only. |
 | `latest` | Deprecated alias for `dev`. |
 
-A value that can't be resolved falls back to `stable`.
-
 To pin to a specific build, use its exact published version, for example `1.4.0`, `1.5.0-rc0`, or `1.4.1-dev.16-c2c9600c6`. The version must exist for the machine's platform, or the Viam app won't save the config.
+
+If a saved value can't be resolved when the machine checks in, for example a pinned version that was later deprecated, the machine runs `stable`.
 
 When you change a version, the cloud sends an update instruction to `viam-agent` on the machine's next check cycle. The agent downloads and installs the new binary using the atomic swap mechanism described above.
 
