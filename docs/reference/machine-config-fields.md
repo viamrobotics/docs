@@ -14,7 +14,7 @@ This page lists its top-level keys and the fields each config block accepts, wit
 Use it to find a field's exact name and shape when you edit config JSON directly or write a fragment.
 
 These are the fields of the config as saved in the Viam app.
-What `viam-server` receives is built from it: the Viam cloud merges in imported fragments, fills in their variables, adds the `cloud` block, and resolves module versions.
+What `viam-server` receives is built from it: the Viam cloud merges in imported fragments, fills in their variables, adds the `cloud` block, and resolves module and package versions.
 
 The list is generated from the configuration code in `viam-server` and the Viam app, and updated when either changes.
 It doesn't cover `attributes`, which depend on the model: see the page for that model.
