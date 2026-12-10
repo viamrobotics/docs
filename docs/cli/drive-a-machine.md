@@ -94,11 +94,14 @@ viam machines part motion print-config --part=<part-id>
 viam machines part motion print-status --part=<part-id>
 ```
 
-{{< alert title="Note" color="note" >}}
-The CLI has no command that prints a machine's saved configuration (models and attributes).
-The SDKs can read it with `get_robot_part`.
-The calls above are the runtime truth and are usually what you want.
-{{< /alert >}}
+To read the part's saved configuration (each resource's model, attributes, and frame) as JSON:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines part config --part=<part-id>
+```
+
+The saved configuration is what the part should run; the calls above show what it is running, so they're usually what you want when the two differ.
+Add `--at=<timestamp>` to see the configuration that was in effect at a past time.
 
 ## Observe
 
@@ -159,7 +162,7 @@ viam machines part run --part=<part-id> --component=builtin --method=Move --data
 
 `--data` is parsed as a single string, so the line breaks above are only for readability; writing the same JSON on one line works identically and can be easier to quote correctly in a script.
 
-`component_name` is the component's name as a string. Earlier SDK versions took a `ResourceName` message here, and passing one through an SDK now fails with `bad argument type for built-in operation`; the JSON form above is the current one.
+`component_name` is the component's name as a string.
 
 Typed verbs on components:
 

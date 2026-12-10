@@ -9,7 +9,6 @@ capabilities: ["sdks", "navigation"]
 diataxis: reference
 date: "2022-01-01"
 aliases:
-  - /dev/reference/apis/services/navigation/
   - /appendix/apis/services/navigation/
 build:
   render: always

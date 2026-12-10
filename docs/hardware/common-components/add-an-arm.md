@@ -27,7 +27,8 @@ An arm component controls a multi-jointed robotic arm. The API provides:
 - **Motion planning integration**: the motion service can plan
   collision-free paths for the arm.
 - **Manual mode**: on arms that support it, release the arm so you can
-  move it into position by hand, for example to teach poses.
+  move it into position by hand, for example to teach poses or to drive
+  another arm with it in [teleoperation](/teleop/overview/).
 
 Not every arm model supports every feature. Manual mode and direct
 end-effector commands depend on the model; call
@@ -38,7 +39,7 @@ Arm models almost always come from **modules in the registry** because each arm 
 See the Registry modules list below for Viam-maintained arm modules.
 
 The `fake` built-in model is useful for testing code without physical hardware.
-It supports kinematics for several arm models (ur5e, ur20, xarm6, xarm7, lite6).
+It supports kinematics for several arm models (ur5e, ur7e, ur20, xarm6, xarm7, lite6, dofbot).
 
 ### Built-in models
 
@@ -151,6 +152,9 @@ model:
 ```
 
 The fake arm simulates kinematics for the specified model. Set `arm-model` to `ur5e`, `ur7e`, `ur20`, `xarm6`, `xarm7`, `lite6`, or `dofbot`. It responds to all API calls and reports joint positions, but doesn't move anything physical.
+
+A fake arm has no physics and nothing for a camera to see.
+To test against a simulated arm in a scene with objects and cameras, see [Simulate a machine you already have](/simulate/simulate-an-existing-machine/#replace-fake-components-with-simulated-ones).
 
 ## Control your arm from code
 

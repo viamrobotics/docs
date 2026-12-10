@@ -74,7 +74,7 @@ The CLI creates a project directory with the files you need. The only file you n
 
 ### 2. Add imports
 
-Open the generated model file (for example, `src/models/safe-arm.py`) and add imports for the vision service and any resources you will control:
+Open the generated model file (for example, `src/models/safe_arm.py`) and add imports for the vision service and any resources you will control:
 
 ```python
 from typing import cast

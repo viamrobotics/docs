@@ -1,0 +1,55 @@
+# Bonus, non-blocking: works out which docs pages a PR changes, for
+# preview-links-comment.yml to post as direct deploy-preview links.
+#
+# Split in two because fork PRs get a read-only token here: this half runs the
+# PR's own code (`hugo list all`) with no write access, and hands its result to
+# the commenting half as an artifact. Don't make this a required check.
+name: preview-links-collect
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "static/include/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-links-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  collect:
+    if: github.repository == 'viamrobotics/docs'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          submodules: true
+          persist-credentials: false
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: "0.152.2"
+          extended: true
+
+      - name: Map changed files to page URLs
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: >-
+          python3 .github/workflows/preview_changed_pages.py collect
+          --base "$BASE_SHA" --head "$HEAD_SHA" --pr "$PR_NUMBER"
+          --out preview-links.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-links
+          path: preview-links.json
+          retention-days: 1

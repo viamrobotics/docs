@@ -1,0 +1,18 @@
+{{- /*
+  Overrides Hugo's built-in alias page, which is only a meta-refresh. Browsers follow a meta-refresh,
+  but tools that fetch pages without running a browser (AI agents) see an empty document and do not
+  learn where the page moved. The body below names the new URL in plain text and as a link.
+*/ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+  <head>
+    <title>{{ .Permalink }}</title>
+    <link rel="canonical" href="{{ .Permalink }}">
+    <meta name="robots" content="noindex">
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+  </head>
+  <body>
+    <p>This page has moved to <a href="{{ .Permalink }}">{{ .Permalink }}</a>.</p>
+  </body>
+</html>

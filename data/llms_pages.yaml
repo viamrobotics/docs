@@ -71,6 +71,9 @@ sections:
   - title: "Guides"
     pages:
       - path: /set-up-a-machine/first-machine/
+      - path: /simulate/
+      - path: /simulate/set-up-a-simulation/
+      - path: /simulate/simulate-an-existing-machine/
       - path: /build-apps/overview/
       - path: /motion-planning/
       - path: /build-modules/overview/

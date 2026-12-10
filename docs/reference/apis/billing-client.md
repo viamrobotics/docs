@@ -8,7 +8,6 @@ capabilities: ["billing", "sdks"]
 diataxis: reference
 tags: ["cloud", "sdk", "viam-server", "networking", "apis", "robot api"]
 aliases:
-  - /dev/reference/apis/billing-client/
   - /program/apis/billing-client/
   - /build/program/apis/billing-client/
   - /appendix/apis/billing-client/

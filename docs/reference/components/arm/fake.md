@@ -27,8 +27,7 @@ Configure a `fake` arm to test different models of robotic arms without any phys
   "model": "fake",
   "api": "rdk:component:arm",
   "attributes": {
-    "arm-model": "<your_arm_model>",
-    "model-path": "<path_to_arm_model>"
+    "arm-model": "<your_arm_model>"
   },
   "depends_on": []
 }
@@ -52,12 +51,15 @@ Configure a `fake` arm to test different models of robotic arms without any phys
 {{% /tab %}}
 {{< /tabs >}}
 
+A `fake` arm jumps straight to each new position.
+To test code that depends on how long a move takes, such as waiting for a move to finish or calling `Stop` partway through one, use the [`simulated`](../simulated/) arm instead.
+
 The following attributes are available for `fake` arms:
 
 <!-- prettier-ignore -->
 | Name | Type | Required? | Description |
 | ---- | ---- | --------- | ----------- |
-| `arm-model` | string | Optional | Model name of the robotic arm model you want your fake arm to act as. See [built-in arm models](../) for supported model names. |
-| `model-path` | string | Optional | The path to the [kinematic configuration file](/motion-planning/frame-system/) of the arm driver you want your fake arm to act as. This path should point to the exact location where the file is located on your computer running `viam-server`. |
+| `arm-model` | string | Optional | Model name of the robotic arm model you want your fake arm to act as. One of `ur5e`, `ur7e`, `ur20`, `xarm6`, `xarm7`, `lite6`, or `dofbot`. If you set neither `arm-model` nor `model-path`, the fake arm uses the built-in `fake` kinematics model: a single joint that rotates about the z-axis, with its end 500 mm along the x-axis and 300 mm above the arm's origin. Can't be combined with `model-path`. |
+| `model-path` | string | Optional | The path to the [kinematic configuration file](/motion-planning/frame-system/) of the arm driver you want your fake arm to act as. This path should point to the exact location where the file is located on your computer running `viam-server`. Can't be combined with `arm-model`. |
 
 {{< readfile "/static/include/components/test-control/arm-control.md" >}}

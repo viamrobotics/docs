@@ -11,7 +11,6 @@ icon: true
 images: ["/services/icons/ml.svg"]
 date: "2026-04-14"
 aliases:
-  - /dev/reference/apis/services/ml/
   - /appendix/apis/services/ml/
 ---
 

@@ -34,12 +34,12 @@ Obstacles do not get their own list. To toggle an obstacle's visibility, click t
 
 Click an obstacle in the scene or in the World panel to see its details:
 
-- **geometry**: `None`, `Box`, `Sphere`, or `Capsule`.
-- **dimensions**: `x` / `y` / `z` (mm) for Box; `r` (mm) for Sphere; `r` and `l` (mm) for Capsule.
+- **geometry**: `None`, `Box`, `Sphere`, `Capsule`, or `Cylinder`.
+- **dimensions**: `x` / `y` / `z` (mm) for Box; `r` (mm) for Sphere; `r` and `l` (mm) for Capsule and Cylinder.
 - **local position** (mm): the geometry's center relative to its parent frame.
 - **parent frame**: which frame the geometry is attached to.
 
-Cylinders configured in JSON render in the scene; the geometry buttons cover box, sphere, and capsule only.
+The **Cylinder** tab is available only when the part runs `viam-server` v1.18 or later. On an older part it is disabled, and its tooltip says `Cylinders need viam-server v1.18 or newer.`
 
 ### 3. Compare geometry to physical objects
 

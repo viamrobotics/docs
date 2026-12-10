@@ -4,7 +4,7 @@ title: "3D scene widgets"
 weight: 40
 layout: "docs"
 type: "docs"
-description: "Overlay live controls on the 3D scene: interactive controls for any resource on the machine, and a frame's point of view."
+description: "Overlay live controls for any resource on the machine on the 3D scene, and see the scene from a frame's point of view."
 capabilities: ["scene-3d"]
 diataxis: reference
 aliases:
@@ -12,9 +12,9 @@ aliases:
 ---
 
 Widgets are floating panels you overlay on the 3D scene so you can drive and read a machine
-without leaving the 3D view. Each widget is draggable and resizable. Two kinds exist: control
-widgets, which you open from the scene's **Settings** panel for any resource on the machine, and the
-[frame POV](#frame-pov) widget, which you open from the Details panel.
+without leaving the 3D view. Each widget is draggable and resizable. You open control widgets
+from the scene's **Settings** panel for any resource on the machine. To see the scene from a
+frame's point of view, use the Details panel's [POV tab](#frame-pov) instead.
 
 ## Open a control widget
 
@@ -71,12 +71,16 @@ copies the current values to the clipboard.
 
 ## Frame POV
 
-The frame POV widget renders the scene from a selected frame's perspective, so you can
-check what a camera's view covers, or what an end effector approaches, from its configured
-pose. Select an entity in the **World** panel, then click the camera icon (**View from this
-frame**) in the Details panel. A panel titled **POV: `<frame-name>`** opens for that frame;
-open one per frame you want to watch.
+The Details panel's **POV** tab renders the scene from the selected entity's frame, so you
+can check what a camera's view covers, or what an end effector approaches, from its
+configured pose. Select one entity in the **World** panel or the viewport, then open the
+**POV** tab in the Details panel. The tab appears for any entity with a pose; with several
+entities selected, it asks you to select a single object.
 
-Each POV panel has its own camera controls: a button in the top-right corner switches the
-view between perspective and orthographic, and in orthographic mode a zoom slider along the
-bottom sets the magnification.
+The view looks along the frame's `+z` axis, the direction a Viam camera frame faces. For a
+camera that reports intrinsics, the field of view comes from them, and a label in the corner
+reads **FOV `<n>`° from camera intrinsics**. For any other frame, the view uses an
+approximate 60° field of view and the label says so.
+
+The view shows only while the tab is open. There is no separate floating POV panel, so to
+watch a frame's view while you work, keep that entity selected with the **POV** tab open.

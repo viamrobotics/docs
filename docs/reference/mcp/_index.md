@@ -33,10 +33,10 @@ Tools fall into seven groups, reflected in the **Category** column below:
 - **Read-only** and **Read-only (external)** tools only read and change nothing, so most MCP clients don't prompt for confirmation before running them. Read-only tools query Viam's own data (your fleet, a machine's saved configuration). Read-only (external) tools, such as `read_viam_docs`, search an index outside Viam: a third-party search service that draws mainly on docs.viam.com and returns each passage with the URL it came from.
 - **Read (billable)** tools, `read_machine_logs` and `read_training_job_logs`, read data and change no configuration, but they aren't marked read-only to MCP clients: returning logs records billable data egress for the organization that owns the machine or training job. Many clients ask for confirmation before running them. `read_training_job_logs` is also marked destructive, so clients that run non-destructive tools without asking still ask before running it.
 - **Live machine (read-only)** tools, such as `read_machine_api` and `get_world_state`, connect to an online machine and read its current state. They don't move hardware or change configuration, but they aren't marked read-only to MCP clients: connecting uses the machine's default API key and creates that key if the machine doesn't have one yet. Many clients ask for confirmation before running them. They need the machine to be reachable and can take longer to answer than the other read tools.
-- **Write** tools create or add configuration or data, such as a machine, a config item, or a dataset. Most clients ask for confirmation before running one.
-- **Write (destructive)** and **Live machine (destructive)** tools change or delete existing configuration or data, start or cancel billable work such as a training job, or act directly on a live machine (for example, moving hardware with `call_machine_api` or `run_docommand`). These save or act immediately, with no draft and no undo, so review what a tool is about to do before approving it.
+- **Write** tools create or add configuration or data, such as a machine, a config item, a dataset, or an inline module. The inline module code tools are also **Write** tools: each edit saves a new revision of the module's code, and earlier revisions stay available. A saved revision runs right away: pass `machine_id` to deploy a Python module to that machine, and a Go module starts a cloud build, for that machine's platforms when you pass `machine_id` or for every supported platform when you don't. Most clients ask for confirmation before running one.
+- **Write (destructive)** and **Live machine (destructive)** tools change or delete existing configuration or data, start or cancel billable work such as a training job, or act directly on a live machine (for example, moving hardware with `call_machine_api` or `run_docommand`, or running a command with `run_shell_command`). These save or act immediately, with no draft and no undo, so review what a tool is about to do before approving it.
 
-The fragment tools (`create_fragment`, `add_fragment_config_item`, `update_fragment_config_item`, and `delete_fragment_config_item`) change fragments. If a fragment is public or unlisted, users outside your organization can see and use its configuration, including your changes.
+The fragment tools (`create_fragment`, `add_fragment_config_item`, `update_fragment_config_item`, `delete_fragment_config_item`, and `create_fragment_inline_module`) change fragments. If a fragment is public or unlisted, users outside your organization can see and use its configuration, including your changes.
 
 The favorite machine tools (`list_favorite_machines`, `add_favorite_machine`, and `remove_favorite_machine`) read and change your own [machine favorites](/monitor/monitor/#favorite-machines), which no one else in your organization sees. `remove_favorite_machine` is marked destructive because it deletes a favorite, but it never changes the machine itself.
 
@@ -44,11 +44,29 @@ The favorite machine tools (`list_favorite_machines`, `add_favorite_machine`, an
 
 The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_dataset`, `list_sequences`, `read_sequence`, `update_sequence`, `delete_sequences`, `add_sequences_to_dataset`, and `remove_sequences_from_dataset`) manage [datasets](/train/create-a-dataset/) and their sequences. Deleting a dataset or removing sequences from it keeps the captured images, readings, and sequences; only their membership in the dataset is removed. `delete_sequences` deletes the sequences themselves but keeps the data captured during them.
 
-The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job, billed to the dataset's organization for its GPU time, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation is billed.
+The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
 
 The machine and fragment config item tools also add, re-pin, and remove entries in a configuration's `packages` section, such as an ML model at a pinned version. They check that the package exists and that the version is published or `latest`, and they refuse to remove or rename a package that a resource or module still uses.
 
-The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) manage a [cloud simulation](/set-up-a-machine/simulate-a-machine/) of a machine part. Starting a simulation is billed by the minute to the machine's organization, so `stop_simulation` ends the charges.
+`read_machine_status` reads a machine part's live status from `viam-server`: the machine state, the configuration revision and when it last changed, and each resource's state, error, and last update time.
+`run_shell_command` runs one shell command on a machine part through the part's shell service and returns the command's output, with no exit code. The command runs with the shell service's privileges, usually root. The part needs a shell service (`rdk:service:shell`), which the [`ViamShellDanger` fragment](https://app.viam.com/fragment/b511adfa-80ab-4a70-9bd5-fbb14696b17e/json) adds.
+
+Each `call_machine_api` call opens its own session with the machine and closes it when the call returns, so on a machine with sessions enabled, the machine stops what the call started, such as a motor's power, shortly after the call ends.
+To keep it running, such as a gripper's grip, set `disable_sessions` to `true`: the call is made without a session, and the machine keeps doing what it started until a later call, such as `Stop`, ends it.
+`disable_sessions` defaults to `false`.
+
+### Simulation tools {#simulation-tools}
+
+The simulation tools (`read_simulation`, `start_simulation`, and `stop_simulation`) check on, start, and stop a [cloud Isaac Sim simulation](/simulate/set-up-a-simulation/) of a machine part.
+A simulation runs in place of a machine part, which is normally a computer running `viam-server`.
+
+- `read_simulation` reports each part's latest simulation state: `pending` or `provisioning` while it starts, `started` once it runs, or `failed`, `terminated`, or `none`. It reports every part of the machine if you omit the part name.
+- `start_simulation` starts a simulation from the part's saved configuration. If a simulation is already starting or running for the part, it returns that one instead of starting another. It doesn't wait for the part to come online; check with `read_part_status`.
+- `stop_simulation` stops the part's simulation, including one that's still waiting for a GPU (`provisioning`). It returns an error if the part has no simulation starting or running, or if the simulation was only just requested (`pending`); try again a moment later.
+
+The start and stop tools take an optional part name and use the machine's main part if you omit it.
+A simulation counts toward the usage of the machine's organization by the minute, the same as one started in the Viam app, so stop it with `stop_simulation` when you're done.
+Neither the MCP server nor the Config AI assistant asks before it starts a simulation, though your MCP client may ask for confirmation before it runs a write tool.
 
 ## Skills
 
@@ -59,6 +77,7 @@ Other clients read them with the `retrieve_skill` tool.
 
 The server currently serves these skills:
 
+- `using-viam`: the basics an assistant needs before other Viam tasks: how a fleet is organized (organizations, locations, machines, and parts), when to use the MCP tools or the `viam` CLI, how to log in and find IDs, and the usual steps for common jobs, such as checking a machine's health, debugging a machine from its status and logs, changing its configuration, publishing a module, and exporting data, with the safety rules for each.
 - `deploy-ml-model`: deploys a trained ML model to a machine or fragment: a `packages` entry for the model, an ML model service that reads it, and, for classification and detection models, a vision service. Also covers re-pinning a model to another version and removing it.
 - `set-up-obstacles`: configures static obstacles, such as tables, walls, and bins, for motion planning to avoid.
 - `resource-notes`: sets or clears a resource's notes, the **Scratchpad** on its card in the builder, including on a resource that comes from a fragment.
