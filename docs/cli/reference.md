@@ -2890,7 +2890,7 @@ viam packages upload --path=./the_package.tar.gz --org-id=123 --name=MyMLModel -
 | `--path` | The path to the package for upload. Executable or zipped tar with the `.tar.gz` extension. | **Required** |
 | `--org-id` | The organization ID of the package. | **Required** |
 | `--name` | The name of the package. | **Required** |
-| `--version` | The version of the package or `latest`. For `--type=archive`, use a semantic version such as `1.0.0`: an archive becomes a version of a file registry item, and other versions fail with `file versions must be semantic versions, such as 1.2.3`. | **Required** |
+| `--version` | The version of the package or `latest`. For `--type=archive`, use a semantic version such as `1.0.0`. Other versions fail with `file versions must be semantic versions, such as 1.2.3`. | **Required** |
 | `--type` | The type of the package: `ml_model`, `archive`, `module`, `slam_map`, or `unspecified`. | **Required** |
 | `--model-framework` | The framework for an uploaded `ml_model`. Valid options: `unspecified`, `tflite`, `tensorflow`, `pytorch`, `onnx`, or `registry`. | Required if `--type=ml_model` |
 | `--module-resource` | A module resource to deploy with the ML model, as a model triple (`namespace:module:model`). Repeat the flag for each resource. Required if `--model-framework=registry`, and not allowed with any other framework. | Optional |
