@@ -150,10 +150,6 @@ The picker applies to the current conversation. A new conversation starts on
 To change the model, click the picker and select an option before you send your
 next request. You can't change the model while the assistant is replying.
 
-On **Auto**, different replies can come from different models. When a reply
-comes from a model other than the one you selected, the panel shows a
-**Last reply served by** line that names the model that answered.
-
 The models you reach through the picker are billed as AI usage, at the paying
 organization's billing tier rate:
 
