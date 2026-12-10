@@ -80,10 +80,24 @@ You must be an organization owner.
 1. Click the organization name in the top navigation bar and click **Settings**.
 1. In the **Details** section, change the name and click **Rename**.
 
-{{< alert title="Caution" color="caution" >}}
-If your organization owns modules or packages in the Viam Registry, the namespace changes automatically.
-You must update any configurations that reference your modules using the old namespace.
-{{< /alert >}}
+Renaming an organization doesn't change its [public namespace](#set-a-public-namespace).
+
+### Set a public namespace
+
+A public namespace is your organization's unique name in the Viam registry.
+You need one to make a module, ML model, or fragment public or unlisted, or to [host an app with Viam Applications](/build-apps/hosting/deploy/).
+Items you publish are identified by it, for example `acme:my-module`.
+
+You must be an organization owner.
+
+1. Click the organization name in the top navigation bar and click **Settings**.
+1. In the **Details** section, find **Public namespace**, enter a namespace, and save it.
+
+A namespace can contain only lowercase letters, numbers, and dashes, and another organization can't already be using it.
+
+You can rename the namespace up to four times, and you can always switch back to one your organization used before.
+Renaming it changes the IDs of your organization's registry items.
+Viam still recognizes their old IDs, but update your configurations to use the new ones.
 
 ### Delete an organization
 
