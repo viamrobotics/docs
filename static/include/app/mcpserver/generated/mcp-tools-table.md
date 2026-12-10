@@ -40,8 +40,12 @@
 | `update_inline_module_code` | Write |
 | `cancel_training_job` | Write (destructive) |
 | `delete_dataset` | Write (destructive) |
+| `delete_api_key` | Write (destructive) |
 | `delete_fragment_config_item` | Write (destructive) |
+| `delete_location` | Write (destructive) |
+| `delete_machine` | Write (destructive) |
 | `delete_machine_config_item` | Write (destructive) |
+| `delete_part` | Write (destructive) |
 | `delete_sequences` | Write (destructive) |
 | `remove_favorite_machine` | Write (destructive) |
 | `remove_sequences_from_dataset` | Write (destructive) |

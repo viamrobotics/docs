@@ -46,6 +46,15 @@ The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_datas
 
 The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
 
+The fleet delete tools delete a machine part, a machine, a location, or an API key, with no undo:
+
+- `delete_part` deletes one part of a machine, with its configuration and configuration history. It refuses a machine's main part: to delete that, delete the machine.
+- `delete_machine` deletes a machine with all of its parts, their configuration and configuration history.
+- `delete_location` deletes a location only if it has no machines and no child locations.
+- `delete_api_key` deletes an API key from everything it is authorized on, and whatever still uses the key loses access at once. Pass the key's `location_id` or `machine_id` for a location or machine key, and neither for an organization key. It refuses the key that authenticates the request and a machine's default key, which the machine may use to reach Viam. The MCP server has no tool that lists API keys, so you supply the key ID.
+
+Deleting a part or a machine keeps the data its machine captured, unless the part's data management service sets `delete_data_on_part_deletion`.
+
 The machine and fragment config item tools also add, re-pin, and remove entries in a configuration's `packages` section, such as an ML model at a pinned version. They check that the package exists and that the version is published or `latest`, and they refuse to remove or rename a package that a resource or module still uses.
 
 `read_machine_status` reads a machine part's live status from `viam-server`: the machine state, the configuration revision and when it last changed, and each resource's state, error, and last update time.
