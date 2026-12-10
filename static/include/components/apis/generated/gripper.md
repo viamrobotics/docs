@@ -193,7 +193,7 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 
 ### SetPercentOpen
 
-Move the gripper to an opening from 0.0 (closed, where `Grab` moves it) to 1.0 (open, where `Open` moves it), and block until the move completes or `Stop` cancels it.
+Move the gripper to an opening from 0.0 (closed, where `Grab` moves it) to 1.0 (open, where `Open` moves it), and block until the move completes or `Stop` cancels it. On a gripper that doesn't support percent open, `viam-server` calls `Grab` for values below 0.5 and `Open` otherwise.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -220,6 +220,54 @@ await my_gripper.set_percent_open(0.5)
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/gripper/client/index.html#viam.components.gripper.client.GripperClient.set_percent_open).
 
 {{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `percentOpen` [(float64)](https://pkg.go.dev/builtin#float64)
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myGripper, err := gripper.FromProvider(machine, "my_gripper")
+
+// Move the gripper to half open.
+err := myGripper.SetPercentOpen(context.Background(), 0.5, nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/gripper#Gripper).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `percentOpen` (number) (required): The opening to move to, from 0.0 (fully closed) to 1.0 (fully open).
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<void>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const gripper = new VIAM.GripperClient(machine, 'my_gripper');
+
+// Open the gripper halfway
+await gripper.setPercentOpen(0.5);
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/GripperClient.html#setpercentopen).
+
+{{% /tab %}}
 {{% tab name="Flutter" %}}
 
 **Parameters:**
@@ -244,7 +292,7 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 
 ### GetPercentOpen
 
-Get the gripper's measured opening, from 0.0 (closed) to 1.0 (open), on the same scale as `SetPercentOpen`.
+Get the gripper's measured opening, from 0.0 (closed) to 1.0 (open), on the same scale as `SetPercentOpen`. Returns an error if the gripper doesn't support percent open; check `GetProperties` first.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -268,6 +316,54 @@ percent_open = await my_gripper.get_percent_open()
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/gripper/client/index.html#viam.components.gripper.client.GripperClient.get_percent_open).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(float64)](https://pkg.go.dev/builtin#float64)
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myGripper, err := gripper.FromProvider(machine, "my_gripper")
+
+// Read how far open the gripper is, from 0.0 (closed) to 1.0 (open).
+percentOpen, err := myGripper.PercentOpen(context.Background(), nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/gripper#Gripper).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<number>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const gripper = new VIAM.GripperClient(machine, 'my_gripper');
+
+// Get how far open the gripper is
+const percentOpen = await gripper.getPercentOpen();
+console.log('Gripper percent open:', percentOpen);
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/GripperClient.html#getpercentopen).
 
 {{% /tab %}}
 {{% tab name="Flutter" %}}
@@ -317,6 +413,54 @@ properties = await my_gripper.get_properties()
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/gripper/client/index.html#viam.components.gripper.client.GripperClient.get_properties).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(Properties)](https://pkg.go.dev/go.viam.com/rdk/components/gripper#Properties)
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myGripper, err := gripper.FromProvider(machine, "my_gripper")
+
+// Check whether the gripper supports SetPercentOpen and PercentOpen.
+props, err := myGripper.Properties(context.Background(), nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/gripper#Gripper).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<[gripperApi](https://ts.viam.dev/modules/gripperApi.html).[GetPropertiesResponse](https://ts.viam.dev/classes/gripperApi.GetPropertiesResponse.html)>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const gripper = new VIAM.GripperClient(machine, 'my_gripper');
+
+// Check if the gripper supports percent open
+const properties = await gripper.getProperties();
+console.log('Percent open supported:', properties.percentOpenSupported);
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/GripperClient.html#getproperties).
 
 {{% /tab %}}
 {{% tab name="Flutter" %}}
