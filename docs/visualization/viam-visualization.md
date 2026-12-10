@@ -102,9 +102,24 @@ path, straight from a script or test. For every call and option, see the generat
 
 ## Connect to a live machine
 
-When you run the visualizer from source, it can also connect to a Viam machine and render
-its frame system, arms, and cameras, the way the in-app **3D SCENE** tab does. The desktop
-app, launched on its own, runs without a machine. Run `make up`, open the machine config
+The visualizer can also connect to a Viam machine and render its frame system, arms, and
+cameras, the way the in-app **3D SCENE** tab does.
+
+To open the desktop app on a machine, use the [Viam CLI](/cli/) v1.19.0 or later.
+Launched on its own, the app runs without a machine.
+
+```sh {class="command-line" data-prompt="$"}
+viam login
+viam machines part visualize --part <part-id>
+```
+
+The first run downloads the app for your platform into <file>~/.viam/visualizer/</file>,
+checks it against the release checksums, and opens it connected to that part with your CLI
+login. Later runs reuse it. The command stays in the foreground while the app is open, and
+<kbd>Ctrl+C</kbd> closes the app. Add `--update` to install a newer release first, or
+`--app-version <version>` to run a specific one. Linux and Windows on arm64 have no build.
+
+When you run the visualizer from source, run `make up`, open the machine config
 panel (lower right), and click **Log in with Viam**. After you approve the login in your
 browser, the panel lists the machines in your organizations, and you pick one.
 
