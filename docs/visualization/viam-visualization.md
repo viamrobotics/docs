@@ -47,6 +47,7 @@ Download it for your platform from the
 
 The app bundles the Go draw server and starts it on port `3030`, the port the Go client targets by default, so nothing else needs to be running.
 If another process already holds port `3030`, the app picks a free port instead and prints it when you launch it from a terminal.
+Set the `DRAW_SERVICE_PORT` environment variable to that port in the shell that runs your Go code, so the client draws into the app.
 
 The Windows installer, the AppImage, and the `.deb` update themselves in the background when a new release is published.
 Updating the `.deb` asks for an administrator password.
@@ -101,8 +102,9 @@ path, straight from a script or test. For every call and option, see the generat
 
 ## Connect to a live machine
 
-The visualizer can also connect to a Viam machine and render its frame system, arms, and
-cameras, the way the in-app **3D SCENE** tab does. Run `make up`, open the machine config
+When you run the visualizer from source, it can also connect to a Viam machine and render
+its frame system, arms, and cameras, the way the in-app **3D SCENE** tab does. The desktop
+app, launched on its own, runs without a machine. Run `make up`, open the machine config
 panel (lower right), and click **Log in with Viam**. After you approve the login in your
 browser, the panel lists the machines in your organizations, and you pick one.
 
