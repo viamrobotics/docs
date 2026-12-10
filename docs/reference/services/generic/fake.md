@@ -43,4 +43,13 @@ Enter a name or use the suggested name for your generic service and click **Add 
 {{< /tabs >}}
 
 No attributes are available for the `fake` generic service.
-See [GitHub](https://github.com/viamrobotics/rdk/blob/main/services/generic/fake/generic.go) for API call return specifications.
+
+{{% alert title="Info" color="info" %}}
+
+A call to [`DoCommand()`](/reference/apis/services/generic/#docommand) on a `fake` generic service returns the command map you sent, unchanged.
+It has no other behavior.
+Use it to check that your code sends and receives `DoCommand()` maps correctly before you write your own generic service.
+
+For details, see the [source code on GitHub](https://github.com/viamrobotics/rdk/blob/main/services/generic/fake/generic.go).
+
+{{% /alert %}}
