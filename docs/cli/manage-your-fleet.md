@@ -176,6 +176,7 @@ viam machines part run \
 
 Upload a package to the Viam registry for deployment to machines.
 The `--type` flag specifies the package type: `archive`, `ml_model`, `module`, `slam_map`, or `ml_training`.
+An `archive` package is a [file item](/fleet/deploy-files/) in the registry: the first upload under a name creates the item, each later upload adds a version, and the version must be a semantic version, such as `1.0.0`.
 
 ```sh {class="command-line" data-prompt="$"}
 viam packages upload \
