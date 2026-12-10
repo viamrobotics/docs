@@ -440,7 +440,7 @@ def _details(link):
 
 
 def _line(field, note, block_status=None):
-    tags = [f"`{field['shape']}`"]
+    tags = [f"`{note.get('shape') or field['shape']}`"]
     if field.get("required_by_app"):
         tags.append("required")
     if "rdk" not in field.get("sources", []) and (note.get("status") or block_status) != "deprecated":
@@ -505,7 +505,8 @@ def render(data, notes):
         for f in b["fields"]:
             n = field_notes.get(field_path(b, f["name"]))
             if f["name"] in shared and not n:
-                shared_here.append(f"[`{f['name']}`](#{f['name']})")
+                req = " (required)" if f.get("required_by_app") else ""
+                shared_here.append(f"[`{f['name']}`](#{f['name']}){req}")
                 continue
             n = dict(n or {})
             if status and n.get("status") == status:

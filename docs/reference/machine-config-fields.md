@@ -15,8 +15,9 @@ Use it to find a field's exact name and shape when you edit config JSON directly
 
 These are the fields of the config as saved in the Viam app.
 What `viam-server` receives is built from it: the Viam cloud merges in imported fragments, fills in their variables, adds the `cloud` block, and resolves module and package versions.
-The MCP server's `read_machine_config` also returns that received config, but in protobuf JSON: field names are camelCase and some differ from the ones on this page, for example `path` for a module's `executable_path`.
-Use that view only to check what the machine received.
+The MCP server's `read_machine_config` returns both: `config` is the saved config, with the field names on this page, and `rendered_config` is what the machine receives.
+Inside `rendered_config.robot_config`, fields are protobuf JSON: camelCase, and some names differ, for example `path` for a module's `executable_path`.
+Use `rendered_config` only to check what the machine received.
 To change config, edit the saved config with the field names on this page.
 
 The list is generated from the configuration code in `viam-server` and the Viam app, and updated when either changes.

@@ -73,7 +73,7 @@ Each entry in `components` accepts:
 - `depends_on` (`array of string`): Names of other resources this one needs, which `viam-server` builds first; not needed when `attributes` already reference them. [Details](/hardware/configure-hardware/#4-set-up-dependencies-if-needed).
 - `service_configs` (`array of object`): Per-resource settings for a service, as `{type, attributes}` objects, most often `data_manager` capture methods for this component. [Details](/data/reference/#data-capture-method-attributes).
 
-Also accepts the shared fields [`name`](#name), [`notes`](#notes), [`disabled`](#disabled), [`log_configuration`](#log_configuration), [`ui_folder`](#ui_folder).
+Also accepts the shared fields [`name`](#name) (required), [`notes`](#notes), [`disabled`](#disabled), [`log_configuration`](#log_configuration), [`ui_folder`](#ui_folder).
 
 ### Legacy form of `api` (components)
 
@@ -91,9 +91,9 @@ Each entry in `services` accepts:
 - `attributes` (`object`): Model-specific settings; the keys depend entirely on `model`, so check that service's reference page or registry page. [Details](/reference/services/).
 - `depends_on` (`array of string`): Names of other resources this service needs, which `viam-server` builds first; not needed when `attributes` already reference them. [Details](/hardware/configure-hardware/#4-set-up-dependencies-if-needed).
 - `service_configs` (`array of object`): Per-resource settings for another service, as `{type, attributes}` objects, most often `data_manager` capture methods for this service. [Details](/data/reference/#data-capture-method-attributes).
-- `frame` (`{id, translation, orientation, geometry, geometries, parent}`): Places the service in the frame system, in the same form as a component `frame`. [Details](/motion-planning/frame-system/overview/).
+- `frame` (`{parent, translation, orientation, geometry}`): Places the service in the frame system, in the same form as a component `frame`. [Details](/motion-planning/frame-system/overview/).
 
-Also accepts the shared fields [`name`](#name), [`notes`](#notes), [`disabled`](#disabled), [`log_configuration`](#log_configuration), [`ui_folder`](#ui_folder).
+Also accepts the shared fields [`name`](#name) (required), [`notes`](#notes), [`disabled`](#disabled), [`log_configuration`](#log_configuration), [`ui_folder`](#ui_folder).
 
 ### Legacy form of `api` (services)
 
@@ -107,24 +107,24 @@ Modules that `viam-server` runs as child processes to provide models not built i
 Each entry in `modules` accepts:
 
 - `type` (`"registry" or "local"`; required): Where the module comes from, `registry` for a module from the Viam registry or `local` for an executable already on the machine. [Details](/hardware/machine-configuration/#modules-section).
-- `module_id` (`string`): Registry ID of a `registry` module, in the form `namespace:module-name`. [Details](/hardware/machine-configuration/#modules-section).
-- `version` (`string`; not read by `viam-server`): Registry version to run, `latest`, `latest-with-prerelease`, an exact version like `1.2.3`, a major pin like `^1`, or a minor pin like `~1.2`. [Details](/build-modules/manage-modules/#pin-a-module-to-a-specific-version).
-- `log_level` (`string`): Log level passed to the module process as `--log-level`, for example `debug` or `info`; sets logging for the module's resources. [Details](/reference/viam-server/#logging).
+- `module_id` (`string`): Registry ID of a `registry` module, in the form `namespace:module-name`; required for `registry` modules. [Details](/hardware/machine-configuration/#modules-section).
+- `version` (`string`; not read by `viam-server`): Registry version to run, `latest`, `latest-with-prerelease`, an exact version like `1.2.3`, a major pin like `^1`, or a minor pin like `~1.2`; required for `registry` modules. [Details](/build-modules/manage-modules/#pin-a-module-to-a-specific-version).
+- `log_level` (`string`): Log level passed to the module process as `--log-level`, for example `debug`; how the module applies it depends on its SDK (Go modules treat anything other than `debug` as `info`). [Details](/reference/viam-server/#logging).
 - `executable_path` (`string`): Path on the machine to the executable of a `local` module.
 - `env` (`object`): Extra environment variables for the module process, as an object of string names to string values; they overwrite existing variables of the same name. [Details](/build-modules/module-reference/#environment-variables).
 - `tcp_mode` (`boolean`): When `true`, the module talks to `viam-server` over TCP instead of a Unix domain socket. [Details](/build-modules/module-reference/#communication).
 - `first_run_timeout` (`string (duration)`): Time limit for the module's `first_run` setup script, as a Go duration string such as `30m`. [Details](/build-modules/module-reference/#first-run-scripts).
 - `status` (`{error}`; set by Viam, don't edit): Error the Viam app writes when it can't resolve the module configuration; `viam-server` reports it as the module's configuration error.
 
-Also accepts the shared fields [`name`](#name), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
+Also accepts the shared fields [`name`](#name) (required), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
 
 ### Hot reload fields
 
-The CLI writes these while you develop a module with `viam module reload` or `viam module reload-local`.
+The CLI writes these while you develop a module with `viam module reload` or `viam module reload-local`, and the MCP server writes `reload_enabled` and `reload_time` when it deploys an inline module.
 
 - `reload_path` (`string`; not read by `viam-server`): Path on the machine to a hot-reload build of the module's entrypoint, set by `viam module reload-local`; runs in place of the registry version while `reload_enabled` is `true`. [Details](/build-modules/deploy-a-module/#hot-reload-onto-one-machine).
 - `reload_enabled` (`boolean`; not read by `viam-server`): When `true`, the machine runs the hot-reload build from `reload_path`, or the cloud build from `viam module reload`, instead of the configured registry version. [Details](/build-modules/deploy-a-module/#hot-reload-onto-one-machine).
-- `reload_user` (`string`; not read by `viam-server`): Email of the user who last hot-reloaded the module, set by `viam module reload` or `reload-local`. [Details](/build-modules/deploy-a-module/#hot-reload-onto-one-machine).
+- `reload_user` (`string`; not read by `viam-server`): Email of the user who last hot-reloaded the module, or `key-<key-id>` when the CLI is logged in with an API key; set by `viam module reload` or `reload-local`. [Details](/build-modules/deploy-a-module/#hot-reload-onto-one-machine).
 - `reload_time` (`string`; not read by `viam-server`): RFC 3339 timestamp of the last hot reload, set by the CLI; with no `reload_path`, it identifies which cloud reload build to download. [Details](/build-modules/deploy-a-module/#hot-reload-onto-one-machine).
 - `reload_annotation` (`string`; not read by `viam-server`): Note describing the purpose of the hot-reload build, from the `--annotation` flag of `viam module reload`. [Details](/build-modules/module-reference/#development-loop).
 
@@ -138,10 +138,10 @@ Each entry in `remotes` accepts:
 - `prefix` (`string`): String prepended, with no separator, to the name of every resource from this remote, to avoid name collisions. [Details](/hardware/multi-machine/add-a-remote-part/#3-optional-set-a-prefix).
 - `insecure` (`boolean`): When `true`, `viam-server` connects to the remote without TLS.
 - `auth` (`{credentials, entity}`): Credentials for the remote, `credentials` with `type` such as `api-key` and secret `payload`, plus `entity`, the API key ID. [Details](/hardware/multi-machine/add-a-remote-part/#1-get-the-remotes-connection-info).
-- `frame` (`{parent, translation, orientation, geometry}`): Where the remote's frame tree attaches in this machine's frame system, with `parent` and an optional offset; defaults to the world origin. [Details](/hardware/multi-machine/cross-machine-frames/#what-the-remotes-frame-field-does).
+- `frame` (`{parent, translation, orientation, geometry}`): Where the remote's frame tree attaches in this machine's frame system, with `parent` and an optional offset; if omitted, the remote's resources aren't added to this machine's frame system. [Details](/hardware/multi-machine/cross-machine-frames/#what-the-remotes-frame-field-does).
 - `service_configs` (`array of object`): Service settings, such as data capture, for resources on the remote; each entry has a `type` such as `data_manager` and `attributes`. [Details](/data/reference/#data-capture-method-attributes).
 
-Also accepts the shared fields [`name`](#name), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
+Also accepts the shared fields [`name`](#name) (required), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
 
 ### Connection checks
 
@@ -176,7 +176,7 @@ Each entry in `fragments` accepts:
 - `id` (`string`; required; not read by `viam-server`): ID of the fragment to import. [Details](/fleet/reuse-configuration/#json-reference-fragment-imports).
 - `version` (`string`; not read by `viam-server`): Fragment revision number or tag name to pin this machine to; omit it to track the fragment's latest revision. [Details](/fleet/reuse-configuration/#pin-a-machine-to-a-tag-or-revision).
 - `variables` (`object`; not read by `viam-server`): Map of variable names to values for the fragment's `$variable` placeholders on this machine. [Details](/fleet/reuse-configuration/#customize-fragments-with-variables).
-- `prefix` (`string`; not read by `viam-server`): String prepended to the name of every resource from this fragment, used to avoid name collisions or import a fragment twice. [Details](/fleet/reuse-configuration/#avoid-resource-name-conflicts-with-a-prefix).
+- `prefix` (`string`; not read by `viam-server`): String prepended, with a hyphen, to the name of every resource from this fragment (`<prefix>-<name>`), used to avoid name collisions or import a fragment twice. [Details](/fleet/reuse-configuration/#avoid-resource-name-conflicts-with-a-prefix).
 - `disabled` (`boolean`; not read by `viam-server`): When `true`, keeps the fragment import in the configuration but skips loading all of its resources. [Details](/fleet/reuse-configuration/#temporarily-disable-a-fragment).
 
 Also accepts the shared fields [`ui_folder`](#ui_folder).
@@ -203,7 +203,7 @@ Each entry in `jobs` accepts:
 - `command` (`object`): JSON object passed as the argument to `DoCommand`; ignored for other methods. [Details](/fleet/schedule-jobs/#configure-the-action).
 - `log_configuration` (`{level} or null`): Minimum log level for this job's output, set as `level` to `debug`, `info`, `warn`, or `error`. [Details](/fleet/schedule-jobs/#configure-logging).
 
-Also accepts the shared fields [`name`](#name), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
+Also accepts the shared fields [`name`](#name) (required), [`disabled`](#disabled), [`notes`](#notes), [`ui_folder`](#ui_folder).
 
 ## Triggers (`triggers`) {#triggers}
 
@@ -290,7 +290,7 @@ The `agent` object accepts:
 - `version_control` (`object`; not read by `viam-server`): Versions to run, with `agent` and `viam-server` keys, each a release channel, an exact version, or a binary URL; usually set through the Viam app. [Details](/reference/viam-agent/#version-control).
 - `advanced_settings` (`object`; not read by `viam-server`): Object of `viam-agent` behavior settings such as `debug`, `wait_for_update_check`, `disable_viam_server`, and `viam_server_env`. [Details](/reference/viam-agent/#advanced-settings).
 - `network_configuration` (`object`; not read by `viam-server`): Provisioning and hotspot settings for `viam-agent`, using the same fields as the provisioning defaults file's `network_configuration`. [Details](/fleet/provision-devices/#defaults-file-fields).
-- `additional_networks` (`object`; not read by `viam-server`): Map of network names to WiFi or wired connection settings, such as `type`, `ssid`, `psk`, and `priority`, that the machine can connect to. [Details](/reference/viam-agent/#additional_networks).
+- `additional_networks` (`object`; not read by `viam-server`): Map of network names to WiFi, wired, or Bluetooth-tethered connection settings, such as `type`, `ssid`, `psk`, and `priority`, that the machine can connect to. [Details](/reference/viam-agent/#additional_networks).
 - `system_configuration` (`object`; not read by `viam-server`): Operating system settings that `viam-agent` manages, such as `os_auto_upgrade_type` for package updates and `forward_system_logs` for log forwarding. [Details](/reference/viam-agent/#system-configuration).
 
 ## Billing (`billing`) {#billing}
@@ -300,10 +300,10 @@ White-labeled pricing that the fragment owner's organization charges for each ma
 The `billing` object accepts:
 
 - `cost_per_month` (`{per_machine, binary_data_upload_bytes, binary_data_egress_bytes, binary_data_cloud_storage_bytes, tabular_data_upload_bytes, tabular_data_egress_bytes, ...}`; not read by `viam-server`): Monthly prices, with `per_machine` as a flat fee and other keys as cost per byte for data upload, egress, and storage; excludes `cost_per_year`. [Details](/organization/white-labeled-billing/#set-custom-pricing).
-- `cost_per_year` (`{per_machine, binary_data_upload_bytes, binary_data_egress_bytes, binary_data_cloud_storage_bytes, tabular_data_upload_bytes, tabular_data_egress_bytes, ...}`; not read by `viam-server`): Yearly price, set as `per_machine`, charged upfront; can't be combined with `cost_per_month`. [Details](/organization/white-labeled-billing/#set-custom-pricing).
+- `cost_per_year` (`{per_machine}`; not read by `viam-server`): Yearly price, set as `per_machine`, charged upfront; can't be combined with `cost_per_month`. [Details](/organization/white-labeled-billing/#set-custom-pricing).
 - `tier_name` (`string`; not read by `viam-server`): Name of the billing tier. [Details](/organization/white-labeled-billing/#set-custom-pricing).
 - `description` (`string`; not read by `viam-server`): Description of the billing tier. [Details](/organization/white-labeled-billing/#set-custom-pricing).
-- `tier_credit` (`number`; not read by `viam-server`): Credit applied to the final invoice total for the billed organization. [Details](/organization/white-labeled-billing/#set-custom-pricing).
+- `tier_credit` (`number`; not read by `viam-server`): Credit subtracted from this tier's charges on each invoice, down to zero. [Details](/organization/white-labeled-billing/#set-custom-pricing).
 - `in_arrears` (`boolean`; not read by `viam-server`): When `true`, bills after usage; when `false`, bills upfront, which allows only `per_machine` pricing and is required for yearly billing. [Details](/organization/white-labeled-billing/#set-custom-pricing).
 - `free_trial_duration_days` (`integer`; not read by `viam-server`): Length of the free trial, in days, during which machines on this tier are not charged.
 
@@ -343,7 +343,7 @@ The Viam cloud sends these with the config and `viam-server` caches them. Read t
 - `location_id` (`string`; set by Viam, don't edit): ID of the location the machine belongs to.
 - `primary_org_id` (`string`; set by Viam, don't edit): ID of the organization that owns the machine's location.
 - `machine_id` (`string`; set by Viam, don't edit): ID of the machine this part belongs to.
-- `managed_by` (`string`; set by Viam, don't edit): Domain of the Viam cloud deployment that manages this machine.
+- `managed_by` (`string`; set by Viam, don't edit): Root domain of the part's `fqdn`, such as `viam.cloud`.
 - `fqdn` (`string`; set by Viam, don't edit): Fully qualified domain name clients use to reach this part through Viam's cloud.
 - `local_fqdn` (`string`; set by Viam, don't edit): Fully qualified domain name clients use to reach this part on the local network.
 - `signaling_address` (`string`; set by Viam, don't edit): Address of the WebRTC signaling server `viam-server` registers with so clients can connect.

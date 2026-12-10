@@ -15,7 +15,9 @@
 #            fields: has an entry for that block's path.
 #   fields:  per field path: top-level key that isn't a block (`debug`), `block[].field` for
 #            array blocks, `block.field` for object blocks.
-#            meaning: one sentence. link: page path relative to docs/, with an
+#            meaning: one sentence. shape: optional, replaces the generated shape when the
+#            source's type is wider than what a machine config accepts.
+#            link: page path relative to docs/, with an
 #            optional #anchor (render and --check fail on a missing page, not a missing anchor;
 #            make build-prod doesn't check these links).
 #            status: cloud (Viam sets it) | deprecated | legacy (older form).
@@ -115,7 +117,8 @@ blocks:
     groups:
     - title: Hot reload fields
       intro: The CLI writes these while you develop a module with `viam module reload` or `viam module
-        reload-local`.
+        reload-local`, and the MCP server writes `reload_enabled` and `reload_time` when it deploys an
+        inline module.
       fields:
       - reload_path
       - reload_enabled
@@ -308,7 +311,7 @@ fields:
     meaning: ID of the machine this part belongs to.
     status: cloud
   cloud.managed_by:
-    meaning: Domain of the Viam cloud deployment that manages this machine.
+    meaning: Root domain of the part's `fqdn`, such as `viam.cloud`.
     status: cloud
   cloud.fqdn:
     meaning: Fully qualified domain name clients use to reach this part through Viam's cloud.
@@ -394,6 +397,7 @@ fields:
     link: data/reference.md#data-capture-method-attributes
   services[].frame:
     meaning: Places the service in the frame system, in the same form as a component `frame`.
+    shape: '{parent, translation, orientation, geometry}'
     link: motion-planning/frame-system/overview.md
   processes[].name:
     meaning: The program to run, such as an executable path or command name, not a label.
@@ -402,11 +406,12 @@ fields:
       an executable already on the machine.
     link: hardware/machine-configuration.md#modules-section
   modules[].module_id:
-    meaning: Registry ID of a `registry` module, in the form `namespace:module-name`.
+    meaning: Registry ID of a `registry` module, in the form `namespace:module-name`; required for `registry`
+      modules.
     link: hardware/machine-configuration.md#modules-section
   modules[].version:
     meaning: Registry version to run, `latest`, `latest-with-prerelease`, an exact version like `1.2.3`,
-      a major pin like `^1`, or a minor pin like `~1.2`.
+      a major pin like `^1`, or a minor pin like `~1.2`; required for `registry` modules.
     link: build-modules/manage-modules.md#pin-a-module-to-a-specific-version
   modules[].reload_path:
     meaning: Path on the machine to a hot-reload build of the module's entrypoint, set by `viam module
@@ -417,7 +422,8 @@ fields:
       from `viam module reload`, instead of the configured registry version.
     link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
   modules[].reload_user:
-    meaning: Email of the user who last hot-reloaded the module, set by `viam module reload` or `reload-local`.
+    meaning: Email of the user who last hot-reloaded the module, or `key-<key-id>` when the CLI is logged in
+      with an API key; set by `viam module reload` or `reload-local`.
     link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
   modules[].reload_time:
     meaning: RFC 3339 timestamp of the last hot reload, set by the CLI; with no `reload_path`, it identifies
@@ -428,8 +434,8 @@ fields:
       module reload`.
     link: build-modules/module-reference.md#development-loop
   modules[].log_level:
-    meaning: Log level passed to the module process as `--log-level`, for example `debug` or `info`; sets
-      logging for the module's resources.
+    meaning: Log level passed to the module process as `--log-level`, for example `debug`; how the module
+      applies it depends on its SDK (Go modules treat anything other than `debug` as `info`).
     link: reference/viam-server.md#logging
   modules[].executable_path:
     meaning: Path on the machine to the executable of a `local` module.
@@ -495,7 +501,7 @@ fields:
     link: hardware/multi-machine/add-a-remote-part.md#1-get-the-remotes-connection-info
   remotes[].frame:
     meaning: Where the remote's frame tree attaches in this machine's frame system, with `parent` and
-      an optional offset; defaults to the world origin.
+      an optional offset; if omitted, the remote's resources aren't added to this machine's frame system.
     link: hardware/multi-machine/cross-machine-frames.md#what-the-remotes-frame-field-does
   remotes[].managed_by:
     meaning: Set by the Viam cloud on the remotes it generates to connect sub-parts; `viam-server` doesn't
@@ -550,8 +556,8 @@ fields:
     meaning: Map of variable names to values for the fragment's `$variable` placeholders on this machine.
     link: fleet/reuse-configuration.md#customize-fragments-with-variables
   fragments[].prefix:
-    meaning: String prepended to the name of every resource from this fragment, used to avoid name collisions
-      or import a fragment twice.
+    meaning: String prepended, with a hyphen, to the name of every resource from this fragment
+      (`<prefix>-<name>`), used to avoid name collisions or import a fragment twice.
     link: fleet/reuse-configuration.md#avoid-resource-name-conflicts-with-a-prefix
   fragments[].disabled:
     meaning: When `true`, keeps the fragment import in the configuration but skips loading all of its
@@ -581,7 +587,7 @@ fields:
       defaults file's `network_configuration`.
     link: fleet/provision-devices.md#defaults-file-fields
   agent.additional_networks:
-    meaning: Map of network names to WiFi or wired connection settings, such as `type`, `ssid`, `psk`,
+    meaning: Map of network names to WiFi, wired, or Bluetooth-tethered connection settings, such as `type`, `ssid`, `psk`,
       and `priority`, that the machine can connect to.
     link: reference/viam-agent.md#additional_networks
   agent.system_configuration:
@@ -594,6 +600,7 @@ fields:
     link: organization/white-labeled-billing.md#set-custom-pricing
   billing.cost_per_year:
     meaning: Yearly price, set as `per_machine`, charged upfront; can't be combined with `cost_per_month`.
+    shape: '{per_machine}'
     link: organization/white-labeled-billing.md#set-custom-pricing
   billing.tier_name:
     meaning: Name of the billing tier.
@@ -602,7 +609,7 @@ fields:
     meaning: Description of the billing tier.
     link: organization/white-labeled-billing.md#set-custom-pricing
   billing.tier_credit:
-    meaning: Credit applied to the final invoice total for the billed organization.
+    meaning: Credit subtracted from this tier's charges on each invoice, down to zero.
     link: organization/white-labeled-billing.md#set-custom-pricing
   billing.in_arrears:
     meaning: When `true`, bills after usage; when `false`, bills upfront, which allows only `per_machine`
