@@ -58,11 +58,11 @@ def hugo_pages():
     ).stdout
     # On a cold module cache, Hugo prints "hugo: downloading modules …" to
     # stdout ahead of the CSV, so start at the header line.
-    start = out.find("path,")
-    if start < 0:
+    header = re.search(r"^path,", out, re.M)
+    if not header:
         sys.exit(f"collect: no CSV header in `hugo list all` output:\n{out[:500]}")
     pages = {}
-    for row in csv.DictReader(io.StringIO(out[start:])):
+    for row in csv.DictReader(io.StringIO(out[header.start():])):
         pages[row["path"]] = (row["permalink"], row["draft"] == "true")
     return pages
 
