@@ -77,6 +77,23 @@ The start and stop tools take an optional part name and use the machine's main p
 A simulation counts toward the usage of the machine's organization by the minute, the same as one started in the Viam app, so stop it with `stop_simulation` when you're done.
 Neither the MCP server nor the Config AI assistant asks before it starts a simulation, though your MCP client may ask for confirmation before it runs a write tool.
 
+### Package upload tools {#package-upload-tools}
+
+The package upload tools (`begin_package_upload` and `finalize_package_upload`) upload a `.tar.gz` package to your organization in the Viam registry, without the Viam CLI.
+They upload [files](/fleet/deploy-files/) (`archive`), ML models (`ml_model`), SLAM maps (`slam_map`), and training scripts (`ml_training`), but not modules.
+The archive doesn't pass through the MCP connection: the AI assistant uploads it directly to storage, so it needs a way to make an HTTP request, such as a shell.
+
+1. `begin_package_upload` takes the organization ID, the package's name, version, and type, and the archive's exact size in bytes, up to 5 GiB.
+   The version can't be `latest`, and a file's version must be a semantic version, such as `1.0.0`.
+   It returns a signed upload URL, the headers to send with it, and an `upload_token`.
+   The URL expires after 15 minutes.
+1. The assistant sends the archive to the URL in a `PUT` request with those headers.
+1. `finalize_package_upload` takes the `upload_token` and publishes the package as a new version.
+   It refuses an archive whose size doesn't match the size passed to `begin_package_upload`, and a token from a different user.
+
+A package that's never finalized isn't published.
+The MCP server has no tool that downloads packages; use [`viam packages export`](/cli/reference/#packages-export).
+
 ## Skills
 
 The MCP server also serves skills: Markdown instructions that tell the AI assistant how to complete a multi-step Viam task correctly, such as which configuration entries a task needs, which tools to call in which order, and how to check the result.
