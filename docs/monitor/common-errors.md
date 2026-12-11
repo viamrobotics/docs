@@ -316,6 +316,30 @@ This can happen when there is a slow internet connection, when the module is try
   Pass a sequence of numbers and time units, for example "6m30s50ms" for a timeout of 6 minutes, 30 seconds, and 50 milliseconds, or "5m" for a timeout of 5 minutes.
 - If a Go module hangs rather than timing out, see [Advanced debugging for Go modules](/monitor/troubleshoot/#advanced-debugging-for-go-modules) to capture a stack trace.
 
+### Module config validation error; skipping
+
+**Full Error:** `Module config validation error; skipping`, with a `module` field naming the module and an `error` field giving the reason.
+
+**Description:** `viam-server` checks each module's configuration before starting it.
+When one module fails the check, `viam-server` skips that module only, marks it unhealthy, and starts the rest of the machine's modules as usual.
+Resources that use a model from the skipped module don't start.
+
+The log line's `error` field gives the real reason.
+For a registry module, the reason usually comes from Viam's cloud, which picks a module version for the machine and reports a problem in the config it sends instead of a version. Common reasons:
+
+- `No versions that support platform "<os>/<arch>" ...`: the module has no version built for this machine's platform, for example a module that ships only `linux/amd64` on a Raspberry Pi (`linux/arm64`).
+- `No versions that fit constraint "<version>" for module`: the version pinned in the module's config doesn't exist.
+- `No versions available for module`: the module has no uploaded versions.
+- `this module version does not have an entrypoint attached`: the selected version was uploaded without an entrypoint.
+
+For a local module, the check fails when the executable path doesn't exist on the machine, or when the module's name is invalid.
+
+**Solution:**
+
+- For a platform error, use a module that supports your machine's platform, or, if you are the module author, [build and upload a version for that platform](/build-modules/deploy-a-module/).
+- For a version error, change or remove the `version` in the module's configuration.
+- For a local module, check that the executable path in the module's configuration exists on the machine.
+
 ## Common Micro-RDK errors
 
 ### Unable to properly process stun response IceStunEncodingError
