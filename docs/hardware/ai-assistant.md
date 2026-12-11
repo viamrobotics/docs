@@ -24,8 +24,12 @@ saved, use the assistant on a fragment, and decide when to reach for it.
 ## What the AI assistant does
 
 The assistant is available on any tab of your machine's page and on the
-[fragment](/hardware/fragments/) configuration page. Open it from the
-**AI assistant** button (sparkle icon) at the bottom right.
+[fragment](/hardware/fragments/) configuration page. On a machine's page, it is
+a column beside the tabs. Drag its edge to resize it, and use the layout menu in
+its header to put it on the left or the right. After you collapse it from its
+header, reopen it with the sparkle button at the start of the tab row. On a
+fragment's page, open it from the **AI assistant** button (sparkle icon) at the
+bottom right.
 
 - **What it reads.** Your saved configuration, which is what its edits change,
   not your unsaved edits in the Builder. It also reads your machine's status,

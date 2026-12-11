@@ -27,7 +27,7 @@ We will use a fake sensor so this tutorial works without any physical hardware.
 
 We need a component that produces data. The built-in `sensor/fake` component returns a fixed set of readings every time it is polled, which is enough to exercise the capture, sync, and query pipeline end to end.
 
-1. Go to your machine's page in the Viam app.
+1. Go to your machine's page in the Viam app and click the **CONFIGURE** tab.
 2. Click the **+** button in the left sidebar.
 3. Select **Blocks**.
 4. Search for **sensor/fake** and select the result.

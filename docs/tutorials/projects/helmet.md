@@ -88,7 +88,8 @@ Configure your [webcam](/reference/components/camera/webcam/) so that your machi
 1. Navigate to your machine's page.
    Check that the part status dropdown in the upper left of the page, next to your machine's name, reads "Live"; this indicates that your machine is turned on and that its instance of `viam-server` is in contact with Viam.
 
-2. Click the **+** (Create) button next to your main part in the left-hand menu and select **Blocks**.
+2. Click the **CONFIGURE** tab.
+   Click the **+** (Create) button next to your main part in the left-hand menu and select **Blocks**.
    Start typing "webcam" and select **camera / webcam**.
    Give your camera a name.
    This tutorial uses the name `my_webcam` in all example code.

@@ -80,8 +80,8 @@ When you or your collaborators change the configuration of a machine, `viam-serv
 Reconfiguration of individual resources happens concurrently if there are no configured dependencies for any resources.
 If there are configured dependencies, resources are reconfigured in groups.
 
-You can see configuration changes made by yourself or by your collaborators by selecting **History** on the right side of your machine part's card on the **CONFIGURE** tab.
-You can also revert to an earlier configuration from the History tab.
+You can see configuration changes made by yourself or by your collaborators by clicking the **...** (**Machine actions**) button next to the machine's name and selecting **Configuration history**, or by selecting **View history** from a part's **...** menu on the **CONFIGURE** tab.
+You can also revert to an earlier configuration from the history page.
 
 {{% hiddencontent %}}
 If you want to force a reconfiguration of a resource, you can click the **Disable** button in the resource menu, save, and then re-enable the resource.
