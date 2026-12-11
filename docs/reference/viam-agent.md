@@ -59,12 +59,25 @@ If power is lost during download, `viam-agent` discards the incomplete file and 
 
 Control which versions of `viam-agent` and `viam-server` run on the machine.
 
-In the machine settings card in the Viam app, open **Settings** and expand **Software Updates**:
+Versions are set in the `version_control` object of the machine's agent config, stored as `agent.version_control` in the machine configuration.
+To edit it in the Viam app, go to the machine's **CONFIGURE** tab and select the machine part in the builder sidebar to open its settings card.
+Then open **Settings** and expand **Software Updates**, which is a JSON editor for `version_control`:
 
-- **Agent version**: choose a release channel, a specific semver release such as `1.4.0`, or a URL to a custom binary.
-  To use a binary already on the machine, give its path as a `file://` URL, such as `file:///home/myuser/viam-agent` or `file://C:\Users\myuser\viam-agent.exe`.
-  The Viam app won't save a bare path such as `/home/myuser/viam-agent`.
-- **viam-server version**: same options as agent.
+```json
+{
+  "agent": "stable",
+  "viam-server": "1.4.0"
+}
+```
+
+<!-- prettier-ignore -->
+| Key | Description |
+| --- | ----------- |
+| `agent` | The version of `viam-agent` to run: a release channel, an exact version such as `"1.4.0"`, or a URL to a custom binary. |
+| `viam-server` | The version of `viam-server` to run. Accepts the same values as `agent`. |
+
+To use a binary already on the machine, give its path as a `file://` URL, such as `"file:///home/myuser/viam-agent"` or `"file://C:\\Users\\myuser\\viam-agent.exe"`.
+The Viam app won't save a bare path such as `/home/myuser/viam-agent`.
 
 The available release channels are:
 
@@ -74,8 +87,11 @@ The available release channels are:
 | `stable` | Newest tested release. The default; use it in production. |
 | `rc` | Newest release candidate. |
 | `dev` | Newest build off `main`. Use for debugging only. |
+| `latest` | Deprecated alias for `dev`. |
 
-To pin to a specific build, use its exact published version, for example `1.4.0`, `1.5.0-rc0`, or `1.4.1-dev.16-c2c9600c6`. The version must exist for the machine's platform.
+To pin to a specific build, use its exact published version, for example `1.4.0`, `1.5.0-rc0`, or `1.4.1-dev.16-c2c9600c6`. The version must exist for the machine's platform, or the Viam app won't save the config.
+
+If a saved value can't be resolved when the machine checks in, for example a pinned version that was later deprecated, the machine runs `stable`.
 
 When you change a version, the cloud sends an update instruction to `viam-agent` on the machine's next check cycle. The agent downloads and installs the new binary using the atomic swap mechanism described above.
 
