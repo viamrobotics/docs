@@ -72,5 +72,6 @@ On the fleet dashboard at [app.viam.com/fleet/machines](https://app.viam.com/fle
 
 - [Reuse configuration](/fleet/reuse-configuration/) for creating and managing fragments
 - [Deploy ML models](/fleet/deploy-ml-models/) for deploying trained ML models
+- [Deploy files](/fleet/deploy-files/) for deploying configuration, calibration data, and other files
 - [Manage versions](/fleet/manage-versions/) for version pinning and maintenance windows
 - [Build and deploy modules](/build-modules/) for writing and uploading modules

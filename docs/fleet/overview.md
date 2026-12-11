@@ -48,6 +48,7 @@ Modules and ML models are stored as versioned packages in the Viam registry. Whe
 | Help end users connect new devices to WiFi           | [End-user device setup](/fleet/end-user-setup/)                   |
 | Deploy modules to machines over the air              | [Deploy software](/fleet/deploy-software/)                        |
 | Deploy ML models across your fleet                   | [Deploy ML models](/fleet/deploy-ml-models/)                      |
+| Deploy configuration, calibration, and other files   | [Deploy files](/fleet/deploy-files/)                              |
 | Control when and how software updates reach machines | [Manage versions](/fleet/manage-versions/)                        |
 | Schedule automated tasks on machines                 | [Schedule jobs](/fleet/schedule-jobs/)                            |
 | Tag machines with custom key-value data              | [Add custom metadata](/fleet/metadata/)                           |

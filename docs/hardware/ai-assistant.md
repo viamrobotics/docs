@@ -33,7 +33,10 @@ The assistant is available on any tab of your machine's page and on the
   documentation.
 - **Configuration.** It adds, updates, and deletes components, services,
   modules, remotes, and triggers, and saves each change as it makes it. Your
-  machine applies it the next time it fetches its configuration.
+  machine applies it the next time it fetches its configuration. When you ask,
+  it can also delete one of the machine's parts, other than the main part and
+  the part the chat is open on. It names the part and waits for you to confirm
+  in the chat first, because the delete can't be undone.
 - **Module code.** It creates
   [inline modules](/build-modules/write-an-inline-module/) in Python or Go, and
   reads and edits the saved code of inline modules already in the
@@ -87,7 +90,9 @@ Check the new or changed resource in the Builder, including its model, name, and
 attributes. To change it, edit it by hand or ask the assistant for another
 change. To undo it, ask the assistant to reverse it, or restore an earlier
 version from the configuration
-[history](/monitor/troubleshoot/#revert-to-an-earlier-configuration).
+[history](/monitor/troubleshoot/#revert-to-an-earlier-configuration). A part the
+assistant deleted can't be restored this way: its configuration history is
+deleted with it.
 
 ### If you have unsaved edits
 
@@ -144,10 +149,6 @@ The picker applies to the current conversation. A new conversation starts on
 
 To change the model, click the picker and select an option before you send your
 next request. You can't change the model while the assistant is replying.
-
-On **Auto**, different replies can come from different models. When a reply
-comes from a model other than the one you selected, the panel shows a
-**Last reply served by** line that names the model that answered.
 
 The models you reach through the picker are billed as AI usage, at the paying
 organization's billing tier rate:
