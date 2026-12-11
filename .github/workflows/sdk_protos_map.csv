@@ -150,6 +150,9 @@ generic_component,Close,No,close,,,
 ## Gripper
 gripper,Open,,open,Open,open,open
 gripper,Grab,,grab,Grab,grab,grab
+gripper,SetPercentOpen,,set_percent_open,SetPercentOpen,setPercentOpen,setPercentOpen
+gripper,GetPercentOpen,,get_percent_open,PercentOpen,percentOpen,getPercentOpen
+gripper,GetProperties,,get_properties,Properties,properties,getProperties
 ## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
 gripper,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gripper,IsHoldingSomething,,is_holding_something,IsHoldingSomething,isHoldingSomething,isHoldingSomething
@@ -235,8 +238,8 @@ pose_tracker,Close,,close,Close,,
 power_sensor,GetVoltage,,get_voltage,Voltage,voltage,getVoltage
 power_sensor,GetCurrent,,get_current,Current,current,getCurrent
 power_sensor,GetPower,,get_power,Power,power,getPower
-power_sensor,GetBatteryPercent,,,BatteryPercent,batteryPercent,getBatteryPercent
-power_sensor,GetProperties,,,Properties,properties,getProperties
+power_sensor,GetBatteryPercent,,get_battery_percent,BatteryPercent,batteryPercent,getBatteryPercent
+power_sensor,GetProperties,,get_properties,Properties,properties,getProperties
 power_sensor,GetReadings,,get_readings,Readings,readings,getReadings
 ## HACK:  GetGeometries proto for power sensor component, adding 1 pseudo-entry:
 ## TED: But t for Go SDK:

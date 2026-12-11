@@ -33,16 +33,41 @@ The assistant is available on any tab of your machine's page and on the
   documentation.
 - **Configuration.** It adds, updates, and deletes components, services,
   modules, remotes, and triggers, and saves each change as it makes it. Your
-  machine applies it the next time it fetches its configuration.
+  machine applies it the next time it fetches its configuration. When you ask,
+  it can also delete one of the machine's parts, other than the main part and
+  the part the chat is open on. It names the part and waits for you to confirm
+  in the chat first, because the delete can't be undone.
 - **Module code.** It creates
   [inline modules](/build-modules/write-an-inline-module/) in Python or Go, and
   reads and edits the saved code of inline modules already in the
   configuration. These changes save immediately too. A Go module then starts a
   cloud build. On a machine, a Python module is deployed to the machine.
 - **The live machine.** On a machine page, it can run shell commands for
-  diagnostics and call the machine's API. It waits for you to approve each
-  command or call. See
-  [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics).
+  diagnostics and call the machine's API. It runs each command or call as soon
+  as it decides to, without asking you to approve it. See
+  [Run shell commands for diagnostics](#run-shell-commands-for-diagnostics) and
+  [Call the machine's API](#call-the-machines-api).
+- **Simulation.** On a machine page, it sets up a simulation in your
+  configuration as it sets up any other resource. For example, ask it to add a
+  [MuJoCo simulation](/simulate/set-up-a-simulation/) to a machine running on
+  your own computer, and it saves the world, arm, gripper, and camera to the
+  configuration. Saving is what starts a MuJoCo simulation: `viam-server` on
+  your computer starts the MuJoCo module and runs the scene, so there's no
+  separate start step. For a cloud
+  [Isaac Sim simulation](/simulate/set-up-a-simulation/), it can also check
+  whether a machine part has one running, and start or stop one when you ask,
+  without asking you to approve the start. A cloud simulation counts toward
+  your organization's usage by the minute, and runs from the part's saved
+  configuration, which doesn't include unsaved edits of your own in the
+  Builder.
+- **The web.** When the Viam documentation doesn't answer a question about
+  setting up your machine with Viam, it can search the web. The conversation
+  then shows **Searched the web**, with the search query when the model provider
+  reports it, followed by links to the pages the answer cites.
+- **Which model answers.** If model selection is enabled for your
+  organization, you can choose the model that answers each conversation, or
+  leave it on **Auto**. See
+  [Choose a model and track AI usage](#choose-a-model-and-track-ai-usage).
 
 Because the assistant saves without asking, check what it changed after each
 request. See [Check or undo what it saved](#check-or-undo-what-it-saved).
@@ -65,7 +90,9 @@ Check the new or changed resource in the Builder, including its model, name, and
 attributes. To change it, edit it by hand or ask the assistant for another
 change. To undo it, ask the assistant to reverse it, or restore an earlier
 version from the configuration
-[history](/monitor/troubleshoot/#revert-to-an-earlier-configuration).
+[history](/monitor/troubleshoot/#revert-to-an-earlier-configuration). A part the
+assistant deleted can't be restored this way: its configuration history is
+deleted with it.
 
 ### If you have unsaved edits
 
@@ -79,12 +106,81 @@ If you have unsaved edits of your own in the Builder when the assistant saves:
   what to keep as described in
   [Editing configuration](/hardware/machine-configuration/#editing-configuration).
 
+## Follow a step-by-step guide with Assisted Setup
+
+**Assisted Setup** offers guides for common projects, such as setting up and
+calibrating an arm or running pick and place, that the assistant walks you
+through one step at a time.
+
+1. Open the guides in either of these ways:
+   - In the Builder on the **CONFIGURE** tab, click **+** and select
+     **Assisted Setup**.
+   - On a machine page, open the assistant before you start a conversation and
+     click the **Assisted Setup** banner.
+1. Search the guides, for example for "arm" or "pick and place", and select one.
+   The guide shows what you'll learn and its requirements, including the
+   hardware it needs.
+1. Click **Start Assisted Setup**.
+
+The assistant then works through the guide in the panel, and changes your
+configuration as it goes, the same way it does for any other request. For a
+guide with several steps, it pins a checklist in the panel that
+shows which step you're on. When a step needs you to do something by hand, such
+as wiring a motor or placing an object, the panel lists the actions as
+checkboxes. Check each one and click **Continue**, or click **Skip**.
+
+## Choose a model and track AI usage
+
+If model selection is enabled for your organization, the top of the panel shows
+a model picker. If you don't see the picker, the assistant chooses the model for
+you and its usage is not billed to your organization.
+
+The picker applies to the current conversation. A new conversation starts on
+**Auto**.
+
+| Option          | Description                                        |
+| --------------- | -------------------------------------------------- |
+| **Auto**        | Viam chooses the best model for each reply.        |
+| **Fable 5.2**   | Demanding reasoning and technical problem solving. |
+| **Astra**       | Complex, extended tool orchestration.              |
+| **Opus 5.5**    | Strong general engineering agent.                  |
+| **GPT-6.1 Sol** | Practical production default.                      |
+| **Haiku 5.5**   | Fast, lower-cost model.                            |
+
+To change the model, click the picker and select an option before you send your
+next request. You can't change the model while the assistant is replying.
+
+The models you reach through the picker are billed as AI usage, at the paying
+organization's billing tier rate:
+
+- On a machine, usage is billed to the organization that pays for the
+  machine's other usage.
+- On a fragment, usage is billed to the fragment's owner if you're a member of
+  that organization. Otherwise, such as on another organization's public
+  fragment, it is billed to your current organization.
+
+If you can open the paying organization's
+[billing page](/organization/billing/), the panel also shows **AI usage this
+month** next to the picker. The amount is that organization's AI usage cost for
+the current month, minus its billing tier's credit, and it updates after each
+reply. The same usage appears on the
+billing page as the **AI assistant** line under **Compute**, before the credit
+is applied.
+
 ## Run shell commands for diagnostics
 
-When you ask the assistant to troubleshoot a machine, it may propose a shell
+When you ask the assistant to troubleshoot a machine, it may run a shell
 command to gather information, such as `lsusb` for "Why can't my camera
-connect?" It shows the exact command and runs it, as root, only if you click
-**Approve**, every time. It then uses the output to continue troubleshooting.
+connect?" It runs the command as soon as it decides to, usually as root, with
+no **Approve** step, and uses the output to continue troubleshooting. It runs
+destructive commands, such as deleting files or changing network settings, only
+when you explicitly ask for that command.
+
+Each command appears in the panel as a line such as **Ran** followed by the
+command, or **Shell command failed** if it couldn't run. Click the line to see
+the command and its output. If a command hasn't finished after 45 seconds, the
+assistant continues with the output so far. The output never includes the
+command's exit code.
 
 The assistant uses commands for the machine's operating system (Linux, macOS,
 or Windows PowerShell). Shell commands are available only on machine pages, not
@@ -95,6 +191,26 @@ If the machine has no shell service, the assistant adds the
 and saves it. It can run commands once the machine applies the saved
 configuration. The fragment stays in the machine's configuration until you
 remove it.
+
+## Call the machine's API
+
+On a machine page, the assistant can also call the machine's API directly, for
+example to read a sensor, move an arm, or send a `DoCommand`. It reads with
+methods that don't change anything, such as `GetReadings`, and calls methods
+that can move hardware, such as `MoveToPosition`, as soon as it decides to,
+with no **Approve** step. It calls only the machine whose page the panel is
+open on, and only if your account can control that machine.
+
+Each call appears in the panel with its status: **Requested** while it runs,
+then **Called**, or **Couldn't call** if it failed. Click the line to see the
+request the assistant sent and the machine's response or error.
+
+Each call opens its own session with the machine and closes it when the call
+returns. On a machine with sessions enabled, which is the default, a
+continuous command, such as setting a motor's power, stops about two seconds
+after the call ends. To keep something running after the call, such as
+a gripper's grip, the assistant can make the call without a session. The
+machine then keeps doing what the call started until a later call stops it.
 
 ## Use the assistant on a fragment
 

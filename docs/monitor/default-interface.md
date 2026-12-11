@@ -63,6 +63,23 @@ Click **Execute** to call `Move` with these values.
 
 You can switch between machine parts directly from the CONTROL tab using the part selector at the top.
 
+### Stop all resources
+
+The **Stop** button at the top of the CONTROL tab calls the machine API's [`StopAll`](/reference/apis/robot/#stopall) on the selected part.
+The button is available while the page is connected to the machine.
+It is not an emergency stop: it asks each resource to stop, and how a resource responds depends on its implementation.
+
+`StopAll` does two things on the part:
+
+1. It cancels every operation in progress.
+   Each API call that `viam-server` is handling is an operation, including a `DoCommand` call that hasn't returned yet and a motion service `Move`.
+2. It calls `Stop` on every resource that can stop, such as arms, bases, motors, and grippers.
+
+Canceling an operation cancels the context of its call.
+A `DoCommand` handler, including one in a module, ends early only if it checks that context and returns when it is canceled.
+A handler that ignores its context runs to completion.
+To cancel one operation instead of all of them, list operations with `GetOperations` and cancel one with `CancelOperation`, for example [from the CLI](/cli/drive-a-machine/).
+
 ### Code sandbox
 
 The CONTROL tab includes a code sandbox for TypeScript, Python, and Go programs.
@@ -99,7 +116,7 @@ The Viam mobile app provides similar access from your phone:
 - Switch between components
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- Move an arm by moving your phone (arm controller)
+- [Move an arm by moving your phone](/teleop/phone/) (arm controller)
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it
@@ -109,8 +126,6 @@ The Viam mobile app provides similar access from your phone:
 - Browse JPEG and PNG images synced from your organization's machines in the **Data** tab, filtered by location, machine, dataset, and tags
 - Add and remove an image's tags, and add the image to or remove it from datasets
 - Create, rename, merge, and delete datasets in the **Data** tab's **DATASETS** view
-
-To use the arm controller, open a machine with an arm, tap **...**, and then tap **Arm controller**. It requires Viam mobile app 1.30.0 or later, camera access, and a phone that supports AR tracking (ARKit on iOS, ARCore on Android). If AR tracking is lost for more than half a second, or the app leaves the foreground, the app releases control and stops the arm.
 
 The mobile app is available on the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) and [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
 

@@ -22,6 +22,9 @@ A gripper component controls a grasping device. The API provides:
 - **Open**: opens the gripper fully.
 - **Grab**: closes the gripper and reports whether it grabbed something.
 - **IsHoldingSomething**: checks whether the gripper currently holds an object.
+- **SetPercentOpen**: moves the gripper to an opening from 0.0 (closed) to 1.0 (open). A gripper that doesn't support it grabs below 0.5 and opens otherwise.
+- **GetPercentOpen**: reads the gripper's opening, on grippers that support it.
+- **GetProperties**: reports whether the gripper supports percent open.
 - **Stop**: stops any in-progress motion.
 
 Gripper models almost always come from modules in the [Viam registry](https://app.viam.com/registry) (search for `gripper`) because each

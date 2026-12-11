@@ -31,7 +31,7 @@ Here is what you'll find:
 - **Data and dashboards.** Browse captured data, group it into datasets, train ML models on it, and chart captured sensor data across machines.
 - **The registry.** Browse modules and ML models published by Viam and the community, and add them to your machines.
 - **Organization settings.** Manage who has access, API keys, and billing.
-- **An in-app assistant.** On any tab of a machine's page, ask in plain language for what you need. The assistant reads your machine's configuration, status, and logs, can make and save configuration changes, and can propose diagnostic commands. It can also write an inline module for any component or service API, and saves it like a configuration change. Diagnostic commands run only after you approve them.
+- **An in-app assistant.** On any tab of a machine's page, ask in plain language for what you need. The assistant reads your machine's configuration, status, and logs, can make and save configuration changes, and can run diagnostic shell commands and call the machine's API. It can also write an inline module for any component or service API, and saves it like a configuration change. It runs diagnostic commands and API calls as soon as it decides to, without asking you to approve them.
 
 {{< cards >}}
 {{% card link="/set-up-a-machine/first-machine/" noimage="true" %}}
@@ -42,7 +42,7 @@ Here is what you'll find:
 ## Mobile app
 
 The Viam mobile app, available in the App Store and Google Play, is a companion to the web app. It lets you see which machines are online, watch camera feeds, adjust components, and check logs.
-It can also move an arm by moving your phone and upload photos to the cloud.
+It can also [move an arm by moving your phone](/teleop/phone/) and upload photos to the cloud.
 
 - Use it to check on or operate a machine when you're away from a computer.
 - It's best for operating machines, not for setting them up. Switch to the web app to change a machine's configuration.
@@ -102,7 +102,7 @@ A link means the interface can do at least part of this, and goes to a page abou
 | Write control code                                    | [Yes](/monitor/default-interface/#code-sandbox) |                                                    |                                               | [Yes](/build-apps/tasks/control-components/) |                              |
 | Change a machine's configuration                      | [Yes](/hardware/configure-hardware/)            |                                                    | [Yes](/cli/configure-machines/)               | [Yes](/reference/apis/fleet/)                | [Yes](/reference/mcp/#tools) |
 | Manage machines in your fleet                         | [Yes](/organization/overview/)                  | [Yes](/monitor/default-interface/#viam-mobile-app) | [Yes](/cli/administer-your-organization/)     | [Yes](/reference/apis/fleet/)                | [Yes](/reference/mcp/#tools) |
-| Manage your organization's members, keys, and billing | [Yes](/organization/overview/)                  |                                                    | [Yes](/cli/administer-your-organization/)     | [Yes](/reference/apis/fleet/)                |                              |
+| Manage your organization's members, keys, and billing | [Yes](/organization/overview/)                  |                                                    | [Yes](/cli/administer-your-organization/)     | [Yes](/reference/apis/fleet/)                | [Yes](/reference/mcp/#tools) |
 | Build a web or mobile app                             |                                                 |                                                    |                                               | [Yes](/build-apps/overview/)                 |                              |
 | Write a module                                        | [Yes](/build-modules/write-an-inline-module/)   |                                                    | [Yes](/cli/build-and-deploy-modules/)         | [Yes](/build-modules/overview/)              |                              |
 | Add a module to a machine                             | [Yes](/build-modules/use-registry-modules/)     |                                                    |                                               | [Yes](/reference/apis/fleet/)                | [Yes](/reference/mcp/#tools) |
