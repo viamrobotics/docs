@@ -1,0 +1,3224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.viam.com/schemas/machine-config.schema.json",
+  "title": "Viam machine part configuration",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "type": "object",
+      "properties": {
+        "version_control": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {},
+          "description": "Versions to run, with `agent` and `viam-server` keys, each a release channel, an exact version, or a binary URL; usually set through the Viam app. See https://docs.viam.com/reference/viam-agent/#version-control"
+        },
+        "advanced_settings": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {},
+          "description": "Object of `viam-agent` behavior settings such as `debug`, `wait_for_update_check`, `disable_viam_server`, and `viam_server_env`. See https://docs.viam.com/reference/viam-agent/#advanced-settings"
+        },
+        "network_configuration": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {},
+          "description": "Provisioning and hotspot settings for `viam-agent`, using the same fields as the provisioning defaults file's `network_configuration`. See https://docs.viam.com/fleet/provision-devices/#defaults-file-fields"
+        },
+        "additional_networks": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {}
+          },
+          "description": "Map of network names to WiFi or wired connection settings, such as `type`, `ssid`, `psk`, and `priority`, that the machine can connect to. See https://docs.viam.com/reference/viam-agent/#additional_networks"
+        },
+        "system_configuration": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": {},
+          "description": "Operating system settings that `viam-agent` manages, such as `os_auto_upgrade_type` for package updates and `forward_system_logs` for log forwarding. See https://docs.viam.com/reference/viam-agent/#system-configuration"
+        }
+      },
+      "additionalProperties": {},
+      "description": "Settings that `viam-agent` reads from the cloud to manage `viam-server` and agent versions, networking and provisioning, and operating system settings. See https://docs.viam.com/reference/viam-agent/"
+    },
+    "billing": {
+      "type": "object",
+      "properties": {
+        "cost_per_month": {
+          "type": "object",
+          "properties": {
+            "per_machine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "history_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "Monthly prices, with `per_machine` as a flat fee and other keys as cost per byte for data upload, egress, and storage; excludes `cost_per_year`. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "cost_per_year": {
+          "type": "object",
+          "properties": {
+            "per_machine": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "binary_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "tabular_data_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "history_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_cloud_storage_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_upload_bytes": {
+              "type": "number",
+              "minimum": 0
+            },
+            "logs_data_egress_bytes": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "Yearly price, set as `per_machine`, charged upfront; can't be combined with `cost_per_month`. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "tier_name": {
+          "type": "string",
+          "description": "Name of the billing tier. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the billing tier. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "tier_credit": {
+          "type": "number",
+          "description": "Credit applied to the final invoice total for the billed organization. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "in_arrears": {
+          "type": "boolean",
+          "description": "When `true`, bills after usage; when `false`, bills upfront, which allows only `per_machine` pricing and is required for yearly billing. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+        },
+        "free_trial_duration_days": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "Length of the free trial, in days, during which machines on this tier are not charged."
+        }
+      },
+      "additionalProperties": {},
+      "description": "White-labeled pricing that the fragment owner's organization charges for each machine that imports the fragment; it takes effect only inside a fragment. See https://docs.viam.com/organization/white-labeled-billing/#set-custom-pricing"
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "bind_address": {
+          "type": "string",
+          "description": "Host and port the web server listens on, in `host:port` form, such as `0.0.0.0:8081`. See https://docs.viam.com/fleet/system-settings/#configure-bind-address-and-port"
+        },
+        "sessions": {
+          "type": "object",
+          "properties": {
+            "heartbeat_window": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {},
+          "description": "Session settings; `heartbeat_window` is a Go duration string for how long `viam-server` waits for a client heartbeat before ending its session. See https://docs.viam.com/reference/apis/sessions/#manage-sessions-with-the-session-management-api"
+        },
+        "fqdn": {
+          "type": "string",
+          "description": "Name the web server uses to identify itself for authentication and signaling; on cloud-managed machines, `cloud.fqdn` replaces it."
+        },
+        "tls_cert_file": {
+          "type": "string",
+          "description": "Path to a TLS certificate file the web server uses for secure connections; set together with `tls_key_file`."
+        },
+        "tls_key_file": {
+          "type": "string",
+          "description": "Path to the private key file for `tls_cert_file`; set together with `tls_cert_file`."
+        },
+        "no_tls": {
+          "type": "boolean",
+          "description": "When `true`, the web server runs without TLS; use only for development or isolated networks. See https://docs.viam.com/fleet/system-settings/#disable-tls"
+        },
+        "traffic_tunnel_endpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {}
+          },
+          "description": "Ports that clients may tunnel to through `viam machines part tunnel`, each with a `port` and an optional `connection_timeout` Go duration string. See https://docs.viam.com/fleet/system-settings/#configure-networking-settings-for-tunneling"
+        }
+      },
+      "additionalProperties": {},
+      "description": "Settings for the web server that `viam-server` hosts, including its listen address, TLS, client sessions, and ports allowed for tunneling. See https://docs.viam.com/fleet/system-settings/"
+    },
+    "maintenance": {
+      "type": "object",
+      "properties": {
+        "maintenance_allowed_key": {
+          "type": "string",
+          "description": "Key in the sensor's readings whose boolean value says whether maintenance is allowed. See https://docs.viam.com/reference/viam-server/#maintenance-window"
+        },
+        "sensor_name": {
+          "type": "string",
+          "description": "Full name of the sensor whose reading decides whether maintenance is allowed, such as `rdk:component:sensor/sensor1`; ignored when `follow_part` is set. See https://docs.viam.com/reference/viam-server/#maintenance-window"
+        },
+        "follow_part": {
+          "type": "object",
+          "properties": {
+            "address": {
+              "type": "string"
+            },
+            "auth": {
+              "type": "object",
+              "properties": {
+                "credentials": {},
+                "entity": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "Another part to follow instead of a sensor, given as an object with that part's `address` and `auth`, in the same form as a remote. See https://docs.viam.com/fleet/manage-versions/#follow-another-parts-maintenance-window"
+        }
+      },
+      "additionalProperties": {},
+      "description": "Decides when `viam-server` may apply configuration updates, based on a sensor reading or another part's maintenance window. See https://docs.viam.com/fleet/manage-versions/#maintenance-windows"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "api": {
+            "type": "string",
+            "description": "The component API, as `rdk:component:<type>`, for example `rdk:component:arm`; for a composite model, any one of the APIs it serves. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Older form of the namespace part of `api`, for example `rdk`; use `api` instead. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "type": {
+            "type": "string",
+            "description": "Older form of the type part of `api`, for example `arm`; use `api` instead. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "model": {
+            "type": "string",
+            "description": "The implementation, as `namespace:family:name`, for example `viam:ufactory:xArm6`; a bare name such as `gpio` means `rdk:builtin:gpio`. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {},
+            "description": "Model-specific settings; the keys depend entirely on `model`, so check that model's reference page or registry page. See https://docs.viam.com/reference/components/"
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "default": "world",
+                "type": "string"
+              },
+              "translation": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "y": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                }
+              },
+              "orientation": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "euler_angles"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "roll": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "pitch": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "yaw": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "quaternion"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_radians"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_degrees"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "box",
+                        "type": "string",
+                        "const": "box"
+                      },
+                      "x": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "z": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "capsule",
+                        "type": "string",
+                        "const": "capsule"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "cylinder",
+                        "type": "string",
+                        "const": "cylinder"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "capped": {
+                        "type": "boolean"
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "sphere",
+                        "type": "string",
+                        "const": "sphere"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "description": "Places the component in the frame system, with a `parent` frame, `translation` in mm, `orientation`, and optional `geometry`. See https://docs.viam.com/motion-planning/frame-system/overview/"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of other resources this one needs, which `viam-server` builds first; not needed when `attributes` already reference them. See https://docs.viam.com/hardware/configure-hardware/#4-set-up-dependencies-if-needed"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "capture_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "Analogs",
+                              "AngularVelocity",
+                              "CompassHeading",
+                              "Current",
+                              "EndPosition",
+                              "GetAudio",
+                              "GetWorldPose",
+                              "GetImages",
+                              "Gpios",
+                              "IsHoldingSomething",
+                              "IsPowered",
+                              "JointPositions",
+                              "Lengths",
+                              "LinearAcceleration",
+                              "LinearVelocity",
+                              "NextPointCloud",
+                              "Orientation",
+                              "PointCloudMap",
+                              "Position",
+                              "Power",
+                              "ReadImage",
+                              "Readings",
+                              "TicksCount",
+                              "Voltage",
+                              "CaptureAllFromCamera",
+                              "DoCommand"
+                            ]
+                          },
+                          "capture_frequency_hz": {
+                            "type": "number"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          },
+                          "additional_params": {
+                            "type": "object",
+                            "properties": {
+                              "mime_type": {
+                                "type": "string"
+                              },
+                              "camera_name": {
+                                "type": "string"
+                              },
+                              "pin_name": {
+                                "type": "string"
+                              },
+                              "reader_name": {
+                                "type": "string"
+                              },
+                              "filter_source_names": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "additionalProperties": {}
+                          },
+                          "recent_data_store": {
+                            "type": "object",
+                            "properties": {
+                              "stored_hours": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "capture_frequency_hz"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "retention_policy": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "binary_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "tabular_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "type",
+                "attributes"
+              ]
+            },
+            "description": "Per-resource settings for a service, as `{type, attributes}` objects, most often `data_manager` capture methods for this component. See https://docs.viam.com/data/reference/#data-capture-method-attributes"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Log level for this entry's own logger, as `{\"level\": \"debug\"}`, using `debug`, `info`, `warn`, or `error`. See https://docs.viam.com/reference/viam-server/#logging"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Each entry configures one hardware component, such as an arm, camera, or motor, with the model that drives it. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "api": {
+            "type": "string",
+            "description": "The service API, as `rdk:service:<type>`, for example `rdk:service:motion`; for a composite model, any one of the APIs it serves. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "namespace": {
+            "type": "string",
+            "description": "Older form of the namespace part of `api`, for example `rdk`; use `api` instead. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "type": {
+            "type": "string",
+            "description": "Older form of the type part of `api`, for example `motion`; use `api` instead. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "model": {
+            "type": "string",
+            "description": "The implementation, as `namespace:family:name`; built-in services use `rdk:builtin:builtin`, and a bare name such as `builtin` expands to that. See https://docs.viam.com/hardware/machine-configuration/#configuration-blocks"
+          },
+          "attributes": {
+            "type": "object",
+            "properties": {
+              "delete_data_on_part_deletion": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": {},
+            "description": "Model-specific settings; the keys depend entirely on `model`, so check that service's reference page or registry page. See https://docs.viam.com/reference/services/"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Names of other resources this service needs, which `viam-server` builds first; not needed when `attributes` already reference them. See https://docs.viam.com/hardware/configure-hardware/#4-set-up-dependencies-if-needed"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "attributes": {
+                  "type": "object",
+                  "properties": {
+                    "capture_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "method": {
+                            "type": "string",
+                            "enum": [
+                              "Analogs",
+                              "AngularVelocity",
+                              "CompassHeading",
+                              "Current",
+                              "EndPosition",
+                              "GetAudio",
+                              "GetWorldPose",
+                              "GetImages",
+                              "Gpios",
+                              "IsHoldingSomething",
+                              "IsPowered",
+                              "JointPositions",
+                              "Lengths",
+                              "LinearAcceleration",
+                              "LinearVelocity",
+                              "NextPointCloud",
+                              "Orientation",
+                              "PointCloudMap",
+                              "Position",
+                              "Power",
+                              "ReadImage",
+                              "Readings",
+                              "TicksCount",
+                              "Voltage",
+                              "CaptureAllFromCamera",
+                              "DoCommand"
+                            ]
+                          },
+                          "capture_frequency_hz": {
+                            "type": "number"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          },
+                          "additional_params": {
+                            "type": "object",
+                            "properties": {
+                              "mime_type": {
+                                "type": "string"
+                              },
+                              "camera_name": {
+                                "type": "string"
+                              },
+                              "pin_name": {
+                                "type": "string"
+                              },
+                              "reader_name": {
+                                "type": "string"
+                              },
+                              "filter_source_names": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "additionalProperties": {}
+                          },
+                          "recent_data_store": {
+                            "type": "object",
+                            "properties": {
+                              "stored_hours": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "additionalProperties": {}
+                          }
+                        },
+                        "required": [
+                          "method",
+                          "capture_frequency_hz"
+                        ],
+                        "additionalProperties": {}
+                      }
+                    },
+                    "retention_policy": {
+                      "type": "object",
+                      "properties": {
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "binary_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "tabular_limit_gb": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "required": [
+                "type",
+                "attributes"
+              ]
+            },
+            "description": "Per-resource settings for another service, as `{type, attributes}` objects, most often `data_manager` capture methods for this service. See https://docs.viam.com/data/reference/#data-capture-method-attributes"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                },
+                "additionalProperties": {}
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Log level for this entry's own logger, as `{\"level\": \"debug\"}`, using `debug`, `info`, `warn`, or `error`. See https://docs.viam.com/reference/viam-server/#logging"
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "translation": {},
+              "orientation": {},
+              "geometry": {},
+              "geometries": {
+                "type": "array",
+                "items": {}
+              },
+              "parent": {
+                "type": "string"
+              }
+            },
+            "description": "Places the service in the frame system, in the same form as a component `frame`. See https://docs.viam.com/motion-planning/frame-system/overview/"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Each entry configures one service, such as motion, vision, or data management, with the model that implements it. See https://docs.viam.com/reference/services/"
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "registry"
+              },
+              "name": {
+                "type": "string"
+              },
+              "module_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "reload_path": {
+                "type": "string"
+              },
+              "reload_enabled": {
+                "type": "boolean"
+              },
+              "reload_user": {
+                "type": "string"
+              },
+              "reload_time": {
+                "type": "string"
+              },
+              "reload_annotation": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "log_level": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "module_id",
+              "version"
+            ],
+            "additionalProperties": {}
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "local"
+              },
+              "name": {
+                "type": "string"
+              },
+              "executable_path": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "log_level": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "executable_path"
+            ],
+            "additionalProperties": {}
+          }
+        ],
+        "properties": {
+          "type": {
+            "description": "Where the module comes from, `registry` for a module from the Viam registry or `local` for an executable already on the machine. See https://docs.viam.com/hardware/machine-configuration/#modules-section"
+          },
+          "name": {
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "module_id": {
+            "description": "Registry ID of a `registry` module, in the form `namespace:module-name`. See https://docs.viam.com/hardware/machine-configuration/#modules-section"
+          },
+          "version": {
+            "description": "Registry version to run, `latest`, `latest-with-prerelease`, an exact version like `1.2.3`, a major pin like `^1`, or a minor pin like `~1.2`. See https://docs.viam.com/build-modules/manage-modules/#pin-a-module-to-a-specific-version"
+          },
+          "reload_path": {
+            "description": "Path on the machine to a hot-reload build of the module's entrypoint, set by `viam module reload-local`; runs in place of the registry version while `reload_enabled` is `true`. See https://docs.viam.com/build-modules/deploy-a-module/#hot-reload-onto-one-machine"
+          },
+          "reload_enabled": {
+            "description": "When `true`, the machine runs the hot-reload build from `reload_path`, or the cloud build from `viam module reload`, instead of the configured registry version. See https://docs.viam.com/build-modules/deploy-a-module/#hot-reload-onto-one-machine"
+          },
+          "reload_user": {
+            "description": "Email of the user who last hot-reloaded the module, set by `viam module reload` or `reload-local`. See https://docs.viam.com/build-modules/deploy-a-module/#hot-reload-onto-one-machine"
+          },
+          "reload_time": {
+            "description": "RFC 3339 timestamp of the last hot reload, set by the CLI; with no `reload_path`, it identifies which cloud reload build to download. See https://docs.viam.com/build-modules/deploy-a-module/#hot-reload-onto-one-machine"
+          },
+          "reload_annotation": {
+            "description": "Note describing the purpose of the hot-reload build, from the `--annotation` flag of `viam module reload`. See https://docs.viam.com/build-modules/module-reference/#development-loop"
+          },
+          "disabled": {
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          },
+          "log_level": {
+            "description": "Log level passed to the module process as `--log-level`, for example `debug` or `info`; sets logging for the module's resources. See https://docs.viam.com/reference/viam-server/#logging"
+          },
+          "executable_path": {
+            "description": "Path on the machine to the executable of a `local` module."
+          },
+          "env": {
+            "type": "object",
+            "description": "Extra environment variables for the module process, as an object of string names to string values; they overwrite existing variables of the same name. See https://docs.viam.com/build-modules/module-reference/#environment-variables"
+          },
+          "tcp_mode": {
+            "type": "boolean",
+            "description": "When `true`, the module talks to `viam-server` over TCP instead of a Unix domain socket. See https://docs.viam.com/build-modules/module-reference/#communication"
+          },
+          "first_run_timeout": {
+            "type": "string",
+            "description": "Time limit for the module's `first_run` setup script, as a Go duration string such as `30m`. See https://docs.viam.com/build-modules/module-reference/#first-run-scripts"
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            },
+            "description": "Error the Viam app writes when it can't resolve the module configuration; `viam-server` reports it as the module's configuration error."
+          }
+        }
+      },
+      "description": "Modules that `viam-server` runs as child processes to provide models not built into `viam-server`, from the Viam registry or from a local executable. See https://docs.viam.com/hardware/machine-configuration/#modules-section"
+    },
+    "remotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "address": {
+            "type": "string",
+            "description": "Network address of the remote machine part, as shown in its connection info, for example `<part>.<id>.viam.cloud:8080`. See https://docs.viam.com/hardware/multi-machine/add-a-remote-part/#1-get-the-remotes-connection-info"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "String prepended, with no separator, to the name of every resource from this remote, to avoid name collisions. See https://docs.viam.com/hardware/multi-machine/add-a-remote-part/#3-optional-set-a-prefix"
+          },
+          "insecure": {
+            "type": "boolean",
+            "description": "When `true`, `viam-server` connects to the remote without TLS."
+          },
+          "auth": {
+            "type": "object",
+            "properties": {
+              "credentials": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "payload": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "entity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {},
+            "description": "Credentials for the remote, `credentials` with `type` such as `api-key` and secret `payload`, plus `entity`, the API key ID. See https://docs.viam.com/hardware/multi-machine/add-a-remote-part/#1-get-the-remotes-connection-info"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          },
+          "frame": {
+            "type": "object",
+            "properties": {
+              "parent": {
+                "default": "world",
+                "type": "string"
+              },
+              "translation": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "y": {
+                    "default": 0,
+                    "type": "number"
+                  },
+                  "z": {
+                    "default": 0,
+                    "type": "number"
+                  }
+                }
+              },
+              "orientation": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "euler_angles"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "roll": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "pitch": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "yaw": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "quaternion"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "w": {
+                            "default": 1,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_radians"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "const": "ov_degrees"
+                      },
+                      "value": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 1,
+                            "type": "number"
+                          },
+                          "th": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "value"
+                    ]
+                  }
+                ]
+              },
+              "geometry": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "box",
+                        "type": "string",
+                        "const": "box"
+                      },
+                      "x": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "y": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "z": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "capsule",
+                        "type": "string",
+                        "const": "capsule"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "cylinder",
+                        "type": "string",
+                        "const": "cylinder"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "l": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "capped": {
+                        "type": "boolean"
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "default": "sphere",
+                        "type": "string",
+                        "const": "sphere"
+                      },
+                      "r": {
+                        "default": 0,
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "translation": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "y": {
+                            "default": 0,
+                            "type": "number"
+                          },
+                          "z": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        }
+                      },
+                      "orientation": {
+                        "oneOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "euler_angles"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "roll": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "pitch": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "yaw": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "quaternion"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "w": {
+                                    "default": 1,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_radians"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "ov_degrees"
+                              },
+                              "value": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "y": {
+                                    "default": 0,
+                                    "type": "number"
+                                  },
+                                  "z": {
+                                    "default": 1,
+                                    "type": "number"
+                                  },
+                                  "th": {
+                                    "default": 0,
+                                    "type": "number"
+                                  }
+                                }
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "value"
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "description": "Where the remote's frame tree attaches in this machine's frame system, with `parent` and an optional offset; defaults to the world origin. See https://docs.viam.com/hardware/multi-machine/cross-machine-frames/#what-the-remotes-frame-field-does"
+          },
+          "managed_by": {
+            "type": "string",
+            "description": "Set by the Viam cloud on the remotes it generates to connect sub-parts; `viam-server` doesn't act on it."
+          },
+          "connection_check_interval": {
+            "type": "string",
+            "description": "How often `viam-server` checks its connection to the remote, as a Go duration string such as `10s`."
+          },
+          "reconnect_interval": {
+            "type": "string",
+            "description": "How often `viam-server` tries to reconnect to the remote after losing the connection, as a Go duration string such as `5s`."
+          },
+          "service_configs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            },
+            "description": "Service settings, such as data capture, for resources on the remote; each entry has a `type` such as `data_manager` and `attributes`. See https://docs.viam.com/data/reference/#data-capture-method-attributes"
+          },
+          "secret": {
+            "type": "string",
+            "description": "Older form of remote authentication, a location secret that `viam-server` uses as the remote's credentials in place of `auth`."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Other machines this machine connects to so it can use their resources as its own. See https://docs.viam.com/hardware/multi-machine/add-a-remote-part/"
+    },
+    "processes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the process."
+          },
+          "name": {
+            "type": "string",
+            "description": "The program to run, such as an executable path or command name, not a label."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arguments passed to the command, as an array of strings."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Working directory to run the command in."
+          },
+          "log": {
+            "type": "boolean",
+            "description": "When `true`, the process's output goes to the machine's logs."
+          },
+          "one_shot": {
+            "type": "boolean",
+            "description": "When `true`, the command runs once instead of being kept running."
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Commands that older versions of `viam-server` ran alongside the machine; `viam-server` v0.74.0 and later ignore this block. See https://docs.viam.com/hardware/machine-configuration/#processes-deprecated"
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Local name for the package, unique on the machine; resources reference the downloaded files as `${packages.<type>.<name>}`. See https://docs.viam.com/vision/configure/#2-configure-the-ml-model-service"
+          },
+          "package": {
+            "type": "string",
+            "description": "Registry ID of the package, in the form `<org-id>/<package-name>`. See https://docs.viam.com/vision/configure/#2-configure-the-ml-model-service"
+          },
+          "version": {
+            "type": "string",
+            "description": "Package version to download, `latest` or a specific version name such as `2026-04-10T12-00-00`. See https://docs.viam.com/train/deploy-a-model/#choose-a-model-version"
+          },
+          "type": {
+            "type": "string",
+            "description": "Package type, one of `ml_model`, `module`, `slam_map`, or `archive`; also the `<type>` segment of the `${packages.<type>.<name>}` placeholder."
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "error": {
+                "type": "string"
+              }
+            },
+            "description": "Error the Viam app writes when it can't resolve the package configuration; `viam-server` reports it as the package's configuration error."
+          }
+        },
+        "required": [
+          "name",
+          "package",
+          "type"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Registry packages, such as ML models, that `viam-server` downloads to the machine so resources can reference their files. See https://docs.viam.com/train/deploy-a-model/#deploy-the-model"
+    },
+    "fragments": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              },
+              "variables": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
+              },
+              "ui_folder": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              },
+              "prefix": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        ],
+        "properties": {
+          "id": {
+            "description": "ID of the fragment to import. See https://docs.viam.com/fleet/reuse-configuration/#json-reference-fragment-imports"
+          },
+          "version": {
+            "description": "Fragment revision number or tag name to pin this machine to; omit it to track the fragment's latest revision. See https://docs.viam.com/fleet/reuse-configuration/#pin-a-machine-to-a-tag-or-revision"
+          },
+          "variables": {
+            "description": "Map of variable names to values for the fragment's `$variable` placeholders on this machine. See https://docs.viam.com/fleet/reuse-configuration/#customize-fragments-with-variables"
+          },
+          "ui_folder": {
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          },
+          "prefix": {
+            "description": "String prepended to the name of every resource from this fragment, used to avoid name collisions or import a fragment twice. See https://docs.viam.com/fleet/reuse-configuration/#avoid-resource-name-conflicts-with-a-prefix"
+          },
+          "disabled": {
+            "description": "When `true`, keeps the fragment import in the configuration but skips loading all of its resources. See https://docs.viam.com/fleet/reuse-configuration/#temporarily-disable-a-fragment"
+          }
+        }
+      },
+      "description": "Each entry imports a fragment, a reusable block of configuration that the Viam cloud merges into this machine's configuration. See https://docs.viam.com/fleet/reuse-configuration/"
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "default": "",
+            "type": "string",
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "data_ingested": {
+                "type": "object",
+                "properties": {
+                  "data_types": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "conditional": {
+                "type": "object",
+                "properties": {
+                  "data_capture_method": {
+                    "type": "string"
+                  },
+                  "condition": {
+                    "type": "object",
+                    "properties": {
+                      "evals": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "operator": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "$ref": "#/$defs/__schema0"
+                            }
+                          },
+                          "additionalProperties": {}
+                        }
+                      }
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "log_levels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": {},
+            "description": "The event to fire on, with `type` such as `part_online`, `part_offline`, `part_data_ingested`, `conditional_data_ingested`, or `conditional_logs_ingested`, plus type-specific settings. See https://docs.viam.com/reference/triggers/#trigger-attributes"
+          },
+          "notifications": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "webhook"
+                    },
+                    {
+                      "type": "string",
+                      "const": "email"
+                    },
+                    {
+                      "type": "string",
+                      "const": "push"
+                    },
+                    {
+                      "type": "string",
+                      "const": "do_command"
+                    }
+                  ]
+                },
+                "value": {
+                  "type": "string"
+                },
+                "command": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {}
+                },
+                "application": {
+                  "type": "string"
+                },
+                "seconds_between_notifications": {
+                  "type": "number"
+                },
+                "auth": {
+                  "type": "object",
+                  "properties": {
+                    "basic": {
+                      "type": "object",
+                      "properties": {
+                        "username": {
+                          "type": "string"
+                        },
+                        "password": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": {}
+                    }
+                  },
+                  "additionalProperties": {}
+                }
+              },
+              "additionalProperties": {}
+            },
+            "description": "Array of notification targets, each with a `type` of `webhook`, `email`, or `push` and a `value` such as a URL or email address. See https://docs.viam.com/reference/triggers/#trigger-attributes"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          }
+        },
+        "additionalProperties": {}
+      },
+      "description": "Each entry tells the Viam cloud to send a webhook, email, or push notification when a machine event occurs, such as data syncing or the part going offline. See https://docs.viam.com/reference/triggers/"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The entry's name, which your code and other config entries use to refer to it; component and service names must be unique across the machine. See https://docs.viam.com/hardware/configure-hardware/#resource-names"
+          },
+          "schedule": {
+            "type": "string",
+            "description": "When the job runs, as a 5-field or 6-field cron expression, a Go duration string such as `\"5m\"`, or `\"continuous\"`. See https://docs.viam.com/fleet/schedule-jobs/#configure-the-schedule"
+          },
+          "resource": {
+            "type": "string",
+            "description": "Name of the component or service whose method the job calls. See https://docs.viam.com/fleet/schedule-jobs/#configure-the-action"
+          },
+          "method": {
+            "type": "string",
+            "description": "Name of the API method to call on the resource, such as `GetReadings` or `DoCommand`. See https://docs.viam.com/fleet/schedule-jobs/#configure-the-action"
+          },
+          "command": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "JSON object passed as the argument to `DoCommand`; ignored for other methods. See https://docs.viam.com/fleet/schedule-jobs/#configure-the-action"
+          },
+          "log_configuration": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "error",
+                      "warn",
+                      "debug",
+                      "info"
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Minimum log level for this job's output, set as `level` to `debug`, `info`, `warn`, or `error`. See https://docs.viam.com/fleet/schedule-jobs/#configure-logging"
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. See https://docs.viam.com/cli/reference/#resource"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores them."
+          },
+          "ui_folder": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "description": "Groups this entry under a named folder in the Viam app's resource sidebar, as `{\"name\": \"<folder>\"}`; display only, `viam-server` ignores it. See https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/#4-group-obstacles-in-the-sidebar"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Each entry schedules `viam-server` to call one method on one of the machine's resources at an interval, on a cron schedule, or continuously. See https://docs.viam.com/fleet/schedule-jobs/"
+    },
+    "fragment_mods": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fragment_id": {
+            "type": "string",
+            "description": "ID of the imported fragment these overrides apply to. See https://docs.viam.com/fleet/reuse-configuration/#override-specific-settings"
+          },
+          "mods": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "$set",
+                  "$unset"
+                ]
+              },
+              "additionalProperties": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "(^(components|services|modules|remotes|processes|packages|triggers|jobs)\\.([a-zA-Z0-9-_]{1,59})\\.(?!name)[a-zA-Z0-9-_]{1,59}(\\.[a-zA-Z0-9-_]{1,59})*)|(^(network|agent|maintenance)((\\.[a-zA-Z0-9-_]{1,59})*))"
+                },
+                "additionalProperties": {}
+              }
+            },
+            "description": "Array of MongoDB-style update operations, each `{\"$set\": {...}}` or `{\"$unset\": {...}}` keyed by paths like `components.motor1.attributes.max_rpm`. See https://docs.viam.com/fleet/reuse-configuration/#override-specific-settings"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "The `prefix` of the fragment import these overrides belong to, distinguishing imports when the same fragment is imported more than once. See https://docs.viam.com/fleet/reuse-configuration/#avoid-resource-name-conflicts-with-a-prefix"
+          }
+        },
+        "required": [
+          "fragment_id",
+          "mods"
+        ],
+        "additionalProperties": {}
+      },
+      "description": "Each entry changes or removes specific fields of an imported fragment's configuration on this machine only, without editing the fragment. See https://docs.viam.com/fleet/reuse-configuration/#override-specific-settings"
+    },
+    "cloud": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID of this machine part."
+        },
+        "secret": {
+          "type": "string",
+          "description": "Part secret that older setups use to authenticate the part to the Viam app instead of `api_key`."
+        },
+        "app_address": {
+          "type": "string",
+          "description": "Address of the Viam app that `viam-server` connects to for its config."
+        },
+        "api_key": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string"
+            }
+          },
+          "description": "Part API key, an object with `id` and `key`, that `viam-server` uses to authenticate to the Viam app. See https://docs.viam.com/organization/api-keys/#use-a-viamjson-file-instead"
+        },
+        "location_id": {
+          "type": "string",
+          "description": "ID of the location the machine belongs to."
+        },
+        "primary_org_id": {
+          "type": "string",
+          "description": "ID of the organization that owns the machine's location."
+        },
+        "machine_id": {
+          "type": "string",
+          "description": "ID of the machine this part belongs to."
+        },
+        "managed_by": {
+          "type": "string",
+          "description": "Domain of the Viam cloud deployment that manages this machine."
+        },
+        "fqdn": {
+          "type": "string",
+          "description": "Fully qualified domain name clients use to reach this part through Viam's cloud."
+        },
+        "local_fqdn": {
+          "type": "string",
+          "description": "Fully qualified domain name clients use to reach this part on the local network."
+        },
+        "signaling_address": {
+          "type": "string",
+          "description": "Address of the WebRTC signaling server `viam-server` registers with so clients can connect."
+        },
+        "signaling_insecure": {
+          "type": "boolean",
+          "description": "When `true`, `viam-server` connects to the signaling server without TLS; used with local development app instances."
+        },
+        "refresh_interval": {
+          "type": "string",
+          "description": "Go duration string for how often `viam-server` checks the Viam app for config changes."
+        },
+        "tls_certificate": {
+          "type": "string",
+          "description": "TLS certificate the Viam app issues for this part, cached by `viam-server`."
+        },
+        "tls_private_key": {
+          "type": "string",
+          "description": "Private key for `tls_certificate`, cached by `viam-server`."
+        }
+      },
+      "description": "Credentials and addresses that connect the machine to the Viam app; machine setup and the Viam app write this block, so don't edit it. See https://docs.viam.com/organization/api-keys/#use-a-viamjson-file-instead"
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "handlers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {},
+              "config": {
+                "type": "object"
+              }
+            }
+          },
+          "description": "Credential handlers, set by the Viam app on cloud-managed machines; an `api-key` handler's `config` maps API key IDs to keys and lists accepted IDs in `keys`. See https://docs.viam.com/organization/fine-grained-permissions/#define-permissions-in-a-local-configuration-file"
+        },
+        "tls_auth_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Entity names that clients can authenticate as by presenting a TLS client certificate; applies only when the server uses TLS."
+        },
+        "external_auth_config": {
+          "type": "object",
+          "properties": {
+            "jwks": {
+              "type": "object"
+            }
+          },
+          "description": "JSON Web Key Set, under `jwks`, used to verify externally issued access tokens; the Viam app sets this on cloud-managed machines."
+        },
+        "user_permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "users": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "user": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "permissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "allowed_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "Per-caller lists of resources and gRPC methods each user or API key may call; for app-managed machines, set an `access_policy` instead. See https://docs.viam.com/organization/fine-grained-permissions/#define-permissions-in-a-local-configuration-file"
+        }
+      },
+      "description": "Controls how clients authenticate to `viam-server` and which methods each caller can invoke. See https://docs.viam.com/organization/fine-grained-permissions/#define-permissions-in-a-local-configuration-file"
+    },
+    "debug": {
+      "type": "boolean",
+      "description": "When `true`, turns on debug-level logs for the whole machine, overriding `log` patterns and resource `log_configuration` levels. See https://docs.viam.com/reference/viam-server/#debugging"
+    },
+    "enable_web_profile": {
+      "type": "boolean",
+      "description": "When `true`, `viam-server` serves pprof profiling endpoints for CPU, memory, goroutine, and execution-trace analysis. See https://docs.viam.com/monitor/troubleshoot/#debug-endpoints"
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Logger name to match, such as `rdk.components.arm`; `*` matches any characters, and later matching entries override earlier ones. See https://docs.viam.com/reference/viam-server/#logging"
+          },
+          "level": {
+            "type": "string",
+            "description": "Log level for matching loggers: `debug`, `info`, `warn`, or `error`. See https://docs.viam.com/reference/viam-server/#logging"
+          }
+        }
+      },
+      "description": "Sets log levels for loggers whose names match a pattern, for `viam-server` and its resources. See https://docs.viam.com/reference/viam-server/#logging"
+    },
+    "revision": {
+      "type": "string",
+      "description": "Identifier of the config version the Viam app sent, which `viam-server` reports in machine status to show which config it applied. See https://docs.viam.com/fleet/manage-versions/#check-that-machines-picked-up-a-config-change"
+    },
+    "disable_log_deduplication": {
+      "type": "boolean",
+      "description": "When `true`, `viam-server` stops collapsing repeated noisy log messages. See https://docs.viam.com/reference/viam-server/#disable-log-deduplication"
+    },
+    "tracing": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Turns tracing on; it has no effect unless `disk`, `console`, or `otlpendpoint` is also set. See https://docs.viam.com/monitor/tracing/#enable-tracing-on-a-machine"
+        },
+        "disk": {
+          "type": "boolean",
+          "description": "When `true`, saves traces to disk on the machine for later download with the Viam CLI. See https://docs.viam.com/monitor/tracing/#enable-tracing-on-a-machine"
+        },
+        "console": {
+          "type": "boolean",
+          "description": "When `true`, prints traces to the console as they occur. See https://docs.viam.com/monitor/tracing/#enable-tracing-on-a-machine"
+        },
+        "otlpendpoint": {
+          "type": "string",
+          "description": "Address, in `host:port` form, of an OTLP collector that receives trace spans over gRPC. See https://docs.viam.com/monitor/tracing/#enable-tracing-on-a-machine"
+        }
+      },
+      "description": "Turns on OpenTelemetry tracing in `viam-server` and chooses where trace data goes. See https://docs.viam.com/monitor/tracing/#enable-tracing-on-a-machine"
+    },
+    "access_policy": {
+      "type": "object",
+      "properties": {
+        "grants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "subjects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "basic_connection": {
+                "type": "boolean"
+              },
+              "permissions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "allowed_methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "List of grants, each giving `subjects` permission to call `allowed_methods` on `resources`. See https://docs.viam.com/organization/fine-grained-permissions/#define-an-access-policy"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free text about the policy as a whole; ignored when the policy is compiled. See https://docs.viam.com/organization/fine-grained-permissions/#define-an-access-policy"
+        },
+        "allow_legacy_location_secret": {
+          "type": "boolean",
+          "description": "When `true`, clients that connect with the location secret get the same access as the machine owners, whatever the grants say. See https://docs.viam.com/organization/fine-grained-permissions/#define-an-access-policy"
+        }
+      },
+      "description": "Grants that limit which API methods users and API keys with the **Member** role can call on which resources of the machine. See https://docs.viam.com/organization/fine-grained-permissions/#define-an-access-policy"
+    }
+  },
+  "additionalProperties": {},
+  "$defs": {
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      ]
+    }
+  },
+  "description": "Generated from the configuration code of viam-server and the Viam app; see https://docs.viam.com/reference/machine-config-fields/. Describes what the Viam app accepts when it saves a part config: keys it doesn't list are allowed, `attributes` depend on the model, and viam-server accepts some values the app rejects (for example a local module without `type`)."
+}

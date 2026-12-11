@@ -101,6 +101,17 @@ The docs health dashboard (`viamrobotics/docs-health`, a private repo) rebuilds 
 - **Not covered by the standard pre-PR checks above.** `prettier-lint.yml` only checks `docs/**/*.md`, and `markdown-lint.yml` explicitly excludes `static/`. `make build-prod` still applies.
 - **Table has two columns on purpose—name and category, no description.** Each tool's own description is written for the model calling it, not for a human skimming a table; it isn't included here.
 
+## Machine config field index
+
+`docs/reference/machine-config-fields.md` lists every top-level machine config key and every field of each config block. Its body is `static/include/reference/generated/machine-config-fields.md`, included with `readfile` and written by `scripts/generate_config_index.py` from two data files:
+
+- **`data/config_fields.json`, the page body, and the JSON Schema are generated. Don't hand-edit them.** `scripts/generate_config_index.py --rdk <rdk clone> --app <viam-app clone>` merges RDK's JSON-tagged config structs with the app's save-time zod schema (exported by `scripts/config_index/app_schema.mjs`), then renders the page body. Neither source is complete alone. The app clone needs `pnpm install --filter ui`. `viam-app` is private, so CI can't run the generator: the daily docs agent (`viamrobotics/docs-agent`, `playbook-config-index.md`) reruns it when either repo's config code changes and opens a PR.
+- **`data/config_field_notes.yaml` is hand-written**: a one-line meaning, an optional link, and an optional `status` (`cloud`, `deprecated`, `legacy`) per field, a `shared:` entry for fields many blocks accept, and per-block titles. After editing it, run `python3 scripts/generate_config_index.py --render` (no clones needed). A field without a note renders as "Not yet described." rather than failing. `--check` lists fields with no note, notes that match no field, links to missing pages, and a page body that's out of date.
+- **Links are plain URLs, checked by the generator, not Hugo.** A note's link is a `docs/` file path; `--render` and `--check` fail when the file doesn't exist. Anchors aren't checked. Moving a linked page doesn't fail `make build-prod`: the next `--check` catches it.
+- **Keep each section short.** Docs search returns passages of at most 1,500 characters, so a field far down a long section is invisible to the in-app assistant. That's why shared fields get their own H3s and block sections only name them.
+- **Not covered by prettier or markdownlint**, since the body lives under `static/`. `make build-prod` still applies.
+- **The generator also writes `static/schemas/machine-config.schema.json`**, published at `/schemas/machine-config.schema.json`: the app's JSON Schema with RDK-only keys and `access_policy` added, and each note's meaning and link as a `description`. `--render` refreshes the descriptions, so a notes edit updates both files. It describes what the app accepts on save, which is stricter than `viam-server` in places: RDK's own sample configs fail it only by leaving out a local module's `type` and by uppercase log levels. `llms.txt` links it from the section flagged `config_schema_link: true` in `data/llms_pages.yaml`.
+
 ## Markdown mirror
 
 Every published page also serves a Markdown version (append `.md` to the URL, minus any trailing slash). Templates: `layouts/_default/single.md`, `list.markdown.md`, and per-shortcode `.md` variants alongside their `.html` counterparts (`tab.md`, `alert.md`, `table.md`, `tablestep.md`, etc.).
