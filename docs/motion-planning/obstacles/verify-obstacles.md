@@ -73,8 +73,8 @@ After defining obstacles, run through this checklist in the **3D SCENE** tab:
 
 ## Dynamic obstacles
 
-The scene draws only geometries from saved configuration; obstacles passed
-in a `Move` call's `WorldState` are not drawn. Static obstacles in
+Of the obstacles the planner uses, the scene draws only those in saved
+configuration; obstacles passed in a `Move` call's `WorldState` are not drawn. Static obstacles in
 configuration cover fixed workspace objects. For objects that move, pass
 geometry at runtime through the `WorldState` parameter of the `Move`
 request. See
@@ -83,6 +83,6 @@ for the distinction and
 [Plan collision-free paths](/motion-planning/obstacles/avoid-obstacles/)
 for code examples.
 
-To verify a dynamic obstacle's position visually, log its pose
-from your code or temporarily add a static geometry with the same dimensions
-to a component frame.
+To verify a dynamic obstacle's position visually, add the same geometry to the
+[built-in world state store](/reference/services/world-state-store/), which the
+scene draws but the planner ignores. You can also log its pose from your code.
