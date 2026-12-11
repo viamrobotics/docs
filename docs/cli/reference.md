@@ -1180,6 +1180,7 @@ viam machines part restart --machine=<machine id> --part=<part id>
 viam machines part history --part=<part id> [--start=<timestamp>] [--end=<timestamp>] [--count=<n>]
 viam machines part config --part=<part id> [--at=<timestamp>]
 viam machines part cp --part=<part id> <file name> machine:/path/to/file
+viam machines part visualize --part=<part id> [--app-version=<version>] [--update]
 viam machines part add-job --part=<part id> [--config=<json or path>]
 viam machines part update-job --part=<part id> --name=<job name> --config=<json or path>
 viam machines part delete-job --part=<part id> --name=<job name>
@@ -1536,6 +1537,35 @@ viam machines part tunnel --part=123 --destination-port=1111 --local-port=2222 \
 | `--address` | Machine FQDN to dial directly. Requires `--key-id` and `--key`. | Optional |
 | `--key-id` | ID of the machine API key. Requires `--address` and `--key`. | Optional |
 | `--key` | Value of the machine API key. Requires `--address` and `--key-id`. | Optional |
+
+### `machines part visualize`
+
+Open the [Viam Visualizer desktop app](/visualization/viam-visualization/) connected to a machine part, signed in with your CLI login.
+The alias is `viz`.
+
+The CLI finds the app through `--app-path`, then the `VIAM_VISUALIZER_PATH` environment variable, then its own cache in <file>~/.viam/visualizer/</file>.
+If the cache is empty, the first run downloads the latest release from GitHub and checks it against the release's checksums.
+The command stays in the foreground while the app is open; <kbd>Ctrl+C</kbd> closes the app.
+There is no build for Linux or Windows on arm64.
+
+```sh {class="command-line" data-prompt="$"}
+# open the visualizer on a part
+viam machines part visualize --part=123
+
+# install a newer release first, if there is one
+viam machines part visualize --part=123 --update
+```
+
+<!-- prettier-ignore -->
+| Argument | Description | Required? |
+| -------- | ----------- | --------- |
+| `--part` | Part ID or name for which the command is being issued. | **Required** |
+| `--organization` | Organization ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--location` | Location ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--machine` | Machine ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--app-path` | Path to the Viam Visualizer app bundle or binary. Overrides `VIAM_VISUALIZER_PATH`. | Optional |
+| `--app-version` | Viam Visualizer release to install and open, for example `2.8.2`. Default: the latest release. | Optional |
+| `--update` | Check for a newer Viam Visualizer release and install it before opening. Default: `false`. | Optional |
 
 ### `machines part get-ftdc`
 
