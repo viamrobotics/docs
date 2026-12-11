@@ -32,6 +32,15 @@ Configure a `fake` generic component to test implementing a generic component on
 {{< /tabs >}}
 
 No attributes are available for the `fake` generic component.
-See [GitHub](https://github.com/viamrobotics/rdk/blob/main/components/generic/fake/generic.go) for API call return specifications.
+
+{{% alert title="Info" color="info" %}}
+
+A call to [`DoCommand()`](/reference/apis/components/generic/#docommand) on a `fake` generic component returns the command map you sent, unchanged.
+It has no other behavior.
+Use it to check that your code sends and receives `DoCommand()` maps correctly before you write your own generic component.
+
+For details, see the [source code on GitHub](https://github.com/viamrobotics/rdk/blob/main/components/generic/fake/generic.go).
+
+{{% /alert %}}
 
 {{< readfile "/static/include/components/test-control/generic-control.md" >}}
