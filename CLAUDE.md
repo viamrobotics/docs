@@ -101,6 +101,10 @@ The docs health dashboard (`viamrobotics/docs-health`, a private repo) rebuilds 
 - **Not covered by the standard pre-PR checks above.** `prettier-lint.yml` only checks `docs/**/*.md`, and `markdown-lint.yml` explicitly excludes `static/`. `make build-prod` still applies.
 - **Table has two columns on purpose—name and category, no description.** Each tool's own description is written for the model calling it, not for a human skimming a table; it isn't included here.
 
+## Machine config field index
+
+`docs/reference/machine-config-fields.md` includes a generated body (`static/include/reference/generated/machine-config-fields.md`) built by `scripts/generate_config_index.py` from `data/config_fields.json` (generated) and `data/config_field_notes.yaml` (hand-written). Don't hand-edit the generated files: edit the notes and run `python3 scripts/generate_config_index.py --render`, then `--check`. Notes link to `docs/` file paths, so after moving or renaming a page, run `--check`: `make build-prod` won't catch a broken note link. Details are in the script's docstring.
+
 ## Markdown mirror
 
 Every published page also serves a Markdown version (append `.md` to the URL, minus any trailing slash). Templates: `layouts/_default/single.md`, `list.markdown.md`, and per-shortcode `.md` variants alongside their `.html` counterparts (`tab.md`, `alert.md`, `table.md`, `tablestep.md`, etc.).

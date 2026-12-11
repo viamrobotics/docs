@@ -1,0 +1,629 @@
+# Hand-written notes for the machine config field index
+# (docs/reference/machine-config-fields.md). data/config_fields.json is
+# generated; this file adds what code can't: what each field means and which
+# page explains it. After editing, rerender the page body with
+# `python3 scripts/generate_config_index.py --render`, then run `--check`.
+#
+#   order:   section order on the page; blocks not listed come last.
+#   blocks:  per block: title, intro (one sentence), optional link, optional
+#            status (applies to every field), optional groups: H3 subsections
+#            ({title, intro, fields}) that keep each section short for search.
+#            Docs search returns passages of at most 1,500 characters, so a
+#            field far down a long section is invisible to the in-app assistant.
+#            That's also why shared fields get their own H3s.
+#   shared:  notes for a field name, used in every block with that name unless
+#            fields: has an entry for that block's path.
+#   fields:  per field path: top-level key that isn't a block (`debug`), `block[].field` for
+#            array blocks, `block.field` for object blocks.
+#            meaning: one sentence. shape: optional, replaces the generated shape when the
+#            source's type is wider than what a machine config accepts.
+#            link: page path relative to docs/, with an
+#            optional #anchor (render and --check fail on a missing page, not a missing anchor;
+#            make build-prod doesn't check these links).
+#            status: cloud (Viam sets it) | deprecated | legacy (older form).
+
+order:
+- components
+- services
+- modules
+- remotes
+- packages
+- fragments
+- fragment_mods
+- jobs
+- triggers
+- access_policy
+- network
+- auth
+- log
+- tracing
+- maintenance
+- agent
+- billing
+- processes
+- cloud
+blocks:
+  network:
+    title: Network
+    intro: Settings for the web server that `viam-server` hosts, including its listen address, TLS, client
+      sessions, and ports allowed for tunneling.
+    link: fleet/system-settings.md
+  auth:
+    title: Authentication
+    intro: Controls how clients authenticate to `viam-server` and which methods each caller can invoke.
+    link: organization/fine-grained-permissions.md#define-permissions-in-a-local-configuration-file
+  log:
+    title: Log levels
+    intro: Sets log levels for loggers whose names match a pattern, for `viam-server` and its resources.
+    link: reference/viam-server.md#logging
+  tracing:
+    title: Tracing
+    intro: Turns on OpenTelemetry tracing in `viam-server` and chooses where trace data goes.
+    link: monitor/tracing.md#enable-tracing-on-a-machine
+  maintenance:
+    title: Maintenance window
+    intro: Decides when `viam-server` may apply configuration updates, based on a sensor reading or another
+      part's maintenance window.
+    link: fleet/manage-versions.md#maintenance-windows
+  cloud:
+    title: Cloud connection
+    intro: Credentials and addresses that connect the machine to the Viam app. The first list comes from
+      the machine's `viam.json` file, which machine setup downloads from the Viam app; don't edit it,
+      except `refresh_interval`. The subsections list what the Viam cloud adds.
+    link: organization/api-keys.md#use-a-viamjson-file-instead
+    groups:
+    - title: Sent by the Viam cloud
+      intro: The Viam cloud sends these with the config and `viam-server` caches them. Read them to check
+        what the machine received; don't set them.
+      fields:
+      - location_id
+      - primary_org_id
+      - machine_id
+      - managed_by
+      - fqdn
+      - local_fqdn
+      - signaling_address
+      - signaling_insecure
+    - title: TLS certificate
+      intro: The Viam cloud issues these and `viam-server` caches them on the machine; don't set them.
+      fields:
+      - tls_certificate
+      - tls_private_key
+  components:
+    title: Components
+    intro: Each entry configures one hardware component, such as an arm, camera, or motor, with the model
+      that drives it.
+    link: hardware/machine-configuration.md#configuration-blocks
+    groups:
+    - title: Legacy form of `api` (components)
+      fields:
+      - namespace
+      - type
+  services:
+    title: Services
+    intro: Each entry configures one service, such as motion, vision, or data management, with the model
+      that implements it.
+    link: reference/services/_index.md
+    groups:
+    - title: Legacy form of `api` (services)
+      fields:
+      - namespace
+      - type
+  modules:
+    title: Modules
+    intro: Modules that `viam-server` runs as child processes to provide models not built into `viam-server`,
+      from the Viam registry or from a local executable.
+    link: hardware/machine-configuration.md#modules-section
+    groups:
+    - title: Hot reload fields
+      intro: The CLI writes these while you develop a module with `viam module reload` or `viam module
+        reload-local`, and the MCP server writes `reload_enabled` and `reload_time` when it deploys an
+        inline module.
+      fields:
+      - reload_path
+      - reload_enabled
+      - reload_user
+      - reload_time
+      - reload_annotation
+  packages:
+    title: Packages
+    intro: Registry packages, such as ML models, that `viam-server` downloads to the machine so resources
+      can reference their files.
+    link: train/deploy-a-model.md#deploy-the-model
+  processes:
+    title: Processes
+    intro: Commands that older versions of `viam-server` ran alongside the machine; `viam-server` v0.74.0
+      and later ignore this block.
+    link: hardware/machine-configuration.md#processes-deprecated
+    status: deprecated
+  remotes:
+    title: Remotes
+    intro: Other machines this machine connects to so it can use their resources as its own.
+    link: hardware/multi-machine/add-a-remote-part.md
+    groups:
+    - title: Connection checks
+      fields:
+      - connection_check_interval
+      - reconnect_interval
+    - title: Viam-managed and legacy remote fields
+      fields:
+      - managed_by
+      - secret
+  jobs:
+    title: Jobs
+    intro: Each entry schedules `viam-server` to call one method on one of the machine's resources at
+      an interval, on a cron schedule, or continuously.
+    link: fleet/schedule-jobs.md
+  triggers:
+    title: Triggers
+    intro: Each entry tells the Viam cloud to send a webhook, email, or push notification when a machine
+      event occurs, such as data syncing or the part going offline.
+    link: reference/triggers.md
+  fragments:
+    title: Fragment imports
+    intro: Each entry imports a fragment, a reusable block of configuration that the Viam cloud merges
+      into this machine's configuration.
+    link: fleet/reuse-configuration.md
+  fragment_mods:
+    title: Fragment overrides
+    intro: Each entry changes or removes specific fields of an imported fragment's configuration on this
+      machine only, without editing the fragment.
+    link: fleet/reuse-configuration.md#override-specific-settings
+  agent:
+    title: viam-agent settings
+    intro: Settings that `viam-agent` reads from the cloud to manage `viam-server` and agent versions,
+      networking and provisioning, and operating system settings.
+    link: reference/viam-agent.md
+  billing:
+    title: Billing
+    intro: White-labeled pricing that the fragment owner's organization charges for each machine that
+      imports the fragment; set it in a fragment.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  access_policy:
+    title: Access policy
+    intro: Grants that limit which API methods users and API keys with the **Member** role can call on
+      which resources of the machine.
+    link: organization/fine-grained-permissions.md#define-an-access-policy
+shared:
+  name:
+    meaning: The entry's name, which your code and other config entries use to refer to it; component
+      and service names must be unique across the machine.
+    link: hardware/configure-hardware.md#resource-names
+  disabled:
+    meaning: When `true`, the entry stays in the saved config but Viam leaves it out of what the machine
+      receives, or for a trigger, stops it firing.
+    link: cli/reference.md#resource
+  notes:
+    meaning: Free-text notes shown on this entry in the Viam app's **CONFIGURE** tab; `viam-server` ignores
+      them.
+  ui_folder:
+    meaning: 'Groups this entry under a named folder in the Viam app''s resource sidebar, as `{"name":
+      "<folder>"}`; display only, `viam-server` ignores it.'
+    link: motion-planning/obstacles/configure-workspace-obstacles.md#4-group-obstacles-in-the-sidebar
+  log_configuration:
+    meaning: 'Log level for this entry''s own logger, as `{"level": "debug"}`, using `debug`, `info`,
+      `warn`, or `error`.'
+    link: reference/viam-server.md#logging
+fields:
+  debug:
+    meaning: When `true`, turns on debug-level logs for the whole machine, overriding `log` patterns and
+      resource `log_configuration` levels.
+    link: reference/viam-server.md#debugging
+  enable_web_profile:
+    meaning: When `true`, `viam-server` serves pprof profiling endpoints for CPU, memory, goroutine, and
+      execution-trace analysis.
+    link: monitor/troubleshoot.md#debug-endpoints
+  revision:
+    meaning: Identifier of the config version the Viam app sent, which `viam-server` reports in machine
+      status to show which config it applied.
+    link: fleet/manage-versions.md#check-that-machines-picked-up-a-config-change
+    status: cloud
+  disable_log_deduplication:
+    meaning: When `true`, `viam-server` stops collapsing repeated noisy log messages.
+    link: reference/viam-server.md#disable-log-deduplication
+  network.bind_address:
+    meaning: Host and port the web server listens on, in `host:port` form, such as `0.0.0.0:8081`.
+    link: fleet/system-settings.md#configure-bind-address-and-port
+  network.sessions:
+    meaning: Session settings; `heartbeat_window` is a Go duration string for how long `viam-server` waits
+      for a client heartbeat before ending its session.
+    link: reference/apis/sessions.md#manage-sessions-with-the-session-management-api
+  network.fqdn:
+    meaning: Name the web server uses to identify itself for authentication and signaling; on cloud-managed
+      machines, `cloud.fqdn` replaces it.
+  network.tls_cert_file:
+    meaning: Path to a TLS certificate file the web server uses for secure connections; set together with
+      `tls_key_file`.
+  network.tls_key_file:
+    meaning: Path to the private key file for `tls_cert_file`; set together with `tls_cert_file`.
+  network.no_tls:
+    meaning: When `true`, the web server runs without TLS; use only for development or isolated networks.
+    link: fleet/system-settings.md#disable-tls
+  network.traffic_tunnel_endpoints:
+    meaning: Ports that clients may tunnel to through `viam machines part tunnel`, each with a `port`
+      and an optional `connection_timeout` Go duration string.
+    link: fleet/system-settings.md#configure-networking-settings-for-tunneling
+  auth.handlers:
+    meaning: Credential handlers, set by the Viam app on cloud-managed machines; an `api-key` handler's
+      `config` maps API key IDs to keys and lists accepted IDs in `keys`.
+    link: organization/fine-grained-permissions.md#define-permissions-in-a-local-configuration-file
+  auth.tls_auth_entities:
+    meaning: Entity names that clients can authenticate as by presenting a TLS client certificate; applies
+      only when the server uses TLS.
+  auth.external_auth_config:
+    meaning: JSON Web Key Set, under `jwks`, used to verify externally issued access tokens; the Viam
+      app sets this on cloud-managed machines.
+  auth.user_permissions:
+    meaning: Per-caller lists of resources and gRPC methods each user or API key may call; for app-managed
+      machines, set an `access_policy` instead.
+    link: organization/fine-grained-permissions.md#define-permissions-in-a-local-configuration-file
+  log[].pattern:
+    meaning: Logger name to match, such as `rdk.components.arm`; `*` matches any characters, and later
+      matching entries override earlier ones.
+    link: reference/viam-server.md#logging
+  log[].level:
+    meaning: 'Log level for matching loggers: `debug`, `info`, `warn`, or `error`.'
+    link: reference/viam-server.md#logging
+  tracing.enabled:
+    meaning: Turns tracing on; it has no effect unless `disk`, `console`, or `otlpendpoint` is also set.
+    link: monitor/tracing.md#enable-tracing-on-a-machine
+  tracing.disk:
+    meaning: When `true`, saves traces to disk on the machine for later download with the Viam CLI.
+    link: monitor/tracing.md#enable-tracing-on-a-machine
+  tracing.console:
+    meaning: When `true`, prints traces to the console as they occur.
+    link: monitor/tracing.md#enable-tracing-on-a-machine
+  tracing.otlpendpoint:
+    meaning: Address, in `host:port` form, of an OTLP collector that receives trace spans over gRPC.
+    link: monitor/tracing.md#enable-tracing-on-a-machine
+  maintenance.sensor_name:
+    meaning: Full name of the sensor whose reading decides whether maintenance is allowed, such as `rdk:component:sensor/sensor1`;
+      ignored when `follow_part` is set.
+    link: reference/viam-server.md#maintenance-window
+  maintenance.maintenance_allowed_key:
+    meaning: Key in the sensor's readings whose boolean value says whether maintenance is allowed.
+    link: reference/viam-server.md#maintenance-window
+  maintenance.follow_part:
+    meaning: Another part to follow instead of a sensor, given as an object with that part's `address`
+      and `auth`, in the same form as a remote.
+    link: fleet/manage-versions.md#follow-another-parts-maintenance-window
+  cloud.id:
+    meaning: ID of this machine part.
+    status: cloud
+  cloud.secret:
+    meaning: Part secret that older setups use to authenticate the part to the Viam app instead of `api_key`.
+    status: cloud
+  cloud.app_address:
+    meaning: Address of the Viam app that `viam-server` connects to for its config.
+    status: cloud
+  cloud.api_key:
+    meaning: Part API key, an object with `id` and `key`, that `viam-server` uses to authenticate to the
+      Viam app.
+    link: organization/api-keys.md#use-a-viamjson-file-instead
+    status: cloud
+  cloud.location_id:
+    meaning: ID of the location the machine belongs to.
+    status: cloud
+  cloud.primary_org_id:
+    meaning: ID of the organization that owns the machine's location.
+    status: cloud
+  cloud.machine_id:
+    meaning: ID of the machine this part belongs to.
+    status: cloud
+  cloud.managed_by:
+    meaning: Root domain of the part's `fqdn`, such as `viam.cloud`.
+    status: cloud
+  cloud.fqdn:
+    meaning: Fully qualified domain name clients use to reach this part through Viam's cloud.
+    status: cloud
+  cloud.local_fqdn:
+    meaning: Fully qualified domain name clients use to reach this part on the local network.
+    status: cloud
+  cloud.signaling_address:
+    meaning: Address of the WebRTC signaling server `viam-server` registers with so clients can connect.
+    status: cloud
+  cloud.signaling_insecure:
+    meaning: When `true`, `viam-server` connects to the signaling server without TLS; used with local
+      development app instances.
+    status: cloud
+  cloud.refresh_interval:
+    meaning: How often `viam-server` checks the Viam app for config changes, as a Go duration string
+      such as `30s`; defaults to `10s`. Set it in `viam.json`.
+  cloud.tls_certificate:
+    meaning: TLS certificate the Viam app issues for this part, cached by `viam-server`.
+    status: cloud
+  cloud.tls_private_key:
+    meaning: Private key for `tls_certificate`, cached by `viam-server`.
+    status: cloud
+  components[].api:
+    meaning: The component API, as `rdk:component:<type>`, for example `rdk:component:arm`; for a composite
+      model, any one of the APIs it serves.
+    link: hardware/machine-configuration.md#configuration-blocks
+  components[].namespace:
+    meaning: Older form of the namespace part of `api`, for example `rdk`; use `api` instead.
+    link: hardware/machine-configuration.md#configuration-blocks
+    status: legacy
+  components[].type:
+    meaning: Older form of the type part of `api`, for example `arm`; use `api` instead.
+    link: hardware/machine-configuration.md#configuration-blocks
+    status: legacy
+  components[].model:
+    meaning: The implementation, as `namespace:family:name`, for example `viam:ufactory:xArm6`; a bare
+      name such as `gpio` means `rdk:builtin:gpio`.
+    link: hardware/machine-configuration.md#configuration-blocks
+  components[].attributes:
+    meaning: Model-specific settings; the keys depend entirely on `model`, so check that model's reference
+      page or registry page.
+    link: reference/components/_index.md
+  components[].frame:
+    meaning: Places the component in the frame system, with a `parent` frame, `translation` in mm, `orientation`,
+      and optional `geometry`.
+    link: motion-planning/frame-system/overview.md
+  components[].depends_on:
+    meaning: Names of other resources this one needs, which `viam-server` builds first; not needed when
+      `attributes` already reference them.
+    link: hardware/configure-hardware.md#4-set-up-dependencies-if-needed
+  components[].service_configs:
+    meaning: Per-resource settings for a service, as `{type, attributes}` objects, most often `data_manager`
+      capture methods for this component.
+    link: data/reference.md#data-capture-method-attributes
+  services[].api:
+    meaning: The service API, as `rdk:service:<type>`, for example `rdk:service:motion`; for a composite
+      model, any one of the APIs it serves.
+    link: hardware/machine-configuration.md#configuration-blocks
+  services[].namespace:
+    meaning: Older form of the namespace part of `api`, for example `rdk`; use `api` instead.
+    link: hardware/machine-configuration.md#configuration-blocks
+    status: legacy
+  services[].type:
+    meaning: Older form of the type part of `api`, for example `motion`; use `api` instead.
+    link: hardware/machine-configuration.md#configuration-blocks
+    status: legacy
+  services[].model:
+    meaning: The implementation, as `namespace:family:name`; built-in services use `rdk:builtin:builtin`,
+      and a bare name such as `builtin` expands to that.
+    link: hardware/machine-configuration.md#configuration-blocks
+  services[].attributes:
+    meaning: Model-specific settings; the keys depend entirely on `model`, so check that service's reference
+      page or registry page.
+    link: reference/services/_index.md
+  services[].depends_on:
+    meaning: Names of other resources this service needs, which `viam-server` builds first; not needed
+      when `attributes` already reference them.
+    link: hardware/configure-hardware.md#4-set-up-dependencies-if-needed
+  services[].service_configs:
+    meaning: Per-resource settings for another service, as `{type, attributes}` objects, most often `data_manager`
+      capture methods for this service.
+    link: data/reference.md#data-capture-method-attributes
+  services[].frame:
+    meaning: Places the service in the frame system, in the same form as a component `frame`.
+    shape: '{parent, translation, orientation, geometry}'
+    link: motion-planning/frame-system/overview.md
+  processes[].name:
+    meaning: The program to run, such as an executable path or command name, not a label.
+  modules[].type:
+    meaning: Where the module comes from, `registry` for a module from the Viam registry or `local` for
+      an executable already on the machine.
+    link: hardware/machine-configuration.md#modules-section
+  modules[].module_id:
+    meaning: Registry ID of a `registry` module, in the form `namespace:module-name`; required for `registry`
+      modules.
+    link: hardware/machine-configuration.md#modules-section
+  modules[].version:
+    meaning: Registry version to run, `latest`, `latest-with-prerelease`, an exact version like `1.2.3`,
+      a major pin like `^1`, or a minor pin like `~1.2`; required for `registry` modules.
+    link: build-modules/manage-modules.md#pin-a-module-to-a-specific-version
+  modules[].reload_path:
+    meaning: Path on the machine to a hot-reload build of the module's entrypoint, set by `viam module
+      reload-local`; runs in place of the registry version while `reload_enabled` is `true`.
+    link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
+  modules[].reload_enabled:
+    meaning: When `true`, the machine runs the hot-reload build from `reload_path`, or the cloud build
+      from `viam module reload`, instead of the configured registry version.
+    link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
+  modules[].reload_user:
+    meaning: Email of the user who last hot-reloaded the module, or `key-<key-id>` when the CLI is logged in
+      with an API key; set by `viam module reload` or `reload-local`.
+    link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
+  modules[].reload_time:
+    meaning: RFC 3339 timestamp of the last hot reload, set by the CLI; with no `reload_path`, it identifies
+      which cloud reload build to download.
+    link: build-modules/deploy-a-module.md#hot-reload-onto-one-machine
+  modules[].reload_annotation:
+    meaning: Note describing the purpose of the hot-reload build, from the `--annotation` flag of `viam
+      module reload`.
+    link: build-modules/module-reference.md#development-loop
+  modules[].log_level:
+    meaning: Log level passed to the module process as `--log-level`, for example `debug`; how the module
+      applies it depends on its SDK (Go modules treat anything other than `debug` as `info`).
+    link: reference/viam-server.md#logging
+  modules[].executable_path:
+    meaning: Path on the machine to the executable of a `local` module.
+  modules[].env:
+    meaning: Extra environment variables for the module process, as an object of string names to string
+      values; they overwrite existing variables of the same name.
+    link: build-modules/module-reference.md#environment-variables
+  modules[].tcp_mode:
+    meaning: When `true`, the module talks to `viam-server` over TCP instead of a Unix domain socket.
+    link: build-modules/module-reference.md#communication
+  modules[].first_run_timeout:
+    meaning: Time limit for the module's `first_run` setup script, as a Go duration string such as `30m`.
+    link: build-modules/module-reference.md#first-run-scripts
+  modules[].status:
+    meaning: Error the Viam app writes when it can't resolve the module configuration; `viam-server` reports
+      it as the module's configuration error.
+    status: cloud
+  packages[].name:
+    meaning: Local name for the package, unique on the machine; resources reference the downloaded files
+      as `${packages.<type>.<name>}`.
+    link: vision/configure.md#2-configure-the-ml-model-service
+  packages[].package:
+    meaning: Registry ID of the package, in the form `<org-id>/<package-name>`.
+    link: vision/configure.md#2-configure-the-ml-model-service
+  packages[].version:
+    meaning: Package version to download, `latest` or a specific version name such as `2026-04-10T12-00-00`.
+    link: train/deploy-a-model.md#choose-a-model-version
+  packages[].type:
+    meaning: Package type, one of `ml_model`, `module`, `slam_map`, or `archive`; also the `<type>` segment
+      of the `${packages.<type>.<name>}` placeholder.
+  packages[].status:
+    meaning: Error the Viam app writes when it can't resolve the package configuration; `viam-server`
+      reports it as the package's configuration error.
+    status: cloud
+  processes[].id:
+    meaning: Unique identifier for the process.
+    status: deprecated
+  processes[].args:
+    meaning: Arguments passed to the command, as an array of strings.
+    status: deprecated
+  processes[].cwd:
+    meaning: Working directory to run the command in.
+    status: deprecated
+  processes[].log:
+    meaning: When `true`, the process's output goes to the machine's logs.
+    status: deprecated
+  processes[].one_shot:
+    meaning: When `true`, the command runs once instead of being kept running.
+    status: deprecated
+  remotes[].address:
+    meaning: Network address of the remote machine part, as shown in its connection info, for example
+      `<part>.<id>.viam.cloud:8080`.
+    link: hardware/multi-machine/add-a-remote-part.md#1-get-the-remotes-connection-info
+  remotes[].prefix:
+    meaning: String prepended, with no separator, to the name of every resource from this remote, to avoid
+      name collisions.
+    link: hardware/multi-machine/add-a-remote-part.md#3-optional-set-a-prefix
+  remotes[].insecure:
+    meaning: When `true`, `viam-server` connects to the remote without TLS.
+  remotes[].auth:
+    meaning: Credentials for the remote, `credentials` with `type` such as `api-key` and secret `payload`,
+      plus `entity`, the API key ID.
+    link: hardware/multi-machine/add-a-remote-part.md#1-get-the-remotes-connection-info
+  remotes[].frame:
+    meaning: Where the remote's frame tree attaches in this machine's frame system, with `parent` and
+      an optional offset; if omitted, the remote's resources aren't added to this machine's frame system.
+    link: hardware/multi-machine/cross-machine-frames.md#what-the-remotes-frame-field-does
+  remotes[].managed_by:
+    meaning: Set by the Viam cloud on the remotes it generates to connect sub-parts; `viam-server` doesn't
+      act on it.
+    status: cloud
+  remotes[].connection_check_interval:
+    meaning: How often `viam-server` checks its connection to the remote, as a Go duration string such
+      as `10s`.
+  remotes[].reconnect_interval:
+    meaning: How often `viam-server` tries to reconnect to the remote after losing the connection, as
+      a Go duration string such as `5s`.
+  remotes[].service_configs:
+    meaning: Service settings, such as data capture, for resources on the remote; each entry has a `type`
+      such as `data_manager` and `attributes`.
+    link: data/reference.md#data-capture-method-attributes
+  remotes[].secret:
+    meaning: Older form of remote authentication, a location secret that `viam-server` uses as the remote's
+      credentials in place of `auth`.
+    status: legacy
+  jobs[].schedule:
+    meaning: When the job runs, as a 5-field or 6-field cron expression, a Go duration string such as
+      `"5m"`, or `"continuous"`.
+    link: fleet/schedule-jobs.md#configure-the-schedule
+  jobs[].resource:
+    meaning: Name of the component or service whose method the job calls.
+    link: fleet/schedule-jobs.md#configure-the-action
+  jobs[].method:
+    meaning: Name of the API method to call on the resource, such as `GetReadings` or `DoCommand`.
+    link: fleet/schedule-jobs.md#configure-the-action
+  jobs[].command:
+    meaning: JSON object passed as the argument to `DoCommand`; ignored for other methods.
+    link: fleet/schedule-jobs.md#configure-the-action
+  jobs[].log_configuration:
+    meaning: Minimum log level for this job's output, set as `level` to `debug`, `info`, `warn`, or `error`.
+    link: fleet/schedule-jobs.md#configure-logging
+  triggers[].event:
+    meaning: The event to fire on, with `type` such as `part_online`, `part_offline`, `part_data_ingested`,
+      `conditional_data_ingested`, or `conditional_logs_ingested`, plus type-specific settings.
+    link: reference/triggers.md#trigger-attributes
+  triggers[].notifications:
+    meaning: Array of notification targets, each with a `type` of `webhook`, `email`, or `push` and a
+      `value` such as a URL or email address.
+    link: reference/triggers.md#trigger-attributes
+  fragments[].id:
+    meaning: ID of the fragment to import.
+    link: fleet/reuse-configuration.md#json-reference-fragment-imports
+  fragments[].version:
+    meaning: Fragment revision number or tag name to pin this machine to; omit it to track the fragment's
+      latest revision.
+    link: fleet/reuse-configuration.md#pin-a-machine-to-a-tag-or-revision
+  fragments[].variables:
+    meaning: Map of variable names to values for the fragment's `$variable` placeholders on this machine.
+    link: fleet/reuse-configuration.md#customize-fragments-with-variables
+  fragments[].prefix:
+    meaning: String prepended, with a hyphen, to the name of every resource from this fragment
+      (`<prefix>-<name>`), used to avoid name collisions or import a fragment twice.
+    link: fleet/reuse-configuration.md#avoid-resource-name-conflicts-with-a-prefix
+  fragments[].disabled:
+    meaning: When `true`, keeps the fragment import in the configuration but skips loading all of its
+      resources.
+    link: fleet/reuse-configuration.md#temporarily-disable-a-fragment
+  fragment_mods[].fragment_id:
+    meaning: ID of the imported fragment these overrides apply to.
+    link: fleet/reuse-configuration.md#override-specific-settings
+  fragment_mods[].mods:
+    meaning: 'Array of MongoDB-style update operations, each `{"$set": {...}}` or `{"$unset": {...}}`
+      keyed by paths like `components.motor1.attributes.max_rpm`.'
+    link: fleet/reuse-configuration.md#override-specific-settings
+  fragment_mods[].prefix:
+    meaning: The `prefix` of the fragment import these overrides belong to, distinguishing imports when
+      the same fragment is imported more than once.
+    link: fleet/reuse-configuration.md#avoid-resource-name-conflicts-with-a-prefix
+  agent.version_control:
+    meaning: Versions to run, with `agent` and `viam-server` keys, each a release channel, an exact version,
+      or a binary URL; usually set through the Viam app.
+    link: reference/viam-agent.md#version-control
+  agent.advanced_settings:
+    meaning: Object of `viam-agent` behavior settings such as `debug`, `wait_for_update_check`, `disable_viam_server`,
+      and `viam_server_env`.
+    link: reference/viam-agent.md#advanced-settings
+  agent.network_configuration:
+    meaning: Provisioning and hotspot settings for `viam-agent`, using the same fields as the provisioning
+      defaults file's `network_configuration`.
+    link: fleet/provision-devices.md#defaults-file-fields
+  agent.additional_networks:
+    meaning: Map of network names to WiFi, wired, or Bluetooth-tethered connection settings, such as `type`, `ssid`, `psk`,
+      and `priority`, that the machine can connect to.
+    link: reference/viam-agent.md#additional_networks
+  agent.system_configuration:
+    meaning: Operating system settings that `viam-agent` manages, such as `os_auto_upgrade_type` for package
+      updates and `forward_system_logs` for log forwarding.
+    link: reference/viam-agent.md#system-configuration
+  billing.cost_per_month:
+    meaning: Monthly prices, with `per_machine` as a flat fee and other keys as cost per byte for data
+      upload, egress, and storage; excludes `cost_per_year`.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.cost_per_year:
+    meaning: Yearly price, set as `per_machine`, charged upfront; can't be combined with `cost_per_month`.
+    shape: '{per_machine}'
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.tier_name:
+    meaning: Name of the billing tier.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.description:
+    meaning: Description of the billing tier.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.tier_credit:
+    meaning: Credit subtracted from this tier's charges on each invoice, down to zero.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.in_arrears:
+    meaning: When `true`, bills after usage; when `false`, bills upfront, which allows only `per_machine`
+      pricing and is required for yearly billing.
+    link: organization/white-labeled-billing.md#set-custom-pricing
+  billing.free_trial_duration_days:
+    meaning: Length of the free trial, in days, during which machines on this tier are not charged.
+  access_policy.grants:
+    meaning: List of grants, each giving `subjects` permission to call `allowed_methods` on `resources`.
+    link: organization/fine-grained-permissions.md#define-an-access-policy
+  access_policy.notes:
+    meaning: Free text about the policy as a whole; ignored when the policy is compiled.
+    link: organization/fine-grained-permissions.md#define-an-access-policy
+  access_policy.allow_legacy_location_secret:
+    meaning: When `true`, clients that connect with the location secret get the same access as the machine
+      owners, whatever the grants say.
+    link: organization/fine-grained-permissions.md#define-an-access-policy
