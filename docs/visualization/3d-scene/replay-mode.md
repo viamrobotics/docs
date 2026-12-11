@@ -17,7 +17,7 @@ Replay needs saved plans: the motion service has to be configured to save them, 
 
 ## Load and play a plan
 
-The **Import from data** dialog lists cloud-synced plan files tagged `motion-plan`, which are plans that succeeded, and `motion-plan-err`, which are plans that failed. It searches the current machine by default; widen it to the whole organization if the plan ran elsewhere. You can also upload a plan file from your computer.
+The **Import from data** dialog lists the plan files the current part captured and synced to the cloud: files tagged `motion-plan`, which are plans that succeeded, and `motion-plan-err`, which are plans that failed. Select up to five plans at a time to import. To replay a plan another machine saved, download its plan file and click **Upload plan JSON** to load it from your computer.
 
 Select a loaded plan to display it in the scene. A failed plan has no trajectory, so it renders the scene it planned against with nothing to step through. Play, pause, step, or scrub through a plan: each step moves the arm's links and joints to their pose at that waypoint, with the plan's obstacles in place.
 
@@ -27,7 +27,9 @@ Replay steps through the plan's waypoints only. A plan with many closely spaced 
 
 Saved plans include previews from Move mode, even ones you never ran, so the import list can include plans that never moved the machine.
 
-A loaded plan appears only in Replay mode. Switching to another mode hides it, so it doesn't affect the live scene or the **Collisions** readout in Move mode.
+A loaded plan appears only in Replay mode. Switching to another mode hides it, so it doesn't affect the live scene or the **Collisions** readout in Move mode. When you return to Replay mode, the same plan and step are still selected.
+
+While a plan shows, the scene hides the live machine's frames, point clouds, and point cloud objects, because the plan draws the machine as it was when it planned. The plan is listed in the **World** panel in a **Motion plan** folder. To compare the plan with the live machine, show the hidden folders again from the **World** panel.
 
 ## Debug a plan with Inspect IK
 
