@@ -92,8 +92,8 @@ A machine has one world, and every other simulated component names it, so add it
    Click **Add to machine**.
 3. Name the component `sim-world` and click **Add to machine**.
    The Viam app also adds the simulator's module to your machine's config.
-   **Isaac Sim only:** this page needs version `0.0.7-rc4` or later of the Isaac Sim module, and `latest` installs 0.0.6 until 0.0.7 is released.
-   Find the `viam-labs_isaac-sim` module on the **CONFIGURE** tab and set its version to `0.0.7-rc4`.
+   **Isaac Sim only:** this page needs version 0.0.7 or later of the Isaac Sim module.
+   If your config pins an earlier version, find the `viam-labs_isaac-sim` module on the **CONFIGURE** tab and set its version to `latest`.
 4. Leave the attributes empty.
    Every world attribute is optional; the defaults give you a floor and lighting.
 5. Click **Save**.
@@ -424,7 +424,7 @@ To add them in one change instead, for example from a script or a coding agent, 
       "type": "registry",
       "name": "viam-labs_isaac-sim",
       "module_id": "viam-labs:isaac-sim",
-      "version": "0.0.7-rc4"
+      "version": "latest"
     }
   ]
 }
@@ -648,8 +648,7 @@ To make it match your real workcell, add what isn't hardware:
   They exist only in the simulation: on the real machine, they're real objects that your code finds at runtime, for example with a vision service.
 - **Fixed things the arm must avoid**, such as a table, a bin, or a wall.
   The motion planner avoids only what's in the frame system, and props aren't, so each of these needs an obstacle there too.
-  In MuJoCo, add it as an `obstacle` component, which the simulation and the planner both use.
-  In Isaac Sim, add it as a fixed prop so the simulation has it, and also as an obstacle in the frame system so the planner avoids it.
+  Add it as the simulator's `obstacle` component, which the simulation and the planner both use.
   A real machine needs these obstacles too, as [obstacle components](/motion-planning/obstacles/configure-workspace-obstacles/) in its config.
 
 Props don't appear on the **3D SCENE** tab on their own.
