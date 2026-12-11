@@ -107,6 +107,33 @@ plan, _, err := armplanning.PlanMotion(ctx, logger, &armplanning.PlanRequest{
 })
 ```
 
+### Hold a frame still
+
+When a frame system has more than one moving component, the planner can move any of them to reach the goal.
+To keep one in place, for example a gantry that carries the arm, add a frozen frame constraint for it (RDK v1.19.0 and later):
+
+```go
+constraints := &motionplan.Constraints{}
+constraints.AddFrozenFrameConstraint(motionplan.FrozenFrameConstraint{Frame: "my-gantry"})
+
+plan, _, err := armplanning.PlanMotion(ctx, logger, &armplanning.PlanRequest{
+    FrameSystem:    fs,
+    StartState:     startState,
+    Goals:          []*armplanning.PlanState{goal},
+    Constraints:    constraints,
+    PlannerOptions: opts,
+})
+```
+
+The frozen frame stays at its start configuration for the whole plan:
+
+- It is still an obstacle: its geometries are collision-checked where its start configuration puts them.
+- Every step of the returned trajectory carries the frame's start inputs.
+- The start state must include a configuration for the frame, and the frame must have degrees of freedom. Otherwise `PlanMotion` returns an error that begins `cannot freeze frame`.
+- A goal can't move a frozen frame. If a goal gives the frame a configuration that differs from its start configuration, `PlanMotion` returns an error saying the frame is frozen.
+
+Frozen frame constraints work only with `armplanning`. The motion service API has no field for them, so a motion service `Move` call sent through a client returns an error if its constraints include one.
+
 ## Read the plan
 
 If `PlanMotion` returns without an error, the goal is feasible from the start
