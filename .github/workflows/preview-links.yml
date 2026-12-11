@@ -40,16 +40,30 @@ jobs:
 
       - name: Map changed files to page URLs
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: >-
-          python3 .github/workflows/preview_changed_pages.py collect
-          --base "$BASE_SHA" --head "$HEAD_SHA" --pr "$PR_NUMBER"
-          --out preview-links.json
+        # Run the script as of the base branch's current tip, not the PR:
+        # branches cut before it was added don't have it. Use the branch ref,
+        # not pull_request.base.sha, which can be an older commit GitHub
+        # recorded for the PR. Any failure exits 0 so the PR's check stays
+        # green: with no preview-links.json, nothing is uploaded and the
+        # comment job skips.
+        run: |
+          if ! {
+            git show "origin/$BASE_REF:.github/workflows/preview_changed_pages.py" \
+              > "$RUNNER_TEMP/preview_changed_pages.py" &&
+            python3 "$RUNNER_TEMP/preview_changed_pages.py" collect \
+              --base "origin/$BASE_REF" --head "$HEAD_SHA" --pr "$PR_NUMBER" \
+              --out preview-links.json
+          }; then
+            echo "Couldn't map changed pages; skipping the preview-links comment."
+            rm -f preview-links.json
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
           name: preview-links
           path: preview-links.json
+          if-no-files-found: ignore
           retention-days: 1
