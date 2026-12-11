@@ -4,7 +4,7 @@ title: "Machine configuration"
 weight: 10
 layout: "docs"
 type: "docs"
-description: "Understand the JSON configuration that defines your machine's components, and how to edit it."
+description: "Understand the JSON configuration that defines your machine's components and services, and how to edit it."
 capabilities: ["machine-config"]
 diataxis: explanation
 date: "2025-03-07"
@@ -13,9 +13,9 @@ aliases:
   - /hardware/configure-components/
 ---
 
-When you add components through the Viam app, you're building a JSON
-configuration that tells `viam-server` what hardware is attached and how to
-talk to it. Understanding this configuration structure helps you work faster.
+When you add components and services through the Viam app, you're building a
+JSON configuration that tells `viam-server` what hardware is attached and how
+to talk to it. Understanding this configuration structure helps you work faster.
 You can edit JSON directly, copy configurations between machines, and debug
 issues by reading the raw config.
 
@@ -24,15 +24,15 @@ issues by reading the raw config.
 Every component and service in your machine's configuration is a JSON block
 with these fields:
 
-| Field        | What it does                                                                                                                                                                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `name`       | A name for this resource, unique across the machine ([details](/hardware/configure-hardware/#resource-names)). Your code references the resource by this name.                                              |
-| `api`        | The resource type, in the form `rdk:component:<type>` or `rdk:service:<type>` (for example, `rdk:component:arm`). For a [composite model](/build-modules/composite-models/), any one of the APIs it serves. |
-| `model`      | The specific implementation, in the form `namespace:family:name` (for example, `viam:ufactory:xArm6`). Built-in models use `rdk:builtin:name` (for example, `rdk:builtin:gpio`).                            |
-| `attributes` | Model-specific settings, such as how to connect to hardware and how the resource should behave.                                                                                                             |
-| `depends_on` | Other resources this one requires (for example, a motor depends on a board).                                                                                                                                |
-| `frame`      | Optional spatial relationship to a parent frame, used by the motion service.                                                                                                                                |
-| `ui_folder`  | Optional. Puts the resource in a folder in the builder sidebar, for example `{ "name": "hardware" }`. Display only: `viam-server` ignores it.                                                               |
+| Field        | Required | What it does                                                                                                                                                                                                |
+| ------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`       | Yes      | A name for this resource, unique across the machine ([details](/hardware/configure-hardware/#resource-names)). Your code references the resource by this name.                                              |
+| `api`        | Yes      | The resource type, in the form `rdk:component:<type>` or `rdk:service:<type>` (for example, `rdk:component:arm`). For a [composite model](/build-modules/composite-models/), any one of the APIs it serves. |
+| `model`      | Yes      | The specific implementation, in the form `namespace:family:name` (for example, `viam:ufactory:xArm6`). Built-in models use `rdk:builtin:name` (for example, `rdk:builtin:gpio`).                            |
+| `attributes` | No       | Model-specific settings, such as how to connect to hardware and how the resource should behave. Many models require certain attributes.                                                                     |
+| `depends_on` | No       | Other resources this one requires (for example, a motor depends on a board).                                                                                                                                |
+| `frame`      | No       | Spatial relationship to a parent frame, used by the motion service.                                                                                                                                         |
+| `ui_folder`  | No       | Puts the resource in a folder in the **Resources** sidebar, for example `{ "name": "hardware" }`. Display only: `viam-server` ignores it.                                                                   |
 
 ### Example: a motor controlled by a board
 
