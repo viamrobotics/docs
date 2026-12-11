@@ -143,6 +143,55 @@ Historical data stays associated with the original location.
 
 To give another organization access to a location, see [Share a location with an organization](/organization/access/#share-a-location-with-an-organization).
 
+### Move a machine to a different organization
+
+You can't move a machine from one organization to another, even if you own both.
+
+If people in the other organization need to work with the machine, [share its location](/organization/access/#share-a-location-with-an-organization) with that organization instead.
+Owners of the other organization get the **Owner** role on the shared location, operators get the **Operator** role, and members get no access.
+See [Role-based access control](/organization/rbac/) for what each role can do.
+To let someone call only some of a machine's API methods, invite them to your organization with the **Member** role and define an [access policy](/organization/fine-grained-permissions/).
+
+To run the same hardware in another organization, create a new machine there, copy the configuration, and switch the computer that runs the machine over to the new machine's credentials:
+
+1. Check what the configuration depends on.
+   Machines in the target organization can't use private modules, private ML models, or private fragments from the original organization, or API keys and other credentials issued for it.
+   Make those modules, models, and fragments public or unlisted, or add equivalents to the target organization.
+   Making a module, model, or fragment public or unlisted requires the original organization to have a public namespace, which you set in the organization's **Settings**.
+   Create any API keys the configuration needs in the target organization.
+1. In the target organization, [create a new machine](/set-up-a-machine/first-machine/#1-create-a-machine-in-the-viam-app).
+1. Copy the configuration.
+   On the original machine's **CONFIGURE** tab, switch to [JSON mode](/hardware/machine-configuration/#editing-configuration), copy the configuration, and paste it into the new machine's JSON mode.
+1. In the new machine's configuration, replace the private resources and credentials you found in the first step.
+1. On the computer that runs the machine, replace its cloud credentials.
+   This step assumes a Linux computer running `viam-agent`.
+   At the top of the new machine's page, click the status dropdown, which shows **Awaiting setup** until the machine connects, copy the **Machine cloud credentials**, and save them to <FILE>/etc/viam.json</FILE>, replacing the existing file.
+   Then restart `viam-agent`:
+
+   ```sh {class="command-line" data-prompt="$"}
+   sudo systemctl restart viam-agent
+   ```
+
+If the machine has more than one part, repeat steps 3 to 5 for each part.
+
+When the new machine shows as online, the original machine has no computer connected to it.
+You can keep it or delete it.
+
+{{< alert title="Caution" color="caution" >}}
+Deleting the original machine keeps its synced data in the original organization, unless its data management service sets [`delete_data_on_part_deletion`](/data/reference/#platform-managed-service-settings) to `true`.
+In that case, deleting the machine also deletes all of its data in the cloud.
+{{< /alert >}}
+
+#### What happens to the machine's data
+
+Data the original machine synced, including datasets and sequences built from it, stays in the original organization.
+To use it in the target organization, [export it](/data/export-data/), then upload it to the new machine with [`BinaryDataCaptureUpload`](/reference/apis/data-client/#binarydatacaptureupload) or [`TabularDataCaptureUpload`](/reference/apis/data-client/#tabulardatacaptureupload).
+Pass each file's original component name, method name, and capture times from the export's metadata, so the data appears under **Images** or **Sensors** and you can filter it, add it to datasets, and build sequences over it.
+Then rebuild any datasets, and [create sequences over the uploaded data](/data/sequences/#from-existing-data) to recreate any sequences.
+
+Data captured on the computer that hasn't synced yet uploads to the target organization as the new machine's data.
+For example, readings captured while the computer was offline, before you replaced its credentials, sync to the new machine once it's back online.
+
 ## Your account
 
 ### Create an account and log in
@@ -223,7 +272,8 @@ See [Rename an organization](#rename-an-organization).
 
 No.
 You can only move a machine to a different location within the same organization.
-To transfer a machine to another organization, you would need to set up a new machine in the target organization and reconfigure it.
+To run the same hardware in another organization, set up a new machine there.
+See [Move a machine to a different organization](#move-a-machine-to-a-different-organization).
 
 ## Next steps
 
