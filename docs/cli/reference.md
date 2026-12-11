@@ -3154,6 +3154,36 @@ viam resource update --part=<part> --resource-name=<resource-name> --config=<jso
 | `--location` | Location ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
 | `--machine` | Machine ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
 
+## `skills`
+
+The `skills` command installs the `using-viam` skill, which teaches AI coding agents how to use Viam and the `viam` CLI.
+It is the same skill the [Viam MCP server](/reference/mcp/#skills) serves.
+
+```sh {class="command-line" data-prompt="$"}
+# install the skill for the coding agents in your home directory
+viam skills install
+
+# install into another agent's skills folder, or a project's
+viam skills install --dir=./.claude/skills
+```
+
+Without `--dir`, `skills install` writes the skill to the skills folder of each agent it finds in your home directory:
+
+- <file>~/.claude/skills/using-viam</file> for Claude Code, when <file>~/.claude</file> exists.
+- <file>~/.agents/skills/using-viam</file> for agents that read the shared folder, such as Codex, Gemini CLI, Copilot CLI, and Cursor, when any of <file>~/.agents</file>, <file>~/.codex</file>, <file>~/.gemini</file>, <file>~/.copilot</file>, or <file>~/.cursor</file> exists.
+
+If it finds none of those folders, the command fails and asks you to pass `--dir`.
+An earlier copy of the skill in the same folder is replaced, and later CLI versions refresh the copies they installed.
+
+After a command succeeds in an interactive terminal, the CLI asks once whether to install the skill for the agents it finds.
+It records your answer in <file>~/.viam/cli_skills.json</file> and doesn't ask again.
+The global `--quiet` flag skips the question.
+
+<!-- prettier-ignore -->
+| Argument | Description | Required? |
+| -------- | ----------- | --------- |
+| `--dir` | Skills folder to install into instead of the detected agents' folders. The skill goes in `<dir>/using-viam`. | Optional |
+
 ## `train`
 
 Use a training script to train an ML model on data.
