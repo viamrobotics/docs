@@ -30,18 +30,24 @@
 | `add_fragment_config_item` | Write |
 | `add_machine_config_item` | Write |
 | `add_sequences_to_dataset` | Write |
+| `begin_package_upload` | Write |
 | `create_dataset` | Write |
 | `create_fragment` | Write |
 | `create_fragment_inline_module` | Write |
 | `create_machine` | Write |
 | `create_machine_inline_module` | Write |
 | `edit_inline_module_code` | Write |
+| `finalize_package_upload` | Write |
 | `start_simulation` | Write |
 | `update_inline_module_code` | Write |
 | `cancel_training_job` | Write (destructive) |
 | `delete_dataset` | Write (destructive) |
+| `delete_api_key` | Write (destructive) |
 | `delete_fragment_config_item` | Write (destructive) |
+| `delete_location` | Write (destructive) |
+| `delete_machine` | Write (destructive) |
 | `delete_machine_config_item` | Write (destructive) |
+| `delete_part` | Write (destructive) |
 | `delete_sequences` | Write (destructive) |
 | `remove_favorite_machine` | Write (destructive) |
 | `remove_sequences_from_dataset` | Write (destructive) |
