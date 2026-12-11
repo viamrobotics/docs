@@ -24,7 +24,7 @@ When a machine's config lists a file item in its `packages` list, `viam-server` 
 Attributes refer to the unpacked folder with the placeholder `${packages.archive.<name>}`, where `<name>` is the package's `name` in the config.
 `viam-server` replaces the placeholder with the folder's path on that machine, so the same config works on every machine that uses it.
 
-Every `archive` package is a file item, whether you upload it in the Viam app, with the CLI, or through the API.
+Every `archive` package is a file item, whether you upload it in the Viam app, with the CLI, or through the API, as long as no other registry item in your organization uses its name.
 
 ## Prerequisites {#prerequisites}
 
@@ -68,6 +68,9 @@ Uploads from the browser are limited to 100 MB; use the CLI for larger files.
    ```
 
 The first upload under a name creates a private file item, and each later upload under that name adds a version to it.
+Use a name that no other registry item in your organization uses, such as a module or ML model.
+If the name is taken, the upload still succeeds but doesn't create a file item, and the files don't appear on the **FILES** tab.
+Upload the archive again under an unused name.
 For every flag, see [`packages upload`](/cli/reference/#packages-upload).
 
 {{% /tab %}}
@@ -139,7 +142,7 @@ On the file item's card, choose which versions the machine uses, the same way yo
 | **Latest** | `latest` | The highest version without a prerelease suffix. This is the default. |
 | **Latest with Prerelease** | `latest-with-prerelease` | The highest version, including prereleases. |
 
-With any option other than an exact version, the machine picks up a new matching version when you upload it, and resources that use the files reconfigure.
+With any option other than an exact version, the machine picks up a new matching version on its next config sync after you upload it, and resources that use the files reconfigure.
 Pin an exact version when the files must not change under running code.
 To control when machines pick up new versions, see [Manage versions](/fleet/manage-versions/).
 
@@ -152,7 +155,7 @@ To control when machines pick up new versions, see [Manage versions](/fleet/mana
 1. Keep the suggested **Version**, the next patch version, or enter a higher one.
 1. Click **Upload version**.
 
-Machines that follow new versions download it on their next config sync.
+Each machine that follows new versions downloads the new version on its next config sync.
 For machines pinned to an exact version, change the version on the file item's card, or in the fragment, and save.
 
 ## Delete files {#delete-files}

@@ -85,6 +85,7 @@ The archive doesn't pass through the MCP connection: the AI assistant uploads it
 
 1. `begin_package_upload` takes the organization ID, the package's name, version, and type, and the archive's exact size in bytes, up to 5 GiB.
    The version can't be `latest`, and a file's version must be a semantic version, such as `1.0.0`.
+   For a file, use a name that no other registry item in the organization uses; otherwise the upload creates no file item.
    It returns a signed upload URL, the headers to send with it, and an `upload_token`.
    The URL expires after 15 minutes.
 1. The assistant sends the archive to the URL in a `PUT` request with those headers.
