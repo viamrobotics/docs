@@ -1180,6 +1180,7 @@ viam machines part restart --machine=<machine id> --part=<part id>
 viam machines part history --part=<part id> [--start=<timestamp>] [--end=<timestamp>] [--count=<n>]
 viam machines part config --part=<part id> [--at=<timestamp>]
 viam machines part cp --part=<part id> <file name> machine:/path/to/file
+viam machines part visualize --part=<part id> [--app-version=<version>] [--update]
 viam machines part add-job --part=<part id> [--config=<json or path>]
 viam machines part update-job --part=<part id> --name=<job name> --config=<json or path>
 viam machines part delete-job --part=<part id> --name=<job name>
@@ -1536,6 +1537,35 @@ viam machines part tunnel --part=123 --destination-port=1111 --local-port=2222 \
 | `--address` | Machine FQDN to dial directly. Requires `--key-id` and `--key`. | Optional |
 | `--key-id` | ID of the machine API key. Requires `--address` and `--key`. | Optional |
 | `--key` | Value of the machine API key. Requires `--address` and `--key-id`. | Optional |
+
+### `machines part visualize`
+
+Open the [Viam Visualizer desktop app](/visualization/viam-visualization/) connected to a machine part, signed in with your CLI login.
+The alias is `viz`.
+
+The CLI finds the app through `--app-path`, then the `VIAM_VISUALIZER_PATH` environment variable, then its own cache in <file>~/.viam/visualizer/</file>.
+If the cache is empty, the first run downloads the latest release from GitHub and checks it against the release's checksums.
+The command stays in the foreground while the app is open; <kbd>Ctrl+C</kbd> closes the app.
+There is no build for Linux or Windows on arm64.
+
+```sh {class="command-line" data-prompt="$"}
+# open the visualizer on a part
+viam machines part visualize --part=123
+
+# install a newer release first, if there is one
+viam machines part visualize --part=123 --update
+```
+
+<!-- prettier-ignore -->
+| Argument | Description | Required? |
+| -------- | ----------- | --------- |
+| `--part` | Part ID or name for which the command is being issued. | **Required** |
+| `--organization` | Organization ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--location` | Location ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--machine` | Machine ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--app-path` | Path to the Viam Visualizer app bundle or binary. Overrides `VIAM_VISUALIZER_PATH`. | Optional |
+| `--app-version` | Viam Visualizer release to install and open, for example `2.8.2`. Default: the latest release. | Optional |
+| `--update` | Check for a newer Viam Visualizer release and install it before opening. Default: `false`. | Optional |
 
 ### `machines part get-ftdc`
 
@@ -2890,7 +2920,7 @@ viam packages upload --path=./the_package.tar.gz --org-id=123 --name=MyMLModel -
 | `--path` | The path to the package for upload. Executable or zipped tar with the `.tar.gz` extension. | **Required** |
 | `--org-id` | The organization ID of the package. | **Required** |
 | `--name` | The name of the package. | **Required** |
-| `--version` | The version of the package or `latest`. | **Required** |
+| `--version` | The version of the package or `latest`. For `--type=archive`, use a semantic version such as `1.0.0`. Other versions fail with `file versions must be semantic versions, such as 1.2.3`. | **Required** |
 | `--type` | The type of the package: `ml_model`, `archive`, `module`, `slam_map`, or `unspecified`. | **Required** |
 | `--model-framework` | The framework for an uploaded `ml_model`. Valid options: `unspecified`, `tflite`, `tensorflow`, `pytorch`, `onnx`, or `registry`. | Required if `--type=ml_model` |
 | `--module-resource` | A module resource to deploy with the ML model, as a model triple (`namespace:module:model`). Repeat the flag for each resource. Required if `--model-framework=registry`, and not allowed with any other framework. | Optional |
@@ -3153,6 +3183,36 @@ viam resource update --part=<part> --resource-name=<resource-name> --config=<jso
 | `--organization` | Organization ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
 | `--location` | Location ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
 | `--machine` | Machine ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+
+## `skills`
+
+The `skills` command installs the `using-viam` skill, which teaches AI coding agents how to use Viam and the `viam` CLI.
+It is the same skill the [Viam MCP server](/reference/mcp/#skills) serves.
+
+```sh {class="command-line" data-prompt="$"}
+# install the skill for the coding agents in your home directory
+viam skills install
+
+# install into another agent's skills folder, or a project's
+viam skills install --dir=./.claude/skills
+```
+
+Without `--dir`, `skills install` writes the skill to the skills folder of each agent it finds in your home directory:
+
+- <file>~/.claude/skills/using-viam</file> for Claude Code, when <file>~/.claude</file> exists.
+- <file>~/.agents/skills/using-viam</file> for agents that read the shared folder, such as Codex, Gemini CLI, Copilot CLI, and Cursor, when any of <file>~/.agents</file>, <file>~/.codex</file>, <file>~/.gemini</file>, <file>~/.copilot</file>, or <file>~/.cursor</file> exists.
+
+If it finds none of those folders, the command fails and asks you to pass `--dir`.
+An earlier copy of the skill in the same folder is replaced, and later CLI versions refresh the copies they installed.
+
+After a command succeeds in an interactive terminal, the CLI asks once whether to install the skill for the agents it finds.
+It records your answer in <file>~/.viam/cli_skills.json</file> and doesn't ask again.
+The global `--quiet` flag skips the question.
+
+<!-- prettier-ignore -->
+| Argument | Description | Required? |
+| -------- | ----------- | --------- |
+| `--dir` | Skills folder to install into instead of the detected agents' folders. The skill goes in `<dir>/using-viam`. | Optional |
 
 ## `train`
 
