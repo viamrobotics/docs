@@ -108,7 +108,7 @@ Not every model takes a mesh:
 | Model | Simple shapes | Mesh |
 | --- | --- | --- |
 | MuJoCo `obstacle` | Box, sphere, or capsule | STL, OBJ, or PLY file |
-| Isaac Sim `obstacle` | Box, sphere, or capsule | No |
+| Isaac Sim `obstacle` | Box, sphere, or capsule | No; the 0.0.8-rc1 prerelease adds STL, OBJ, or PLY files |
 | `rdk:builtin:obstacle` | Box, sphere, capsule, or, with `viam-server` v1.18.0 or later, cylinder; one or more per obstacle | Binary STL or PLY, inlined in the config; see [geometry types](/motion-planning/obstacles/overview/#geometry-types) |
 | MuJoCo world's `import_geometry` | Box, sphere, or capsule | No; it skips mesh geometries |
 | MuJoCo prop | Cube, sphere, cylinder, or capsule | STL, OBJ, or PLY file |
@@ -126,7 +126,7 @@ Prefer boxes and capsules to detailed meshes: they load and plan faster.
 {{% tab name="MuJoCo" %}}
 
 Add a `viam-labs:mujoco-sim:obstacle` component.
-Its shape is the frame's `geometry`, in millimeters, or a `mesh` file, and MuJoCo simulates the same shape that the frame system holds, so you configure it once:
+Its shape is either the frame's `geometry`, in millimeters, or a `mesh` file, read in meters, and MuJoCo simulates the same shape that the frame system holds, so you configure it once:
 
 ```json
 {
@@ -173,7 +173,8 @@ This example uses the bin mesh that comes with the module:
 - **Shape the planner sees:** MuJoCo splits the mesh into convex pieces, and the motion planner avoids each piece, so the arm can still reach into the bin's open top.
   This needs `viam-server` v1.14.0 or later; earlier versions plan around only the first piece.
 - **Load time:** splitting a detailed mesh can take seconds to minutes the first time, and the module caches the result.
-  If it takes longer than `viam-server` allows a resource to configure, about a minute by default, the obstacle has no geometry and the motion planner plans straight through it.
+  If it takes longer than `viam-server` allows a resource to configure, two minutes by default, the obstacle fails to configure.
+  To allow longer, set [`VIAM_RESOURCE_CONFIGURATION_TIMEOUT`](/reference/viam-server/#environment-variables).
   Reduce a CAD mesh to a few thousand triangles before you use it.
 
 If the machine already has obstacle components from another module, such as `rdk:builtin:obstacle`, list their names in the world's `import_geometry` attribute instead of adding them again.
@@ -215,7 +216,10 @@ Save the config.
 The obstacle appears on the **3D SCENE** tab and in camera images without a [reload](#reload-the-scene-after-you-edit-it).
 See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim#obstacle-attributes) for friction and material attributes.
 
-The Isaac Sim `obstacle` model takes one box, sphere, or capsule, not a mesh, and it doesn't import obstacle components from other modules, such as `rdk:builtin:obstacle`.
+Version 0.0.8-rc1, a prerelease, adds a `mesh` attribute that takes an STL, OBJ, or PLY file in place of the frame's `geometry`.
+To use it, set the module's version to `0.0.8-rc1`, and see [mesh obstacles](https://github.com/viam-modules/viam-isaac-sim#mesh-obstacles) in the module's repository.
+
+In version 0.0.7, the Isaac Sim `obstacle` model takes one box, sphere, or capsule, not a mesh, and it doesn't import obstacle components from other modules, such as `rdk:builtin:obstacle`.
 For any other obstacle, such as a bin or a component the machine already has, use two entries with the same shape in the same place:
 
 - A **fixed prop** puts the shape in the simulator, so cameras see it and objects collide with it.
