@@ -93,10 +93,29 @@ A simulated cell holds two kinds of objects, and they reach different parts of V
 | --- | --- | --- |
 | Camera images | Yes | Yes |
 | **3D SCENE** tab | Yes | With a world state store |
-| Motion planner avoids it | Yes | No |
+| Motion planner avoids it | Yes | Only if you [pass it to each move](#plan-around-props) |
 | Moves | Never | With physics, `reset`, and `set_prop_pose` |
 
 If the arm must plan around something, make it an obstacle, not a fixed prop.
+
+### Shapes each model takes {#shapes-each-model-takes}
+
+Simple shapes are boxes, spheres, and capsules.
+A complex shape, such as a bin, a bracket, or a part from CAD, is a mesh file.
+Not every model takes a mesh:
+
+<!-- prettier-ignore -->
+| Model | Simple shapes | Mesh |
+| --- | --- | --- |
+| MuJoCo `obstacle` | Box, sphere, or capsule | STL, OBJ, or PLY file |
+| Isaac Sim `obstacle` | Box, sphere, or capsule | No |
+| `rdk:builtin:obstacle` | Box, sphere, capsule, or, with `viam-server` v1.18.0 or later, cylinder; one or more per obstacle | Binary STL or PLY, inlined in the config; see [geometry types](/motion-planning/obstacles/overview/#geometry-types) |
+| MuJoCo world's `import_geometry` | Box, sphere, or capsule | No; it skips mesh geometries |
+| MuJoCo prop | Cube, sphere, cylinder, or capsule | STL, OBJ, or PLY file |
+| Isaac Sim prop | Cube | USD file |
+
+A complex fixed obstacle takes one component in MuJoCo, and two entries in Isaac Sim: a fixed `usd` prop for the simulation and an `rdk:builtin:obstacle` for the planner.
+See [Add obstacles](#add-obstacles).
 
 ## Add obstacles {#add-obstacles}
 
@@ -107,7 +126,7 @@ Prefer boxes and capsules to detailed meshes: they load and plan faster.
 {{% tab name="MuJoCo" %}}
 
 Add a `viam-labs:mujoco-sim:obstacle` component.
-Its shape is the frame's `geometry` or a `mesh` file, in millimeters, and MuJoCo simulates the same shape that the frame system holds, so you configure it once:
+Its shape is the frame's `geometry`, in millimeters, or a `mesh` file, and MuJoCo simulates the same shape that the frame system holds, so you configure it once:
 
 ```json
 {
@@ -126,6 +145,37 @@ Its shape is the frame's `geometry` or a `mesh` file, in millimeters, and MuJoCo
 The frame's parent must be `world`.
 A geometry is a `box`, `sphere`, or `capsule`; for a round post, use a capsule.
 
+For another shape, such as a bin, give the frame no geometry and set the `mesh` attribute to an STL, OBJ, or PLY file instead.
+This example uses the bin mesh that comes with the module:
+
+```json
+{
+  "name": "bin",
+  "api": "rdk:component:generic",
+  "model": "viam-labs:mujoco-sim:obstacle",
+  "frame": {
+    "parent": "world",
+    "translation": { "x": 320, "y": -220, "z": 0 }
+  },
+  "attributes": {
+    "world": "sim-world",
+    "mesh": "meshes/bin.stl",
+    "color": [0.3, 0.5, 0.8]
+  }
+}
+```
+
+- **File:** an absolute path on the machine, a path inside the module's `assets` folder like this one, or an `https` URL.
+  To package your own mesh with the machine's config, see [Simulate hardware the simulator doesn't include](/simulate/add-a-robot-model/).
+- **Units and origin:** the module reads the file's vertices in meters.
+  For a file in millimeters, add `"scale": 0.001`.
+  The mesh's origin sits at the frame's origin; the bundled bin's origin is the center of its underside.
+- **Shape the planner sees:** MuJoCo splits the mesh into convex pieces, and the motion planner avoids each piece, so the arm can still reach into the bin's open top.
+  This needs `viam-server` v1.14.0 or later; earlier versions plan around only the first piece.
+- **Load time:** splitting a detailed mesh can take seconds to minutes the first time, and the module caches the result.
+  If it takes longer than `viam-server` allows a resource to configure, about a minute by default, the obstacle has no geometry and the motion planner plans straight through it.
+  Reduce a CAD mesh to a few thousand triangles before you use it.
+
 If the machine already has obstacle components from another module, such as `rdk:builtin:obstacle`, list their names in the world's `import_geometry` attribute instead of adding them again.
 MuJoCo adds each one's boxes, spheres, and capsules to the simulation, gray in camera images:
 
@@ -140,13 +190,43 @@ See the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-si
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-Isaac Sim has no obstacle component, so an obstacle takes two entries with the same shape in the same place:
+Add a `viam-labs:isaac-sim:obstacle` component.
+It needs version 0.0.7 or later of the Isaac Sim module.
+Its shape is the frame's `geometry`, in millimeters, and Isaac Sim adds the same shape to the scene as a fixed collider, so you configure it once:
+
+```json
+{
+  "name": "fixture",
+  "api": "rdk:component:generic",
+  "model": "viam-labs:isaac-sim:obstacle",
+  "frame": {
+    "parent": "world",
+    "translation": { "x": 450, "y": 250, "z": 75 },
+    "geometry": { "type": "box", "x": 200, "y": 300, "z": 150 }
+  },
+  "attributes": { "world": "sim-world", "color": [0.6, 0.5, 0.4] }
+}
+```
+
+The frame's parent must be `world`.
+A geometry is a `box`, `sphere`, or `capsule`; for a round post, use a capsule.
+
+Save the config.
+The obstacle appears on the **3D SCENE** tab and in camera images without a [reload](#reload-the-scene-after-you-edit-it).
+See the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim#obstacle-attributes) for friction and material attributes.
+
+The Isaac Sim `obstacle` model takes one box, sphere, or capsule, not a mesh, and it doesn't import obstacle components from other modules, such as `rdk:builtin:obstacle`.
+For any other obstacle, such as a bin or a component the machine already has, use two entries with the same shape in the same place:
 
 - A **fixed prop** puts the shape in the simulator, so cameras see it and objects collide with it.
+  A `usd` prop loads a detailed shape from a USD file.
 - An **`rdk:builtin:obstacle` component** puts the shape in the frame system, so it appears on the **3D SCENE** tab and the motion planner avoids it.
   It needs `viam-server` v1.12.0 or later.
+  Give it boxes, spheres, or capsules that cover the prop's shape.
 
-1. Add the obstacle component, with its pose and size in millimeters.
+For example, to pair a box:
+
+1. Add the obstacle component, with its pose and size in millimeters, or keep the one the machine already has.
    A box's frame is at its center:
 
    ```json
@@ -300,6 +380,57 @@ To leave a prop out, such as the fixed prop half of an [obstacle](#add-obstacles
 Save the config.
 The props appear on the **3D SCENE** tab, and move there as they move in the simulation.
 For every store attribute, see the [MuJoCo module's repository](https://github.com/viam-labs/viam-mujoco-sim) or the [Isaac Sim module's repository](https://github.com/viam-modules/viam-isaac-sim#world-state-store).
+
+## Plan around props that move {#plan-around-props}
+
+The motion planner never reads the world state store, so it plans straight through props.
+When the arm must avoid a prop that moves, such as a tote that a conveyor or another arm brings in, pass the prop to the motion request yourself, in its `WorldState`.
+A `WorldState` applies only to the request it's in, and the prop can move between requests, so read its shape and pose again before each move.
+
+The world state store already holds each prop's current shape and pose, so read them from there:
+
+1. [Add a world state store](#show-props-on-the-3d-scene-tab).
+1. Before each move, read the props the arm must avoid from the store, and pass them in the move's `world_state` as transforms:
+
+   ```python
+   from viam.proto.common import WorldState
+   from viam.services.motion import MotionClient
+   from viam.services.worldstatestore import WorldStateStoreClient
+
+
+   async def prop_transforms(store, names):
+       """The named props' current shapes and poses, from the world state store."""
+       transforms = []
+       for uuid in await store.list_uuids():
+           transform = await store.get_transform(uuid)
+           if transform.reference_frame in names:
+               transforms.append(transform)
+       return transforms
+
+
+   store = WorldStateStoreClient.from_robot(machine, "<store-name>")
+   motion = MotionClient.from_robot(machine, "builtin")
+   transforms = await prop_transforms(store, {"tote"})
+   await motion.move(
+       component_name="pick-gripper",
+       destination=goal,
+       world_state=WorldState(transforms=transforms),
+   )
+   ```
+
+   `<store-name>` is `world-state` in MuJoCo, or `world_state_store` in Isaac Sim, as [Show props on the 3D SCENE tab](#show-props-on-the-3d-scene-tab) names them.
+   Each store entry is named after its prop and carries its shape, so the planner adds the shape at the prop's pose for this one request.
+
+The planner then refuses a path through the prop, and names it in the error, such as `violation between pick-gripper:gripper_lite_body_c and tote_origin`.
+The shape it avoids is the one the store holds:
+
+- **MuJoCo:** a mesh prop's own shape, as the convex pieces the module splits it into, or a simple prop's exact shape.
+  The store leaves out fixed props.
+- **Isaac Sim:** a box around a `usd` prop, or the shape in the prop's `collider` attribute; a `cube` prop's exact box.
+  With the world's `world_state_render` set to `"both"`, the store also holds a `usd` prop's mesh, as `<prop>_visual`, for the **3D SCENE** tab; `prop_transforms` leaves it out, because its name differs from the prop's.
+
+Leave out a prop the gripper holds: it touches the gripper, so the planner finds no path.
+To move a held object without hitting other obstacles, [attach it to the gripper](/motion-planning/obstacles/attach-detach-geometries/) instead.
 
 ## Add cameras {#add-cameras}
 
