@@ -4,7 +4,7 @@ title: "3D scene controls and settings"
 weight: 90
 layout: "docs"
 type: "docs"
-description: "Navigation, where to find keyboard shortcuts, Details panel fields and the configuration they map to, scene export, and importable files for the 3D scene."
+description: "Navigation, where to find keyboard shortcuts, Details panel fields and the configuration they map to, scene export, and the files and folders you can import into the 3D scene."
 capabilities: ["scene-3d"]
 diataxis: reference
 ---
@@ -85,13 +85,18 @@ see [Export a scene for simulation](/visualization/viam-visualization/#export-a-
 
 ## Import files
 
-Drag a file onto the viewport to add it to the scene:
+Drag a file, or a folder of files, onto the viewport to add it to the scene:
 
-| File type                | Loads as                                                                                                                                                                                                                                                                       |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `.pcd`                   | A point cloud                                                                                                                                                                                                                                                                  |
-| `.ply`                   | A triangle mesh. A `.ply` file that holds only points draws as triangles, not points, so convert point clouds to `.pcd` first.                                                                                                                                                 |
-| `.json`, `.pb`, `.pb.gz` | A scene snapshot. The file name must start with `visualization_snapshot`, or the scene rejects it as an unsupported file type. A snapshot can also set the camera's starting view. See [Viam Visualization](/visualization/viam-visualization/#save-and-load-scene-snapshots). |
+| File type                        | Loads as                                                                                                                                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `.pcd`                           | A point cloud                                                                                                                                                                                                                                                                  |
+| `.ply`                           | A triangle mesh. A `.ply` file that holds only points draws as triangles, not points, so convert point clouds to `.pcd` first.                                                                                                                                                 |
+| `.stl`                           | A triangle mesh                                                                                                                                                                                                                                                                |
+| `.glb`, `.gltf`                  | A glTF model, with its materials and textures. A `.gltf` that keeps its buffers and textures in separate files needs them in the same drop, so drop its whole folder. A missing buffer fails the load; a missing texture loads the model without it, with a warning.           |
+| `.urdf`, or a folder holding one | A robot's visual geometry, with every joint at zero. It is for display only: the robot has no joint controls or kinematics. Its `.stl` and `.dae` meshes load from the same drop, so drop the robot description's whole folder.                                                |
+| `.json`, `.pb`, `.pb.gz`         | A scene snapshot. The file name must start with `visualization_snapshot`, or the scene rejects it as an unsupported file type. A snapshot can also set the camera's starting view. See [Viam Visualization](/visualization/viam-visualization/#save-and-load-scene-snapshots). |
+
+A dropped folder without a `.urdf` loads each supported file in it on its own and skips the rest.
 
 Imported files are placed relative to the world frame.
 
