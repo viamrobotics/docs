@@ -1560,9 +1560,9 @@ viam machines part visualize --part=123 --update
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
 | `--part` | Part ID or name for which the command is being issued. | **Required** |
-| `--organization` | Organization ID or name that the part belongs to. Use with a part name. | Optional |
-| `--location` | Location ID or name that the part belongs to. Use with a part name. | Optional |
-| `--machine` | Machine ID or name that the part belongs to. Use with a part name. | Optional |
+| `--organization` | Organization ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--location` | Location ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
+| `--machine` | Machine ID or name. Required when using a name (rather than ID) to identify the part. | Optional |
 | `--app-path` | Path to the Viam Visualizer app bundle or binary. Overrides `VIAM_VISUALIZER_PATH`. | Optional |
 | `--app-version` | Viam Visualizer release to install and open, for example `2.8.2`. Default: the latest release. | Optional |
 | `--update` | Check for a newer Viam Visualizer release and install it before opening. Default: `false`. | Optional |
