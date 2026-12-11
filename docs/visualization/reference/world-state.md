@@ -59,4 +59,6 @@ table or a wall, configure it as frame geometry, and both the planner and the sc
 For something that changes at runtime, such as a detected object, put it in a `WorldState`
 for the planner to avoid, and publish it to a world state store service if you also want to
 see it. A `WorldState`'s obstacles never appear in the live scene, but a saved plan records
-them, and [Replay mode](/visualization/3d-scene/replay-mode/) draws them.
+them, and [Replay mode](/visualization/3d-scene/replay-mode/) draws them. For which place
+suits which kind of object, see
+[Choose a place for an object's geometry](/motion-planning/obstacles/overview/#choose-a-place-for-an-objects-geometry).
