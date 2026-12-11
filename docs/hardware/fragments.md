@@ -18,8 +18,8 @@ set up the next machine.
 A **fragment** captures a working hardware configuration so you don't repeat
 that work. Define the configuration once, including components, attributes,
 and spatial relationships, then apply it to every machine that uses the same
-hardware. When you update the fragment, every machine gets the update
-automatically on its next config sync.
+hardware. When you update the fragment, every machine that tracks its latest
+version gets the update automatically on its next config sync.
 
 ## Use existing fragments
 
@@ -39,8 +39,9 @@ fragment so you can reuse it:
 1. Go to your organization's
    [FRAGMENTS page](https://app.viam.com/fragments) in the Viam app.
 2. Create a new fragment.
-3. Add the components and their attributes. You can copy JSON from a working
-   machine's configuration to get started.
+3. Add the components and their attributes. To start from a machine you
+   already have working, see
+   [Go from a prototype to a fleet](/fleet/reuse-configuration/#go-from-a-prototype-to-a-fleet).
 
 The next time you build a machine with the same hardware, you can add the
 fragment instead of configuring each component from scratch.
@@ -79,7 +80,22 @@ See [Reuse machine configuration](/fleet/reuse-configuration/) for the full vari
 
 When you add a fragment to a machine, its configuration merges with the
 machine's own configuration. If you update the fragment later, every machine
-using it gets the update automatically on its next config sync.
+that tracks its [latest version](/fleet/reuse-configuration/#version-and-tag-fragments-for-staged-rollouts)
+gets the update automatically on its next config sync.
+
+The merge happens in Viam's cloud, not on the machine. When a machine fetches
+its configuration, Viam loads each fragment the machine uses at its pinned
+version, fills in the machine's variable values, applies any prefixes and
+overrides, and combines the result with the machine's own settings. Lists such
+as `components` and `modules` are combined, and where both set the same value,
+the machine's own setting wins. `viam-server` receives one ordinary
+configuration and never sees the fragment itself, so its logs and resource
+status refer to resource names, not fragments. To see which fragment a
+resource came from, use the Viam app or the part's **View debug
+configuration**.
+
+If Viam can't build the configuration, for example because a variable has no
+value, the machine keeps running its last good configuration.
 
 ## Contribute to the community
 

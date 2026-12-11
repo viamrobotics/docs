@@ -2,7 +2,7 @@
 title: Fragment
 capabilities: ["glossary", "docs"]
 id: fragment
-full_link: /manage/fleet/reuse-configuration/
+full_link: /fleet/reuse-configuration/
 short_description: A reusable configuration block that you can share across multiple machines.
 aliases:
   - /dev/reference/glossary/fragment/
