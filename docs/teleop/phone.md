@@ -4,7 +4,7 @@ title: "Teleoperate an arm with your phone"
 weight: 35
 layout: "docs"
 type: "docs"
-description: "Move an arm and its gripper by moving your phone, with the Viam mobile app's arm controller."
+description: "Move an arm and its gripper by moving your phone or your hands, with the Viam mobile app's arm controller."
 capabilities: ["teleop", "mobile-app"]
 diataxis: how-to
 date: "2026-12-02"
@@ -14,10 +14,14 @@ Use the Viam mobile app's arm controller to move an arm by moving your phone.
 While you hold the control area, the arm follows your phone's movement and turning; let go and it stops.
 If the arm has a gripper, you can open and close it from the same screen.
 
+On an iPhone with a TrueDepth front camera, the arm controller can follow your hand instead, or both hands with one arm each.
+See [Control the arm with your hands](#control-the-arm-with-your-hands).
+
 ## Prerequisites {#prerequisites}
 
 - The Viam mobile app 1.30.0 or later, from the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) or [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
 - A phone that supports AR tracking: ARKit on iOS, or ARCore on Android.
+  To control the arm with your hands instead, you need the Viam mobile app 1.33.0 or later on an iPhone with a TrueDepth front camera.
 - A machine with a configured arm. See [Add an arm](/hardware/common-components/add-an-arm/).
 - The arm, or its gripper, in the frame system. The app moves the gripper if it has a frame, and otherwise the arm. See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-a-frame-in-the-viam-app).
 
@@ -35,12 +39,15 @@ Turning or tilting your phone turns the gripper the same way.
 For best results, open the arm controller with your phone pointing along the arm's X axis.
 Either way, begin with slow movements to learn the orientation.
 
-To reorient the axes, close and reopen the arm controller with the phone in a new position.
+To reorient the axes, point the top of your phone along the arm's X axis, tap the recalibrate button in the arm controller's top bar, then tap **Recalibrate** (Viam mobile app 1.33.0 or later).
+On earlier versions, close and reopen the arm controller with the phone in a new position.
 
 ## 1. Open the arm controller {#open-the-arm-controller}
 
 1. In the Viam mobile app, open the machine.
 1. Point the top of your phone along the arm's X axis, as in [Phone orientation](#phone-orientation), then tap **...**, then **Arm controller**.
+   If your phone also supports hand tracking, choose **Use your phone** on **Select Control Mode**.
+   In Viam mobile app 1.33.0 and later, you can instead tap **Teleop** on the arm's card, choose **Use your phone** and a gripper if the sheet asks, and tap **Start**.
 1. If the machine has more than one arm ready, choose the arm on **Select Arm**.
    If it has more than one gripper ready, choose the gripper you want on **Select Gripper**, or **Arm only (no gripper)**.
    The list includes every ready component that uses the gripper API, such as obstacles and grippers on other arms.
@@ -77,10 +84,29 @@ Letting go stops the gripper.
 Hold the control area and move your phone a few centimeters up, then forward.
 The status reads **Controlling**, and the arm, or its gripper, moves up and then forward by about the same distance.
 
+## Control the arm with your hands {#control-the-arm-with-your-hands}
+
+In hand mode, the arm follows your hand, which the phone tracks with its front camera.
+Pinch your thumb and index finger to move the arm, and open them to stop it.
+
+1. Stand the phone up with its screen facing you, within about a meter, and face along the arm's X axis.
+   Reaching toward the phone moves the arm along X, left and right follow Y, and up and down follow Z.
+1. Open the machine, tap **...**, then **Arm controller**, and choose **Use your hands** on **Select Control Mode**.
+   You can also tap **Teleop** on the arm's card and choose **Use your hands**.
+1. To control two arms, choose **Use both hands** on **Select Arm**, then pick the arm for your right hand and the arm for your left hand.
+1. Hold your open palm up facing the phone for two seconds, until the status changes from **Raise your palm** to **Ready**.
+   With one arm, use your right hand.
+1. Pinch your thumb and index finger, and move your hand slowly.
+   The arm stops as soon as you open them, your hand leaves the camera's view, or the phone moves.
+
+If you chose a gripper, bring your other three fingertips together on your thumb to close it, and spread them back to a two-finger pinch to open it.
+Opening your hand stops the arm and leaves the gripper as it is.
+
 ## Manage a session {#manage-a-session}
 
 - **Change how far the arm moves:** set **Movement scale** in the arm controller's settings.
   At 2.00, moving your phone 1 centimeter moves the arm 2 centimeters.
+  When you control two arms with your hands, each arm has its own scale.
   Turning isn't scaled: the arm turns as much as the phone does.
   Scale up for an arm bigger than your reach, down for a smaller one.
 - **Undo a movement:** tap **Return to last position** to move the arm back to where it was when you last pressed the control area.
@@ -90,8 +116,8 @@ The status reads **Controlling**, and the arm, or its gripper, moves up and then
 ## Troubleshooting {#troubleshooting}
 
 {{% expand "Arm controller isn't in the menu" %}}
-The app shows **Arm controller** only for a machine with an arm, on a phone that supports AR tracking.
-Check that the arm is configured and the machine is online, and that your phone supports ARKit or ARCore.
+The app shows **Arm controller** only for a machine with an arm, on a phone that supports AR tracking or, in Viam mobile app 1.33.0 and later, hand tracking.
+Check that the arm is configured and the machine is online, and that your phone supports ARKit or ARCore, or is an iPhone with a TrueDepth front camera.
 {{% /expand %}}
 
 {{% expand "No arm is ready to control yet" %}}
