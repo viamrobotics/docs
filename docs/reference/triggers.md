@@ -168,7 +168,7 @@ The `operator` attribute supports the following values:
 | `regex` | matches regular expression |
 
 `regex` works only on a sensor's `Readings`.
-Conditions on other capture methods, such as a servo's `Position` or a component's `GetWorldPose`, take the other six operators.
+The other capture methods that take conditions, such as a servo's `Position` or a component's `GetWorldPose`, take the other six operators.
 If a condition uses an operator its method doesn't take, none of the conditional data triggers on that component and method fire.
 
 ### Example
