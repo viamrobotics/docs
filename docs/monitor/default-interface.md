@@ -117,6 +117,7 @@ The Viam mobile app provides similar access from your phone:
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
 - [Move an arm by moving your phone](/teleop/phone/) (arm controller)
+- Move an arm from its card, on the **Pose Values** tab (in the `world` or `local` frame) or the **Joint Positions** tab. Each tab has fine and coarse step buttons: 1 or 10 degrees per joint, and 1 or 10 mm, or 0.01 or 0.1 in orientation, per pose axis. With **Live** on, the default, each step moves the arm; turn it off to set several values, then tap **Execute**. In the `world` frame, pose moves go through the machine's motion service, and a **Motion service** picker appears when the machine has more than one; in the `local` frame, the arm moves itself. For an arm that supports manual mode, a **Manual** switch on the card turns it on and off
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it
