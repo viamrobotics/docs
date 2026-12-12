@@ -167,6 +167,10 @@ The `operator` attribute supports the following values:
 | `neq`   | not equal to               |
 | `regex` | matches regular expression |
 
+`regex` works only on a sensor's `Readings`.
+The other capture methods that take conditions, such as a servo's `Position` or a component's `GetWorldPose`, take the other six operators.
+If a condition uses an operator its method doesn't take, none of the conditional data triggers on that component and method fire.
+
 ### Example
 
 The following condition defines a trigger that fires based on the value of the `cpu` field of synced data:
