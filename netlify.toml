@@ -94,6 +94,19 @@
   status = 301
   force = true
 
+# Markdown mirrors of gantry pages that moved into add-a-gantry (DOCS-5213)
+[[redirects]]
+  from = "/reference/components/gantry/single-axis.md"
+  to = "/hardware/common-components/add-a-gantry.md"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reference/components/gantry/multi-axis.md"
+  to = "/hardware/common-components/add-a-gantry.md"
+  status = 301
+  force = true
+
 # Subsection landing pages that use manualLink or have a sibling overview.md
 [[redirects]]
   from = "/build-apps/app-tutorials/"
