@@ -93,14 +93,17 @@ Pinch your thumb and index finger to move the arm, and open them to stop it.
    Reaching toward the phone moves the arm along X, left and right follow Y, and up and down follow Z.
 1. Open the machine, tap **...**, then **Arm controller**, and choose **Use your hands** on **Select Control Mode**.
    You can also tap **Teleop** on the arm's card and choose **Use your hands**.
-1. To control two arms, choose **Use both hands** on **Select Arm**, then pick the arm for your right hand and the arm for your left hand.
+1. To control two arms, open the controller from **...**, not **Teleop**, and choose **Use both hands** on **Select Arm**.
+   Pick the arm for your left hand first, and then the arm for your right hand.
 1. Hold your open palm up facing the phone for two seconds, until the status changes from **Raise your palm** to **Ready**.
    With one arm, use your right hand.
 1. Pinch your thumb and index finger, and move your hand slowly.
    The arm stops as soon as you open them, your hand leaves the camera's view, or the phone moves.
+   Turning or tilting your hand turns the gripper the same way.
+   The first 10° of a turn is ignored, so small wrist movements don't turn the gripper, and **Movement scale** doesn't apply to turning.
 
-If you chose a gripper, bring your other three fingertips together on your thumb to close it, and spread them back to a two-finger pinch to open it.
-Opening your hand stops the arm and leaves the gripper as it is.
+While you pinch, bring your other three fingertips onto your thumb to close the gripper, and spread them again to open it.
+The gripper only responds while you pinch: open your entire hand and the arm stops, with the gripper left as it is.
 
 ## Manage a session {#manage-a-session}
 
