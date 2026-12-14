@@ -52,6 +52,7 @@ In the fragment editor sidebar, click **+** to add:
 
 - **Blocks**: components and services (cameras, motors, sensors, vision services, and so on), and other fragments. Adding a fragment here nests it.
 - **Code**: control code.
+- **Add new files**: files to deploy with the fragment. See [Deploy files](/fleet/deploy-files/).
 - **Trigger**
 - **Job**
 - **Folder**
