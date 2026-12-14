@@ -5,7 +5,7 @@ weight: 1
 layout: "docs"
 type: "docs"
 description: "Define collision geometry so the motion planner computes safe, collision-free paths."
-capabilities: ["motion-planning"]
+capabilities: ["motion-planning", "scene-3d"]
 diataxis: explanation
 aliases:
   - /work-cell-layout/define-obstacles/
