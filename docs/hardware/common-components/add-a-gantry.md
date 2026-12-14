@@ -13,7 +13,7 @@ aliases:
   - /hardware-components/add-a-gantry/
   - /operate/reference/components/gantry/single-axis/
   - /operate/reference/components/gantry/multi-axis/
-  - /components/gantry/singleaxis/
+  - /components/gantry/oneaxis/
   - /components/gantry/multiaxis/
   - /components/gantry/single-axis/
   - /components/gantry/multi-axis/
