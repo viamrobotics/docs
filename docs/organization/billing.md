@@ -34,12 +34,18 @@ Organizations on other plans don't see a label.
 Each line shows the resource, the quantity used, and the cost.
 Resource types include:
 
-| Category      | Resources                                                                                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Storage       | Image and video data, tabular/JSON data, recent data, pipeline sink data, packages, config history, logs, ML training logs                                  |
-| Compute       | Standard compute, recent data compute, pipeline sink compute, simulation compute, [AI assistant](/hardware/ai-assistant/#choose-a-model-and-track-ai-usage) |
-| Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                                                               |
-| Other         | Remote control sessions, per-machine charges, trigger notifications                                                                                         |
+| Category      | Resources                                                                                                                                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Storage       | Image and video data, tabular/JSON data, recent data, pipeline sink data, packages, config history, logs, ML training logs                                                                                                                    |
+| Compute       | Vision training compute, policy training compute, ML inference compute, tabular data query compute, recent data compute, pipeline sink compute, simulation compute, [AI assistant](/hardware/ai-assistant/#choose-a-model-and-track-ai-usage) |
+| Data transfer | Cloud data upload, cloud data egress, binary data egress, tabular data egress                                                                                                                                                                 |
+| Other         | Remote control sessions, per-machine charges, trigger notifications                                                                                                                                                                           |
+
+Training compute is split by the kind of training job.
+[Built-in training](/train/overview/), which trains classification and object detection models, shows as **Vision training compute**.
+[Custom training scripts](/train/custom-training-scripts/) show as **Policy training compute**.
+**ML inference compute** is time spent running ML models in the Viam cloud, and **Tabular data query compute** is billed by the gigabytes of data your tabular data queries process.
+A **Standard compute** line appears only on bills that include usage recorded before these categories replaced it.
 
 Usage can take up to 30 minutes to appear in the breakdown.
 

@@ -92,6 +92,15 @@ You do not need to supply an API key or address:
 - **TypeScript** programs run in your browser, against your live machine using the page's existing connection.
 - **Python** and **Go** programs run in a cloud sandbox. The sandbox starts automatically when you open the code sandbox with Python or Go selected (Python is the default) or switch to either language. You can edit while it starts, and **Run** is available once it connects. The sandbox provides code checking and runs your program with a temporary API key for this machine, which Viam revokes when the run ends.
 
+A TypeScript program can import only `@viamrobotics/sdk`.
+Any other import, including other `@viamrobotics/` packages, stops the run with an error that names the import.
+
+A Python or Go program reads its machine's connection details from environment variables, which the starter program uses so that no key appears in the code:
+
+- `VIAM_API_KEY` and `VIAM_API_KEY_ID`: the temporary API key for this run
+- `VIAM_MACHINE_ADDRESS`: the machine's address
+- `VIAM_PART_ID`: the machine part's ID
+
 A cloud sandbox disconnects after 5 minutes of inactivity, and after 3 hours in any case.
 Your code stays in the editor; click **Reconnect** to start a new sandbox.
 
@@ -117,7 +126,7 @@ The Viam mobile app provides similar access from your phone:
 - Control a component from its card, such as moving an arm or opening and closing a gripper
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- [Move an arm by moving your phone](/teleop/phone/) (arm controller)
+- [Move an arm by moving your phone](/teleop/phone/), or on an iPhone with a TrueDepth front camera by moving your hands (arm controller; hand control needs Viam mobile app 1.33.0 or later)
 - Move an arm from its card (Viam mobile app 1.28.0 or later):
   - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
   - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
