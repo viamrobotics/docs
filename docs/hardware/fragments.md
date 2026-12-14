@@ -90,8 +90,9 @@ overrides, and combines the result with the machine's own settings. Lists such
 as `components` and `modules` are combined, and where both set the same value,
 the machine's own setting wins. `viam-server` receives one ordinary
 configuration and never sees the fragment itself, so its logs and resource
-status refer to resource names, not fragments. To see which fragment a
-resource came from, use the Viam app or the part's **View debug
+status refer to resource names, not fragments. To see which resources a
+fragment adds, open its card on the **CONFIGURE** tab. To see the merged
+configuration `viam-server` receives, use the part's **View debug
 configuration**.
 
 If Viam can't build the configuration, for example because a variable has no

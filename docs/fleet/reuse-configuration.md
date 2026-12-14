@@ -82,7 +82,8 @@ The Viam app has no single action for this: you copy the prototype's JSON into a
 
 1. Save the fragment.
 1. List the fragment's variables in its description, on the fragment's page.
-   The Viam app doesn't show which variables a fragment uses when you add it to a machine, so the description is where the person applying it finds them.
+   The Viam app doesn't list a fragment's variables when you add it to a machine; a missing value shows up only as a configuration error.
+   The description is where the person applying it finds them.
    The description editor removes text in angle brackets, so write placeholders without them, such as `SERIAL`.
 
 ### Switch the prototype to the fragment
@@ -115,16 +116,15 @@ A [prefix](#avoid-resource-name-conflicts-with-a-prefix) doesn't help here: it r
 
 ### Add machines and keep developing
 
-1. [Apply the fragment](#apply-a-fragment-to-a-machine) to each new machine and set its variables.
-1. Keep the prototype as your development machine.
-   Before you add the second machine, [tag](#create-a-tag) the fragment's current revision `stable` and [pin](#pin-a-machine-to-a-tag-or-revision) every machine except the prototype to that tag.
-   Leave the prototype on the latest version.
+1. [Tag](#create-a-tag) the fragment's current revision `stable`.
+1. [Apply the fragment](#apply-a-fragment-to-a-machine) to each new machine, set its variables, and [pin](#pin-a-machine-to-a-tag-or-revision) it to the `stable` tag.
+1. Keep the prototype as your development machine, on the latest version.
 1. To make a change, edit the fragment on its page in the Viam app.
    The prototype picks it up right away, and the rest of the fleet doesn't.
    Once the change works on the prototype, move the `stable` tag to the new revision to roll it out.
    See [Staged rollout workflow](#staged-rollout-workflow).
 
-You can also edit a fragment resource on the prototype and merge the change back into the fragment, if the prototype's fragment import doesn't set variables.
+You can also edit a fragment resource on the prototype and merge the change back into the fragment, if the prototype imports the fragment once and that import doesn't set variables.
 See [Merge or revert an override](#merge-or-revert-an-override).
 
 ## Apply a fragment to a machine
