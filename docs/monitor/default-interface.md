@@ -114,6 +114,7 @@ The Viam mobile app provides similar access from your phone:
 - View live camera feeds
 - Adjust component settings
 - Switch between components
+- Control a component from its card, such as moving an arm or opening and closing a gripper
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
 - [Move an arm by moving your phone](/teleop/phone/) (arm controller)
@@ -123,7 +124,6 @@ The Viam mobile app provides similar access from your phone:
   - **Live**, on by default, moves the arm with each step. Turn it off to set several values, then tap **Execute**.
   - In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
   - For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
-- Set how far a gripper is open with the **Percent open** slider on its card, which runs from **Closed** to **Open** and moves the gripper as you drag; the card shows the slider only for a gripper that reports it supports percent open (Viam mobile app 1.33.0 or later)
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it
