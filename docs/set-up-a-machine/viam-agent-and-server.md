@@ -65,7 +65,11 @@ The parent-child relationship keeps module crashes from bringing down `viam-serv
 
 If a module exits unexpectedly, `viam-server` restarts it automatically.
 If you change the module's config (version, attributes, or anything else that changes the module's identity), `viam-server` stops the old process and starts a new one.
-You can also trigger a restart manually from the app or through the SDK's `RestartModule` call, useful when you have pushed new module code and want to pick it up without touching anything else.
+You can also restart a module manually when you have pushed new module code and want to pick it up without touching anything else:
+
+- **In the Viam app**: on the **CONFIGURE** tab, find the module in the list, click the **...** menu on its card, and select **Restart**.
+- **With the CLI**: run `viam module restart --part-id <part-id> --name <module-name>`. See [`viam module restart`](/cli/reference/#module-restart). `viam-server` itself takes flags only and has no `restart` subcommand.
+- **With the SDK**: call `RestartModule`.
 
 ### Offline operation
 

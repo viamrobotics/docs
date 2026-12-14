@@ -148,6 +148,27 @@ Removing the module from the machine's configuration, even temporarily, deletes
 the directory and everything in it when `viam-server` applies the new
 configuration. Store data that must outlive the module somewhere else.
 
+### Where a Python module's dependencies live
+
+The location depends on how the module is packaged:
+
+- **Modules built with `viam module generate`** bundle their dependencies into a
+  single executable with PyInstaller when you run `build.sh`. The `venv/`
+  directory that `setup.sh` creates exists only in your development checkout,
+  not on the machine that runs the module.
+- **Modules that create a virtual environment at runtime**, for example from
+  their entrypoint script or a [`first_run`](#first-run-scripts) script, create
+  it wherever that script puts it. Scripts that begin with `cd "$(dirname "$0")"`
+  and run `python3 -m venv venv` create `venv/` next to the script, inside the
+  module's unpacked package directory. `viam-server` starts the module with
+  that directory as its working directory, and sets `VIAM_MODULE_ROOT` to it for
+  local modules.
+- The [data directory](#data-directory) is for data your module writes, not for
+  its code or dependencies.
+
+For registry modules, unpacked packages are under
+`~/.viam/packages/data/module/`, in the folder that matches the module's ID.
+
 ### Timeouts
 
 | Event                                   | Timeout                                                        | Behavior on timeout                       |
