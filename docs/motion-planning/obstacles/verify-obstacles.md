@@ -76,9 +76,8 @@ After defining obstacles, run through this checklist in the **3D SCENE** tab:
 Of the obstacles the planner uses, the scene draws only those in saved
 configuration; obstacles passed in a `Move` call's `WorldState` are not
 drawn. Static obstacles in configuration cover fixed workspace objects.
-For objects that move, pass
-geometry at runtime through the `WorldState` parameter of the `Move`
-request. See
+For objects that move, pass geometry at runtime through the `WorldState`
+parameter of the `Move` request. See
 [Static vs dynamic obstacles](/motion-planning/obstacles/overview/#static-vs-dynamic-obstacles)
 for the distinction and
 [Plan collision-free paths](/motion-planning/obstacles/avoid-obstacles/)
