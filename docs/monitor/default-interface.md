@@ -92,6 +92,15 @@ You do not need to supply an API key or address:
 - **TypeScript** programs run in your browser, against your live machine using the page's existing connection.
 - **Python** and **Go** programs run in a cloud sandbox. The sandbox starts automatically when you open the code sandbox with Python or Go selected (Python is the default) or switch to either language. You can edit while it starts, and **Run** is available once it connects. The sandbox provides code checking and runs your program with a temporary API key for this machine, which Viam revokes when the run ends.
 
+A TypeScript program can import only `@viamrobotics/sdk`.
+Any other import, including other `@viamrobotics/` packages, stops the run with an error that names the import.
+
+A Python or Go program reads its machine's connection details from environment variables, which the starter program uses so that no key appears in the code:
+
+- `VIAM_API_KEY` and `VIAM_API_KEY_ID`: the temporary API key for this run
+- `VIAM_MACHINE_ADDRESS`: the machine's address
+- `VIAM_PART_ID`: the machine part's ID
+
 A cloud sandbox disconnects after 5 minutes of inactivity, and after 3 hours in any case.
 Your code stays in the editor; click **Reconnect** to start a new sandbox.
 
@@ -117,6 +126,12 @@ The Viam mobile app provides similar access from your phone:
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
 - [Move an arm by moving your phone](/teleop/phone/) (arm controller)
+- Move an arm from its card (Viam mobile app 1.28.0 or later):
+  - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
+  - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
+  - **Live**, on by default, moves the arm with each step. Turn it off to set several values, then tap **Execute**.
+  - In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
+  - For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it

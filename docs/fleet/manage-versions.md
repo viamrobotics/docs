@@ -49,8 +49,16 @@ On machines running `viam-server` v1.17.0 or later, a closed window also blocks 
 On machines running `viam-server` v1.18.0 or later, a part can follow another part's maintenance window instead of reading a sensor of its own.
 Use this when several machines must reconfigure together, such as the machines on one production line: configure the maintenance window once on a main part, and point the other parts at it.
 
-The app's maintenance card doesn't show this option, so add it in the follower part's JSON configuration.
-`follow_part` takes the followed part's address and an `auth` object in the same form as a [remote part's](/hardware/multi-machine/add-a-remote-part/):
+To set it up in the Viam app, open the follower part's maintenance card on the **CONFIGURE** tab and click one of:
+
+- **Follow main part instead**: follows the main part of the same machine, using the machine's default owner API key. This button appears only on a part that isn't the main part.
+- **Follow another part…**: enter the followed part's **Address**, **API key ID**, and **API key**, then click **Follow**.
+
+Then click **Save**.
+While a part follows another, its card names the followed part's address and has a **Stop following main part** button, or **Stop following machine** if it follows a part other than its machine's main part.
+When you first add a maintenance window to a machine's main part and the machine has other parts, the app asks whether to make every other part follow it, which overwrites their own maintenance windows.
+
+In the follower part's JSON configuration, `follow_part` takes the followed part's address and an `auth` object in the same form as a [remote part's](/hardware/multi-machine/add-a-remote-part/):
 
 ```json
 "maintenance": {

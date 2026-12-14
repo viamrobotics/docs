@@ -35,7 +35,27 @@ Visualization to iterate on spatial data from a script or test.
 
 ## Run the app
 
-From the [motion-tools repository](https://github.com/viam-labs/motion-tools), run
+The quickest way to run Viam Visualization is the Viam Visualizer desktop app.
+Download it for your platform from the
+[visualization releases page](https://github.com/viamrobotics/visualization/releases):
+
+- macOS: the `.dmg` (or the `.app.tar.gz`) for Apple silicon (`aarch64`) or Intel (`x86_64`).
+  macOS blocks the app on first launch because it isn't notarized.
+  Allow it under **System Settings** > **Privacy & Security** > **Open Anyway**.
+- Linux (x86_64): the `.AppImage` or the `.deb`.
+- Windows (x86_64): the `-setup.exe` installer, or the portable `.exe`, which runs without installing.
+
+The app bundles the Go draw server and starts it on port `3030`, the port the Go client targets by default, so nothing else needs to be running.
+If another process already holds port `3030`, the app picks a free port instead and prints it when you launch it from a terminal.
+Set the `DRAW_SERVICE_PORT` environment variable to that port in the shell that runs your Go code, so the client draws into the app.
+
+The Windows installer, the AppImage, and the `.deb` update themselves in the background when a new release is published.
+Updating the `.deb` asks for an administrator password.
+To turn updates off, set the `VIAM_VISUALIZER_NO_AUTO_UPDATE` environment variable before you start the app.
+The macOS app and the portable Windows `.exe` don't update themselves: download the new release instead.
+
+To change the visualizer itself, run it from source instead: in the
+[motion-tools repository](https://github.com/viam-labs/motion-tools), run
 `make setup` once, then `make up` to start the app at `http://localhost:5173`. It
 renders in your browser. For prerequisites and incremental-rebuild details, see the
 [Running locally guide](https://viamrobotics.github.io/visualization/guides/local-usage/).
@@ -83,7 +103,23 @@ path, straight from a script or test. For every call and option, see the generat
 ## Connect to a live machine
 
 The visualizer can also connect to a Viam machine and render its frame system, arms, and
-cameras, the way the in-app **3D SCENE** tab does. Run `make up`, open the machine config
+cameras, the way the in-app **3D SCENE** tab does.
+
+To open the desktop app on a machine, use the [Viam CLI](/cli/) v1.19.0 or later.
+Launched on its own, the app runs without a machine.
+
+```sh {class="command-line" data-prompt="$"}
+viam login
+viam machines part visualize --part <part-id>
+```
+
+The first run downloads the app for your platform into <file>~/.viam/visualizer/</file>,
+checks it against the release checksums, and opens it connected to that part with your CLI
+login. Later runs reuse it. The command stays in the foreground while the app is open, and
+<kbd>Ctrl+C</kbd> closes the app. Add `--update` to install a newer release first, or
+`--app-version <version>` to run a specific one. Linux and Windows on arm64 have no build.
+
+When you run the visualizer from source, run `make up`, open the machine config
 panel (lower right), and click **Log in with Viam**. After you approve the login in your
 browser, the panel lists the machines in your organizations, and you pick one.
 

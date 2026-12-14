@@ -133,11 +133,11 @@ The MuJoCo module rebuilds each component when you change the world, so you can 
 {{% /tab %}}
 {{% tab name="Isaac Sim" %}}
 
-- **Module version:** set the `viam-labs_isaac-sim` module's version to `0.0.7-rc4`, as [Add the simulator's world](/simulate/set-up-a-simulation/#add-the-world) describes.
+- **Module version:** use version 0.0.7 or later of the `viam-labs_isaac-sim` module, as [Add the simulator's world](/simulate/set-up-a-simulation/#add-the-world) describes.
 - **Floor:** the default stage has a ground plane at the world origin.
   If the original's frames put the origin on a tabletop, the simulated floor is at the tabletop's height.
 - **Tables and fixtures:** obstacles in the original's config carry over in step 5 for the motion planner.
-  To make them solid in the simulation and visible to cameras, add a fixed prop for each; see [Add obstacles](/simulate/build-a-scene/#add-obstacles).
+  Isaac Sim can't import them, so to make them solid in the simulation and visible to cameras, add a fixed prop for each; see [Add obstacles](/simulate/build-a-scene/#add-obstacles).
   Importing a Viam visualization export isn't supported in Isaac Sim.
 
 Changes to the world take effect after the module restarts.

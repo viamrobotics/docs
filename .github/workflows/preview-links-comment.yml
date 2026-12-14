@@ -1,0 +1,100 @@
+# Bonus, non-blocking: posts (and keeps updating) one PR comment linking each
+# changed docs page straight into its Netlify deploy preview.
+#
+# Second half of preview-links.yml. workflow_run always runs this file and the
+# render script from main, never from the PR, so it's safe to hold a write
+# token. The artifact it reads came from PR code, so it's treated as data:
+# the PR number is checked against the run's head SHA, and render validates
+# every path and URL before putting it in the comment.
+name: preview-links-comment
+
+on:
+  workflow_run:
+    workflows: [preview-links-collect]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+jobs:
+  comment:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # No artifact when collect failed (its job-level continue-on-error still
+      # reports the run as a success): skip the rest instead of failing.
+      - uses: actions/download-artifact@v4
+        id: download
+        continue-on-error: true
+        with:
+          name: preview-links
+          path: artifact
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Confirm which PR the artifact belongs to
+        if: steps.download.outcome == 'success'
+        id: pr
+        uses: actions/github-script@v7
+        env:
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          script: |
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("artifact/preview-links.json", "utf8"));
+            if (!Number.isInteger(data.pr)) {
+              core.setFailed("No PR number in artifact");
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: data.pr,
+            });
+            if (pr.head.sha !== process.env.HEAD_SHA) {
+              core.setFailed(`PR #${data.pr} head is ${pr.head.sha}, not ${process.env.HEAD_SHA}`);
+              return;
+            }
+            core.setOutput("number", String(data.pr));
+
+      - name: Render comment
+        if: steps.download.outcome == 'success'
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: >-
+          python3 .github/workflows/preview_changed_pages.py render
+          --data artifact/preview-links.json --pr "$PR_NUMBER" --out comment.md
+
+      - name: Post or update comment
+        if: steps.download.outcome == 'success'
+        uses: actions/github-script@v7
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("comment.md", "utf8");
+            const marker = "<!-- preview-changed-pages -->";
+            const issue_number = Number(process.env.PR_NUMBER);
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner: context.repo.owner, repo: context.repo.repo, issue_number,
+            });
+            const mine = comments.find(
+              (c) => c.user.login === "github-actions[bot]" && c.body.startsWith(marker),
+            );
+            if (mine) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner, repo: context.repo.repo, comment_id: mine.id, body,
+              });
+            } else if (!body.includes("no longer changes any docs pages")) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number, body,
+              });
+            }

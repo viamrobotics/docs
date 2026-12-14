@@ -46,6 +46,15 @@ The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_datas
 
 The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
 
+The fleet delete tools delete a machine part, a machine, a location, or an API key, with no undo:
+
+- `delete_part` deletes one part of a machine, with its configuration and configuration history. It refuses a machine's main part: to delete that, delete the machine.
+- `delete_machine` deletes a machine with all of its parts, their configuration and configuration history.
+- `delete_location` deletes a location only if it has no machines and no child locations.
+- `delete_api_key` deletes an API key from everything it is authorized on, and whatever still uses the key loses access at once. Pass the key's `location_id` or `machine_id` for a location or machine key, and neither for an organization key. It refuses the key that authenticates the request and a machine's default key, which the machine may use to reach Viam. The MCP server has no tool that lists API keys, so you supply the key ID.
+
+Deleting a part or a machine keeps the data its machine captured, unless the part's data management service sets `delete_data_on_part_deletion`.
+
 The machine and fragment config item tools also add, re-pin, and remove entries in a configuration's `packages` section, such as an ML model at a pinned version. They check that the package exists and that the version is published or `latest`, and they refuse to remove or rename a package that a resource or module still uses.
 
 `read_machine_status` reads a machine part's live status from `viam-server`: the machine state, the configuration revision and when it last changed, and each resource's state, error, and last update time.
@@ -67,6 +76,24 @@ A simulation runs in place of a machine part, which is normally a computer runni
 The start and stop tools take an optional part name and use the machine's main part if you omit it.
 A simulation counts toward the usage of the machine's organization by the minute, the same as one started in the Viam app, so stop it with `stop_simulation` when you're done.
 Neither the MCP server nor the Config AI assistant asks before it starts a simulation, though your MCP client may ask for confirmation before it runs a write tool.
+
+### Package upload tools {#package-upload-tools}
+
+The package upload tools (`begin_package_upload` and `finalize_package_upload`) upload a `.tar.gz` package to your organization in the Viam registry, without the Viam CLI.
+They upload [files](/fleet/deploy-files/) (`archive`), ML models (`ml_model`), SLAM maps (`slam_map`), and training scripts (`ml_training`), but not modules.
+The archive doesn't pass through the MCP connection: the AI assistant uploads it directly to storage, so it needs a way to make an HTTP request, such as a shell.
+
+1. `begin_package_upload` takes the organization ID, the package's name, version, and type, and the archive's exact size in bytes, up to 5 GiB.
+   The version can't be `latest`, and a file's version must be a semantic version, such as `1.0.0`.
+   For a file, use a name that no other registry item in the organization uses; otherwise the upload creates no file item.
+   It returns a signed upload URL, the headers to send with it, and an `upload_token`.
+   The URL expires after 15 minutes.
+1. The assistant sends the archive to the URL in a `PUT` request with those headers.
+1. `finalize_package_upload` takes the `upload_token` and publishes the package as a new version.
+   It refuses an archive whose size doesn't match the size passed to `begin_package_upload`, and a token from a different user.
+
+A package that's never finalized isn't published.
+The MCP server has no tool that downloads packages; use [`viam packages export`](/cli/reference/#packages-export).
 
 ## Skills
 

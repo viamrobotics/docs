@@ -28,7 +28,7 @@ This page's examples load an SO-101 arm and its gripper.
 ## How model packages work {#how-model-packages-work}
 
 A hardware model is a model file, which describes the hardware's links and joints, plus the mesh files it points to.
-You upload them together as an archive package: a versioned `.tar.gz` file stored in your organization in the Viam registry.
+You upload them together as a [file item](/fleet/deploy-files/) in the Viam registry: a versioned `.tar.gz` archive stored in your organization, also called an `archive` package.
 
 When a machine's config lists the package, `viam-server` downloads it and unpacks it on the machine.
 Component attributes refer to the unpacked folder as `${packages.archive.<package-name>}`, and `viam-server` replaces that placeholder with the folder's path on that machine.
@@ -125,6 +125,10 @@ For the Isaac Sim package, use `so101-urdf.tar.gz` and `--name=so101-urdf`.
 
 The command prints `Successfully uploaded package` with the package's ID and version.
 The package belongs to your organization, and any machine in the organization can use it.
+It appears on the **FLEET** page's **FILES** tab, where you can see each version's contents.
+The version must be a semantic version, such as `1.0.0`.
+
+You can also upload the files from the **FILES** tab instead of the CLI, without archiving them first; see [Deploy files](/fleet/deploy-files/#upload-files).
 For every flag, see [`packages upload`](/cli/reference/#packages-upload).
 
 ## 4. Add the package to your machine {#add-the-package-to-your-machine}
@@ -301,6 +305,7 @@ To set where the hardware stands, see [Place a component](/simulate/build-a-scen
 1. Change the files, and archive them again as in [Package the files](#package-the-files).
 1. Upload the archive with the same `--name` and a new `--version`, such as `1.0.1`.
 1. Change the package's `version` in each machine's config to the new version, and save.
+   Instead of an exact version, a machine can follow new versions with `latest` or a range such as `~1.0`; see [Deploy files](/fleet/deploy-files/#choose-how-the-machine-follows-new-versions).
 
 The **LOGS** tab shows each component that uses the package reconfiguring with no errors.
 In Isaac Sim, restart the module to load the new version.
