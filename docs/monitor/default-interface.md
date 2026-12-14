@@ -92,6 +92,15 @@ You do not need to supply an API key or address:
 - **TypeScript** programs run in your browser, against your live machine using the page's existing connection.
 - **Python** and **Go** programs run in a cloud sandbox. The sandbox starts automatically when you open the code sandbox with Python or Go selected (Python is the default) or switch to either language. You can edit while it starts, and **Run** is available once it connects. The sandbox provides code checking and runs your program with a temporary API key for this machine, which Viam revokes when the run ends.
 
+A TypeScript program can import only `@viamrobotics/sdk`.
+Any other import, including other `@viamrobotics/` packages, stops the run with an error that names the import.
+
+A Python or Go program reads its machine's connection details from environment variables, which the starter program uses so that no key appears in the code:
+
+- `VIAM_API_KEY` and `VIAM_API_KEY_ID`: the temporary API key for this run
+- `VIAM_MACHINE_ADDRESS`: the machine's address
+- `VIAM_PART_ID`: the machine part's ID
+
 A cloud sandbox disconnects after 5 minutes of inactivity, and after 3 hours in any case.
 Your code stays in the editor; click **Reconnect** to start a new sandbox.
 

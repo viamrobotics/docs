@@ -192,7 +192,8 @@ For provisioning-time network setup, add networks to the `additional_networks` s
 
 ## Restart viam-agent
 
-After changing the `viam-agent` version or modifying settings that require a restart, restart the service:
+After changing the `viam-agent` version or modifying settings that require a restart, restart the service.
+`viam-agent` starts and supervises `viam-server`, so on a machine with `viam-agent` installed, restart or stop `viam-agent` to restart or stop `viam-server`. There is no separate `viam-server` service.
 
 {{< tabs >}}
 {{% tab name="Linux" %}}
@@ -201,6 +202,12 @@ Restart the service:
 
 ```sh {class="command-line" data-prompt="$"}
 sudo systemctl restart viam-agent
+```
+
+Stop the service:
+
+```sh {class="command-line" data-prompt="$"}
+sudo systemctl stop viam-agent
 ```
 
 Check whether `viam-agent` is running:
@@ -224,6 +231,18 @@ Restart the `launchd` daemon:
 sudo launchctl kickstart -k system/com.viam.agent
 ```
 
+Stop the daemon:
+
+```sh {class="command-line" data-prompt="$"}
+sudo launchctl bootout system/com.viam.agent
+```
+
+Start it again:
+
+```sh {class="command-line" data-prompt="$"}
+sudo launchctl bootstrap system /Library/LaunchDaemons/com.viam.agent.plist
+```
+
 Check whether `viam-agent` is running:
 
 ```sh {class="command-line" data-prompt="$"}
@@ -234,6 +253,19 @@ View `viam-agent` logs:
 
 ```sh {class="command-line" data-prompt="$"}
 tail -f /var/log/viam-agent.log
+```
+
+If you installed `viam-server` with Homebrew instead of `viam-agent`, use `brew services restart viam-server` and `brew services stop viam-server`.
+
+{{% /tab %}}
+{{% tab name="Windows" %}}
+
+`viam-agent` runs as a Windows service named `viam-agent`.
+In **Command Prompt as administrator**, stop and start the service:
+
+```bat
+net stop viam-agent
+net start viam-agent
 ```
 
 {{% /tab %}}
