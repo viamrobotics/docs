@@ -35,7 +35,23 @@ Configure a `fake` gripper to test implementing a gripper on your machine withou
 {{< /tabs >}}
 
 No attributes are available for fake grippers.
-See [GitHub](https://github.com/viamrobotics/rdk/blob/main/components/gripper/fake/gripper.go) for API call return specifications.
+
+{{% alert title="Info" color="info" %}}
+
+A `fake` gripper keeps how far open it is in memory. Nothing moves, and it never detects an object:
+
+- [`Open()`](/reference/apis/components/gripper/#open) sets the gripper to fully open, and returns immediately.
+- [`Grab()`](/reference/apis/components/gripper/#grab) sets the gripper to fully closed and always returns `false`, meaning nothing was grabbed.
+- [`IsHoldingSomething()`](/reference/apis/components/gripper/#isholdingsomething) always reports that the gripper is not holding anything.
+- [`SetPercentOpen()`](/reference/apis/components/gripper/#setpercentopen) stores a value from `0.0` (closed) to `1.0` (open), and returns an error for any other value. [`GetPercentOpen()`](/reference/apis/components/gripper/#getpercentopen) returns the stored value, which starts at `0.0`. [`GetProperties()`](/reference/apis/components/gripper/#getproperties) reports that percent open is supported.
+- [`IsMoving()`](/reference/apis/components/gripper/#ismoving) always returns `false`, and [`Stop()`](/reference/apis/components/gripper/#stop) does nothing.
+- [`GetGeometries()`](/reference/apis/components/gripper/#getgeometries) returns the collision geometry from the component's `frame`, described in the next section, or no geometries if the frame has none.
+
+To test whether a grasp succeeds, use a gripper in a [simulation](/simulate/) instead.
+
+For details, see the [source code on GitHub](https://github.com/viamrobotics/rdk/blob/main/components/gripper/fake/gripper.go).
+
+{{% /alert %}}
 
 ## Configure physical properties through the frame
 
