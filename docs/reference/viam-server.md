@@ -139,9 +139,10 @@ maintenance : {
 - **Sensor returns `true` or `false`:** reconfiguring is allowed or held, respectively.
 - **Sensor errors:** if the sensor's `Readings` call returns an error or takes longer than 5 seconds, the readings don't contain `maintenance_allowed_key`, or the value isn't a boolean, reconfiguring is held. `viam-server` logs `Reconfigure NOT allowed due to error` with the reason.
 - **Sensor not found:** if `sensor_name` isn't in a supported format or names a sensor that isn't on the machine, reconfiguring is allowed, and `viam-server` logs the problem.
+- **`follow_part` set:** `viam-server` ignores `sensor_name` and `maintenance_allowed_key` and asks the followed part for its maintenance status. Reconfiguring is allowed or held as that part reports. If the followed part can't be reached within 10 seconds, reconfiguring is held. If the followed part runs a `viam-server` too old to report maintenance status, reconfiguring is allowed, and `viam-server` logs an error asking you to upgrade it.
 
 `viam-server` checks the maintenance window in the incoming configuration, not the one it's running. If you remove the maintenance window, or point it at a sensor that allows maintenance, the configuration that makes that change applies right away.
-While reconfiguring is held, `viam-server` still applies cloud, authentication, and network changes, and blocks [module restarts](/fleet/manage-versions/#maintenance-windows) that you request.
+While reconfiguring is held, `viam-server` still applies cloud, authentication, and network changes, and blocks [module restarts](/fleet/manage-versions/#maintenance-windows) that you request, returning `maintenance window blocking module restart`.
 
 `viam-agent` restarts `viam-server`, for example to update it, only when reconfiguring is allowed and `viam-server` isn't in the middle of a reconfiguration.
 This applies with or without a maintenance window.
