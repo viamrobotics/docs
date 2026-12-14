@@ -125,7 +125,7 @@ The Viam mobile app provides similar access from your phone:
 - Switch between components
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- [Move an arm by moving your phone](/teleop/phone/) (arm controller)
+- [Move an arm by moving your phone](/teleop/phone/), or on an iPhone with a TrueDepth front camera by moving your hands (arm controller; hand control needs Viam mobile app 1.33.0 or later)
 - Move an arm from its card (Viam mobile app 1.28.0 or later):
   - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
   - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
