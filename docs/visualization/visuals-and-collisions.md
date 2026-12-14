@@ -90,7 +90,9 @@ you do both, separately:
   `WorldState` you pass to `Move`.
 
 Today these are two separate outputs you produce from the same source data: one
-transform for the scene, one geometry for the planner.
+transform for the scene, one geometry for the planner. To pick the right place for
+each object, see
+[Choose a place for an object's geometry](/motion-planning/obstacles/overview/#choose-a-place-for-an-objects-geometry).
 
 ## Geometry types
 
