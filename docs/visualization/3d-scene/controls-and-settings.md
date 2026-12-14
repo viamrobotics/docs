@@ -75,8 +75,8 @@ use the **show coverage** switch on the Details panel's **Appearance** tab.
 
 ## Export the scene for simulation
 
-To load the scene into a simulator such as Gazebo, Isaac Sim, or MuJoCo, export it as URDF and
-MJCF from the scene toolbar. The browser downloads
+To load the scene into a simulator such as Gazebo, Isaac Sim, or MuJoCo, open the **File** menu
+in the scene toolbar and click **Export** next to **URDF + MJCF**. The browser downloads
 <file>scene-urdf-mjcf.zip</file>, with the scene as URDF and as MJCF, arms articulated from
 their kinematics with joints at their current positions, except arms with Denavit-Hartenberg
 kinematics, whose links the export welds in place. Point clouds, lines, arrows, and
@@ -85,7 +85,7 @@ see [Export a scene for simulation](/visualization/viam-visualization/#export-a-
 
 ## Import files
 
-Drag a file, or a folder of files, onto the viewport to add it to the scene:
+To add files to the scene, drag a file or a folder of files onto the viewport, or open the **File** menu in the scene toolbar and click **Open file…** or **Open folder…**:
 
 | File type                        | Loads as                                                                                                                                                                                                                                                                       |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
