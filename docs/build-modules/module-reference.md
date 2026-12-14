@@ -552,27 +552,17 @@ https://dashboard_acme.viamapps.com
 
 ### Organization namespace
 
-When uploading modules to the Viam Registry, you must set a unique namespace
-for your organization.
+To make a module public or unlisted, your organization needs a
+[public namespace](/organization/overview/#set-a-public-namespace). That section
+covers naming rules and rename limits.
 
-**Create a namespace:** In the Viam app, click your organization name in the
-top navigation bar, then click **Settings**, then click **Set a public namespace**. Enter a
-name and click **Set namespace**. Namespaces may only contain letters, numbers,
-and hyphens (`-`).
+If you rename the namespace:
 
-**Rename a namespace:**
-
-1. Navigate to your organization settings page.
-2. Click **Rename** next to your current namespace.
-3. Enter the new namespace name and click **Rename**.
-4. Update the module code and `meta.json` for each module your organization owns
-   to reflect the new namespace.
-5. (Recommended) Update the `model` field in machine configurations that
-   reference the old namespace. Old references continue to work, but updating
-   avoids confusion.
-
-When you rename a namespace, Viam reserves the old namespace for backwards
-compatibility: it cannot be reused.
+- Update the module code and `meta.json` for each module your organization owns
+  to use the new namespace.
+- (Recommended) Update the `model` field in machine configurations that
+  reference the old namespace. Old references continue to work, but updating
+  avoids confusion.
 
 ## CLI commands
 
