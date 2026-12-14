@@ -123,6 +123,7 @@ The Viam mobile app provides similar access from your phone:
 - View live camera feeds
 - Adjust component settings
 - Switch between components
+- Control a component from its card, such as moving an arm or opening and closing a gripper
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
 - [Move an arm by moving your phone](/teleop/phone/), or on an iPhone with a TrueDepth front camera by moving your hands (arm controller; hand control needs Viam mobile app 1.33.0 or later)
