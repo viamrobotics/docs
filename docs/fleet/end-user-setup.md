@@ -58,7 +58,7 @@ If the device cannot connect, it recreates the hotspot so you can try again.
 
 After setup, the device should appear as **Live** in the Viam app:
 
-- **Mobile app**: open the machine and [check a live camera feed or sensor reading](/monitor/mobile-app/#check-a-live-reading).
+- **Mobile app**: open the machine and [check a live camera feed or sensor reading](/monitor/default-interface/#check-a-live-reading).
 - **Web app**: navigate to [app.viam.com/fleet/machines](https://app.viam.com/fleet/machines) and confirm the machine shows as online.
 
 ## Troubleshooting

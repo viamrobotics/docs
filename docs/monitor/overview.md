@@ -21,7 +21,7 @@ See [Monitor machine status](/monitor/monitor/).
 
 ## Check a machine from your phone
 
-[Use the Viam mobile app on iOS or Android](/monitor/mobile-app/) to find a machine, check a live reading, or follow an alert to the machine's logs.
+[Use the Viam mobile app on iOS or Android](/monitor/mobile-app/) to check on, operate, and troubleshoot machines from your phone.
 
 ## Visualize data with dashboards
 

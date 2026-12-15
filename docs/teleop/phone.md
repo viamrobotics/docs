@@ -148,4 +148,4 @@ See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-
 
 - [How arm teleoperation works](/teleop/how-arm-teleop-works/): what the motion service does with your phone's movement, and why a session stops.
 - [Teleoperate machines](/teleop/overview/): other ways to drive a machine by hand, such as a leader arm.
-- [Find a machine and check a live reading in the Viam mobile app](/monitor/mobile-app/).
+- [Get started with the Viam mobile app](/monitor/mobile-app/).

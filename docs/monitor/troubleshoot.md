@@ -20,7 +20,7 @@ For common errors and their solutions, see [Common errors](/monitor/common-error
 
 ### Investigate a problem on your phone
 
-If a machine is missing or you see **Login method denied**, [check your account and access](/monitor/mobile-app/#i-can-sign-in-but-access-is-denied).
+If a machine is missing or you see **Login method denied**, [check your account and access](/monitor/mobile-app/#cant-sign-in-or-find-a-machine).
 If the machine is offline, you can still check logs that reached the cloud before it disconnected.
 For newer logs, [check the machine itself](#machine-shows-as-offline).
 
@@ -37,7 +37,7 @@ For newer logs, [check the machine itself](#machine-shows-as-offline).
 If you have [Owner access](/organization/rbac/#machines) and it's safe to interrupt operation, tap **...** > **Restart machine**.
 Check the part name and tap **Restart**.
 This interrupts `viam-agent`, `viam-server`, and the modules on that part. See [Restart a machine](#restart-a-machine) for installations without `viam-agent`.
-Wait for the machine to come back online, verify a [live reading](/monitor/mobile-app/#check-a-live-reading), and check **Logs** for new errors after the restart.
+Wait for the machine to come back online, verify a [live reading](/monitor/default-interface/#check-a-live-reading), and check **Logs** for new errors after the restart.
 
 If available, [use Ask AI on your phone](/hardware/ai-assistant/#use-ask-ai-on-your-phone) to help interpret the errors.
 

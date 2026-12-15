@@ -129,6 +129,17 @@ On **Control**, expand a resource card to see its readings and controls.
 
 For resources that support `DoCommand`, you can [save commands as favorites](/reference/sdks/docommand/#save-commands-as-favorites).
 
+### Check a live reading
+
+1. Open the machine and check that a green dot appears next to its name.
+1. Open **Control** and expand the camera or sensor card.
+   For a camera, look for movement in the live feed.
+   For a sensor, check **GetReadings** and watch **Updated at** advance, or tap the refresh icon to request another reading.
+
+In version 1.30.0 and later, **Latest Capture** shows the last reading or image synced to the cloud, not a live one.
+Check its timestamp before using it to diagnose a problem.
+See [Verify sync on your phone](/data/capture-sync/capture-and-sync-data/#verify-sync-on-your-phone).
+
 ### Choose a layout
 
 Tap the grid icon next to search to open **Layout**.
