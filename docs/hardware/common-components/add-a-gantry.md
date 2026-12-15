@@ -91,16 +91,16 @@ For gantries not covered above, search for `gantry` in the [Viam registry](https
 }
 ```
 
-| Attribute                | Type            | Required | Description                                                                        |
-| ------------------------ | --------------- | -------- | ---------------------------------------------------------------------------------- |
-| `motor`                  | string          | Yes      | Name of the motor that drives this axis.                                           |
-| `length_mm`              | float           | Yes      | Total travel length of the axis in mm.                                             |
-| `mm_per_rev`             | float           | Yes      | Distance traveled per motor revolution in mm (for example, lead screw pitch).      |
-| `board`                  | string          | No       | Board with limit switches. Required if you set `limit_pins`.                       |
-| `limit_pins`             | list of strings | No       | Pin names for zero, one, or two limit switches. Requires `board`.                  |
-| `limit_pin_enabled_high` | bool            | No       | `true` if the switches read high when triggered. Required if you set `limit_pins`. |
-| `gantry_mm_per_sec`      | float           | No       | Default speed in mm/s when a move command doesn't specify one.                     |
-| `kinematics_file`        | string          | No       | Path to a kinematics JSON file for motion planning.                                |
+| Attribute                | Type            | Required | Description                                                                                         |
+| ------------------------ | --------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `motor`                  | string          | Yes      | Name of the motor that drives this axis.                                                            |
+| `length_mm`              | float           | Yes      | Total travel length of the axis in mm.                                                              |
+| `mm_per_rev`             | float           | Yes      | Distance traveled per motor revolution in mm (for example, lead screw pitch).                       |
+| `board`                  | string          | No       | Board with limit switches. Required if you set `limit_pins`.                                        |
+| `limit_pins`             | list of strings | No       | Pin names for zero, one, or two limit switches. Requires `board`.                                   |
+| `limit_pin_enabled_high` | bool            | No       | `true` if the switches read high when triggered. Required if you set `limit_pins`.                  |
+| `gantry_mm_per_sec`      | float           | No       | Default speed in mm/s when a move command doesn't specify one. If unset, the motor runs at 100 RPM. |
+| `kinematics_file`        | string          | No       | Path to a kinematics JSON file for motion planning.                                                 |
 
 **Multi-axis gantry:**
 
@@ -114,10 +114,10 @@ them:
 }
 ```
 
-| Attribute             | Type            | Required | Description                                                     |
-| --------------------- | --------------- | -------- | --------------------------------------------------------------- |
-| `subaxes_list`        | list of strings | Yes      | Names of the single-axis gantry components.                     |
-| `move_simultaneously` | bool            | No       | Whether to move all axes at the same time. Defaults to `false`. |
+| Attribute             | Type            | Required | Description                                                                                                  |
+| --------------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `subaxes_list`        | list of strings | Yes      | Names of the single-axis gantry components, in axis order. Positions and lengths are returned in this order. |
+| `move_simultaneously` | bool            | No       | Whether to move all axes at the same time. Defaults to `false`.                                              |
 
 ### 4. Save and test
 
