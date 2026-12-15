@@ -18,16 +18,16 @@ build:
   publishResources: true
 ---
 
-{{< alert title="Discontinued" color="caution" >}}
-Support for the navigation service has been discontinued.
-`viam-server` v1.13.0 and later no longer include the `rdk:builtin:builtin` navigation model that this page configures.
+{{< alert title="Outdated" color="caution" >}}
+This page describes the `rdk:builtin:builtin` navigation model, which `viam-server` v1.13.0 and later no longer include.
+Navigation is now provided by the [`viam-labs:nav-stack`](https://app.viam.com/module/viam-labs/nav-stack) module, which implements the [navigation API](/reference/apis/services/navigation/).
 This page is retained for reference only.
 {{< /alert >}}
 
 The navigation service is the stateful definition of Viam's [motion service](/reference/services/motion/).
 It uses GPS to autonomously navigate a rover [base](/reference/components/base/) to user-defined waypoints.
 
-Configure your base with a navigation service, add waypoints, and set the mode of the service to [**Waypoint**](/reference/apis/services/navigation/#setmode) to move your rover along a defined path at your desired motion configuration.
+Configure your base with a navigation service, add waypoints, and set the mode of the service to **Waypoint** to move your rover along a defined path at your desired motion configuration.
 
 ## Requirements
 
