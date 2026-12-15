@@ -11,6 +11,7 @@ flutter_resource_overrides = {
     "pose_tracker": "PoseTracker",
     "vision": "VisionClient",
     "motion": "MotionClient",
+    "navigation": "NavigationClient",
     "robot": "RobotClient",
     "data": "DataClient",
     "dataset": "DataClient",
@@ -56,7 +57,7 @@ class FlutterParser:
         unsupported_resources = [
             "base_remote_control", "encoder", "input_controller",
             "mlmodel",
-            "navigation", "slam", "switch", "app", "billing", "mltraining"
+            "slam", "switch", "app", "billing", "mltraining"
         ]
 
         for resource in viam_resources:

@@ -1,0 +1,1 @@
+Reconfigure this resource.
