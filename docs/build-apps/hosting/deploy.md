@@ -18,7 +18,7 @@ Viam Applications are distributed through the Viam module registry, which is why
 
 - A built client app. Any bundler output that produces HTML, JavaScript, and CSS works: a Vite `dist/` directory, a Create React App `build/` directory, a Flutter web build, and so on. See [Web app setup](/build-apps/setup/typescript/) for a minimal Vite starting point.
 - The [Viam CLI](/cli/) installed and authenticated (`viam login`).
-- A public namespace for your organization. Set this in the [organization settings](/organization/) if you have not already. Viam Applications require a public namespace because the app's URL uses it.
+- A public namespace for your organization. Set this in the [organization settings](/organization/overview/#set-a-public-namespace) if you have not already. Viam Applications require a public namespace because the app's URL uses it.
 
 ## Scaffold with the CLI (recommended)
 
@@ -135,7 +135,7 @@ If the app does not load, check:
 
 - **The `applications` array in the uploaded `meta.json`**. If the registry sees no applications, no URL is assigned. Re-upload with the correct field after fixing `meta.json`.
 - **The `entrypoint` path.** The path is relative to the archive root. If `meta.json` is at the root and your HTML is at `dist/index.html`, the entrypoint should be `dist/index.html`, not `/dist/index.html` or `index.html`.
-- **The namespace.** The URL uses your organization's public namespace, not the organization name or ID. Confirm the public namespace in the [organization settings](/organization/).
+- **The namespace.** The URL uses your organization's public namespace, not the organization name or ID. Confirm the public namespace in the [organization settings](/organization/overview/#set-a-public-namespace).
 
 ## Release updates
 
