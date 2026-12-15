@@ -1,10 +1,10 @@
 ---
-linkTitle: "Viam mobile app"
+linkTitle: "Teleoperate with a phone"
 title: "Teleoperate an arm with your phone"
 weight: 35
 layout: "docs"
 type: "docs"
-description: "Move an arm and its gripper by moving your phone or your hands, with the Viam mobile app's arm controller."
+description: "Use phone teleoperation to move an arm and its gripper with your phone or your hands in the Viam mobile app."
 capabilities: ["teleop", "mobile-app"]
 diataxis: how-to
 date: "2026-12-02"
@@ -19,7 +19,7 @@ See [Control the arm with your hands](#control-the-arm-with-your-hands).
 
 ## Prerequisites {#prerequisites}
 
-- The Viam mobile app 1.30.0 or later, from the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) or [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
+- [Viam mobile app](/monitor/mobile-app/#install-the-app) version 1.30.0 or later.
 - A phone that supports AR tracking: ARKit on iOS, or ARCore on Android.
   To control the arm with your hands instead, you need the Viam mobile app 1.33.0 or later on an iPhone with a TrueDepth front camera.
 - A machine with a configured arm. See [Add an arm](/hardware/common-components/add-an-arm/).
@@ -148,4 +148,4 @@ See [Edit a frame in the Viam app](/motion-planning/frame-system/overview/#edit-
 
 - [How arm teleoperation works](/teleop/how-arm-teleop-works/): what the motion service does with your phone's movement, and why a session stops.
 - [Teleoperate machines](/teleop/overview/): other ways to drive a machine by hand, such as a leader arm.
-- [Viam mobile app](/monitor/default-interface/#viam-mobile-app): everything else the app does.
+- [Find a machine and check a live reading in the Viam mobile app](/monitor/mobile-app/).

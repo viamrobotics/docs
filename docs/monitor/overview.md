@@ -5,7 +5,7 @@ weight: 1
 layout: "docs"
 type: "docs"
 description: "Monitor machine status, visualize data, set up alerts, teleoperate machines, and troubleshoot problems."
-capabilities: ["dashboards", "triggers-alerts", "teleop"]
+capabilities: ["dashboards", "triggers-alerts", "teleop", "mobile-app"]
 diataxis: overview
 ---
 
@@ -18,6 +18,10 @@ The fleet dashboard shows every machine in your organization with its current st
 From the command line, `viam machines status` and `viam machines part status` provide the same information.
 
 See [Monitor machine status](/monitor/monitor/).
+
+## Check a machine from your phone
+
+[Use the Viam mobile app on iOS or Android](/monitor/mobile-app/) to find a machine, check a live reading, or follow an alert to the machine's logs.
 
 ## Visualize data with dashboards
 

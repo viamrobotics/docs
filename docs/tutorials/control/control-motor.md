@@ -138,12 +138,8 @@ Use the **Backwards** and **Forwards** buttons to change the direction.
 
 ### Option 2: Control from the mobile app
 
-You can use [the Viam mobile app](/monitor/default-interface/#viam-mobile-app) to control your motor's speed and direction directly from your smart phone.
-
-Open the Viam mobile app and log in to your account.
-Select the location that your machine is in from the **Locations** tab.
-
-Choose your machine from the list and use the mobile interface to adjust the motor settings.
+[Sign in to the Viam mobile app and find your machine](/monitor/mobile-app/#sign-in-and-find-your-machine).
+Open **Control** and expand your motor's card to adjust the speed and direction.
 
 {{<gif webm_src="/get-started/quickstarts/mobile-app-motor-control.webm" mp4_src="/get-started/quickstarts/mobile-app-motor-control.mp4" alt="Using an example machine on the Viam mobile app to set the direction and speed of a configured motor using the slider on the user interface" max-height="50px" max-width="200px" class="aligncenter">}}
 

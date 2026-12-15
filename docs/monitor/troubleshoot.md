@@ -5,7 +5,7 @@ weight: 40
 layout: "docs"
 type: "docs"
 description: "Debug a misbehaving machine using logs, remote shell access, debug endpoints, and configuration history."
-capabilities: ["logging"]
+capabilities: ["logging", "mobile-app"]
 diataxis: how-to
 aliases:
   - /manage/troubleshoot/troubleshoot/
@@ -17,6 +17,29 @@ When a machine is not working as expected, follow this debugging workflow: check
 For common errors and their solutions, see [Common errors](/monitor/common-errors/).
 
 ## Check logs
+
+### Investigate a problem on your phone
+
+If a machine is missing or you see **Login method denied**, [check your account and access](/monitor/mobile-app/#i-can-sign-in-but-access-is-denied).
+If the machine is offline, you can still check logs that reached the cloud before it disconnected.
+For newer logs, [check the machine itself](#machine-shows-as-offline).
+
+1. Open the machine in the [Viam mobile app](/monitor/mobile-app/).
+   In **Details**, check **Machine ID** and **Part ID**, then review the OS, network addresses, and software versions.
+1. Open **Logs** and tap the filter icon.
+   Under **Time**, select **Around a time**, enter the incident time, and set the time window. Check the time zone and tap **Apply**.
+1. All severity levels start selected. Tap **DEBUG** and **INFO** to leave only **WARN** and **ERROR**.
+   Tap an entry to inspect the timestamp, caller, and message.
+   If you can't read logs, check your [machine permissions](/organization/rbac/#machines).
+1. To compare the main part's configuration with what you expect, tap **...** > **View machine config**.
+   Tap the copy icon to copy the read-only JSON. Remove secrets before sharing it.
+
+If you have [Owner access](/organization/rbac/#machines) and it's safe to interrupt operation, tap **...** > **Restart machine**.
+Check the part name and tap **Restart**.
+This interrupts `viam-agent`, `viam-server`, and the modules on that part. See [Restart a machine](#restart-a-machine) for installations without `viam-agent`.
+Wait for the machine to come back online, verify a [live reading](/monitor/mobile-app/#check-a-live-reading), and check **Logs** for new errors after the restart.
+
+If available, [use Ask AI on your phone](/hardware/ai-assistant/#use-ask-ai-on-your-phone) to help interpret the errors.
 
 ### Machine shows as offline
 

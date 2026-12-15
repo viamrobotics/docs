@@ -5,7 +5,7 @@ weight: 10
 layout: "docs"
 type: "docs"
 description: "Check which machines are online, view part status, and inspect machine health across your fleet."
-capabilities: ["triggers-alerts"]
+capabilities: ["triggers-alerts", "mobile-app"]
 diataxis: how-to
 aliases:
   - /manage/troubleshoot/monitor/
@@ -41,7 +41,7 @@ To turn this on or off, click the star in the table header.
 You can see your favorites from every organization on the **Machine Favorites** tab in your user settings.
 
 Favorites belong to your user account, so other members of your organization can't see them.
-The [Viam mobile app](/monitor/default-interface/#viam-mobile-app) shows the same favorites on its **Favorites** tab.
+The [Viam mobile app](#use-the-mobile-app) shows the same favorites.
 A machine that is deleted, or that you can no longer access, is hidden from your favorites.
 If you regain access, it reappears.
 
@@ -126,7 +126,10 @@ See [Set up alerts](/monitor/alert/).
 
 ## Use the mobile app
 
-The [Viam mobile app](/monitor/default-interface/#viam-mobile-app) shows machine status from your phone.
-You can see which machines are online, view logs, and remotely operate components.
+[Sign in and find your machine](/monitor/mobile-app/#sign-in-and-find-your-machine) in the Viam mobile app.
+Check the status dot next to its name and open **Details** to verify the machine and main part IDs.
 
-The mobile app is available on the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) and [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
+In version 1.31.0 and later, tap **...** > **Add to favorites** on the machine.
+Return to **Favorites** to find it across organizations.
+To remove it, open the machine and tap **...** > **Remove from favorites**.
+Either change also updates [your favorites on the web](#favorite-machines).
