@@ -44,6 +44,8 @@ robot, err := client.New(
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
+To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
+
 ```ts {class="line-numbers linkable-line-numbers" data-line="2,9,11"}
 // Replace with the host of your actual machine running Viam.
 const host = "MACHINE ADDRESS";
