@@ -20,14 +20,13 @@ Use these pages when you are writing a JSON configuration, debugging a config va
 
 - For how to add and configure a gantry component on your machine, see [Gantry](/hardware/common-components/add-a-gantry/).
 - For the methods you call on a gantry in code, see the [Gantry API reference](/reference/apis/components/gantry/).
-- For gantry models outside the built-in set, search for `gantry` in the [Viam registry](https://app.viam.com/registry). Each registry module's configuration is documented in its own README on its registry page.
+- For the `single-axis` and `multi-axis` gantry models, see the [`viam:generic-gantry`](https://app.viam.com/module/viam/generic-gantry) module. Its configuration is documented in its README, and [Gantry](/hardware/common-components/add-a-gantry/) lists the attributes.
+- For other gantry models, search for `gantry` in the [Viam registry](https://app.viam.com/registry). Each registry module's configuration is documented in its own README on its registry page.
 
 ## Built-in models
 
 The following gantry models ship with `viam-server`:
 
-| Model                         | Description                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| [`fake`](fake/)               | A model used for testing, with no physical hardware.                                     |
-| [`multi-axis`](multi-axis/)   | Supports a gantry with multiple linear rails. Composed of multiple single-axis gantries. |
-| [`single-axis`](single-axis/) | Supports a gantry with a singular linear rail.                                           |
+| Model           | Description                                          |
+| --------------- | ---------------------------------------------------- |
+| [`fake`](fake/) | A model used for testing, with no physical hardware. |
