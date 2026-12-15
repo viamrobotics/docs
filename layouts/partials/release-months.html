@@ -1,0 +1,30 @@
+{{/* Validate and group the same entries for HTML and Markdown. */}}
+{{- $notes := slice -}}
+{{- $ids := slice -}}
+{{- range site.Data.release_notes -}}
+  {{- if in $ids .id }}{{ errorf "Duplicate release note ID: %s" .id }}{{ end -}}
+  {{- $ids = $ids | append .id -}}
+  {{- $id := .id -}}
+  {{- if not (and .id .title .interfaces .use_case .details .links) }}{{ errorf "Incomplete release note: %s" .id }}{{ end -}}
+  {{- if eq (not .released) (not .documented) }}{{ errorf "Set exactly one of released or documented for %s" .id }}{{ end -}}
+  {{- $date := .released | default .documented -}}
+  {{- range .links -}}
+    {{- if not (and .label .path (or (hasPrefix .path "https://") (site.GetPage (index (split .path "#") 0)))) -}}
+      {{- errorf "Invalid link for release note %s: %v" $id . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $links := .links -}}
+  {{- if .module -}}
+    {{- if not (and .released .version (in .interfaces "Modules")) }}{{ errorf "Missing module metadata for %s" .id }}{{ end -}}
+    {{- $registry := printf "https://app.viam.com/module/%s" (replace .module ":" "/") -}}
+    {{- $links = $links | append (dict "label" "View in registry" "path" $registry) -}}
+  {{- end -}}
+  {{- $note := merge . (dict "date" $date "month" (time.Format "January 2006" $date) "links" $links) -}}
+  {{- $notes = $notes | append $note -}}
+{{- end -}}
+{{- $notes = sort $notes "date" "desc" -}}
+{{- $groups := slice -}}
+{{- range uniq (collections.Apply $notes "index" "." "month") -}}
+  {{- $groups = $groups | append (dict "month" . "notes" (where $notes "month" .)) -}}
+{{- end -}}
+{{- return $groups -}}

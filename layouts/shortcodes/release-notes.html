@@ -1,0 +1,128 @@
+{{- $months := partial "release-months.html" . -}}
+{{- $interfaces := slice "App" "Mobile" "SDK" "MCP" "CLI" "Server" "Modules" -}}
+{{- $features := slice -}}
+{{- range site.Data.release_notes -}}
+  {{- with .tags }}{{ $features = union $features . }}{{ end -}}
+{{- end -}}
+<div class="vr" id="release-notes">
+  <header class="vr-hero">
+    <div>
+      <span class="vr-eyebrow">Viam platform</span>
+      <h1>{{ .Page.Title }}</h1>
+      <p>New features, modules, and workflows to try each month.</p>
+    </div>
+  </header>
+  <div class="vr-toolbar" hidden>
+    <div class="vr-filters" role="group" aria-label="Filter release notes">
+      <select name="interface" aria-label="Filter by interface">
+        <option value="">All interfaces</option>
+        {{- range $interfaces }}
+        <option value="{{ lower . }}">{{ . }}</option>
+        {{- end }}
+      </select>
+      <select name="feature" aria-label="Filter by feature">
+        <option value="">All features</option>
+        {{- range sort $features }}
+        <option value="{{ anchorize . }}">{{ . }}</option>
+        {{- end }}
+      </select>
+      <button type="button" hidden>Clear filters</button>
+    </div>
+    <div class="vr-browse">
+      <span class="vr-count" role="status"></span>
+      <select class="vr-jump" aria-label="Jump to month" hidden>
+        <option value="">Jump to month</option>
+      </select>
+    </div>
+  </div>
+  <p class="vr-empty" hidden>No updates match both filters. Change the interface or feature, or clear the filters to see all updates.</p>
+  {{- range $months }}
+  <section class="vr-month" aria-labelledby="{{ anchorize .month }}">
+    <h2 id="{{ anchorize .month }}"><a href="#{{ anchorize .month }}">{{ .month }}</a></h2>
+    {{- range .notes }}
+      {{- $note := . }}
+      {{- range .interfaces }}{{ if not (in $interfaces .) }}{{ errorf "%s has unknown interface %q" $note.id . }}{{ end }}{{ end }}
+      <article id="{{ .id }}" class="vr-note" data-interfaces="{{ lower (delimit .interfaces " ") }}" data-features="{{ with .tags }}{{ delimit (collections.Apply . "anchorize" ".") " " }}{{ end }}" aria-labelledby="{{ .id }}-title">
+        <div class="vr-headline">
+          <h3 id="{{ .id }}-title">{{ .title }}</h3>
+          <a class="vr-permalink" href="#{{ .id }}" aria-label="Link to {{ .title }}" title="Link to this update"><i class="fas fa-link" aria-hidden="true"></i></a>
+        </div>
+        <div class="vr-meta">
+          {{- range .interfaces }}
+          {{- if eq . "Modules" }}<span class="vr-tag vr-module"><i class="fas fa-cube" aria-hidden="true"></i> New module</span>
+          {{- else }}<span class="vr-tag">{{ . }}</span>{{ end }}
+          {{- end }}
+          {{- range .tags }}<span class="vr-tag vr-topic">{{ . }}</span>{{ end }}
+          {{- if .module }}<span class="vr-module-id">{{ .module }} · v{{ .version }}</span>{{ end }}
+        </div>
+        <p class="vr-use-case">{{ .use_case | markdownify }}</p>
+        <p>{{ .details | markdownify }}</p>
+        <div class="vr-actions">
+          {{- range .links }}
+          {{- $external := hasPrefix .path "https://" }}
+          <a href="{{ if $external }}{{ .path }}{{ else }}{{ relref $.Page .path }}{{ end }}">{{ .label }} <span aria-hidden="true">{{ if $external }}↗{{ else }}→{{ end }}</span></a>
+          {{- end }}
+        </div>
+      </article>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>
+<script>
+  (() => {
+    const root = document.getElementById("release-notes");
+    const filters = [...root.querySelectorAll(".vr-filters select")];
+    const clear = root.querySelector(".vr-filters button");
+    const months = root.querySelectorAll(".vr-month");
+    const jump = root.querySelector(".vr-jump");
+    const notes = [...root.querySelectorAll(".vr-note")];
+    jump.addEventListener("change", () => {
+      if (jump.value) location.hash = jump.value;
+      jump.selectedIndex = 0;
+    });
+    function render() {
+      const selected = filters.filter(filter => filter.value);
+      clear.hidden = !selected.length;
+      for (const note of notes) {
+        note.hidden = !selected.every(filter =>
+          note.dataset[filter.name + "s"].split(" ").includes(filter.value)
+        );
+      }
+      jump.options.length = 1;
+      for (const month of months) {
+        month.hidden = !month.querySelector("article:not([hidden])");
+        if (!month.hidden) {
+          const heading = month.querySelector("h2");
+          jump.add(new Option(heading.textContent, heading.id));
+        }
+      }
+      jump.hidden = jump.options.length <= 2;
+      const count = notes.filter(note => !note.hidden).length;
+      root.querySelector(".vr-count").textContent = count + (count === 1 ? " update" : " updates");
+      root.querySelector(".vr-empty").hidden = count !== 0;
+    }
+    function update() {
+      const url = new URL(location.href);
+      url.hash = "";
+      for (const filter of filters) {
+        if (filter.value) url.searchParams.set(filter.name, filter.value);
+        else url.searchParams.delete(filter.name);
+      }
+      history.replaceState(null, "", url);
+      render();
+    }
+    const params = new URLSearchParams(location.search);
+    for (const filter of filters) {
+      filter.value = params.get(filter.name) || "";
+      if (filter.selectedIndex < 0) filter.selectedIndex = 0;
+      filter.addEventListener("change", update);
+    }
+    clear.addEventListener("click", () => {
+      for (const filter of filters) filter.value = "";
+      filters[0].focus();
+      update();
+    });
+    render();
+    root.querySelector(".vr-toolbar").hidden = false;
+  })();
+</script>

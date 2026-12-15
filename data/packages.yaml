@@ -1,0 +1,64 @@
+- title: Machine software and tools
+  items:
+    - name: viam-server
+      icon: fas fa-server
+      summary: Run components and services on a machine.
+      repo: rdk
+      path: /reference/viam-server/
+      command: brew upgrade viam-server
+      context: macOS with Homebrew
+    - name: viam-agent
+      icon: fas fa-layer-group
+      summary: Manage startup and software updates on a machine.
+      repo: agent
+      path: /reference/viam-agent/
+      guide: Manage automatic updates
+      update: /reference/viam-agent/#version-control
+    - name: Viam CLI
+      icon: fas fa-terminal
+      summary: Manage machines, modules, and data from a terminal.
+      repo: rdk
+      path: /cli/overview/
+      command: viam update
+    - name: Micro-RDK
+      icon: fas fa-microchip
+      summary: Run Viam on ESP32 microcontrollers.
+      repo: micro-rdk
+      path: /reference/device-setup/setup-micro/
+      guide: Update ESP32 firmware
+      update: /reference/device-setup/setup-micro/#configure-over-the-air-updates
+
+- title: SDKs
+  items:
+    - name: Python
+      icon: fab fa-python
+      summary: Write control scripts and build Python modules.
+      repo: viam-python-sdk
+      path: /build-apps/setup/python/
+      command: python -m pip install --upgrade viam-sdk
+    - name: Go
+      icon: fab fa-golang
+      summary: Build machine clients, drivers, and services in Go.
+      repo: rdk
+      path: /build-apps/setup/go/
+      command: go get go.viam.com/rdk@latest
+    - name: TypeScript
+      icon: fab fa-js
+      summary: Connect to machines from browsers and Node.js.
+      repo: viam-typescript-sdk
+      path: /build-apps/setup/typescript/
+      command: npm install @viamrobotics/sdk@latest
+    - name: Flutter
+      icon: fas fa-mobile-alt
+      summary: Build mobile apps that control and provision machines.
+      repo: viam-flutter-sdk
+      path: /build-apps/setup/flutter/
+      command: flutter pub upgrade viam_sdk
+      context: Within your project's version constraints
+    - name: C++
+      icon: fas fa-code
+      summary: Write native clients and hardware drivers in C++.
+      repo: viam-cpp-sdk
+      path: /build-apps/setup/cpp/
+      guide: Build from source or use Conan
+      update: /build-apps/setup/cpp/
