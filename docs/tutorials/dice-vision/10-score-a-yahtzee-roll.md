@@ -31,7 +31,6 @@ When you save, Viam stores your code and deploys it to your machine, so you don'
 
 Your module is a generic service: a service with no fixed set of methods of its own.
 You run it by sending it a command, a small piece of JSON such as `{"score": {}}`, from the **DoCommand** section of its card.
-Generic services have top-level **DoCommand** and **GetStatus** sections instead of a **Test** section, and both work only while the machine part is online.
 Its `do_command` method reads the command and decides what to do.
 
 The module doesn't connect to the machine; it's already part of it.
