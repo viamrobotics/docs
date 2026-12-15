@@ -67,8 +67,9 @@ After start-up, `viam-server` manages:
 
 ### Reconfiguration
 
-Once the machine has a configuration, it caches it locally (in a file at <FILE>~/.viam/cached_cloud_config\_\<PART-ID\>.json</FILE>) and can use the config for up to 60 days.
-Since the configuration is cached locally, your machine does not need to stay connected to Viam after it has obtained its configuration file.
+Once the machine has a configuration, it caches it locally (in a file at <FILE>~/.viam/cached_cloud_config\_\<PART-ID\>.json</FILE>).
+If `viam-server` can't fetch its configuration from Viam when it starts, for example because the machine is offline, it starts with the cached config instead.
+The cached config doesn't expire, so your machine does not need to stay connected to Viam after it has obtained its configuration file.
 
 `viam-server` v1.14.0 and later also cache the access token they receive when they authenticate to Viam, in the <FILE>~/.viam/grpc/</FILE> directory, which only the user running `viam-server` can read.
 If authenticating fails later, for example while Viam's authentication service is down, `viam-server` connects to Viam with the cached token instead, so the machine stays connected to the cloud.
