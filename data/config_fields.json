@@ -1,0 +1,1395 @@
+{
+  "_generated_by": "scripts/generate_config_index.py; do not edit by hand",
+  "sources": {
+    "rdk": "3c4d232e9d8c6e954dd68dd8eeb522bd8a51de4a",
+    "app": "50019331382a430813f689772c4928e4541caf12"
+  },
+  "top_level": [
+    {
+      "name": "cloud",
+      "shape": "object",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "modules",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "remotes",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "components",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "processes",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "services",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "packages",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "network",
+      "shape": "{bind_address, sessions}",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "auth",
+      "shape": "{handlers, tls_auth_entities, external_auth_config, user_permissions}",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "debug",
+      "shape": "boolean",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "enable_web_profile",
+      "shape": "boolean",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "log",
+      "shape": "array of {pattern, level}",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "revision",
+      "shape": "string",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "maintenance",
+      "shape": "{maintenance_allowed_key, sensor_name}",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "disable_log_deduplication",
+      "shape": "boolean",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "jobs",
+      "shape": "array of object",
+      "sources": [
+        "app",
+        "rdk"
+      ]
+    },
+    {
+      "name": "tracing",
+      "shape": "{enabled, disk, console, otlpendpoint}",
+      "sources": [
+        "rdk"
+      ]
+    },
+    {
+      "name": "access_policy",
+      "shape": "{grants, notes, allow_legacy_location_secret}",
+      "sources": [
+        "app"
+      ]
+    },
+    {
+      "name": "agent",
+      "shape": "{version_control, advanced_settings, network_configuration, additional_networks, system_configuration}",
+      "sources": [
+        "app"
+      ]
+    },
+    {
+      "name": "billing",
+      "shape": "{cost_per_month, cost_per_year, tier_name, description, tier_credit, in_arrears, ...}",
+      "sources": [
+        "app"
+      ]
+    },
+    {
+      "name": "fragments",
+      "shape": "array of string or object",
+      "sources": [
+        "app"
+      ]
+    },
+    {
+      "name": "triggers",
+      "shape": "array of object",
+      "sources": [
+        "app"
+      ]
+    },
+    {
+      "name": "fragment_mods",
+      "shape": "array of object",
+      "sources": [
+        "app"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "key": "cloud",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "id",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "secret",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "app_address",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "api_key",
+          "shape": "{id, key}",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "location_id",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "primary_org_id",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "machine_id",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "managed_by",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "fqdn",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "local_fqdn",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "signaling_address",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "signaling_insecure",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "refresh_interval",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tls_certificate",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tls_private_key",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "modules",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "type",
+          "shape": "\"registry\" or \"local\"",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "module_id",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "version",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "reload_path",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "reload_enabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "reload_user",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "reload_time",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "reload_annotation",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "log_level",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "executable_path",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "env",
+          "shape": "object",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tcp_mode",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "first_run_timeout",
+          "shape": "string (duration)",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "status",
+          "shape": "{error}",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "remotes",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "address",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "prefix",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "insecure",
+          "shape": "boolean",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "auth",
+          "shape": "{credentials, entity}",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "frame",
+          "shape": "{parent, translation, orientation, geometry}",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "managed_by",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "connection_check_interval",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "reconnect_interval",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "service_configs",
+          "shape": "array of object",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "secret",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "components",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "api",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "namespace",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "type",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "model",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "attributes",
+          "shape": "object",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "frame",
+          "shape": "{parent, translation, orientation, geometry}",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "depends_on",
+          "shape": "array of string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "service_configs",
+          "shape": "array of object",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "log_configuration",
+          "shape": "{level} or null",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "processes",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "id",
+          "shape": "string",
+          "sources": [
+            "app"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "args",
+          "shape": "array of string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "cwd",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "log",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "one_shot",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "services",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "api",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "namespace",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "type",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "model",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "attributes",
+          "shape": "object",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "depends_on",
+          "shape": "array of string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "service_configs",
+          "shape": "array of object",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "log_configuration",
+          "shape": "{level} or null",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "frame",
+          "shape": "{id, translation, orientation, geometry, geometries, parent}",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "packages",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "package",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "version",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "type",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "status",
+          "shape": "{error}",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "network",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "bind_address",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "sessions",
+          "shape": "{heartbeat_window}",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "fqdn",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tls_cert_file",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tls_key_file",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "no_tls",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "traffic_tunnel_endpoints",
+          "shape": "array of object",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "auth",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "handlers",
+          "shape": "array of {type, config}",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "tls_auth_entities",
+          "shape": "array of string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "external_auth_config",
+          "shape": "{jwks}",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "user_permissions",
+          "shape": "array of {users, user, permissions}",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "log",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "pattern",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "level",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "maintenance",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "maintenance_allowed_key",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "sensor_name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "follow_part",
+          "shape": "{address, auth}",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "jobs",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "schedule",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "resource",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "method",
+          "shape": "string",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "command",
+          "shape": "object",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "log_configuration",
+          "shape": "{level} or null",
+          "sources": [
+            "app",
+            "rdk"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tracing",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "enabled",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "disk",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "console",
+          "shape": "boolean",
+          "sources": [
+            "rdk"
+          ]
+        },
+        {
+          "name": "otlpendpoint",
+          "shape": "string",
+          "sources": [
+            "rdk"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "access_policy",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "grants",
+          "shape": "array of {name, subjects, basic_connection, permissions, notes}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "allow_legacy_location_secret",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "agent",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "version_control",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "advanced_settings",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "network_configuration",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "additional_networks",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "system_configuration",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "billing",
+      "repeated": false,
+      "fields": [
+        {
+          "name": "cost_per_month",
+          "shape": "{per_machine, binary_data_upload_bytes, binary_data_egress_bytes, binary_data_cloud_storage_bytes, tabular_data_upload_bytes, tabular_data_egress_bytes, ...}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "cost_per_year",
+          "shape": "{per_machine, binary_data_upload_bytes, binary_data_egress_bytes, binary_data_cloud_storage_bytes, tabular_data_upload_bytes, tabular_data_egress_bytes, ...}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "tier_name",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "description",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "tier_credit",
+          "shape": "number",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "in_arrears",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "free_trial_duration_days",
+          "shape": "integer",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fragments",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "id",
+          "shape": "string",
+          "sources": [
+            "app"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "version",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "variables",
+          "shape": "object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "prefix",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "triggers",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "name",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "event",
+          "shape": "{type, data_ingested, conditional, log_levels}",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notifications",
+          "shape": "array of object",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "disabled",
+          "shape": "boolean",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "notes",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "name": "ui_folder",
+          "shape": "{name}",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fragment_mods",
+      "repeated": true,
+      "fields": [
+        {
+          "name": "fragment_id",
+          "shape": "string",
+          "sources": [
+            "app"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "mods",
+          "shape": "array of object",
+          "sources": [
+            "app"
+          ],
+          "required_by_app": true
+        },
+        {
+          "name": "prefix",
+          "shape": "string",
+          "sources": [
+            "app"
+          ]
+        }
+      ]
+    }
+  ]
+}

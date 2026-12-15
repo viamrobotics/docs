@@ -148,6 +148,29 @@ Removing the module from the machine's configuration, even temporarily, deletes
 the directory and everything in it when `viam-server` applies the new
 configuration. Store data that must outlive the module somewhere else.
 
+### Where a Python module's dependencies live
+
+The location depends on how the module is packaged:
+
+- **Modules built with `viam module generate`** bundle their dependencies into a
+  single executable with PyInstaller when you run `build.sh`. The `venv/`
+  directory that `setup.sh` creates exists only in your development checkout,
+  not on the machine that runs the module.
+- **Modules that create a virtual environment at runtime**, for example from
+  their entrypoint script or a [`first_run`](#first-run-scripts) script, create
+  it wherever that script puts it. Scripts that begin with `cd "$(dirname "$0")"`
+  and run `python3 -m venv venv` create `venv/` next to the script, inside the
+  module's unpacked package directory. `viam-server` starts the module with
+  that directory as its working directory, and sets `VIAM_MODULE_ROOT` to it for
+  local modules.
+- The [data directory](#data-directory) is for data your module writes, not for
+  its code or dependencies.
+
+For registry modules, unpacked packages are under
+`~/.viam/packages/data/module/`. Each package's folder is named
+`<org-id>-<module-name>-<version>`, with the dots in the version written as
+underscores, for example `<org-id>-my-module-1_2_3`.
+
 ### Timeouts
 
 | Event                                   | Timeout                                                        | Behavior on timeout                       |
@@ -552,27 +575,17 @@ https://dashboard_acme.viamapps.com
 
 ### Organization namespace
 
-When uploading modules to the Viam Registry, you must set a unique namespace
-for your organization.
+To make a module public or unlisted, your organization needs a
+[public namespace](/organization/overview/#set-a-public-namespace). That section
+covers naming rules and rename limits.
 
-**Create a namespace:** In the Viam app, click your organization name in the
-top navigation bar, then click **Settings**, then click **Set a public namespace**. Enter a
-name and click **Set namespace**. Namespaces may only contain letters, numbers,
-and hyphens (`-`).
+If you rename the namespace:
 
-**Rename a namespace:**
-
-1. Navigate to your organization settings page.
-2. Click **Rename** next to your current namespace.
-3. Enter the new namespace name and click **Rename**.
-4. Update the module code and `meta.json` for each module your organization owns
-   to reflect the new namespace.
-5. (Recommended) Update the `model` field in machine configurations that
-   reference the old namespace. Old references continue to work, but updating
-   avoids confusion.
-
-When you rename a namespace, Viam reserves the old namespace for backwards
-compatibility: it cannot be reused.
+- Update the module code and `meta.json` for each module your organization owns
+  to use the new namespace.
+- (Recommended) Update the `model` field in machine configurations that
+  reference the old namespace. Old references continue to work, but updating
+  avoids confusion.
 
 ## CLI commands
 

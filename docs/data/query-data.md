@@ -338,8 +338,14 @@ For the full schema of the readings table, see [Query reference](/data/schema/#c
 
 - **Add filters early.** Always include a `$match` stage (MQL) or `WHERE`
   clause (SQL) to narrow the data before doing expensive operations like
-  grouping or sorting. Filtering by `component_name` and `time_received` is
-  particularly effective.
+  grouping or sorting. Filtering by `component_name` is particularly
+  effective.
+- **Filter on `capture_day` for a time range.** The default data store keeps
+  data in one folder per UTC day, and a query skips the days outside its range
+  only when it filters on `capture_day`. A `time_received` filter alone still
+  reads every day of data that matches your other filters. When you filter on
+  `time_received`, add a matching range on `capture_day`. See
+  [Indexed fields and query optimization](/data/reference/#indexed-fields-and-query-optimization).
 - **Use LIMIT.** While developing queries, always include a `LIMIT` clause (SQL)
   or `$limit` stage (MQL) to avoid scanning your entire dataset.
 

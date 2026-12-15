@@ -5,7 +5,7 @@ weight: 1
 layout: "docs"
 type: "docs"
 description: "Define collision geometry so the motion planner computes safe, collision-free paths."
-capabilities: ["motion-planning"]
+capabilities: ["motion-planning", "scene-3d"]
 diataxis: explanation
 aliases:
   - /work-cell-layout/define-obstacles/
@@ -120,6 +120,11 @@ to the motion service at call time. It contains:
 
 You construct a WorldState in your code and pass it to the `Move` call.
 
+Every geometry label in a WorldState's obstacles must be unique, across all
+frames. A duplicate label fails the call with `cannot specify multiple
+geometries with the same name: <label>`. A geometry with no label gets a
+generated one, `unnamedWorldStateGeometry_<n>`.
+
 An obstacle is placed in world coordinates once, when planning starts, even if
 you express it in a moving frame such as the gripper's. It stays where it was
 for the whole plan. To model something that moves with a component, such as an
@@ -160,6 +165,35 @@ Practical consequences:
   not re-evaluate obstacles during execution.
 
 {{< /expand >}}
+
+## Choose a place for an object's geometry
+
+An object's geometry can go in four places. They differ in whether the
+planner avoids the object, whether the
+[3D scene](/visualization/3d-scene/) draws it, and how long it lasts:
+
+<!-- prettier-ignore -->
+| Where | Planner avoids it | 3D scene draws it | Lasts |
+| ----- | ----------------- | ----------------- | ----- |
+| [Frame geometry](/motion-planning/obstacles/configure-workspace-obstacles/) in the machine config | Yes, on every call | Yes | Until you change the config |
+| [`WorldState`](#worldstate) passed to `Move` | For that call only | No, except in [Replay mode](/visualization/3d-scene/replay-mode/) | Until the call returns |
+| The [built-in world state store](/reference/services/world-state-store/) | No | Yes | Until the store restarts, except transforms set in its config |
+| A [world state store in a module](/visualization/publish-visuals-from-a-module/) | No | Yes | As long as the module keeps it |
+
+- **A permanent fixture**, such as a table, wall, or bin: configure it as
+  frame geometry. The planner and the scene both use it.
+- **An object that changes between moves**, such as a detected part: pass
+  it in the `WorldState` of each `Move` that must avoid it.
+- **A shape you want to see but not plan around**, set from a script or
+  another resource: add it to the built-in world state store.
+- **Visuals your code computes**, such as detections or a plan's trajectory:
+  publish them from a module that implements a world state store.
+
+A world state store only draws: the planner never reads it. To see an
+object and also plan around it, put it in both a store and the frame
+system or `WorldState`. For how a `WorldState` differs from a world state
+store, see
+[WorldState](/visualization/reference/world-state/#worldstate-versus-the-world-state-store-service).
 
 ## How-tos
 

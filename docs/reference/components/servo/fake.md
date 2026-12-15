@@ -35,6 +35,17 @@ Configure a `fake` servo to test implementing a servo component on your machine 
 {{< /tabs >}}
 
 No attributes are available for fake servos.
-See [GitHub](https://github.com/viamrobotics/rdk/blob/main/components/servo/fake/servo.go) for API call return specifications.
+
+{{% alert title="Info" color="info" %}}
+
+A `fake` servo keeps its angle in memory. Nothing moves, so every call returns immediately:
+
+- [`Move()`](/reference/apis/components/servo/#move) stores the angle you send, and later calls to [`GetPosition()`](/reference/apis/components/servo/#getposition) return it.
+- `GetPosition()` returns `0` until the first `Move()`.
+- [`IsMoving()`](/reference/apis/components/servo/#ismoving) always returns `false`, and [`Stop()`](/reference/apis/components/servo/#stop) does nothing.
+
+For details, see the [source code on GitHub](https://github.com/viamrobotics/rdk/blob/main/components/servo/fake/servo.go).
+
+{{% /alert %}}
 
 {{< readfile "/static/include/components/test-control/servo-control.md" >}}

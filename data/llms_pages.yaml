@@ -68,6 +68,7 @@ sections:
       # would be silently shadowed by this same forced redirect.
       - path: /reference/components/
       - path: /reference/services/
+      - path: /reference/machine-config-fields/
   - title: "Guides"
     pages:
       - path: /set-up-a-machine/first-machine/

@@ -64,7 +64,7 @@ The metadata fields (`organization_id` through `additional_parameters`) are the 
 | `component_name`        | String    | The name you gave this component in your config (for example, `my-sensor`). This is what you filter on most often.        |
 | `method_name`           | String    | The capture method (for example, `Readings`, `GetImages`, `EndPosition`).                                                 |
 | `time_requested`        | Timestamp | When the capture was requested on the machine (machine's clock).                                                          |
-| `time_received`         | Timestamp | When the cloud received and stored the data. Use this for time-range queries since it's indexed.                          |
+| `time_received`         | Timestamp | When the cloud received and stored the data. For a time-range query, also filter on `capture_day` to skip stored days.    |
 | `tags`                  | Array     | User-applied tags from your data management config.                                                                       |
 | `additional_parameters` | JSON      | Method-specific parameters you configured (for example, `pin_name`, `reader_name`).                                       |
 | `data`                  | JSON      | Your actual captured values. Structure varies by component type and method.                                               |

@@ -150,6 +150,9 @@ generic_component,Close,No,close,,,
 ## Gripper
 gripper,Open,,open,Open,open,open
 gripper,Grab,,grab,Grab,grab,grab
+gripper,SetPercentOpen,,set_percent_open,SetPercentOpen,setPercentOpen,setPercentOpen
+gripper,GetPercentOpen,,get_percent_open,PercentOpen,percentOpen,getPercentOpen
+gripper,GetProperties,,get_properties,Properties,properties,getProperties
 ## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
 gripper,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gripper,IsHoldingSomething,,is_holding_something,IsHoldingSomething,isHoldingSomething,isHoldingSomething
