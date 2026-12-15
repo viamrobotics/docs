@@ -377,7 +377,7 @@ If you are implementing your own SLAM service and want to add features that have
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_slam_svc = SLAMClient.from_robot(robot=machine, "my_slam_svc")
+my_slam_svc = SLAMClient.from_robot(robot=machine, name="my_slam_svc")
 
 my_command = {
   "cmnd": "dosomething",

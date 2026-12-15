@@ -83,12 +83,14 @@ All children of this frame move with it.
 ## Add or change geometry
 
 1. Select the component.
-2. In the Details panel, find the **geometry** row, which has a tab per type: `None`, `Box`, `Sphere`, `Capsule`.
+2. In the Details panel, find the **geometry** row, which has a tab per type: `None`, `Box`, `Sphere`, `Capsule`, `Cylinder`.
+   The **Cylinder** tab is available only when the part runs `viam-server` v1.18 or later.
 3. Select a geometry type.
 4. **Dimensions** fields appear below:
    - **Box**: `x`, `y`, `z` in mm.
    - **Sphere**: `r` (radius) in mm.
    - **Capsule**: `r` (radius) and `l` (length) in mm.
+   - **Cylinder**: `r` (radius) and `l` (length) in mm.
 5. Enter the dimensions. The geometry renders in the scene as you type.
 
 To remove a geometry, click **None**.

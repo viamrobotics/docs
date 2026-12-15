@@ -32,7 +32,7 @@ You can write your own, or use one that someone else has published to the [Viam 
 Viam runs the script in the cloud on your dataset and saves the model it produces, just as it does for built-in training.
 
 Custom scripts let you train models that built-in training doesn't offer, such as YOLO.
-Custom training jobs run on more powerful GPUs and are billed at a higher rate than built-in training; see [pricing](https://www.viam.com/product/pricing).
+Custom training jobs run on more powerful GPUs and are billed at a higher rate than built-in training; see [pricing](https://www.viam.com/pricing).
 For more, see [Built-in or custom training](/train/overview/#training-method).
 
 ## Why YOLO {#why-yolo}

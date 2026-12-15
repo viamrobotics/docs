@@ -29,6 +29,12 @@ own. A module adds anything computed or sensed at runtime: a vision service's
 detections, a sensor's obstacle readings, a motion plan's trajectory, or any
 annotation specific to your application.
 
+If your code already knows the shapes and only needs somewhere to put them, you
+don't need a module: add them to the
+[built-in world state store](/reference/services/world-state-store/) with
+DoCommand. For how the store compares with frame geometry and `WorldState`, see
+[Choose a place for an object's geometry](/motion-planning/obstacles/overview/#choose-a-place-for-an-objects-geometry).
+
 ## Implement the service methods
 
 The world state store service exposes three read methods, which the 3D scene

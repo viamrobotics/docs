@@ -21,7 +21,7 @@ Streaming hands the arm a time-parameterized trajectory: be at this
 configuration at this time, moving at this velocity. You produce that schedule.
 
 Reach for streaming when the trajectory is produced as the motion runs: a
-teleoperation feed, a visual-servoing loop, a force-feedback correction on a
+[teleoperation](/teleop/how-arm-teleop-works/) feed, a visual-servoing loop, a force-feedback correction on a
 surface-finishing path, or a trajectory long enough that you want to keep only
 part of it in memory.
 

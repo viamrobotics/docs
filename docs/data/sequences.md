@@ -97,6 +97,8 @@ To record sequences with the `capture-control` module:
 You can send the same commands from code with `DoCommand`, or from a terminal with `viam machines part run`.
 See the [sequences tutorial](/data/sequences-tutorial/#4-record-three-sequences) for both.
 
+To record demonstrations while you teleoperate an arm, with a web app that runs episodes and tags them for review, see [Record demonstrations for training](/teleop/record-demonstrations/).
+
 To record sequences from your own sensor, see [Write your own capture control sensor](/data/capture-sync/capture-on-demand/#write-your-own-sensor).
 For every field the sensor can return, see the [capture control sensor readings reference](/data/reference/#capture-control-sensor-readings).
 

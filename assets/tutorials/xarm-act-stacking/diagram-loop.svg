@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="The robot learning loop: teleop, record, curate, train, deploy, then evaluate and record more">
+  <style>
+    .title { font-size: 20px; font-weight: 700; fill: #1a2733; }
+    .stage { font-size: 16px; font-weight: 700; fill: #1a2733; }
+    .phase { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; fill: #23517d; }
+    .res   { font-size: 12px; fill: #23517d; font-family: Menlo, Consolas, monospace; }
+    .sub   { font-size: 12px; fill: #5b6b7a; }
+    .lane  { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; fill: #5b6b7a; }
+    .box   { fill: #eaf2fb; stroke: #23517d; stroke-width: 2; }
+    .hot   { fill: #cfe3f7; stroke: #23517d; stroke-width: 2; }
+    .flow  { fill: none; stroke: #6b7a88; stroke-width: 2.5; }
+    .loop  { fill: none; stroke: #6b7a88; stroke-width: 2; stroke-dasharray: 6 5; }
+    .head  { fill: #6b7a88; }
+  </style>
+  <defs><marker id="Ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>
+  <rect x="0" y="0" width="860" height="560" fill="#ffffff"/>
+  <text x="30" y="38" class="title">The robot learning loop</text>
+  <path d="M497.1,167.3 A165,165 0 0 1 552.6,207.6" class="flow" marker-end="url(#Ca)"/>
+  <path d="M594.1,335.2 A165,165 0 0 1 572.9,400.5" class="flow" marker-end="url(#Ca)"/>
+  <path d="M464.3,479.4 A165,165 0 0 1 395.7,479.4" class="flow" marker-end="url(#Ca)"/>
+  <path d="M287.1,400.5 A165,165 0 0 1 265.9,335.2" class="flow" marker-end="url(#Ca)"/>
+  <path d="M307.4,207.6 A165,165 0 0 1 362.9,167.3" class="loop" marker-end="url(#Ca)"/>
+  <circle cx="430.0" cy="153.0" r="60" class="box"/>
+  <text x="430" y="149" class="stage" text-anchor="middle">Teleop</text>
+  <text x="430" y="169" class="phase" text-anchor="middle">STAGE 1</text>
+  <text x="504" y="145" class="res" text-anchor="start">teleop</text>
+  <text x="504" y="161" class="res" text-anchor="start">leader-arm → xarm</text>
+  <circle cx="586.9" cy="267.0" r="60" class="box"/>
+  <text x="587" y="263" class="stage" text-anchor="middle">Record</text>
+  <text x="587" y="283" class="phase" text-anchor="middle">STAGE 2</text>
+  <text x="661" y="259" class="res" text-anchor="start">demo-capture</text>
+  <text x="661" y="275" class="res" text-anchor="start">data-manager</text>
+  <text x="661" y="291" class="res" text-anchor="start">capture-app</text>
+  <circle cx="527.0" cy="451.5" r="60" class="box"/>
+  <text x="527" y="447" class="stage" text-anchor="middle">Curate</text>
+  <text x="527" y="467" class="phase" text-anchor="middle">STAGE 3</text>
+  <text x="581" y="513" class="res" text-anchor="start">review:keep</text>
+  <text x="581" y="529" class="res" text-anchor="start">xarm-stacking-v1</text>
+  <circle cx="333.0" cy="451.5" r="60" class="box"/>
+  <text x="333" y="447" class="stage" text-anchor="middle">Train</text>
+  <text x="333" y="467" class="phase" text-anchor="middle">STAGE 4</text>
+  <text x="279" y="513" class="res" text-anchor="end">lerobot-training</text>
+  <text x="279" y="529" class="res" text-anchor="end">→ xarm-stacking</text>
+  <circle cx="273.1" cy="267.0" r="60" class="hot"/>
+  <text x="273" y="263" class="stage" text-anchor="middle">Deploy</text>
+  <text x="273" y="283" class="phase" text-anchor="middle">STAGE 5</text>
+  <text x="199" y="259" class="res" text-anchor="end">act-policy</text>
+  <text x="199" y="275" class="res" text-anchor="end">act-controller</text>
+  <text x="312" y="159" class="sub" text-anchor="end">Evaluate,</text>
+  <text x="312" y="175" class="sub" text-anchor="end">record more</text>
+  <text x="430" y="312" class="sub" text-anchor="middle">One loop,</text>
+  <text x="430" y="330" class="sub" text-anchor="middle">five stages</text>
+
+</svg>

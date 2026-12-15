@@ -63,6 +63,23 @@ Click **Execute** to call `Move` with these values.
 
 You can switch between machine parts directly from the CONTROL tab using the part selector at the top.
 
+### Stop all resources
+
+The **Stop** button at the top of the CONTROL tab calls the machine API's [`StopAll`](/reference/apis/robot/#stopall) on the selected part.
+The button is available while the page is connected to the machine.
+It is not an emergency stop: it asks each resource to stop, and how a resource responds depends on its implementation.
+
+`StopAll` does two things on the part:
+
+1. It cancels every operation in progress.
+   Each API call that `viam-server` is handling is an operation, including a `DoCommand` call that hasn't returned yet and a motion service `Move`.
+2. It calls `Stop` on every resource that can stop, such as arms, bases, motors, and grippers.
+
+Canceling an operation cancels the context of its call.
+A `DoCommand` handler, including one in a module, ends early only if it checks that context and returns when it is canceled.
+A handler that ignores its context runs to completion.
+To cancel one operation instead of all of them, list operations with `GetOperations` and cancel one with `CancelOperation`, for example [from the CLI](/cli/drive-a-machine/).
+
 ### Code sandbox
 
 The CONTROL tab includes a code sandbox for TypeScript, Python, and Go programs.
@@ -74,6 +91,15 @@ You do not need to supply an API key or address:
 
 - **TypeScript** programs run in your browser, against your live machine using the page's existing connection.
 - **Python** and **Go** programs run in a cloud sandbox. The sandbox starts automatically when you open the code sandbox with Python or Go selected (Python is the default) or switch to either language. You can edit while it starts, and **Run** is available once it connects. The sandbox provides code checking and runs your program with a temporary API key for this machine, which Viam revokes when the run ends.
+
+A TypeScript program can import only `@viamrobotics/sdk`.
+Any other import, including other `@viamrobotics/` packages, stops the run with an error that names the import.
+
+A Python or Go program reads its machine's connection details from environment variables, which the starter program uses so that no key appears in the code:
+
+- `VIAM_API_KEY` and `VIAM_API_KEY_ID`: the temporary API key for this run
+- `VIAM_MACHINE_ADDRESS`: the machine's address
+- `VIAM_PART_ID`: the machine part's ID
 
 A cloud sandbox disconnects after 5 minutes of inactivity, and after 3 hours in any case.
 Your code stays in the editor; click **Reconnect** to start a new sandbox.
@@ -97,9 +123,16 @@ The Viam mobile app provides similar access from your phone:
 - View live camera feeds
 - Adjust component settings
 - Switch between components
+- Control a component from its card, such as moving an arm or opening and closing a gripper
 - Restart, rename, and delete machines
 - Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- Move an arm by moving your phone (arm controller)
+- [Move an arm by moving your phone](/teleop/phone/), or on an iPhone with a TrueDepth front camera by moving your hands (arm controller; hand control needs Viam mobile app 1.33.0 or later)
+- Move an arm from its card (Viam mobile app 1.28.0 or later):
+  - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
+  - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
+  - **Live**, on by default, moves the arm with each step. Turn it off to set several values, then tap **Execute**.
+  - In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
+  - For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
 - See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
 - Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
 - View a machine's configuration as read-only JSON, and copy it
@@ -109,8 +142,6 @@ The Viam mobile app provides similar access from your phone:
 - Browse JPEG and PNG images synced from your organization's machines in the **Data** tab, filtered by location, machine, dataset, and tags
 - Add and remove an image's tags, and add the image to or remove it from datasets
 - Create, rename, merge, and delete datasets in the **Data** tab's **DATASETS** view
-
-To use the arm controller, open a machine with an arm, tap **...**, and then tap **Arm controller**. It requires Viam mobile app 1.30.0 or later, camera access, and a phone that supports AR tracking (ARKit on iOS, ARCore on Android). If AR tracking is lost for more than half a second, or the app leaves the foreground, the app releases control and stops the arm.
 
 The mobile app is available on the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) and [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
 

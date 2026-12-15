@@ -244,7 +244,7 @@ If your script needs to call Viam APIs during training, for example to query mor
 ## 4. Test the script locally {#test-locally}
 
 Run your script against an exported dataset before you submit a cloud job.
-Testing locally is free, while a cloud job bills GPU time from the moment it starts.
+Testing locally is free, while a cloud job uses GPU time, which counts toward your organization's usage, from the moment it starts.
 
 ### Export a dataset {#export-a-dataset}
 
@@ -353,7 +353,7 @@ The dataset must be the type the script reads.
 
 {{% alert title="Note" color="note" %}}
 Custom training jobs run on premium GPUs and are billed at a higher rate than built-in training jobs.
-See [pricing](https://www.viam.com/product/pricing).
+See [pricing](https://www.viam.com/pricing).
 {{% /alert %}}
 
 {{< tabs >}}
@@ -443,6 +443,17 @@ If a job fails, read its logs first: the error message usually names the problem
 {{% expand "The job fails before training starts" %}}
 A package in `install_requires` failed to install, or the script failed on an argument.
 Check that the job's arguments match what your parser accepts, and that the dependencies install in the container you chose: run [`test-local`](#test-locally-with-docker) with the same container.
+{{% /expand %}}
+
+{{% expand "The job runs slowly or fails with a CUDA error" %}}
+Your script may not be using the GPU.
+Jobs in a custom training container, or in the Viam-managed `tf:2.21` container, log a GPU check before your script starts: the output of `nvidia-smi`, then, if PyTorch or TensorFlow is installed, whether it ran an operation on the GPU.
+Jobs in older Viam-managed containers don't run the check.
+Look for lines that start with `WARNING: GPU check:` near the start of the job logs.
+They mean the NVIDIA driver isn't usable in the container, or the framework can't use the GPU, for example because it's a CPU-only build, in which case install a GPU build of the framework.
+A line that starts with `GPU check: neither torch nor tensorflow is importable` means only `nvidia-smi` ran, so if your script uses another framework or another Python environment, log your own check at the start of training.
+The check doesn't stop the job, so training continues on the CPU or fails later.
+If you use your own container, see [Give your script access to the GPU](/train/custom-containers/#give-your-script-access-to-the-gpu).
 {{% /expand %}}
 
 {{% expand "The job fails waiting for a GPU" %}}

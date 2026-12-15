@@ -107,6 +107,50 @@ plan, _, err := armplanning.PlanMotion(ctx, logger, &armplanning.PlanRequest{
 })
 ```
 
+### Hold a frame still
+
+When a frame system has more than one moving component, the planner can move any of them to reach the goal.
+To keep one in place, for example a gantry that carries the arm, add a frozen frame constraint for it (RDK v1.19.0 and later).
+The frame stays where the start state puts it, so the start state must include the frame's configuration:
+
+```go
+// Add the gantry's current inputs to the start state.
+// Also import "go.viam.com/rdk/components/gantry".
+myGantry, err := gantry.FromProvider(machine, "my-gantry")
+if err != nil {
+    logger.Fatal(err)
+}
+gantryInputs, err := myGantry.CurrentInputs(ctx)
+if err != nil {
+    logger.Fatal(err)
+}
+startState = armplanning.NewPlanState(nil, referenceframe.FrameSystemInputs{
+    "my-arm":    current,
+    "my-gantry": gantryInputs,
+})
+
+// Freeze the gantry at those inputs.
+constraints := &motionplan.Constraints{}
+constraints.AddFrozenFrameConstraint(motionplan.FrozenFrameConstraint{Frame: "my-gantry"})
+
+plan, _, err := armplanning.PlanMotion(ctx, logger, &armplanning.PlanRequest{
+    FrameSystem:    fs,
+    StartState:     startState,
+    Goals:          []*armplanning.PlanState{goal},
+    Constraints:    constraints,
+    PlannerOptions: opts,
+})
+```
+
+The frozen frame stays at its start configuration for the whole plan:
+
+- It is still an obstacle: its geometries are collision-checked where its start configuration puts them.
+- Every step of the returned trajectory carries the frame's start inputs.
+- The start state must include a configuration for the frame, and the frame must have degrees of freedom. Otherwise `PlanMotion` returns an error that begins `cannot freeze frame`.
+- A goal can't move a frozen frame. If a goal gives the frame a configuration that differs from its start configuration by more than a small tolerance, `PlanMotion` returns an error saying the frame is frozen.
+
+Frozen frame constraints work only with `armplanning`. The motion service API has no field for them, so a motion service `Move` call sent through a client returns an error if its constraints include one.
+
 ## Read the plan
 
 If `PlanMotion` returns without an error, the goal is feasible from the start
@@ -219,6 +263,7 @@ Clients in other languages, and Go code built against an RDK earlier than v1.18.
 ```go
 import "google.golang.org/protobuf/encoding/protojson"
 
+// req is the motion.MoveReq from the previous example.
 pbReq, err := req.ToProto("builtin")
 if err != nil {
     logger.Fatal(err)
@@ -244,7 +289,9 @@ If the request sets `return_partial_plan` to `true` in `Extra`, the planner can
 return a trajectory that reaches only some of the goals. The response then also
 carries `"plan_partialwp"` (`motion.DoPlanPartialWaypoint`), the number of goals
 the trajectory reaches. A response without that key is a complete plan.
-viam-server releases before v1.18.0 return partial plans without marking them.
+Some earlier viam-server releases return partial plans without marking them, so
+with a viam-server release before v1.18.0, a response without the key may still
+be a partial plan.
 
 The trade-offs versus the in-process call:
 

@@ -168,7 +168,8 @@ There are a couple of exceptions to the general timeout behavior:
 
 ### Configure a connection timeout
 
-When connecting to a machine using the [robot API](/reference/apis/robot/) from a supported [Viam SDK](/reference/apis/), you can configure an [optional timeout](/reference/apis/sessions/#change-the-session-timeout) to account for intermittent or delayed network connectivity.
+When connecting to a machine using the [robot API](/reference/apis/robot/) from a supported [Viam SDK](/reference/apis/), you can configure an [optional connection timeout](/reference/apis/sessions/#change-the-connection-timeout) to account for intermittent or delayed network connectivity.
+The connection timeout limits how long the SDK waits for each attempt to connect to the machine. It is not the [session timeout](#client-session-timeout-and-end).
 
 ### Log connection details from an SDK client
 

@@ -360,6 +360,20 @@ print(f"frame system configuration: {frame_system}")
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.get_frame_system_config).
 
 {{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+
+**Returns:**
+
+- [(*Config)](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#Config): The configuration of the given machine’s frame system.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
@@ -443,6 +457,36 @@ transformed_pose = await machine.transform_pose(pose_in_frame, "world")
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.transform_pose).
 
 {{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `pose` [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): The pose that should be transformed.
+- `dst` [(string)](https://pkg.go.dev/builtin#string): The name of the reference pose to transform the given pose to.
+- `supplementalTransforms` [([]*referenceframe.LinkInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#LinkInFrame): Transforms used to augment the machine’s frame system while computing the pose.
+
+**Returns:**
+
+- [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): Transformed pose in frame.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Define a Pose coincident with the world reference frame
+firstPose := spatialmath.NewZeroPose()
+
+// Establish the world as the reference for firstPose
+firstPoseInFrame := referenceframe.NewPoseInFrame(referenceframe.World, firstPose)
+
+// Calculate firstPoseInFrame from the perspective of the origin frame of myArm
+transformedPoseInFrame, err := machine.TransformPose(context.Background(), firstPoseInFrame, "myArm", nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
+
+{{% /tab %}}
 {{% tab name="TypeScript" %}}
 
 **Parameters:**
@@ -493,6 +537,31 @@ gripper_pose_in_arm = await machine.get_pose("my_gripper", destination_frame="my
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.get_pose).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `componentName` [(string)](https://pkg.go.dev/builtin#string): The name of the component whose pose should be returned.
+- `destinationFrame` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame to express the pose in. An empty string defaults to world.
+- `supplementalTransforms` [([]*referenceframe.LinkInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#LinkInFrame): Transforms used to augment the machine’s frame system while computing the pose.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(*referenceframe.PoseInFrame)](https://pkg.go.dev/go.viam.com/rdk/referenceframe#PoseInFrame): The pose of the component, expressed in the destination frame.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+// Get the pose of a gripper relative to the world frame
+myGripperPose, err := machine.GetPose(context.Background(), "my_gripper", referenceframe.World, nil, nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
 
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
@@ -563,6 +632,35 @@ transformed_pcd = await machine.transform_pcd(pcd, "my_camera", "world")
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/robot/client/index.html#viam.robot.client.RobotClient.transform_pcd).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `srcpc` [(pointcloud.PointCloud)](https://pkg.go.dev/go.viam.com/rdk/pointcloud#PointCloud): The source `PointCloud` to transform.
+- `srcName` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame the point cloud came from, for example a camera resource.
+- `dstName` [(string)](https://pkg.go.dev/builtin#string): The name of the reference frame to transform the point cloud to. An empty string defaults to world.
+
+**Returns:**
+
+- [(pointcloud.PointCloud)](https://pkg.go.dev/go.viam.com/rdk/pointcloud#PointCloud): The transformed `PointCloud`.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myCamera, err := camera.FromProvider(machine, "my_camera")
+
+// Get a point cloud in the camera's reference frame
+pointCloud, err := myCamera.NextPointCloud(context.Background(), nil)
+
+// Transform it from the camera's frame to the world frame
+transformed, err := machine.TransformPointCloud(context.Background(), pointCloud, "my_camera", referenceframe.World)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/robot/framesystem#RobotFrameSystem).
 
 {{% /tab %}}
 {{% tab name="TypeScript" %}}

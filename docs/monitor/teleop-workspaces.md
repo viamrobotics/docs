@@ -15,7 +15,7 @@ aliases:
 
 Teleop workspaces let you build custom operator interfaces for specific tasks. Instead of seeing every resource on the CONTROL tab, you choose which widgets to display and arrange them into a focused view.
 
-For an explanation of widget types and capabilities, see [Data dashboards overview](/monitor/dashboards/overview/). For the full CONTROL tab with all resources, see [Default control interface](/monitor/default-interface/).
+For an explanation of widget types and capabilities, see [Data dashboards overview](/monitor/dashboards/overview/). For the full CONTROL tab with all resources, see [Default control interface](/monitor/default-interface/). To drive an arm by hand rather than build an operator view, see [Teleoperation](/teleop/overview/).
 
 ## Prerequisites
 

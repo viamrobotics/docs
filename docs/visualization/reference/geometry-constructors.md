@@ -10,9 +10,9 @@ diataxis: reference
 ---
 
 Every geometry a visual or an obstacle carries is a `Geometry` proto: a box, sphere,
-capsule, mesh, or point cloud. The Python and Go SDKs construct that proto directly, with
-no helper library; the box, sphere, and capsule primitives also have a machine config
-(JSON) form. The transform or `WorldState` you attach the geometry to supplies its
+capsule, cylinder, mesh, or point cloud. The Python and Go SDKs construct that proto
+directly, with no helper library; the box, sphere, capsule, and cylinder primitives also
+have a machine config (JSON) form. The transform or `WorldState` you attach the geometry to supplies its
 reference frame and pose. For what a geometry means to the scene and to the planner, see
 [Visuals and collisions](/visualization/visuals-and-collisions/).
 
@@ -130,6 +130,51 @@ capsule := &commonpb.Geometry{
     Label: "capsule",
     GeometryType: &commonpb.Geometry_Capsule{
         Capsule: &commonpb.Capsule{RadiusMm: 50, LengthMm: 200},
+    },
+}
+```
+
+{{% /tab %}}
+{{< /tabs >}}
+
+## Cylinder
+
+A cylinder takes a radius and a length in millimeters. Unlike a capsule, its ends are
+flat, and the length runs end to end along the geometry's local z axis. Cylinders
+require `viam-server` v1.18.0 or later; older versions accept the config but fail at
+runtime. A module that sends cylinders needs RDK v1.18.0 or later.
+
+{{< tabs >}}
+{{% tab name="JSON" %}}
+
+```json
+{ "type": "cylinder", "r": 50, "l": 200 }
+```
+
+{{% /tab %}}
+{{% tab name="Python" %}}
+
+```python
+from viam.proto.common import Cylinder, Geometry
+
+cylinder = Geometry(
+    label="cylinder",
+    cylinder=Cylinder(radius_mm=50, length_mm=200),
+)
+```
+
+The Python `Cylinder` type requires Python SDK v0.86.0 or later.
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+```go
+import commonpb "go.viam.com/api/common/v1"
+
+cylinder := &commonpb.Geometry{
+    Label: "cylinder",
+    GeometryType: &commonpb.Geometry_Cylinder{
+        Cylinder: &commonpb.Cylinder{RadiusMm: 50, LengthMm: 200},
     },
 }
 ```

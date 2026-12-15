@@ -34,12 +34,12 @@ Obstacles do not get their own list. To toggle an obstacle's visibility, click t
 
 Click an obstacle in the scene or in the World panel to see its details:
 
-- **geometry**: `None`, `Box`, `Sphere`, or `Capsule`.
-- **dimensions**: `x` / `y` / `z` (mm) for Box; `r` (mm) for Sphere; `r` and `l` (mm) for Capsule.
+- **geometry**: `None`, `Box`, `Sphere`, `Capsule`, or `Cylinder`.
+- **dimensions**: `x` / `y` / `z` (mm) for Box; `r` (mm) for Sphere; `r` and `l` (mm) for Capsule and Cylinder.
 - **local position** (mm): the geometry's center relative to its parent frame.
 - **parent frame**: which frame the geometry is attached to.
 
-Cylinders configured in JSON render in the scene; the geometry buttons cover box, sphere, and capsule only.
+The **Cylinder** tab is available only when the part runs `viam-server` v1.18 or later. On an older part it is disabled, and its tooltip says `Cylinders need viam-server v1.18 or newer.`
 
 ### 3. Compare geometry to physical objects
 
@@ -73,16 +73,16 @@ After defining obstacles, run through this checklist in the **3D SCENE** tab:
 
 ## Dynamic obstacles
 
-The scene draws only geometries from saved configuration; obstacles passed
-in a `Move` call's `WorldState` are not drawn. Static obstacles in
-configuration cover fixed workspace objects. For objects that move, pass
-geometry at runtime through the `WorldState` parameter of the `Move`
-request. See
+Of the obstacles the planner uses, the scene draws only those in saved
+configuration; obstacles passed in a `Move` call's `WorldState` are not
+drawn. Static obstacles in configuration cover fixed workspace objects.
+For objects that move, pass geometry at runtime through the `WorldState`
+parameter of the `Move` request. See
 [Static vs dynamic obstacles](/motion-planning/obstacles/overview/#static-vs-dynamic-obstacles)
 for the distinction and
 [Plan collision-free paths](/motion-planning/obstacles/avoid-obstacles/)
 for code examples.
 
-To verify a dynamic obstacle's position visually, log its pose
-from your code or temporarily add a static geometry with the same dimensions
-to a component frame.
+To verify a dynamic obstacle's position visually, add the same geometry to the
+[built-in world state store](/reference/services/world-state-store/), which the
+scene draws but the planner ignores. You can also log its pose from your code.

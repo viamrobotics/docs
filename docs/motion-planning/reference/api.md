@@ -50,7 +50,7 @@ command (returns a trajectory without executing it), an `"execute"` command
 to verify the resource is at the trajectory's start first), and the teleop
 commands (`teleop_start`, `teleop_move`, `teleop_stop`, and `teleop_status`),
 which stream smoothed, incremental joint commands for interactive arm
-teleoperation.
+teleoperation. See [How arm teleoperation works](/teleop/how-arm-teleop-works/).
 
 ### GetStatus
 

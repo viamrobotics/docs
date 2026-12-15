@@ -135,7 +135,7 @@ fmt.Printf("Training job: %s\n", jobID)
 {{< /tabs >}}
 
 The job starts, and you get its job ID.
-Training is billed by usage; see [pricing](https://www.viam.com/product/pricing).
+Training time counts toward your organization's usage; see [pricing](https://www.viam.com/pricing).
 
 ## 2. Monitor the training job {#monitor-the-training-job}
 

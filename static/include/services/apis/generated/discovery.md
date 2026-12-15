@@ -195,7 +195,7 @@ If you are implementing your own generic service and want to add features that h
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_discovery_svc = DiscoveryClient.from_robot(robot=machine, "my_discovery_svc")
+my_discovery_svc = DiscoveryClient.from_robot(robot=machine, name="my_discovery_svc")
 
 my_command = {
   "cmnd": "dosomething",

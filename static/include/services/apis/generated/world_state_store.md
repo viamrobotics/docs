@@ -301,7 +301,7 @@ If you are implementing your own vision service and want to add features that ha
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-my_world_state_store_svc = World_State_StoreClient.from_robot(robot=machine, "my_world_state_store_svc")
+my_world_state_store_svc = World_State_StoreClient.from_robot(robot=machine, name="my_world_state_store_svc")
 
 my_command = {
   "cmnd": "dosomething",

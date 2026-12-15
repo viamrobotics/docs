@@ -75,7 +75,7 @@ Labels drafted by the same model agree with its own predictions, so its scores c
 
 {{< alert title="Caution" color="caution" >}}
 Each image the model runs on is billed as one cloud inference.
-See [pricing](https://www.viam.com/product/pricing).
+See [pricing](https://www.viam.com/pricing).
 {{< /alert >}}
 
 1. In the Viam app, go to **DATA** > **DATASETS** and click your test dataset.

@@ -18,7 +18,7 @@ A custom training container is a Docker Hub image that your organization registe
 When you start a [custom training job](/train/custom-training-scripts/), you can run it in your custom container instead of one of the Viam-managed containers.
 
 Viam-managed containers come with Python and TensorFlow.
-Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, on billed GPU time.
+Any other dependency your training script lists in `setup.py` gets installed with pip at the start of every job, using GPU time that counts toward your organization's usage.
 For large dependency stacks, such as the libraries for fine-tuning a vision-language-action (VLA) model, that install can take a long time.
 A custom container has those dependencies built in.
 As long as the container includes every dependency your training script needs, jobs don't spend time installing dependencies with pip and start training right away.
@@ -77,7 +77,9 @@ ENV PATH=/usr/local/nvidia/bin:/usr/local/cuda/bin:${PATH} \
     LD_LIBRARY_PATH=/usr/local/nvidia/lib64:/usr/local/nvidia/lib:/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
 
-To confirm your script sees the GPU, log the result of a check such as `torch.cuda.is_available()` at the start of training and read it in the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+To confirm your script sees the GPU, read the lines that contain `GPU check:` near the start of the [job logs](/train/custom-training-scripts/#monitor-and-debug).
+Viam runs this check before your script starts; see [Troubleshooting](/train/custom-training-scripts/#troubleshooting) for what the lines mean.
+The check imports PyTorch or TensorFlow with the image's `python3`, so if your script uses another framework or another Python environment, log your own check at the start of training, such as `torch.cuda.is_available()`.
 
 ## Register the container
 

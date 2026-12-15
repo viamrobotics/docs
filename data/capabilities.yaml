@@ -28,6 +28,7 @@ capabilities:
   machine-config: Machine configuration, fragments, config reuse, AI config assistant.
   machine-connectivity: Machine-to-machine comms, remote parts, network config.
   device-provisioning: Per-board OS installation and device preparation, provisioning to multiple devices.
+  simulation: Simulated machines - MuJoCo and Isaac Sim modules, cloud simulation, moving between simulation and real hardware.
   fleet-deployment: Fleet-wide software deployment, version pinning, scheduled jobs, system settings, metadata.
   discovery: Discovery service - enumerate attached hardware and generate config.
   logging: Logs, troubleshooting, common errors.
@@ -71,6 +72,6 @@ capabilities:
   mobile-app: Viam mobile app, end-user machine setup flow.
 
   # ---------------------------------------------------------------- surfaces
-  teleop: Teleop workspaces and live machine control UI, controls on the tab (but not the tab itself).
+  teleop: Teleop workspaces and live machine control UI, controls on the tab (but not the tab itself); driving an arm by hand from a phone, a leader arm, or a clutch; recording teleoperated motions and demonstrations.
   scene-3d: 3D scene viewer, visualization workspace and blocks.
   surface-finishing: Surface finishing application - sanding, polishing, path generation.

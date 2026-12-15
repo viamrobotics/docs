@@ -19,7 +19,7 @@ Get a list of the [Controls](/reference/apis/components/input-controller/#contro
 ```python {class="line-numbers linkable-line-numbers"}
 # Get the controller from the machine.
 my_controller = Controller.from_robot(
-    robot=machine, "my_controller")
+    robot=machine, name="my_controller")
 
 # Get the list of Controls provided by the controller.
 controls = await my_controller.get_controls()
@@ -78,7 +78,7 @@ This method returns the current state of the controller as a map of [Event Objec
 ```python {class="line-numbers linkable-line-numbers"}
 # Get the controller from the machine.
 my_controller = Controller.from_robot(
-    robot=machine, "my_controller")
+    robot=machine, name="my_controller")
 
 # Get the most recent Event for each Control.
 recent_events = await my_controller.get_events()
@@ -166,7 +166,7 @@ This method is currently only supported for input controllers of model `webgamep
 ```python {class="line-numbers linkable-line-numbers"}
 # Get your controller from the machine.
 my_controller = Controller.from_robot(
-    robot=machine, "my_controller")
+    robot=machine, name="my_controller")
 
 # Define a "Button is Pressed" event for the control BUTTON_START.
 button_is_pressed_event = Event(
@@ -346,7 +346,7 @@ async def main():
 
     # Get your controller from the machine.
     my_controller = Controller.from_robot(
-        robot=machine, "my_controller")
+        robot=machine, name="my_controller")
 
     # Run the handleController function.
     await handle_controller(my_controller)

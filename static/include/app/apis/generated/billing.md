@@ -19,7 +19,7 @@ You can also find your usage data on the [**Payment and billing** page](/organiz
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-usage = await billing_client.get_current_month_usage(<ORG-ID>)
+usage = await billing_client.get_current_month_usage("<ORG-ID>")
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/billing_client/index.html#viam.app.billing_client.BillingClient.get_current_month_usage).
@@ -143,7 +143,7 @@ This includes both monthly and annual invoices depending on the organization's b
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-summary = await billing_client.get_invoices_summary(<ORG-ID>)
+summary = await billing_client.get_invoices_summary("<ORG-ID>")
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/billing_client/index.html#viam.app.billing_client.BillingClient.get_invoices_summary).
@@ -208,7 +208,7 @@ You can also find your invoices on the [**Payment and billing** page](/organizat
 **Example:**
 
 ```python {class="line-numbers linkable-line-numbers"}
-await billing_client.get_invoice_pdf(<INVOICE-ID>, <ORG-ID>, "invoice.pdf")
+await billing_client.get_invoice_pdf("<INVOICE-ID>", "<ORG-ID>", "invoice.pdf")
 ```
 
 For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/app/billing_client/index.html#viam.app.billing_client.BillingClient.get_invoice_pdf).
@@ -305,11 +305,11 @@ Charge an organization for usage.
 
 ```python {class="line-numbers linkable-line-numbers"}
 invoice_id = await billing_client.charge_organization(
-    <ORG-ID-TO-CHARGE>,
+    "<ORG-ID-TO-CHARGE>",
     9.99,
     0.70,
     "A charge with tax.",
-    <ORG-ID-FOR-BRANDING>,
+    "<ORG-ID-FOR-BRANDING>",
     True,
 )
 ```
