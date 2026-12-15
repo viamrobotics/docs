@@ -55,7 +55,8 @@ For details, see the [source code on GitHub](https://github.com/viamrobotics/rdk
 ## Add a collision geometry through the frame
 
 The `fake` base has no attribute for its size.
-To give it a collision geometry, for example to test that the motion planner avoids it, set `geometry` in the component's `frame` field:
+To give it a collision geometry, for example to test that the motion planner avoids it, set `geometry` in the component's `frame` field.
+Box dimensions are in millimeters:
 
 ```json {class="line-numbers linkable-line-numbers"}
 {
@@ -75,7 +76,6 @@ To give it a collision geometry, for example to test that the motion planner avo
 }
 ```
 
-Box dimensions are in millimeters.
 `GetGeometries()` then returns this box, and the frame system places it at the base's frame.
 
 ## Test the base
