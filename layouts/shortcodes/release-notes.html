@@ -14,19 +14,13 @@
   </header>
   <div class="vr-toolbar" hidden>
     <div class="vr-filters" role="group" aria-label="Filter release notes">
-      <select name="interface" aria-label="Filter by interface">
-        <option value="">All interfaces</option>
-        {{- range $interfaces }}
-        <option value="{{ lower . }}">{{ . }}</option>
-        {{- end }}
-      </select>
       <select name="feature" aria-label="Filter by feature">
         <option value="">All features</option>
         {{- range sort $features }}
         <option value="{{ anchorize . }}">{{ . }}</option>
         {{- end }}
       </select>
-      <button type="button" hidden>Clear filters</button>
+      <button type="button" hidden>Clear filter</button>
     </div>
     <div class="vr-browse">
       <span class="vr-count" role="status"></span>
@@ -35,14 +29,13 @@
       </select>
     </div>
   </div>
-  <p class="vr-empty" hidden>No updates match both filters. Change the interface or feature, or clear the filters to see all updates.</p>
   {{- range $months }}
   <section class="vr-month" aria-labelledby="{{ anchorize .month }}">
     <h2 id="{{ anchorize .month }}"><a href="#{{ anchorize .month }}">{{ .month }}</a></h2>
     {{- range .notes }}
       {{- $note := . }}
       {{- range .interfaces }}{{ if not (in $interfaces .) }}{{ errorf "%s has unknown interface %q" $note.id . }}{{ end }}{{ end }}
-      <article id="{{ .id }}" class="vr-note" data-interfaces="{{ lower (delimit .interfaces " ") }}" data-features="{{ with .tags }}{{ delimit (collections.Apply . "anchorize" ".") " " }}{{ end }}" aria-labelledby="{{ .id }}-title">
+      <article id="{{ .id }}" class="vr-note" data-features="{{ with .tags }}{{ delimit (collections.Apply . "anchorize" ".") " " }}{{ end }}" aria-labelledby="{{ .id }}-title">
         <div class="vr-headline">
           <h3 id="{{ .id }}-title">{{ .title }}</h3>
           <a class="vr-permalink" href="#{{ .id }}" aria-label="Link to {{ .title }}" title="Link to this update"><i class="fas fa-link" aria-hidden="true"></i></a>
@@ -71,7 +64,7 @@
 <script>
   (() => {
     const root = document.getElementById("release-notes");
-    const filters = [...root.querySelectorAll(".vr-filters select")];
+    const feature = root.querySelector('select[name="feature"]');
     const clear = root.querySelector(".vr-filters button");
     const months = root.querySelectorAll(".vr-month");
     const jump = root.querySelector(".vr-jump");
@@ -81,12 +74,9 @@
       jump.selectedIndex = 0;
     });
     function render() {
-      const selected = filters.filter(filter => filter.value);
-      clear.hidden = !selected.length;
+      clear.hidden = !feature.value;
       for (const note of notes) {
-        note.hidden = !selected.every(filter =>
-          note.dataset[filter.name + "s"].split(" ").includes(filter.value)
-        );
+        note.hidden = feature.value !== "" && !note.dataset.features.split(" ").includes(feature.value);
       }
       jump.options.length = 1;
       for (const month of months) {
@@ -99,27 +89,26 @@
       jump.hidden = jump.options.length <= 2;
       const count = notes.filter(note => !note.hidden).length;
       root.querySelector(".vr-count").textContent = count + (count === 1 ? " update" : " updates");
-      root.querySelector(".vr-empty").hidden = count !== 0;
     }
     function update() {
       const url = new URL(location.href);
       url.hash = "";
-      for (const filter of filters) {
-        if (filter.value) url.searchParams.set(filter.name, filter.value);
-        else url.searchParams.delete(filter.name);
-      }
+      if (feature.value) url.searchParams.set("feature", feature.value);
+      else url.searchParams.delete("feature");
       history.replaceState(null, "", url);
       render();
     }
-    const params = new URLSearchParams(location.search);
-    for (const filter of filters) {
-      filter.value = params.get(filter.name) || "";
-      if (filter.selectedIndex < 0) filter.selectedIndex = 0;
-      filter.addEventListener("change", update);
+    const url = new URL(location.href);
+    if (url.searchParams.has("interface")) {
+      url.searchParams.delete("interface");
+      history.replaceState(null, "", url);
     }
+    feature.value = url.searchParams.get("feature") || "";
+    if (feature.selectedIndex < 0) feature.selectedIndex = 0;
+    feature.addEventListener("change", update);
     clear.addEventListener("click", () => {
-      for (const filter of filters) filter.value = "";
-      filters[0].focus();
+      feature.value = "";
+      feature.focus();
       update();
     });
     render();

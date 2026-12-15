@@ -167,11 +167,6 @@ $vr-lime: #c4f400;
       color: $vr-ink;
     }
   }
-  .vr-empty {
-    padding: 1rem;
-    background: $vr-wash;
-    border-radius: 6px;
-  }
   @container (max-width: 550px) {
     .vr-filters,
     .vr-browse {
