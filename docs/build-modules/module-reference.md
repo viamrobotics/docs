@@ -167,7 +167,9 @@ The location depends on how the module is packaged:
   its code or dependencies.
 
 For registry modules, unpacked packages are under
-`~/.viam/packages/data/module/`, in the folder that matches the module's ID.
+`~/.viam/packages/data/module/`. Each package's folder is named
+`<org-id>-<module-name>-<version>`, with the dots in the version written as
+underscores, for example `<org-id>-my-module-1_2_3`.
 
 ### Timeouts
 

@@ -69,7 +69,7 @@ You can also restart a module manually when you have pushed new module code and 
 
 - **In the Viam app**: on the **CONFIGURE** tab, find the module in the list, click the **...** menu on its card, and select **Restart**.
 - **With the CLI**: run `viam module restart --part-id <part-id> --name <module-name>`. See [`viam module restart`](/cli/reference/#module-restart). `viam-server` itself takes flags only and has no `restart` subcommand.
-- **With the SDK**: call `RestartModule`.
+- **With the SDK**: call [`RestartModule`](/reference/apis/robot/#restartmodule).
 
 ### Offline operation
 
