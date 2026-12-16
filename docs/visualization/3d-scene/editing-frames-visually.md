@@ -29,10 +29,11 @@ In Build mode, an editing banner appears with **Undo** and **Redo** buttons for 
 
 ## Add a frame to a component
 
-1. Open the **3D SCENE** tab and switch to build mode.
-2. Click the **Add frames** button (axis-arrow icon) in the top-center toolbar. A floating panel opens listing components that do not yet have a frame.
-3. Select a component from the dropdown.
-4. Click **Add frame** (singular) inside the panel.
+1. Open the **3D SCENE** tab and switch to Build mode.
+2. In the **World** panel, open the **Frameless components** folder and select the component.
+   To add frames to several components at once, select all of them.
+   The Details panel says the component has no frame, so it isn't in the scene.
+3. Click **Add frame**, or **Add `<n>` frames** if you selected several.
 
 The component appears in the scene at the world frame origin with default values (zero translation, identity orientation, no geometry).
 You can then reposition it using the Details panel.
