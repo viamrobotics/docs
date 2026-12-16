@@ -129,6 +129,23 @@ module executes it. Vendor-level protections (singularity protective
 stops, joint-limit safety, speed overrides) are applied by the module
 and may cause execution-time errors even after planning succeeds.
 
+**It does not move components one at a time.** From `viam-server` v1.20.0,
+when a plan moves more than one component, such as an arm on a gantry, the
+motion service moves them together, because the planner checked the plan for
+collisions as if they did. If every moving component is an arm whose joints
+are all revolute and that accepts `MoveThroughJointPositionsStreamed`, the
+service times all their joints as one path and streams each arm its joints at
+the same time, at 10 degrees per second and 10 degrees per second squared
+unless the `Move` request sets
+[`move_options`](/motion-planning/reference/motion-service/#arm-speed). Arms
+configured to move faster move more slowly in these plans. If streaming to one
+arm fails, the service stops the others. Otherwise, the service splits each
+segment of the plan into sub-steps of at most 0.05 radians or millimeters per
+input, up to 100 sub-steps, and sends every component each sub-step at once,
+so a component that pauses at the end of each move moves in short hops. A
+plan that moves one component executes as before. Windows builds of
+`viam-server` can't stream a plan, so they always use sub-steps.
+
 ## When planning fails
 
 The planner returns an error if it cannot find a path within the
