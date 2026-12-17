@@ -328,6 +328,20 @@
   status = 301
   force = true
 
+# The data management service's API triplet is rdk:service:datamanager, but its page is
+# /reference/apis/services/data/. The app's machine API links use the triplet's name.
+[[redirects]]
+  from = "/dev/reference/apis/services/datamanager/*"
+  to = "/reference/apis/services/data/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/reference/apis/services/datamanager/*"
+  to = "/reference/apis/services/data/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/dev/reference/apis/*"
   to = "/reference/apis/:splat"
