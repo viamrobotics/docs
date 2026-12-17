@@ -383,6 +383,18 @@ world_state_store,GetStatus,,get_status,Status,,getStatus
 world_state_store,GetResourceName,,get_resource_name,Name,,name
 world_state_store,Close,,close,Close,,
 
+## Chat Model
+chat_model,Chat,,,Chat,,chat
+chat_model,ListModels,,,ListModels,,listModels
+chat_model,CountTokens,,,CountTokens,,countTokens
+chat_model,Embed,,,Embed,,embed
+chat_model,LoadAdapter,,,LoadAdapter,,loadAdapter
+chat_model,UnloadAdapter,,,UnloadAdapter,,unloadAdapter
+chat_model,DoCommand,,,DoCommand,,doCommand
+chat_model,GetStatus,,,Status,,getStatus
+chat_model,GetResourceName,,,Name,,name
+chat_model,Close,,,Close,,
+
 ## App
 app,GetUserIDByEmail,,get_user_id_by_email,GetUserIDByEmail,,getUserIDByEmail
 app,CreateOrganization,,create_organization,CreateOrganization,,createOrganization

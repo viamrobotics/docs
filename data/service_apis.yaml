@@ -26,3 +26,6 @@
 - title: "World state store"
   link: "/reference/apis/services/world-state-store/"
   table: "/static/include/services/apis/generated/world_state_store-table.md"
+- title: "Chat model"
+  link: "/reference/apis/services/chat-model/"
+  table: "/static/include/services/apis/generated/chat_model-table.md"
