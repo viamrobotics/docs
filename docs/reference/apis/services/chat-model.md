@@ -18,7 +18,7 @@ It supports streaming chat completion with tool calling, token counting, text em
 Request and response shapes mirror the OpenAI Chat Completions API, so a chat model service can wrap an OpenAI-compatible server such as vLLM, llama.cpp, Ollama, or SGLang.
 
 `viam-server` does not include a chat model service that runs a real LLM.
-To serve a model, add a chat model service from a [module](/build-modules/use-registry-modules/) in the registry, or [write your own module](/build-modules/write-a-logic-module/) that implements this API.
+To serve a model, use a [module](/build-modules/use-registry-modules/) that implements this API, or [write your own](/build-modules/write-a-logic-module/).
 
 To test client code without a model, configure the built-in `fake` model.
 It streams the last user message back one word at a time, counts whitespace-separated words as tokens, and returns deterministic embeddings:
