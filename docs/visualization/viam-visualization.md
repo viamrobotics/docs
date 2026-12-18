@@ -40,8 +40,8 @@ Download it for your platform from the
 [visualization releases page](https://github.com/viamrobotics/visualization/releases):
 
 - macOS: the `.dmg` (or the `.app.tar.gz`) for Apple silicon (`aarch64`) or Intel (`x86_64`).
-  macOS blocks the app on first launch because it isn't notarized.
-  Allow it under **System Settings** > **Privacy & Security** > **Open Anyway**.
+  From v4.9.0, the app is signed and notarized, so macOS opens it without a warning.
+  Releases before v4.9.0 aren't notarized: macOS blocks them on first launch until you allow them under **System Settings** > **Privacy & Security** > **Open Anyway**.
 - Linux (x86_64): the `.AppImage` or the `.deb`.
 - Windows (x86_64): the `-setup.exe` installer, or the portable `.exe`, which runs without installing.
 
@@ -49,10 +49,11 @@ The app bundles the Go draw server and starts it on port `3030`, the port the Go
 If another process already holds port `3030`, the app picks a free port instead and prints it when you launch it from a terminal.
 Set the `DRAW_SERVICE_PORT` environment variable to that port in the shell that runs your Go code, so the client draws into the app.
 
-The Windows installer, the AppImage, and the `.deb` update themselves in the background when a new release is published.
+The macOS app, the Windows installer, the AppImage, and the `.deb` update themselves in the background when a new release is published.
 Updating the `.deb` asks for an administrator password.
 To turn updates off, set the `VIAM_VISUALIZER_NO_AUTO_UPDATE` environment variable before you start the app.
-The macOS app and the portable Windows `.exe` don't update themselves: download the new release instead.
+The portable Windows `.exe` doesn't update itself: download the new release instead.
+A macOS app older than v4.9.0 doesn't update itself either: download v4.9.0 or later once, and it updates itself from then on.
 
 To change the visualizer itself, run it from source instead: in the
 [motion-tools repository](https://github.com/viam-labs/motion-tools), run
