@@ -50,7 +50,8 @@ When the part is online and runs `viam-server` v1.18.0 or later, the maintenance
 | **Following** | The part [follows another part's maintenance window](#follow-another-parts-maintenance-window), so whether its changes apply depends on the followed part's state. |
 | **Disabled** | The maintenance window is disabled and doesn't block configuration changes. |
 
-You can still save changes while a part is blocked: they apply when its window opens.
+You can still save changes while a part is blocked: they apply when its window opens, except changes to the maintenance window itself, which apply right away.
+For everything a blocked part holds back or still applies, see [Maintenance window](/reference/viam-server/#maintenance-window).
 
 To turn a window off without deleting it, disable it from the maintenance card's menu, which sets `disabled` to `true`.
 The machine then doesn't receive the window, so configuration changes apply immediately.
