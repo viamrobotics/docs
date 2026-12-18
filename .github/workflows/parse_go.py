@@ -20,6 +20,7 @@ go_resource_overrides = {
     "audio_in": "audioin",
     "audio_out": "audioout",
     "world_state_store": "worldstatestore",
+    "chat_model": "chatmodel",
 }
 
 ## Ignore these specific APIs if they error, are deprecated, etc:
