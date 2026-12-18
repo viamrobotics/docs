@@ -40,8 +40,7 @@ Maintenance windows use a sensor-based approach: you configure a sensor that ret
    - `maintenance_allowed_key`: the key in the sensor's readings that contains the boolean value.
 1. Click **Save**.
 
-When the part is online and runs `viam-server` v1.18.0 or later, the maintenance card's heading shows the window's current status.
-Earlier versions of `viam-server` don't report a maintenance status, so the card shows none.
+When the part is online and runs `viam-server` v1.18.0 or later, the maintenance card shows the window's current status, and the machine page flags any blocked parts.
 
 <!-- prettier-ignore -->
 | Status | Meaning |
@@ -51,19 +50,11 @@ Earlier versions of `viam-server` don't report a maintenance status, so the card
 | **Following** | The part [follows another part's maintenance window](#follow-another-parts-maintenance-window), so whether its changes apply depends on the followed part's state. |
 | **Disabled** | The maintenance window is disabled and doesn't block configuration changes. |
 
-While any part of the machine is blocked, the machine page's header shows **Maintenance blocked**.
-Click it to list the blocked parts, each with a **Maintenance window configuration** link that opens that part's maintenance card.
-A part that follows another part never shows as blocked itself: the header lists the followed part, if it belongs to the same machine.
+You can still save changes while a part is blocked: they apply when its window opens.
 
-If you click **Save** while any part of the machine is blocked, the app asks **Save outside of maintenance window?**
-Click **Save anyway** to store the changes in the cloud.
-A blocked part applies them when its maintenance window allows it, except for changes to the maintenance configuration itself, which always apply.
-Click **Cancel** to go back without saving.
-
-To turn a maintenance window off without deleting it, open the maintenance card's **...** menu, select **Disable**, and click **Save**.
-The window stays in the part's configuration with `disabled` set to `true`, but the machine doesn't receive it, so configuration changes apply immediately.
-To turn it back on, select **Enable** from the same menu and save.
-**Disable** isn't available for a maintenance window that comes from a fragment.
+To turn a window off without deleting it, disable it from the maintenance card's menu, which sets `disabled` to `true`.
+The machine then doesn't receive the window, so configuration changes apply immediately.
+You can't disable a window that comes from a fragment.
 
 While the maintenance window is closed (sensor returns `false`), `viam-server` continues running with its current configuration. This includes a window that closes partway through an update: in `viam-server` v1.12.0 and later, `viam-server` re-checks the sensor before it restarts anything, and if the sensor no longer returns `true` it holds the update and tries again on the next config poll. When the window opens, all pending changes are applied at once.
 
