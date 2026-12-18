@@ -84,13 +84,8 @@ component does before you add it.
 
 The assistant saves the change and says in the panel what it saved.
 
-While it works, a line above the message box says what it is doing now,
-such as **Now: AppService.UpdateRobotPart** when it saves a configuration
-change, or **Now: Thinking…** and **Now: Writing…** between steps. Its steps
-collect under **Working…**, then **Worked** with the number of tasks done.
-Expand it to see each step: the API and method it called, a badge for the part
-of Viam that ran it (**cloud**, **component**, **service**, **module**, or
-**motion planning**), and a **Docs** link to that API's reference.
+To see each API call the assistant made, expand its list of steps. Each step
+links to that API's reference.
 
 ### Check or undo what it saved
 
