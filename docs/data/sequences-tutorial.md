@@ -71,7 +71,7 @@ We need components that produce data.
 {{< tabs >}}
 {{% tab name="Viam app" %}}
 
-1. Go to your machine's page in the Viam app.
+1. Go to your machine's page in the Viam app and click the **CONFIGURE** tab.
 2. Click the **+** button in the left sidebar and select **Blocks**.
 3. Search for **camera/fake** and select the result.
 4. Name it `test-camera` and click **Add to machine**.

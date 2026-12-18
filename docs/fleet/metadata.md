@@ -15,7 +15,7 @@ Attach custom metadata as a JSON object to any level of your fleet hierarchy: ma
 
 1. Navigate to the machine part, machine, or location you want to add metadata to.
 1. Click the **...** (actions) menu.
-1. Select **Custom part metadata**, **Custom machine metadata**, or **Custom location metadata** depending on the level.
+1. Select **Custom part metadata**, **Custom metadata** (on a machine), or **Custom location metadata** depending on the level.
 1. Edit the JSON object in the editor that appears.
 1. Click **Save**.
 

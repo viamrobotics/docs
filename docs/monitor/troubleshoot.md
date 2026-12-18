@@ -360,7 +360,8 @@ Without `viam-agent`, `viam-server` shuts down on this request and comes back on
 ## Revert to an earlier configuration
 
 Viam keeps a record of your configuration changes.
-To see the history, click **History** on the **CONFIGURE** tab.
+To see the history, click the **...** (**Machine actions**) button next to the machine's name and select **Configuration history**.
+For one part, select **View history** from that part's **...** menu on the **CONFIGURE** tab.
 
 To restore an earlier version, click the **Restore version** button next to the desired configuration.
 
