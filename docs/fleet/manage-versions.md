@@ -40,6 +40,15 @@ Maintenance windows use a sensor-based approach: you configure a sensor that ret
    - `maintenance_allowed_key`: the key in the sensor's readings that contains the boolean value.
 1. Click **Save**.
 
+In the part's JSON configuration, the same window looks like this, for a sensor named `off-hours` whose readings include an `allowed` key:
+
+```json
+"maintenance": {
+  "sensor_name": "rdk:component:sensor/off-hours",
+  "maintenance_allowed_key": "allowed"
+}
+```
+
 Check the sensor name carefully: if `viam-server` can't find the sensor, it allows maintenance and only logs the problem.
 For every field, and for how `viam-server` decides whether maintenance is allowed, see [Maintenance window](/reference/viam-server/#maintenance-window).
 
