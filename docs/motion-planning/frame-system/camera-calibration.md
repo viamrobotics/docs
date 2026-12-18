@@ -238,6 +238,8 @@ working distance of 500-1000 mm, your calibration is good.
 For a visual sanity check, open the [3D SCENE tab](/visualization/3d-scene/).
 The camera frame should sit in the correct position and orientation relative
 to the arm, and any visible obstacles should appear in plausible locations.
+To compare the camera's view with its configured frame, select the camera and turn on
+**Overlay live image** on the Details panel's [POV tab](/visualization/3d-scene/3d-scene-widgets/#frame-pov).
 See [Measuring between frames](/visualization/3d-scene/measuring-between-frames/)
 for the full workflow.
 
