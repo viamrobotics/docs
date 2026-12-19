@@ -5,7 +5,7 @@ weight: 11
 layout: "docs"
 type: "docs"
 description: "Configure components, services, and modules by describing the change to the AI assistant, which saves each configuration edit as it makes it."
-capabilities: ["machine-config"]
+capabilities: ["machine-config", "mobile-app"]
 diataxis: how-to
 date: "2026-07-15"
 ---
@@ -75,6 +75,22 @@ request. See [Check or undo what it saved](#check-or-undo-what-it-saved).
 Conversations are saved, so you can reopen an earlier one from the panel's
 history. The panel also has a feedback form for reporting how a response worked
 for you.
+
+## Use Ask AI on your phone
+
+In the [Viam mobile app](/monitor/mobile-app/), you can ask about your fleet and then investigate one machine.
+The assistant uses your account's permissions. If **Ask AI** is unavailable, open the assistant in the web app.
+
+1. Select your organization, tap **Ask AI** in the bottom navigation, and ask "Which machines are offline?"
+1. In **Locations**, open one of the machines with a camera. Tap **Ask AI** on the machine and ask "When did the camera last report an error?"
+   Include the camera name if you have more than one.
+1. To continue on a computer, sign in to the [web app](https://app.viam.com) with the same account.
+   Open the same machine, open the assistant's conversation history, and select the conversation about the camera.
+
+**View machine config** on the phone displays read-only JSON.
+If you have permission to edit the configuration, the assistant can save changes as it makes them.
+Ask for a diagnosis first if you only want to inspect the problem.
+[Review or undo saved changes](#check-or-undo-what-it-saved) by asking the assistant to reverse an edit or restoring an earlier configuration in the web app.
 
 ## Configure a resource by describing it
 

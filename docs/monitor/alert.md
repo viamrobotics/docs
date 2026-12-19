@@ -5,7 +5,7 @@ weight: 20
 layout: "docs"
 type: "docs"
 description: "Configure triggers to receive email, webhook, or push notifications when machines need attention."
-capabilities: ["triggers-alerts"]
+capabilities: ["triggers-alerts", "mobile-app"]
 diataxis: how-to
 aliases:
   - /manage/troubleshoot/alert/
@@ -314,6 +314,21 @@ Part offline triggers fire on every state transition, so you receive a notificat
 
 Viam uses a 60-second buffer before declaring a part offline.
 This prevents false alerts from brief network interruptions.
+
+## Receive alerts on your phone
+
+1. [Sign in to the Viam mobile app](/monitor/mobile-app/#sign-in-and-find-your-machine) with the account that should receive alerts.
+   Check that you can open the machine. Allow notifications when prompted.
+1. In the web app, have the person configuring the trigger choose **Add push notifications**, select the Viam mobile app, and add your account email.
+   If they choose all machine owners instead, check that you have the Owner role. Have them save the trigger.
+1. Test delivery with a known event on a test machine. For example, use a [part online trigger](#part-online) and bring an offline test part online.
+1. Tap the notification to open the affected machine. Verify the machine and part in **Details**, then [check logs around the event](/monitor/troubleshoot/#investigate-a-problem-on-your-phone).
+
+If no alert arrives, open your phone's notification settings for **Viam Robotics** and enable notifications.
+Confirm that the event occurred, check the trigger's target app and recipients, then repeat the test after the [notification interval](#manage-alert-frequency).
+If the alert opens an access error, [check the allowed sign-in methods and machine permissions](/monitor/mobile-app/#cant-sign-in-or-find-a-machine).
+
+For notifications in your own app, see [Set up custom push notifications](/monitor/custom-push-notifications/).
 
 ## Manage alert frequency
 

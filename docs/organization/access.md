@@ -6,7 +6,7 @@ layout: "docs"
 type: "docs"
 no_list: true
 description: "To collaborate with others on your machines, you can grant users permissions for individual machines or entire locations."
-capabilities: ["org-management"]
+capabilities: ["org-management", "mobile-app"]
 diataxis: how-to
 aliases:
   - /operate/control/api-keys/
@@ -16,7 +16,8 @@ aliases:
 ---
 
 To collaborate with others on your machines, you can grant users permissions for individual machines or entire locations.
-You can use the [web UI](https://app.viam.com) or the Viam mobile app to grant or revoke organization owner or operator access to users or API keys.
+Use the [web app](https://app.viam.com) to manage users and [API keys](#manage-api-key-access).
+You can also [invite and remove organization members on your phone](#manage-access-on-your-phone).
 
 For an overview of the resource hierarchy and how permissions work at each level, see [Organizations, locations, and access](/organization/overview/).
 For details on what each role can do, see [Permissions](/organization/rbac/).
@@ -44,6 +45,22 @@ You must have the **Owner** role to be able to grant permissions.
    For more information on roles and the permissions they provide, see [Manage access with Role-Based Access Control](/organization/rbac/).
 
 8. Click **Send invitation** (or **Send invitations** if you entered multiple email addresses).
+
+### Manage access on your phone
+
+In the [Viam mobile app](/monitor/mobile-app/), tap the organization name at the top of the screen and select **Manage access**.
+Tap an email address to see what access the person has.
+
+As an organization owner, you can:
+
+- **Invite a user.** Tap **Invite user**, choose **Operator** or **Owner**, enter the email address, and tap **Invite**.
+  Either role applies to the entire organization. Choose **Operator** for someone who only needs to operate machines.
+- **Manage a pending invitation.** Expand the invited email address and tap **Resend invitation** or **Revoke**.
+- **Remove a member.** Expand the member's email address, tap **Remove user**, and confirm **Yes**. This removes their membership in the organization.
+
+Other members can leave the organization from their own row if another member remains.
+Use the web app to [limit access to a location or machine](#limit-access-for-users), change roles, or [manage API keys](#manage-api-key-access).
+If an invited user can sign in but can't open the organization, check the [sign-in restrictions](/organization/overview/#restrict-sign-in-methods).
 
 ### Accept or decline an invitation
 
