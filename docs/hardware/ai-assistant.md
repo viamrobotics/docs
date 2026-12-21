@@ -84,6 +84,9 @@ component does before you add it.
 
 The assistant saves the change and says in the panel what it saved.
 
+To see each API call the assistant made, expand its list of steps. Each step
+links to that API's reference.
+
 ### Check or undo what it saved
 
 Check the new or changed resource in the Builder, including its model, name, and
