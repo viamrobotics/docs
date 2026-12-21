@@ -24,11 +24,13 @@ The page has two tabs: **Overview**, which holds every section on this page exce
 
 The billing page displays three sections about your current and upcoming charges:
 
-**Monthly usage**, headed with the month's name (for example, **December usage**): your total charges so far for the current billing period.
-If your organization is on a Pro or Max plan, a **Pro** or **Max** label next to this heading shows which plan it's on.
+**Monthly usage**, headed with the month's name (for example, **December usage**): your total charges so far for the current billing period, after [monthly credits](#monthly-credits).
+When a credit lowers your charges, the amount before credits appears struck through next to it, and a line below says how much credit was applied.
+If your organization is on a [paid plan](#paid-plans), a **Starter**, **Pro**, or **Max** label next to this heading shows which plan it's on.
 Organizations on other plans don't see a label.
 
-**Next invoice**: the date and estimated amount of your next invoice.
+**Next invoice**: the date of your next invoice.
+Viam charges your payment method automatically on the first day of every month.
 
 **Monthly usage breakdown**: an itemized list of charges by resource type.
 Each line shows the resource, the quantity used, and the cost.
@@ -50,6 +52,28 @@ A **Standard compute** line appears only on bills that include usage recorded be
 Usage can take up to 30 minutes to appear in the breakdown.
 
 For pricing details, see [Viam pricing](https://www.viam.com/pricing).
+
+## Paid plans
+
+Starter, Pro, and Max are paid plans.
+Each has a monthly base fee and includes a larger [monthly credit](#monthly-credits) for usage than an organization gets without a plan.
+The credit applies to any mix of usage, such as data, training, and simulation.
+Usage beyond the credit is billed at Viam's standard rates and charged to your payment method on file.
+For each plan's base fee and included usage, see [Starter, Pro, and Max pricing plans](https://www.viam.com/packages/robot-policy-training).
+
+You choose a plan when you create an organization on the [plans page](https://app.viam.com/plans).
+A paid plan requires a credit card, which you add before the organization moves to the plan.
+
+### Prorated base fee
+
+The base fee for the month you join a plan is prorated: you pay only for the days left in that month, counting the day you join.
+For example, a plan with a $20 base fee that you join on December 10 costs $20 × 22 / 31 = $14.19 for December.
+Before you add your card, the plans page shows the prorated amount and the date of your first invoice.
+
+Your first invoice, on the first day of the next month, covers the prorated base fee and any usage that month beyond the credit.
+After that, the full base fee and your usage are billed together on the first day of each month.
+
+To change or cancel a plan, email [billing@viam.com](mailto:billing@viam.com).
 
 ## Check data usage
 
@@ -130,10 +154,20 @@ You can receive an email notification when your monthly spend exceeds a threshol
 
 When your usage for the current month, after any one-time credit from a [promo code](#apply-a-promo-code), exceeds this amount, you receive an email notification.
 
-## Free credits
+## Monthly credits
 
-If your organization has free trial credits, a banner at the top of the billing page shows the remaining credit amount.
-Usage within the credit amount does not require a payment method on file.
+Your organization can have two kinds of credit, and Viam applies them to each monthly invoice in this order, before sales tax:
+
+1. **Recurring credit**: a fixed amount taken off your usage charges every month.
+   The amount depends on your organization's plan: a [paid plan](#paid-plans) includes a larger recurring credit than an organization without one.
+   Unused recurring credit doesn't carry over to the next month.
+   A paid plan's base fee isn't usage, so the recurring credit doesn't reduce it.
+1. **One-time credit**: a balance from a [promo code](#apply-a-promo-code), used up across invoices until it runs out.
+
+The monthly usage section shows how much recurring credit applies this month.
+
+If your organization has a recurring credit and no payment method on file, a banner at the top of the billing page shows how much usage the credit covers.
+Usage within the credit doesn't require a payment method, but usage beyond it does.
 
 ## Help
 
