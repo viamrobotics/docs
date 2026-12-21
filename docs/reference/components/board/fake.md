@@ -60,15 +60,9 @@ Each analog reader you configure on a `fake` board returns simulated values, so 
 - On any pin other than `"1"`, each read returns the next value in a sequence that counts up from 1 to 1000, then wraps around to 0.
 - On pin `"1"`, each read returns the last value written to the analog with the board API's [`WriteAnalog()`](/reference/apis/components/board/#writeanalog), or `0` if nothing has been written.
 
-Add `analogs` to the `attributes` of your board by following the **Config Builder** instructions or by adding the following to your board's JSON configuration:
+To add analog readers, add `analogs` to the `attributes` of your board's JSON configuration:
 
 {{< tabs name="Configure a fake analog reader" >}}
-{{% tab name="Config Builder" %}}
-
-On your board's panel, click **Show more**, then select **Add analogs**.
-Assign a name to your analog, then fill in the properties outlined below.
-
-{{% /tab %}}
 {{% tab name="JSON Template" %}}
 
 ```json {class="line-numbers linkable-line-numbers"}
@@ -122,10 +116,6 @@ The following properties are available for `analogs`:
 | `average_over_ms` | int | Optional | Accepted for compatibility with other board models. The `fake` board ignores it. |
 | `samples_per_sec` | int | Optional | Accepted for compatibility with other board models. The `fake` board ignores it. |
 
-#### Test `analogs`
-
-{{< readfile "/static/include/components/board/test-board-analogs.md" >}}
-
 ### `digital_interrupts`
 
 [Interrupts](https://en.wikipedia.org/wiki/Interrupt) are a method of signaling precise state changes.
@@ -134,15 +124,9 @@ On a `fake` board, digital interrupts return simulated values, so you can test c
 - On pin `"0"`, each call to the board API's [`GetDigitalInterruptValue()`](/reference/apis/components/board/#getdigitalinterruptvalue) returns a count that increases by one.
 - On any other pin, it returns `0`.
 
-Add `digital_interrupts` to the `attributes` of your board by following the **Config Builder** instructions, or by adding the following to your board's JSON configuration:
+To add digital interrupts, add `digital_interrupts` to the `attributes` of your board's JSON configuration:
 
 {{< tabs name="Configure a fake digital interrupt" >}}
-{{% tab name="Config Builder" %}}
-
-On your board's panel, click **Show more**, then select **Add digital_interrupts**.
-Assign a name to your digital interrupt, then enter a pin number.
-
-{{% /tab %}}
 {{% tab name="JSON Template" %}}
 
 ```json {class="line-numbers linkable-line-numbers"}
@@ -194,6 +178,27 @@ The following properties are available for `digital_interrupts`:
 | `name` | string | **Required** | Your name for the digital interrupt. |
 | `pin` | string | **Required** | The simulated pin. Pin `"0"` returns an incrementing count; any other pin returns `0`. |
 
-#### Test `digital_interrupts`
+## Test the board
 
-{{< readfile "/static/include/components/board/test-board-digital-interrupts.md" >}}
+Once your board is configured, open its **Test** section on the **CONFIGURE** tab, or find it on the [**CONTROL**](/monitor/default-interface/#web-ui) tab.
+The **Control** panel reads and writes one pin at a time:
+
+1. In **Pin**, enter the pin to test.
+1. Under **Pin type**, select **GPIO** or **Analog**.
+1. Under **Mode**, select **Read** or **Write**.
+
+The fields shown next depend on the pin type and mode:
+
+<!-- prettier-ignore -->
+| Pin type | Mode | Fields |
+| -------- | ---- | ------ |
+| GPIO | Write | **State**: select **High** or **Low**, then click **Set**. <br> **PWM duty cycle**: enter a percentage from 0 to 100, then click **Set**. <br> **PWM frequency**: enter a frequency in hertz, then click **Set**. |
+| GPIO | Read | Click **Get** next to **State**, **PWM duty cycle**, or **PWM frequency** to read the pin's current value. **PWM duty cycle** is read as a fraction from 0 to 1, so a duty cycle written as `50` reads as `0.5`. |
+| Analog | Write | **Value**: enter a value, then click **Set**. |
+| Analog | Read | Click **Get** next to **Value** to read the analog. |
+
+On a `fake` board:
+
+- **GPIO pins** don't need to be configured. Enter any pin name, and the board stores the state, PWM duty cycle, and PWM frequency you write to it, so a read returns the last value written. Setting the state to **High** or **Low** resets that pin's PWM duty cycle and frequency to `0`.
+- **Analog pins** must be configured in `analogs`. In **Pin**, enter the analog's `name`, not its `pin`. Reads follow the [`analogs` behavior](#analogs) above: values you write are only read back from the analog configured on pin `"1"`.
+- **Digital interrupts** don't appear in the **Control** panel. To test them, call [`GetDigitalInterruptValue()`](/reference/apis/components/board/#getdigitalinterruptvalue) or [`StreamTicks()`](/reference/apis/components/board/#streamticks) from the SDK.
