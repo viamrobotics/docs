@@ -59,6 +59,9 @@ The machine and fragment config item tools also add, re-pin, and remove entries 
 
 `read_machine_status` reads a machine part's live status from `viam-server`: the machine state, the configuration revision and when it last changed, and each resource's state, error, and last update time.
 `run_shell_command` runs one shell command on a machine part through the part's shell service and returns the command's output, with no exit code. The command runs with the shell service's privileges, usually root. The part needs a shell service (`rdk:service:shell`), which the [`ViamShellDanger` fragment](https://app.viam.com/fragment/b511adfa-80ab-4a70-9bd5-fbb14696b17e/json) adds.
+The shell service must run on that part itself and be ready: the tool never uses a remote's shell service, even one with the same name.
+Otherwise it fails with `part "<name>" has no ready rdk:service:shell service of its own`.
+A part on `viam-server` older than v0.56 doesn't report which part runs a service, so it needs a `viam-server` update before it can use `run_shell_command`.
 
 Each `call_machine_api` call opens its own session with the machine and closes it when the call returns, so on a machine with sessions enabled, the machine stops what the call started, such as a motor's power, shortly after the call ends.
 To keep it running, such as a gripper's grip, set `disable_sessions` to `true`: the call is made without a session, and the machine keeps doing what it started until a later call, such as `Stop`, ends it.
