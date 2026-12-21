@@ -42,6 +42,12 @@ The favorite machine tools (`list_favorite_machines`, `add_favorite_machine`, an
 
 `set_machine_config` and `set_machine_config_properties` are experimental and may change or be removed. `set_machine_config` replaces a machine part's entire saved configuration, and refuses the change if the configuration has changed since `read_machine_config` returned it. `set_machine_config_properties` sets individual properties by dotted path, such as `components.my-camera.attributes.fps`.
 
+The config read tools (`read_machine_config`, `read_fragment_config`, and the items the config write tools return) don't return binary data.
+A mesh geometry's `mesh_data`, a model file's `original_file.bytes`, and any other base64 string of 4 KB or more come back as a placeholder: `[omitted: <n> KB of base64 binary data, sha256 <hash>; a config saved with this placeholder keeps the stored value]`.
+A part or fragment read on its own that is still larger than 96 KB has its largest values replaced with `[omitted to fit the size limit: <n> KB, sha256 <hash>; ...]`.
+Saving a placeholder unchanged into the part or fragment whose `config` it was read from keeps the stored value.
+A placeholder from another part, a fragment, `rendered_config`, or an unsaved draft is refused with an `InvalidArgument` error, so leave that field out and copy the value in the Viam app instead.
+
 The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_dataset`, `list_sequences`, `read_sequence`, `update_sequence`, `delete_sequences`, `add_sequences_to_dataset`, and `remove_sequences_from_dataset`) manage [datasets](/train/create-a-dataset/) and their sequences. Deleting a dataset or removing sequences from it keeps the captured images, readings, and sequences; only their membership in the dataset is removed. `delete_sequences` deletes the sequences themselves but keeps the data captured during them.
 
 The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
