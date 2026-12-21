@@ -28,6 +28,7 @@ The navigation service is the stateful definition of Viam's [motion service](/re
 It uses GPS to autonomously navigate a rover [base](/reference/components/base/) to user-defined waypoints.
 
 Configure your base with a navigation service, add waypoints, and set the mode of the service to **Waypoint** to move your rover along a defined path at your desired motion configuration.
+Waypoints and modes were part of the earlier navigation API, which the current [navigation API](/reference/apis/services/navigation/) replaced.
 
 ## Requirements
 
@@ -231,9 +232,8 @@ Then, to calibrate your frame system for the most accurate autonomous GPS naviga
 
 ## API
 
-The [navigation service API](/reference/apis/services/navigation/) supports the following methods:
-
-{{< readfile "/static/include/services/apis/generated/navigation-table.md" >}}
+The `rdk:builtin:builtin` model implemented the earlier navigation API, including methods such as `SetMode` and `AddWaypoint`, which the current API no longer has.
+For the current API, implemented by `viam-labs:nav-stack`, see the [navigation API](/reference/apis/services/navigation/) page.
 
 ## Control tab usage
 
