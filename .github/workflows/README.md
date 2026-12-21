@@ -41,10 +41,9 @@ top-level README](../../README.md#continuous-integration).
 - **Tests:** None—build plus search-index sync only.
 - **Secrets:** `TYPESENSE_TUTORIALS_API_KEY`, `TYPESENSE_API_KEY_R`,
   `VIAM_API_KEY`, `VIAM_API_KEY_ID`, `TEST_ORG_ID`.
-- **Notes:** The `deploy` job is commented out, so this workflow does **not**
-  deploy to GitHub Pages—production hosting is handled by Netlify (see the
-  Netlify badge in the README). Action versions are old
-  (`actions/checkout@v3`, `actions/configure-pages@v2`).
+- **Notes:** This workflow does **not** deploy the site. Netlify hosts
+  production (see the Netlify badge in the README). Action versions are old
+  (`actions/checkout@v3`).
 
 ### Link checking
 
@@ -341,12 +340,9 @@ and the Jira steps were themselves failing—so these jobs ran unmonitored.
 ### Cleanup (batchable, low risk)
 
 - [ ] Bump stale action versions: `actions/checkout@v2`/`v3`,
-      `actions/setup-python@v4`, `actions/github-script@v6`,
-      `actions/configure-pages@v2`.
+      `actions/setup-python@v4`, `actions/github-script@v6`.
 - [ ] Pin `wjdp/htmltest-action@master` to a released version or commit SHA in
       both htmltest workflows.
-- [ ] Delete the commented-out `deploy` job from `docs.yml` (Netlify handles
-      deployment).
 - [ ] Decide whether `markdown-lint.yml`, `prettier-lint.yml`, and
       `python-lint.yml` should block PRs or be removed; as informational-only
       jobs they duplicate the local pre-commit checks and never gate a merge.

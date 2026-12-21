@@ -669,6 +669,7 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfac
 ### CreateOrganizationInvite
 
 Create an {{< glossary_tooltip term_id="organization" text="organization" >}} invite and send it by email.
+Every authorization on the invite must name the invite's organization as its organization ID; the request fails with `does not match the invite's organization ID` otherwise.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -775,6 +776,7 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/interfac
 ### UpdateOrganizationInviteAuthorizations
 
 Update (add or remove) the authorizations attached to an organization invite that has already been created.
+Every authorization you add or remove must name the invite's organization as its organization ID.
 If an invitation has only one authorization and you want to remove it, delete the invitation instead of using this method.
 
 {{< tabs >}}
@@ -4695,6 +4697,7 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/a
 ### AddRole
 
 Add a role under the organization you are currently authenticated to.
+To add a role to an API key, your own roles must cover every role the key already has; otherwise the request fails with `Does not exist or you don't have permissions to view it`.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
