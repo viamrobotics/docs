@@ -158,6 +158,33 @@ To control when machines pick up new versions, see [Manage versions](/fleet/mana
 Each machine that follows new versions downloads the new version on its next config sync.
 For machines pinned to an exact version, change the version on the file item's card, or in the fragment, and save.
 
+## Download files {#download-files}
+
+To download a version of a file item, open the item's page from the **FILES** tab or the registry, click the **...** (**File actions**) menu, and click **Download**.
+Choose a **Version**, then click **Download** to save that version as a `.tar.gz` archive.
+The dialog selects the version a machine set to **Latest** would use.
+You must be logged in, and the file item must have at least one version.
+
+To download a version with the CLI, run `viam packages export` with `--type=archive`:
+
+```sh {class="command-line" data-prompt="$"}
+viam packages export --type=archive --org-id=<org-id> --name=calibration-data --version=latest --destination=.
+```
+
+The CLI saves the archive as `<destination>/<version>/<name>.tar.gz`.
+For every flag, see [`packages export`](/cli/reference/#packages-export).
+
+## Rename files {#rename-files}
+
+On the file item's page, click the **...** (**File actions**) menu, click **Rename**, enter the new name, and click **Rename**.
+You need write access to the organization that owns the item.
+
+Machines and fragments that use the item under its old name keep working without config changes, and keep getting new versions.
+The old name stays reserved for the renamed item:
+
+- You can't create a new file item under the old name in the Viam app.
+- `viam packages upload --type=archive` under the old name adds a version to the renamed item.
+
 ## Delete files {#delete-files}
 
 On the **FILES** tab, open the file item's actions menu and click **Delete**.

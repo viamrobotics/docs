@@ -78,9 +78,19 @@ configured pose. Select one entity in the **World** panel or the viewport, then 
 entities selected, it asks you to select a single object.
 
 The view looks along the frame's `+z` axis, the direction a Viam camera frame faces. For a
-camera that reports intrinsics, the field of view comes from them, and a label in the corner
-reads **FOV `<n>`° from camera intrinsics**. For any other frame, the view uses an
-approximate 60° field of view and the label says so.
+camera that reports intrinsics, the view is rendered the way that camera captures, with its
+resolution, field of view, and principal point, and the caption under it reads
+**`<width>`×`<height>`, FOV `<n>`° from camera intrinsics**. For any other frame, the view is a
+4-by-3 box with an approximate 60° field of view, and the caption reads **Approximate view, 60° FOV**.
+
+Under **Render**, choose **Color** to see the scene as a camera would, or **Depth** to see it
+as a depth camera at that frame would: distance along the optical axis in gray, white at the
+camera fading to black at **Max depth (m)**, 3 meters by default.
+
+To check a camera's frame and intrinsics against what the camera actually sees, select the
+camera and turn on **Overlay live image**. The camera's live image is drawn over the render in
+the same box, and **Live image opacity** sets how much of the render shows through. If the two
+don't line up, the camera's frame or its reported intrinsics are off.
 
 The view shows only while the tab is open. There is no separate floating POV panel, so to
 watch a frame's view while you work, keep that entity selected with the **POV** tab open.

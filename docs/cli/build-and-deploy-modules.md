@@ -283,6 +283,10 @@ viam kinematics convert \
 
 If the URDF's `package://` mesh paths resolve under a directory other than the URDF's own, pass it with `--package-root`.
 To shrink large collision meshes, pass `--decimate` with the fraction of triangles to keep, for example `--decimate=0.2`.
+To take the model's pose at a link other than the end effector, such as a tool center point, pass that link or joint with `--output-frame` (CLI v1.20.0 and later).
+
+CLI v1.20.0 and later also convert a URDF that branches, such as a two-finger gripper, and take its pose at the link the branches share unless you pass `--output-frame`.
+`viam-server` still rejects a branching URDF loaded directly from a `.urdf` model path with `need exactly one end effector`, so convert it to a kinematic model file first.
 See the [`kinematics` command reference](/cli/reference/#kinematics) for all options.
 
 ## Related pages

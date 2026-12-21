@@ -4,7 +4,7 @@ These fields mean the same thing in every block that accepts them.
 
 ### `disabled`
 
-Shape: `boolean`. Accepted by: `components`, `services`, `modules`, `remotes`, `packages`, `fragments`, `jobs`, `triggers`, `processes`.
+Shape: `boolean`. Accepted by: `components`, `services`, `modules`, `remotes`, `packages`, `fragments`, `jobs`, `triggers`, `maintenance`, `processes`.
 
 When `true`, the entry stays in the saved config but Viam leaves it out of what the machine receives, or for a trigger, stops it firing. [Details](/cli/reference/#resource).
 
@@ -89,9 +89,9 @@ Each entry in `services` accepts:
 - `api` (`string`): The service API, as `rdk:service:<type>`, for example `rdk:service:motion`; for a composite model, any one of the APIs it serves. [Details](/hardware/machine-configuration/#configuration-blocks).
 - `model` (`string`): The implementation, as `namespace:family:name`; built-in services use `rdk:builtin:builtin`, and a bare name such as `builtin` expands to that. [Details](/hardware/machine-configuration/#configuration-blocks).
 - `attributes` (`object`): Model-specific settings; the keys depend entirely on `model`, so check that service's reference page or registry page. [Details](/reference/services/).
+- `frame` (`{parent, translation, orientation, geometry}`): Places the service in the frame system, in the same form as a component `frame`. [Details](/motion-planning/frame-system/overview/).
 - `depends_on` (`array of string`): Names of other resources this service needs, which `viam-server` builds first; not needed when `attributes` already reference them. [Details](/hardware/configure-hardware/#4-set-up-dependencies-if-needed).
 - `service_configs` (`array of object`): Per-resource settings for another service, as `{type, attributes}` objects, most often `data_manager` capture methods for this service. [Details](/data/reference/#data-capture-method-attributes).
-- `frame` (`{parent, translation, orientation, geometry}`): Places the service in the frame system, in the same form as a component `frame`. [Details](/motion-planning/frame-system/overview/).
 
 Also accepts the shared fields [`name`](#name) (required), [`notes`](#notes), [`disabled`](#disabled), [`log_configuration`](#log_configuration), [`ui_folder`](#ui_folder).
 
@@ -151,6 +151,7 @@ Also accepts the shared fields [`name`](#name) (required), [`disabled`](#disable
 ### Viam-managed and legacy remote fields
 
 - `managed_by` (`string`; set by Viam, don't edit): Set by the Viam cloud on the remotes it generates to connect sub-parts; `viam-server` doesn't act on it.
+- `forward_caller` (`boolean`; set by Viam, don't edit): Set by the Viam app on each config fetch when this machine's API key has only the **Member** role on the remote; the machine then passes along the original caller with calls it forwards there. [Details](/organization/fine-grained-permissions/#machines-with-remotes).
 - `secret` (`string`; legacy form): Older form of remote authentication, a location secret that `viam-server` uses as the remote's credentials in place of `auth`.
 
 ## Packages (`packages`) {#packages}
@@ -280,6 +281,7 @@ The `maintenance` object accepts:
 - `maintenance_allowed_key` (`string`): Key in the sensor's readings whose boolean value says whether maintenance is allowed. [Details](/reference/viam-server/#maintenance-window).
 - `sensor_name` (`string`): Full name of the sensor whose reading decides whether maintenance is allowed, such as `rdk:component:sensor/sensor1`; ignored when `follow_part` is set. [Details](/reference/viam-server/#maintenance-window).
 - `follow_part` (`{address, auth}`): Another part to follow instead of a sensor, given as an object with that part's `address` and `auth`, in the same form as a remote. [Details](/fleet/manage-versions/#follow-another-parts-maintenance-window).
+- `disabled` (`boolean`; not read by `viam-server`): When `true`, the window stays in the saved config but the Viam app leaves `maintenance` out of the config the machine receives, so `viam-server` applies config updates without waiting for a window. [Details](/fleet/manage-versions/#maintenance-windows).
 
 ## viam-agent settings (`agent`) {#agent}
 

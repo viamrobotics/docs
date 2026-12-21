@@ -158,6 +158,20 @@ Because a sub-part's policy doesn't limit what the main part forwards, control a
 Give resources on different parts different names.
 If the main part and a sub-part both have a resource with the same name, the main part logs a name collision error, and the sub-part's resource is hidden behind the main part's own.
 
+### Machines with remotes
+
+A machine reaches a [remote](/hardware/multi-machine/add-a-remote-part/) with the API key in its remote config, so the remote sees each call a client makes through the machine as a call from that key.
+When the key has only the **Member** role on the remote, the app sets `forward_caller` on that remote config for you, and the machine also passes along who made the call.
+The remote then allows the call only if both the machine's key and the original caller are granted the method on that resource in the remote's access policy.
+The original caller gets only its own grants, never those of a `default` entry.
+This needs `viam-server` v1.20.0 or later on both machines.
+
+When the key has the **Owner** or **Operator** role on the remote, the app leaves `forward_caller` off, and the remote checks only the key, as before.
+
+A call can pass through a chain of remotes.
+Each machine that forwards callers adds its caller to the list, and a machine whose key has full access on its next remote starts the list over.
+A call that carries more than eight forwarded callers fails.
+
 ## Define permissions in a local configuration file
 
 If you run `viam-server` from a local configuration file instead of managing the machine in the Viam app, you write the rules `viam-server` enforces directly, in the `auth` section of the file.

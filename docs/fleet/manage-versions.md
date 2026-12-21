@@ -40,6 +40,35 @@ Maintenance windows use a sensor-based approach: you configure a sensor that ret
    - `maintenance_allowed_key`: the key in the sensor's readings that contains the boolean value.
 1. Click **Save**.
 
+In the part's JSON configuration, the same window looks like this, for a sensor named `off-hours` whose readings include an `allowed` key:
+
+```json
+"maintenance": {
+  "sensor_name": "rdk:component:sensor/off-hours",
+  "maintenance_allowed_key": "allowed"
+}
+```
+
+Check the sensor name carefully: if `viam-server` can't find the sensor, it allows maintenance and only logs the problem.
+For every field, and for how `viam-server` decides whether maintenance is allowed, see [Maintenance window](/reference/viam-server/#maintenance-window).
+
+When the part is online and runs `viam-server` v1.18.0 or later, the maintenance card shows the window's current status, and the machine page flags any blocked parts.
+
+<!-- prettier-ignore -->
+| Status | Meaning |
+| ------ | ------- |
+| **Allowed** | The maintenance window currently allows configuration changes on this part. |
+| **Blocked** | The maintenance window is currently blocking configuration changes on this part. |
+| **Following** | The part [follows another part's maintenance window](#follow-another-parts-maintenance-window), so whether its changes apply depends on the followed part's state. |
+| **Disabled** | The maintenance window is disabled and doesn't block configuration changes. |
+
+You can still save changes while a part is blocked: they apply when its window opens, except changes to the maintenance window itself, which apply right away.
+For everything a blocked part holds back or still applies, see [Maintenance window](/reference/viam-server/#maintenance-window).
+
+To turn a window off without deleting it, disable it from the maintenance card's menu, which sets `disabled` to `true`.
+The machine then doesn't receive the window, so configuration changes apply immediately.
+You can't disable a window that comes from a fragment.
+
 While the maintenance window is closed (sensor returns `false`), `viam-server` continues running with its current configuration. This includes a window that closes partway through an update: in `viam-server` v1.12.0 and later, `viam-server` re-checks the sensor before it restarts anything, and if the sensor no longer returns `true` it holds the update and tries again on the next config poll. When the window opens, all pending changes are applied at once.
 
 On machines running `viam-server` v1.17.0 or later, a closed window also blocks module restarts that you request from the CLI. `viam module restart` and hot reloads that restart a module already on the machine, such as `viam module reload-local`, fail right away with an error like `rpc error: code = FailedPrecondition desc = maintenance window blocking module restart`, instead of waiting. The first reload of a module onto a machine doesn't restart anything, so it isn't refused: the CLI waits for the machine to apply the new configuration, which the closed window holds back, and times out after 5 minutes. Earlier versions of `viam-server` didn't check the window for these requests: `viam module restart` restarted the module anyway, and a hot reload reported the restart as successful, then timed out after 5 minutes waiting for the machine to apply the new configuration. To hot-reload a module on a development machine, open the window or remove the maintenance window from the machine's configuration.
@@ -130,7 +159,7 @@ For what happens when a deployed agent or `viam-server` version fails to start, 
 
 ## Limitations
 
-- Maintenance windows require a sensor that produces a boolean reading. There is no built-in time-based scheduling for maintenance windows; you need a sensor module or logic module that returns `true` during your desired maintenance period.
+- Maintenance windows require a sensor that produces a boolean reading. There is no built-in time-based scheduling for maintenance windows; you need a sensor module or logic module that returns `true` during your desired maintenance period. For a time-range window, the maintenance card links to the [`viam:maintenance` module](https://app.viam.com/module/viam/maintenance).
 - There is no built-in canary or percentage-based rollout. Use fragment tags as a manual gate.
 - Rollback is manual at every layer:
   - Fragment-level rollback: revert the fragment to a previous revision, or pin machines to an older version.
