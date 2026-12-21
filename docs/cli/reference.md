@@ -1551,7 +1551,7 @@ The alias is `viz`.
 
 The CLI finds the app through `--app-path`, then the `VIAM_VISUALIZER_PATH` environment variable, then its own cache in <file>~/.viam/visualizer/</file>.
 If the cache is empty, the first run downloads the latest release from GitHub and checks it against the release's checksums.
-The command stays in the foreground while the app is open; <kbd>Ctrl+C</kbd> closes the app.
+The command stays in the foreground while the app is open; `Ctrl+C` closes the app.
 There is no build for Linux or Windows on arm64.
 
 ```sh {class="command-line" data-prompt="$"}

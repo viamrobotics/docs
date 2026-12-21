@@ -117,7 +117,7 @@ viam machines part visualize --part <part-id>
 The first run downloads the app for your platform into <file>~/.viam/visualizer/</file>,
 checks it against the release checksums, and opens it connected to that part with your CLI
 login. Later runs reuse it. The command stays in the foreground while the app is open, and
-<kbd>Ctrl+C</kbd> closes the app. Add `--update` to install a newer release first, or
+`Ctrl+C` closes the app. Add `--update` to install a newer release first, or
 `--app-version <version>` to run a specific one. Linux and Windows on arm64 have no build.
 
 When you run the visualizer from source, run `make up`, open the machine config
