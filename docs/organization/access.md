@@ -103,6 +103,10 @@ You must have the **Owner** role to be able to share locations.
 You can also grant access through [API keys](/organization/api-keys/) scoped to an organization, location, or machine.
 API keys are useful for programmatic access from SDK scripts, CI/CD pipelines, and automated workflows.
 
+To add access to an existing API key, your own roles must cover every role the key already has.
+For example, a location owner can't add their location to an organization-level key, or to a key that also has a role on a resource they don't own.
+This keeps every key manageable by the people who can rotate and delete it.
+
 See [Manage API keys](/organization/api-keys/) for instructions on creating, rotating, and revoking API keys.
 
 ## Collaborate safely
