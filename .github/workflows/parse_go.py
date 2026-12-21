@@ -22,6 +22,11 @@ go_resource_overrides = {
     "world_state_store": "worldstatestore",
 }
 
+## Components whose viam-server API server serves Get3DModels through the optional resource.Modeled3D
+## interface, without the component interface embedding it (rdk#6902). The arm embeds it, so it's detected
+## from its interface instead. Add a component here when viam-server starts serving Get3DModels for it.
+go_modeled3d_optional = ["base", "camera", "gantry", "generic_component", "gripper"]
+
 ## Ignore these specific APIs if they error, are deprecated, etc:
 ## {resource}.{methodname} to exclude a specific method, or
 ## interface.{interfacename} to exclude an entire Go interface:
@@ -209,6 +214,11 @@ class GoParser:
                                 ## Then, omit all text that begins a new method span, and additionally remove trailing
                                 ## element closers for earlier tags we spliced into (pre and span):
                                 this_method_raw2 = regex.split(r'<span .*data-kind="method".*>', this_method_raw1)[0].removesuffix('}</pre>\n</div>').removesuffix('</span>').rstrip()
+
+                                ## An embedded interface (for example, `resource.Modeled3D` in the arm interface) isn't a method
+                                ## span, so it and its comment would be appended to the preceding method's usage and description.
+                                ## Interface members are separated by a blank line, so stop at the first one:
+                                this_method_raw2 = this_method_raw2.split('\n\n')[0].rstrip()
 
                                 method_description = ""
 
@@ -416,6 +426,25 @@ class GoParser:
                                 code_sample = resource_soup.find_all(lambda code_sample_tag: code_sample_tag.name == 'p' and "Geometries example:" in code_sample_tag.text)
                                 if code_sample:
                                     self.go_methods[type][resource]['Geometries']['code_sample'] = code_sample[0].find_next('pre').text.replace("\t", "  ").replace('myArm', 'my{}'.format(resource.title().replace('_', ''))).replace('my_arm', 'my_{}'.format(resource)).replace('arm', resource)
+
+                            ## Get3DModels lives on resource.Modeled3D. The arm interface embeds it, so every arm has the
+                            ## method. Base, camera, gantry, generic, and gripper don't embed it: an implementation opts in by
+                            ## implementing resource.Modeled3D, and callers check for it with a type assertion (rdk#6902).
+                            ## Neither case is declared inline on the resource's own interface, so add it manually.
+                            ## The other components with a Get3DModels proto don't serve it in viam-server, so they are left out.
+                            modeled3d_embedded = '\tresource.Modeled3D' in resource_interface.text
+                            if type == "component" and (modeled3d_embedded or resource in go_modeled3d_optional):
+                                modeled_var = 'my' + resource.title().replace("_", "")
+                                modeled_pkg = go_resource_overrides.get(resource, resource)
+                                modeled_from_provider = modeled_var + ', err := ' + modeled_pkg + '.FromProvider(machine, "my_' + resource + '")\n\n'
+                                self.go_methods[type][resource]['Get3DModels'] = {'proto': 'Get3DModels', \
+                                    'description': 'Get3DModels returns the 3D models of the resource keyed by link or part name.', \
+                                    'usage': 'Get3DModels(ctx <a href="/context">context</a>.<a href="/context#Context">Context</a>, extra map[<a href="/builtin#string">string</a>]interface{}) (map[<a href="/builtin#string">string</a>]*<a href="/go.viam.com/api/common/v1#Mesh">commonpb.Mesh</a>, <a href="/builtin#error">error</a>)', \
+                                    'method_link': 'https://pkg.go.dev/go.viam.com/rdk/resource#Modeled3D'}
+                                if modeled3d_embedded:
+                                    self.go_methods[type][resource]['Get3DModels']['code_sample'] = modeled_from_provider + '// Get the ' + resource.replace("_", " ") + '\'s 3D models.\nmodels, err := ' + modeled_var + '.Get3DModels(context.Background(), nil)\n'
+                                else:
+                                    self.go_methods[type][resource]['Get3DModels']['code_sample'] = modeled_from_provider + '// Get3DModels is optional: check that the ' + resource.replace("_", " ") + ' implements resource.Modeled3D.\nif modeled, ok := ' + modeled_var + '.(resource.Modeled3D); ok {\n  models, err := modeled.Get3DModels(context.Background(), nil)\n}\n'
 
                             ## Similarly, if the resource being considered inherits from resource.Sensor (Movement Sensor, for example),
                             ## then add the one inherited method manually: Readings():
