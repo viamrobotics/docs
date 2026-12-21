@@ -88,13 +88,14 @@ See the [MQL documentation](https://www.mongodb.com/docs/manual/tutorial/query-d
 
 ### SQL limitations
 
-Viam supports the [MongoDB Atlas SQL dialect](https://www.mongodb.com/docs/atlas/data-federation/query/sql/language-reference/#compatibility-and-limitations):
+Viam supports the [MongoDB Atlas SQL dialect](https://www.mongodb.com/docs/atlas/data-federation/query/sql/language-reference/#compatibility-and-limitations), with these limitations:
 
+- A query can read from one table only. Queries that use `JOIN`, `UNION`, `EXISTS` or a subquery, and queries that read no table (such as `SELECT 1`), return the error `unsupported SQL query: only queries on a single table are supported; JOIN, UNION and subqueries are not`.
 - If a database, table, or column identifier begins with a digit, a reserved character, or conflicts with a reserved SQL keyword, surround it with backticks (`` ` ``) or double quotes (`"`).
 - To include a single quote in a string literal, use two single quotes (use `o''clock` to represent `o'clock`).
 - The `date` data type is not supported. Use `timestamp` instead.
 
-For a full list of limitations, see the [MongoDB Atlas SQL Interface Language Reference](https://www.mongodb.com/docs/atlas/data-federation/query/sql/language-reference/#compatibility-and-limitations).
+For the dialect's own limitations, see the [MongoDB Atlas SQL Interface Language Reference](https://www.mongodb.com/docs/atlas/data-federation/query/sql/language-reference/#compatibility-and-limitations).
 
 ### Date queries
 
