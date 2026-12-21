@@ -165,6 +165,15 @@ Choose a **Version**, then click **Download** to save that version as a `.tar.gz
 The dialog selects the version a machine set to **Latest** would use.
 You must be logged in, and the file item must have at least one version.
 
+To download a version with the CLI, run `viam packages export` with `--type=archive`:
+
+```sh {class="command-line" data-prompt="$"}
+viam packages export --type=archive --org-id=<org-id> --name=calibration-data --version=latest --destination=.
+```
+
+The CLI saves the archive as `<destination>/<version>/<name>.tar.gz`.
+For every flag, see [`packages export`](/cli/reference/#packages-export).
+
 ## Rename files {#rename-files}
 
 On the file item's page, click the **...** (**File actions**) menu, click **Rename**, enter the new name, and click **Rename**.
