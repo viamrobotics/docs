@@ -1354,7 +1354,7 @@ viam machines part list --machine=123
 Retrieve machine status for a specified machine part.
 
 ```sh {class="command-line" data-prompt="$"}
-viam machines part status --machine=<machine id>
+viam machines part status --part=<part id>
 ```
 
 <!-- prettier-ignore -->
