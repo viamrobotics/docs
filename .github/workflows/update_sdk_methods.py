@@ -1320,7 +1320,9 @@ def write_markdown(type, names, methods):
                             output_file.write('{{% tab name="TypeScript" %}}\n\n')
                             ## Once per resource file, point Node.js users to the setup page. Node has no
                             ## built-in WebRTC, and agents that skip the setup page lose many turns to it.
-                            if not typescript_node_note_written:
+                            ## Only machine APIs: the app client (type 'app') dials app.viam.com over gRPC
+                            ## and needs no WebRTC.
+                            if type in ['component', 'service', 'robot'] and not typescript_node_note_written:
                                 output_file.write("To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).\n\n")
                                 typescript_node_note_written = True
 

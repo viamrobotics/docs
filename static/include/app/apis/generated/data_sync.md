@@ -57,8 +57,6 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
-To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
-
 **Parameters:**
 
 - `binaryData` (Uint8Array) (required): The data to be uploaded, represented in bytes.
