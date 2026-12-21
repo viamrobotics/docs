@@ -37,6 +37,8 @@ Set up a project for writing a Viam app in C++: an embedded application, a high-
 
 Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **C++**, and click **Show secrets**. The address is in the generated code sample, and the API key ID and API key are in the environment variable lines above it.
 
+{{% snippet "secret-share.md" %}}
+
 ## Build or install the SDK
 
 The C++ SDK can be built from source or consumed through the [Conan package manager](https://github.com/viamrobotics/viam-cpp-sdk/blob/main/doc/conan.md). Building from source:

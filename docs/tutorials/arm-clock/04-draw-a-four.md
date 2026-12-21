@@ -57,6 +57,8 @@ The repo also holds `solution.py`, the finished code, if you want to check your 
    API_KEY_ID = "<paste from Connect tab>"
    ```
 
+   {{% snippet "secret-share.md" %}}
+
 1. Run the starter file:
 
    ```sh {class="command-line" data-prompt="$"}

@@ -20,6 +20,8 @@ Set up a project for building a Viam web app with TypeScript: a custom dashboard
 
 Get all three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **Browser TS**, and click **Show secrets**. Copy the `host` from the generated code sample, and the API key ID (`authEntity`) and API key (`payload`) from the environment variable lines above it.
 
+{{% snippet "secret-share.md" %}}
+
 ## Create a project
 
 Create a directory for your project and initialize `package.json`.

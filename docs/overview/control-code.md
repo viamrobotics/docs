@@ -63,6 +63,8 @@ The machine's CONNECT tab has a starter sample for each SDK, with the machine's 
 The sample reads the API key from environment variables; click **Show secrets** to reveal the lines that set them.
 The script connects over the internet or your local network.
 
+{{% snippet "secret-share.md" %}}
+
 Use it when you want your own editor, debugger, and version control while you develop.
 
 {{% alert title="Use modules for production" color="caution" %}}

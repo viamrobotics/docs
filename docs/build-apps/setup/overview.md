@@ -42,4 +42,6 @@ Every scaffolding page asks for three values: the machine's address, an API key,
 4. Click **Show secrets**.
 5. Copy the address from the generated code sample, and the API key ID and API key from the environment variable lines above it.
 
+{{% snippet "secret-share.md" %}}
+
 For apps that access multiple machines or the Viam cloud APIs, use an organization-scoped or location-scoped API key instead of a machine-scoped one. Create these in [Admin and access](/organization/access/).

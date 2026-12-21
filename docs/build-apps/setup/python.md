@@ -20,6 +20,8 @@ Set up a project for writing a Viam app in Python: a control script, a backend s
 
 Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **Python**, and click **Show secrets**. Copy the address from the generated code sample, and the API key and API key ID from the environment variable lines above it.
 
+{{% snippet "secret-share.md" %}}
+
 ## Create a project
 
 Create a directory for your project and set up a virtual environment:

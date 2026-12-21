@@ -60,6 +60,8 @@ async def connect() -> RobotClient:
 
 Open the **Connect** tab on your machine's page in the Viam app, select **Python SDK**, click **Show secrets**, and copy three values: the machine address from the code sample, and the API key and key ID pair from the environment variable lines above it. Paste them into `MACHINE_ADDRESS`, `API_KEY`, and `API_KEY_ID` at the top of the script. This is the same connection code every Viam Python script starts with.
 
+{{% snippet "secret-share.md" %}}
+
 <!-- ASSET P0 auth-details (UI+): Connect -> Python SDK, connection block with api_key, api_key_id, and machine address boxed in red. See plans/2026-07-02-pick-and-place-shot-list.md -->
 
 {{<imgproc src="/tutorials/pick-and-place/auth-details.png" resize="1200x" declaredimensions=true alt="The Connect tab showing the Python SDK connection code with the api_key, api_key_id, and machine address boxed in red.">}}
