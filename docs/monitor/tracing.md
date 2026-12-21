@@ -178,4 +178,8 @@ The exporter also reads the standard OpenTelemetry environment variables, includ
 Metrics carry the resource attribute `service.name=viam-server` and, on a machine connected to Viam, `viam.part.id` set to the machine part ID.
 `OTEL_SERVICE_NAME` and `OTEL_RESOURCE_ATTRIBUTES` override these attributes.
 
-`viam-server` currently exports the standard gRPC metrics, such as `rpc.server.duration` for requests it serves and `rpc.client.duration` for calls it makes to modules and remote machines.
+`viam-server` exports `rpc.client.duration` for calls it makes to modules and remote machines.
+For Viam API requests it serves, `viam-server` v1.20.0 and later export `viam.resource.request.duration`, a histogram in milliseconds with the attributes `rpc.service`, `rpc.method`, `rpc.grpc.status_code`, and `viam.resource.name`.
+`viam.resource.name` is the name of the resource the request targets, and is left off for requests that don't target a resource or that name a resource not on the machine.
+For streaming requests, the duration is how long the stream stays open.
+Earlier versions export the standard `rpc.server.duration` instead.
