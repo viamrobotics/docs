@@ -50,6 +50,23 @@ Hosted Viam Applications create access tokens through the Viam OAuth flow when a
 
 Access tokens are useful when the same app shows different data to different users, and they are the only credential type you use in a hosted Viam Application.
 
+### Short-lived access tokens
+
+An access token expires. If your app keeps a `ViamClient` open longer than its token lasts, pass an access token provider instead of a fixed token (TypeScript SDK v0.80.0 and later). The client calls `getAccessToken` before every request, so the token your app refreshes is the one each request sends:
+
+```typescript
+const client = await VIAM.createViamClient({
+  credentials: {
+    type: "access-token-provider",
+    getAccessToken: async () => getCurrentToken(),
+  },
+});
+```
+
+`getAccessToken` runs on every request, and concurrent requests call it at the same time. Return a cached token and refresh it only when it is near expiry, sharing one pending refresh among concurrent callers. It must always resolve or throw: a request with no timeout waits on it indefinitely.
+
+`createRobotClient`, and so `ViamClient.connectToMachine`, accepts the same provider. It asks for a token on every dial and reconnect, so return tokens for one user; to switch users, connect again. To stop a robot client from reconnecting when there is no valid session, throw `new ConnectError(message, Code.Unauthenticated)`. Any other error counts as temporary, and the client keeps reconnecting.
+
 ## Hosted Viam Applications: credential injection
 
 When you deploy a web app to Viam Applications, the Viam platform handles authentication. The behavior depends on the application type you declared in `meta.json`.
