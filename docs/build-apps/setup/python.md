@@ -18,7 +18,7 @@ Set up a project for writing a Viam app in Python: a control script, a backend s
 - A configured Viam machine
 - The machine's address, an API key, and an API key ID
 
-Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **Python**, and toggle **Include API key** on. Copy the address, API key, and API key ID from the generated code sample.
+Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **Python**, and click **Show secrets**. Copy the address from the generated code sample, and the API key and API key ID from the environment variable lines above it.
 
 ## Create a project
 

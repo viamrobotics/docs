@@ -48,8 +48,8 @@ The repo also holds `solution.py`, the finished code, if you want to check your 
 
    `uv sync` creates a virtual environment in the `.venv` folder and installs the Viam Python SDK into it, along with a matching version of Python if your computer doesn't have one.
 
-1. In the Viam app, open your machine's **CONNECT** tab, select **Python SDK**, and turn on **Include API key**.
-1. Open `clock.py` and paste the machine address, API key and API key ID from the code sample between the quotes of these three lines:
+1. In the Viam app, open your machine's **CONNECT** tab, select **Python SDK**, and click **Show secrets**.
+1. Open `clock.py` and paste the machine address from the code sample, and the API key and API key ID from the environment variable lines above it, between the quotes of these three lines:
 
    ```python
    MACHINE_ADDRESS = "<paste from Connect tab>"

@@ -31,7 +31,7 @@ The shell commands in this tutorial are designed to use [`uv`](https://docs.astr
 
 [`helpers.py`](https://github.com/viam-devrel/mini-palletizer/blob/main/helpers.py) is provided for you as part of the companion project. You set five variables in this file for use in your procedural code.
 
-First, open the machine's **CONNECT** tab in the Viam app, select **Python SDK**, toggle **Include API key**, and copy the machine address and the API key and key ID pair it shows you. Paste these values into `MACHINE_ADDRESS`, `API_KEY_ID`, and `API_KEY` in `helpers.py`.
+First, open the machine's **CONNECT** tab in the Viam app, select **Python SDK**, click **Show secrets**, and copy the machine address from the code sample and the API key and key ID pair from the environment variable lines above it. Paste these values into `MACHINE_ADDRESS`, `API_KEY_ID`, and `API_KEY` in `helpers.py`.
 
 Next, set the x, y, and z of the two constants `STAGING_POSE` and `PALLET_ORIGIN` to the two gripper poses you captured by hand in Phase 3. `palletizer.py` reads both from `helpers.py`, so this is where the numbers you recorded become the code's picking and stacking targets.
 
