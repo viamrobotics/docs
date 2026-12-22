@@ -23,7 +23,7 @@ sdks_supported = ["go", "python", "flutter", "typescript"]
 ## at runtime if desired:
 components = ["arm", "base", "board", "button", "camera", "encoder", "gantry", "generic_component", "gripper",
               "input_controller", "motor", "movement_sensor", "pose_tracker", "power_sensor", "sensor", "servo", "switch", "audio_in", "audio_out"]
-services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "slam", "vision", "world_state_store", "chat_model"]
+services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "navigation", "slam", "vision", "world_state_store", "chat_model"]
 app_apis = ["app", "billing", "data", "dataset", "data_sync", "mltraining"]
 robot_apis = ["robot"]
 
@@ -282,6 +282,11 @@ proto_map = {
     "motion": {
         "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/motion/v1/motion_grpc.pb.go",
         "name": "MotionServiceClient",
+        "methods": []
+    },
+    "navigation": {
+        "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/navigation/v1/navigation_grpc.pb.go",
+        "name": "NavigationServiceClient",
         "methods": []
     },
     "slam": {
@@ -1016,7 +1021,7 @@ def write_markdown(type, names, methods):
                             ## Replace underscores, and convert generic_component to just generic:
                             resource_adjusted = resource.replace('generic_component', 'generic').replace('_','-')
                             proto_anchor_link = '/reference/apis/components/' + resource_adjusted + '/#' + proto_link
-                        elif type == 'service' and resource in ['base_remote_control', 'motion', 'slam', 'vision']:
+                        elif type == 'service' and resource in ['base_remote_control', 'motion', 'navigation', 'slam', 'vision']:
                             proto_anchor_link = '/reference/apis/services/' + resource.replace('base_remote_control', 'base-rc') + '/#' + proto_link
                         elif type == 'service' and resource == 'data_manager':
                             proto_anchor_link = '/reference/apis/services/data/#' + proto_link

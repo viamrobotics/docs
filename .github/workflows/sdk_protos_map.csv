@@ -341,6 +341,46 @@ motion,GetResourceName,,get_resource_name,Name,getResourceName,name
 motion,Close,,close,Close,,
 
 
+## Navigation
+navigation,AddLocation,,add_location,AddLocation,addLocation,addLocation
+navigation,GetLocation,,get_location,GetLocation,getLocation,getLocation
+navigation,ListLocations,,list_locations,ListLocations,listLocations,listLocations
+navigation,UpdateLocation,,update_location,UpdateLocation,updateLocation,updateLocation
+navigation,DeleteLocation,,delete_location,DeleteLocation,deleteLocation,deleteLocation
+navigation,AddRoute,,add_route,AddRoute,addRoute,addRoute
+navigation,GetRoute,,get_route,GetRoute,getRoute,getRoute
+navigation,ListRoutes,,list_routes,ListRoutes,listRoutes,listRoutes
+navigation,UpdateRoute,,update_route,UpdateRoute,updateRoute,updateRoute
+navigation,DeleteRoute,,delete_route,DeleteRoute,deleteRoute,deleteRoute
+navigation,AddZone,,add_zone,AddZone,addZone,addZone
+navigation,GetZone,,get_zone,GetZone,getZone,getZone
+navigation,ListZones,,list_zones,ListZones,listZones,listZones
+navigation,UpdateZone,,update_zone,UpdateZone,updateZone,updateZone
+navigation,DeleteZone,,delete_zone,DeleteZone,deleteZone,deleteZone
+navigation,NavigateToLocation,,navigate_to_location,NavigateToLocation,navigateToLocation,navigateToLocation
+navigation,NavigateToPoint,,navigate_to_point,NavigateToPoint,navigateToPoint,navigateToPoint
+navigation,NavigateRoute,,navigate_route,NavigateRoute,navigateRoute,navigateRoute
+navigation,PlanToPoint,,plan_to_point,PlanToPoint,planToPoint,planToPoint
+navigation,PlanToLocation,,plan_to_location,PlanToLocation,planToLocation,planToLocation
+navigation,ExecutePlan,,execute_plan,ExecutePlan,executePlan,executePlan
+navigation,GoToLocation,,go_to_location,GoToLocation,goToLocation,goToLocation
+navigation,GoToPoint,,go_to_point,GoToPoint,goToPoint,goToPoint
+navigation,Suspend,,suspend,Suspend,suspend,suspend
+navigation,Resume,,resume,Resume,resume,resume
+navigation,Cancel,,cancel,Cancel,cancel,cancel
+navigation,GetPosition,,get_position,GetPosition,getPosition,getPosition
+navigation,GetNavigationStatus,,get_navigation_status,GetNavigationStatus,getNavigationStatus,getNavigationStatus
+navigation,GetProperties,,get_properties,GetProperties,getProperties,getProperties
+navigation,GetCostmap,,get_costmap,GetCostmap,getCostmap,getCostmap
+## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
+navigation,Reconfigure,,,Reconfigure,,
+navigation,FromRobot,,from_robot,,,
+navigation,DoCommand,,do_command,DoCommand,doCommand,doCommand
+navigation,GetStatus,,get_status,Status,getStatus,getStatus
+navigation,GetResourceName,,get_resource_name,Name,getResourceName,name
+navigation,Close,,close,Close,,
+
+
 ## SLAM
 slam,GetPosition,,get_position,Position,,getPosition
 ## HACK: SLAM (Go) implements proto GetPointCloudMap in user-facing helper PointCloudMapFull instead:
