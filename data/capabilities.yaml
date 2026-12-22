@@ -46,6 +46,7 @@ capabilities:
   ml-training: Cloud training jobs, built-in and custom training scripts.
   ml-models: ML model service - deploy, version, and serve a trained model on a machine.
   vision-service: Vision service - detectors, classifiers, trackers, segmenters.
+  chat-models: Chat model service - LLM chat, embeddings, token counting, LoRA adapters, and modules that serve LLMs on a machine.
 
   # ---------------------------------------------------------------- motion
   motion-planning: Motion service, constraints, path planning.

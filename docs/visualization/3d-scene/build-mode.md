@@ -9,7 +9,7 @@ capabilities: ["scene-3d", "frame-system"]
 diataxis: explanation
 ---
 
-Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON.
+Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON. The scene keeps following the machine's live state while you edit, so a component that moves on the machine also moves in the scene.
 
 ## What changes in Build mode
 
@@ -21,7 +21,9 @@ Build mode turns the 3D scene into a configuration editor. You can give componen
 
 ## Add frames and obstacles
 
-Components that don't have a frame yet appear in the **World** panel under **Frameless components**. Select one and choose **Add frame** to place it in the scene at the world origin. To remove a frame, select it and click **Delete frame** in the Details panel. The component stays in your configuration, without a frame.
+Components that don't have a frame yet appear in the **World** panel under **Frameless components**. Select one and add a frame from the Details panel to place it in the scene at the world origin. To remove a frame, select it and delete it from the Details panel. The component stays in your configuration, without a frame.
+
+A component that comes from a fragment whose [variables](/hardware/fragments/#fragment-variables) set its frame can't have its frame edited in the **3D SCENE** tab. To change its frame, edit the fragment, or the variable values the machine passes to it.
 
 To model a fixed obstacle, such as a wall or a table, use the **+** button in the **World** panel, choose **Obstacle**, and pick a type: **Simple** (a single shape), **Bounds** (walls enclosing a box-shaped space), or **Complex** (a group of shapes). It adds a generic component with the built-in `obstacle` model (`rdk:builtin:obstacle`, `viam-server` v1.12.0 or later) as an unsaved edit, with its shapes in the component's `geometries` attribute. Move it like any other frame, edit its shapes in the Details panel, then save. You can also duplicate and delete obstacles and their shapes; see [Delete a frame or obstacle](/visualization/3d-scene/editing-frames-visually/#delete-a-frame-or-obstacle). For step-by-step instructions, see [Add an obstacle](/visualization/3d-scene/editing-frames-visually/#add-an-obstacle). The motion planner avoids its geometry like any other obstacle in your frame system. For other ways to define obstacles, see [Define obstacles](/motion-planning/obstacles/).
 

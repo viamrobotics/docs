@@ -47,7 +47,9 @@ Returns a component's pose. Deprecated in favor of the machine client's [`GetPos
 Sends arbitrary commands. The builtin motion service supports a `"plan"`
 command (returns a trajectory without executing it), an `"execute"` command
 (runs a trajectory; add the `"executeCheckStart"` key to an execute request
-to verify the resource is at the trajectory's start first), and the teleop
+to verify the resource is at the trajectory's start first, or a
+`"move_options"` key to set the arm speed as described in
+[Arm speed](/motion-planning/reference/motion-service/#arm-speed)), and the teleop
 commands (`teleop_start`, `teleop_move`, `teleop_stop`, and `teleop_status`),
 which stream smoothed, incremental joint commands for interactive arm
 teleoperation. See [How arm teleoperation works](/teleop/how-arm-teleop-works/).
