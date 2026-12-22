@@ -9,7 +9,7 @@ capabilities: ["scene-3d", "frame-system"]
 diataxis: explanation
 ---
 
-Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON.
+Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON. The scene keeps following the machine's live state while you edit, so a component that moves on the machine also moves in the scene.
 
 ## What changes in Build mode
 
@@ -21,7 +21,7 @@ Build mode turns the 3D scene into a configuration editor. You can give componen
 
 ## Add frames and obstacles
 
-Components that don't have a frame yet appear in the **World** panel under **Frameless components**. Select one and choose **Add frame** to place it in the scene at the world origin. To remove a frame, select it and click **Delete frame** in the Details panel. The component stays in your configuration, without a frame.
+Components that don't have a frame yet appear in the **World** panel under **Frameless components**. Select one and add a frame from the Details panel to place it in the scene at the world origin. To remove a frame, select it and delete it from the Details panel. The component stays in your configuration, without a frame.
 
 A component that comes from a fragment whose [variables](/hardware/fragments/#fragment-variables) set its frame can't have its frame edited in the **3D SCENE** tab. To change its frame, edit the fragment, or the variable values the machine passes to it.
 

@@ -12,114 +12,41 @@ aliases:
   - /visualization/3d-scene-tools/editing-frames-visually/
 ---
 
-The **3D SCENE** tab can serve as a configuration editor: you can add, move, re-parent, and reshape frames without writing JSON.
+In the **3D SCENE** tab's Build mode, you can give components frames, move and re-parent them, attach geometry, and add obstacles without writing JSON. Edits render as you make them, so you can place a frame by eye and read off the values. For what changes in Build mode and what it doesn't cover, see [Build mode](/visualization/3d-scene/build-mode/).
 
-Visual editing is most useful while you are still figuring out where things go. Edits render in the viewport as you type, so you can position a frame by eye and read off the values. The trade-off is that the visual editor edits only a subset of the frame JSON (parent, translation, orientation, and a single geometry), so it is less suited to bulk changes. Changes flow back to the machine configuration, and you save them from the 3D scene itself with **Save** or `⌘/Ctrl+S`.
-
-## Prerequisites
-
-- A machine with at least one component configured.
-- Permission to edit the machine's configuration. Without it, the scene stays read-only.
-
-## Switch to build mode
-
-In **Monitor** mode, every field is read-only. Editing lives in **Build** mode: click **Build** (hammer icon) in the mode toggle at the top right.
-
-In Build mode, an editing banner appears with **Undo** and **Redo** buttons for stepping back through your frame edits. The scene keeps following the machine's live state while you edit.
+To start, open the **3D SCENE** tab and switch to **Build** mode. Your edits stay unsaved, and can be undone, until you [save them](#save-your-changes).
 
 ## Add a frame to a component
 
-1. Open the **3D SCENE** tab and switch to build mode.
-2. Click the **Add frames** button (axis-arrow icon) in the top-center toolbar. A floating panel opens listing components that do not yet have a frame.
-3. Select a component from the dropdown.
-4. Click **Add frame** (singular) inside the panel.
-
-The component appears in the scene at the world frame origin with default values (zero translation, identity orientation, no geometry).
-You can then reposition it using the Details panel.
+Components without a frame are listed under **Frameless components** in the **World** panel. Select one or more and add frames from the Details panel. A new frame starts at the world origin, with no geometry.
 
 ## Add an obstacle
 
-To add an obstacle that motion planning avoids without leaving the tab:
-
-In the **World** panel header, click **Add object** (**+**), select **Obstacle**, choose a type, and name it:
+To add an obstacle for motion planning to avoid, click **+** in the **World** panel, choose **Obstacle**, and pick a type:
 
 - **Simple**: a single shape.
-- **Bounds**: walls enclosing a box-shaped space. You set the interior size and wall thickness, and can turn individual walls, such as the floor or ceiling, on or off.
+- **Bounds**: walls enclosing a box-shaped space. You set the interior size and wall thickness, and which walls it has.
 - **Complex**: a group of shapes.
 
-The scene switches to build mode, adds a `generic` component with the built-in `obstacle` model (`rdk:builtin:obstacle`), and selects it.
-The obstacle's shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame.
+The scene adds a `generic` component with the built-in `obstacle` model (`rdk:builtin:obstacle`). Its shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame. Edit them in the Details panel or with the transform tools. To copy an obstacle, or some of a Complex obstacle's shapes, select it and duplicate it from the Details panel.
 
-Edit the shapes in the Details panel, then [save your changes](#save-your-changes).
+The `obstacle` model requires `viam-server` v1.12.0 or later. To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
-The `obstacle` model requires `viam-server` v1.12.0 or later.
-To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
+## Edit a frame's position, parent, and geometry
 
-To copy an obstacle, select it and click **Duplicate** in the Details panel, or press Shift+D.
-The copy is named `<name>-copy` (or `<name>-copy-2`, and so on, if that name is taken) and is selected once it appears.
-For a Complex obstacle, select one or more of its shapes instead to duplicate just those shapes within the same obstacle.
+Select the frame in the **World** panel or the viewport. Then edit its local position, local orientation, parent frame, and geometry in the Details panel, or move it with the transform tools. Children move with their parent. For what each field maps to in the frame configuration, see [Details panel fields](/visualization/3d-scene/controls-and-settings/#details-panel-fields).
 
-## Edit a frame's position and orientation
+Euler angles are rotations about the `X`, `Y`, and `Z` axes (roll, pitch, and yaw), applied in `ZYX` order. Whichever form you enter, the frame stores an orientation vector. Cylinder geometry requires `viam-server` v1.18 or later.
 
-1. Select the component in the **World** panel on the upper-left, or by clicking it in the 3D viewport.
-2. The Details panel (upper-right) shows the entity's current values. In build mode, the **local position** and **local orientation** fields of any configurable frame are editable inputs.
-3. Edit the position values (`x`, `y`, `z` in mm) to set the translation relative to the parent frame.
-4. Edit the orientation values. The **Euler (deg)** tab, which the panel opens on until you pick the other tab, takes rotations in degrees about the `X`, `Y`, and `Z` axes (roll, pitch, and yaw), applied in `ZYX` order. The **OV (deg)** tab takes an orientation vector (`X`, `Y`, `Z` unit-vector components and `Th` in degrees). The scene remembers the tab you last picked. Either way, the frame JSON stores an orientation vector.
-
-Changes appear immediately in the 3D viewport as you type.
-The values you enter here correspond directly to the `translation` and `orientation` fields in the frame JSON configuration.
-
-The **world position** and **world orientation** fields remain read-only; they are computed from the local pose plus the parent chain.
-
-## Change a frame's parent
-
-1. Select the component.
-2. In the Details panel, click the **parent frame** dropdown.
-3. Select the new parent frame from the list.
-
-The component moves in the scene to reflect its new position relative to the new parent.
-All children of this frame move with it.
-
-## Add or change geometry
-
-1. Select the component.
-2. In the Details panel, find the **geometry** row, which has a tab per type: `None`, `Box`, `Sphere`, `Capsule`, `Cylinder`.
-   The **Cylinder** tab is available only when the part runs `viam-server` v1.18 or later.
-3. Select a geometry type.
-4. **Dimensions** fields appear below:
-   - **Box**: `x`, `y`, `z` in mm.
-   - **Sphere**: `r` (radius) in mm.
-   - **Capsule**: `r` (radius) and `l` (length) in mm.
-   - **Cylinder**: `r` (radius) and `l` (length) in mm.
-5. Enter the dimensions. The geometry renders in the scene as you type.
-
-To remove a geometry, click **None**.
-
-## Edit several frames at once
-
-1. Select a frame, then Shift+click other objects in the 3D viewport to add them to the selection. Shift+click a selected object to remove it from the selection.
-2. The Details panel's title shows how many objects are selected. Each field shows the value the selected objects share, or a dash where their values differ.
-3. Type a value into a field to set it on every selected frame. Fields you don't edit keep each frame's own value.
-
-The transform tools move, rotate, and scale every selected object together.
-With local axes, they pivot on the first object you selected; with world axes, on the center of the selection.
-
-For a Complex obstacle, select several of its shapes to edit their offset and geometry together.
+To edit several frames at once, Shift+click them in the viewport. A value you type applies to all of them, and fields you don't edit keep each frame's own value.
 
 ## Delete a frame or obstacle
 
-Select it in build mode, then in the Details panel:
-
-- **Delete frame** removes the component's frame. The component stays in your configuration, without a frame.
-- **Delete obstacle** removes the whole obstacle component.
-- **Delete shape** removes the selected shapes from a Complex obstacle. An obstacle must keep at least one shape.
-
-With several items selected, the buttons read, for example, **Delete 3 frames**.
-Deletions are unsaved edits like any other: [save your changes](#save-your-changes) to apply them.
+Select it and delete it from the Details panel. Deleting a frame keeps the component in your configuration, without a frame. You can also delete some of a Complex obstacle's shapes, but an obstacle keeps at least one.
 
 ## Save your changes
 
-Edits are held locally until you save. The **Save** button in the machine's header shows unsaved changes and works from the 3D scene, so you do not have to leave the tab; `⌘/Ctrl+S` saves as well. If you navigate away first, the edits are lost.
+Save from the machine's header, or press `⌘/Ctrl+S`, without leaving the tab. If you navigate away first, your edits are lost.
 
 ## Edit frames with AI
 
@@ -127,5 +54,4 @@ To describe a frame change in words instead of entering values, use the **LLM Sc
 
 ## When to edit JSON instead
 
-Visual editing covers most cases, but bulk changes, such as renaming many frames or
-regenerating a layout, are easier in a text editor.
+Bulk changes, orientations you want to keep in a form other than an orientation vector, and a few other cases are easier in the JSON. See [What Build mode doesn't cover](/visualization/3d-scene/build-mode/#what-build-mode-doesnt-cover).
