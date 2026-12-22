@@ -319,6 +319,10 @@ For more information, see the [`viam module` command](/cli/reference/#module).
 
 When a machine's module **Version** field is set to **latest** (the default), the machine picks up new releases automatically, within a few minutes. Machines pinned to a specific version stay on that version until you change the pin.
 
+**latest** isn't always the newest release you uploaded.
+It resolves to the highest version that has no prerelease suffix (such as `-rc1`) and has an upload for the machine's platform, for example `linux/arm64`.
+If your newest release has no build for that platform, the machine uses the highest earlier version that does.
+
 To pin a machine to a specific version:
 
 1. In the Viam app, go to the machine's **CONFIGURE** tab.
