@@ -903,6 +903,7 @@ def write_markdown(type, names, methods):
         ## knowing when we are at the top of the include file, or whether to double newline
         ## between protos:
         is_first_method_in_this_resource = True
+        typescript_node_note_written = False
 
         ## Determine where to write output for this resource:
         full_path_to_resource_file = os.path.join(path_to_generated, resource + '.md')
@@ -1324,6 +1325,13 @@ def write_markdown(type, names, methods):
 
                         if typescript_method_name and "typescript" in sdks:
                             output_file.write('{{% tab name="TypeScript" %}}\n\n')
+                            ## Once per resource file, point Node.js users to the setup page. Node has no
+                            ## built-in WebRTC, and agents that skip the setup page lose many turns to it.
+                            ## Only machine APIs: the app client (type 'app') dials app.viam.com over gRPC
+                            ## and needs no WebRTC.
+                            if type in ['component', 'service', 'robot'] and not typescript_node_note_written:
+                                output_file.write("To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).\n\n")
+                                typescript_node_note_written = True
 
                             ## Assemble possible method override filepaths. Provide a file at one or both of these locations to
                             ## inject additional MD content either before or after the auto-generated method content:
