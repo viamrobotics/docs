@@ -3,7 +3,7 @@ title: "fake"
 linkTitle: "fake"
 weight: 20
 type: "docs"
-description: "Reference for the fake board model. Fake board."
+description: "Configure the fake board model to test code that uses GPIO pins, analog readers, and digital interrupts without physical hardware."
 capabilities: ["hw-compute"]
 diataxis: reference
 images: ["/icons/components/board.svg"]
@@ -124,6 +124,8 @@ On a `fake` board, digital interrupts return simulated values, so you can test c
 - On pin `"0"`, each call to the board API's [`GetDigitalInterruptValue()`](/reference/apis/components/board/#getdigitalinterruptvalue) returns a count that increases by one.
 - On any other pin, it returns `0`.
 
+[`StreamTicks()`](/reference/apis/components/board/#streamticks) works on any configured interrupt, whatever its pin: about every 0.7 seconds, the board sends a tick that is randomly high or low.
+
 To add digital interrupts, add `digital_interrupts` to the `attributes` of your board's JSON configuration:
 
 {{< tabs name="Configure a fake digital interrupt" >}}
@@ -180,8 +182,9 @@ The following properties are available for `digital_interrupts`:
 
 ## Test the board
 
-Once your board is configured, open its **Test** section on the **CONFIGURE** tab, or find it on the [**CONTROL**](/monitor/default-interface/#web-ui) tab.
-The **Control** panel reads and writes one pin at a time:
+Once your board is configured, find its card on the **CONFIGURE** tab, expand **Test**, and use the controls under **Control**.
+The same controls are in the **Test** section of the board's card on the [**CONTROL**](/monitor/default-interface/#web-ui) tab.
+They read and write one pin at a time:
 
 1. In **Pin**, enter the pin to test.
 1. Under **Pin type**, select **GPIO** or **Analog**.
@@ -201,4 +204,4 @@ On a `fake` board:
 
 - **GPIO pins** don't need to be configured. Enter any pin name, and the board stores the state, PWM duty cycle, and PWM frequency you write to it, so a read returns the last value written. Setting the state to **High** or **Low** resets that pin's PWM duty cycle and frequency to `0`.
 - **Analog pins** must be configured in `analogs`. In **Pin**, enter the analog's `name`, not its `pin`. Reads follow the [`analogs` behavior](#analogs) above: values you write are only read back from the analog configured on pin `"1"`.
-- **Digital interrupts** don't appear in the **Control** panel. To test them, call [`GetDigitalInterruptValue()`](/reference/apis/components/board/#getdigitalinterruptvalue) or [`StreamTicks()`](/reference/apis/components/board/#streamticks) from the SDK.
+- **Digital interrupts** don't appear in these controls. To test them, call [`GetDigitalInterruptValue()`](/reference/apis/components/board/#getdigitalinterruptvalue) or [`StreamTicks()`](/reference/apis/components/board/#streamticks) from the SDK.
