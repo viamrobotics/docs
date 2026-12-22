@@ -18,7 +18,7 @@ To start, open the **3D SCENE** tab and switch to **Build** mode. Your edits sta
 
 ## Add a frame to a component
 
-Components without a frame are listed under **Frameless components** in the **World** panel. Select one or more and click **Add frame**. A new frame starts at the world origin, with no geometry.
+Components without a frame are listed under **Frameless components** in the **World** panel. Select one or more and add frames from the Details panel. A new frame starts at the world origin, with no geometry.
 
 ## Add an obstacle
 
@@ -28,7 +28,7 @@ To add an obstacle for motion planning to avoid, click **+** in the **World** pa
 - **Bounds**: walls enclosing a box-shaped space. You set the interior size and wall thickness, and which walls it has.
 - **Complex**: a group of shapes.
 
-The scene adds a `generic` component with the built-in `obstacle` model (`rdk:builtin:obstacle`). Its shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame. Edit them in the Details panel or with the transform tools. To copy an obstacle, or some of a Complex obstacle's shapes, select it and click **Duplicate**.
+The scene adds a `generic` component with the built-in `obstacle` model (`rdk:builtin:obstacle`). Its shapes are stored in the component's `geometries` attribute, positioned relative to the component's frame. Edit them in the Details panel or with the transform tools. To copy an obstacle, or some of a Complex obstacle's shapes, select it and duplicate it from the Details panel.
 
 The `obstacle` model requires `viam-server` v1.12.0 or later. To configure obstacles in JSON instead, see [Configure workspace obstacles](/motion-planning/obstacles/configure-workspace-obstacles/).
 
@@ -42,7 +42,7 @@ To edit several frames at once, Shift+click them in the viewport. A value you ty
 
 ## Delete a frame or obstacle
 
-Select it and click **Delete frame** or **Delete obstacle** in the Details panel. Deleting a frame keeps the component in your configuration, without a frame. In a Complex obstacle, **Delete shape** removes the selected shapes; an obstacle keeps at least one.
+Select it and delete it from the Details panel. Deleting a frame keeps the component in your configuration, without a frame. You can also delete some of a Complex obstacle's shapes, but an obstacle keeps at least one.
 
 ## Save your changes
 
