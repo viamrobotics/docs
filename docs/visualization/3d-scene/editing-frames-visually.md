@@ -22,7 +22,7 @@ Components without a frame are listed under **Frameless components** in the **Wo
 
 ## Add an obstacle
 
-Click **+** in the **World** panel, choose **Obstacle**, and pick a type:
+To add an obstacle for motion planning to avoid, click **+** in the **World** panel, choose **Obstacle**, and pick a type:
 
 - **Simple**: a single shape.
 - **Bounds**: walls enclosing a box-shaped space. You set the interior size and wall thickness, and which walls it has.

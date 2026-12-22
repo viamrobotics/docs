@@ -9,7 +9,7 @@ capabilities: ["scene-3d", "frame-system"]
 diataxis: explanation
 ---
 
-Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON.
+Build mode turns the 3D scene into a configuration editor. You can give components frames, move and re-parent them, attach geometry, and add obstacles, and see each change in the scene as you make it. When you save, your edits become part of the machine's configuration, the same configuration you would otherwise edit as JSON. The scene keeps following the machine's live state while you edit, so a component that moves on the machine also moves in the scene.
 
 ## What changes in Build mode
 
