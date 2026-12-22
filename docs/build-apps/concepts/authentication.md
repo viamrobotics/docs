@@ -94,4 +94,4 @@ For apps on Viam Applications, you do not store credentials; Viam injects them t
 
 Robot secrets are a legacy credential type from earlier versions of Viam. They still work for backward compatibility. Use [API keys](#api-keys) instead in new apps.
 
-A machine part secret, the `cloud.secret` value in a machine's `/etc/viam.json` file, gives the same access as an owner of that one machine. It does not give access to other machines in the same location: calls for another machine's configuration, logs, data, API keys, or secrets fail with a permission error. To reach several machines from one app, use a [location or organization API key](/organization/api-keys/).
+A machine part secret, the `cloud.secret` value in a machine's `/etc/viam.json` file, gives the same access as an owner of that one machine. It does not give access to other machines in the same location: calls for another machine's configuration, logs, data, API keys, or secrets are denied. To reach several machines from one app, use a [location or organization API key](/organization/api-keys/).
