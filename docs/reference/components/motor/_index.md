@@ -37,7 +37,6 @@ The following motor models ship with `viam-server`:
 | [`gpiostepper`](gpiostepper/)     | Supports stepper motors driven by basic GPIO-controlled stepper driver chips. |
 
 DMC-40x0 series motion controllers are no longer supported by a built-in model.
-A private module supports them; to use one with Viam, contact [Viam support](mailto:support@viam.com).
 
 ## Micro-RDK models
 
