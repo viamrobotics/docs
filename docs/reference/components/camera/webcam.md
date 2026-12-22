@@ -159,15 +159,19 @@ To confirm settings, you can go to **System Settings** > **Privacy & Security** 
 
 ## Using `format`
 
-Viam supports the following pixel formats:
+Set `format` to one of the following values, exactly as written:
 
-- I420
-- MJPEG / MJPG
-- NV12
-- NV21
-- UYVY / Y422
-- YUY2 / YUYV / V422
-- Z16
+- `I420`
+- `MJPEG`
+- `NV12`
+- `NV21`
+- `UYVY`
+- `YUYV` (Linux and macOS) or `YUY2` (Windows)
+- `Z16`
+
+`viam-server` doesn't accept other names for these formats.
+For example, `MJPG` fails with `failed to find a queryable driver that matches the config constraints`, even if the camera supports MJPEG.
+If you leave `format` unset, `viam-server` can use any format the camera reports.
 
 On Linux, you can determine which pixel formats your camera supports by running the following command on the machine your camera is connected to.
 Replace `/dev/video0` with the video path you [determined for your video device above](#using-video_path), if different:
@@ -175,6 +179,8 @@ Replace `/dev/video0` with the video path you [determined for your video device 
 ```sh {class="command-line" data-prompt="$"}
 v4l2-ctl --list-formats-ext --device /dev/video0
 ```
+
+The command lists MJPEG as `MJPG`. In your configuration, use `MJPEG`.
 
 ### Windows
 
@@ -239,7 +245,7 @@ On your Linux system, verify each of the following:
 
       Replace `/dev/video0` in the above command with the video path you determined for your video device above, if different.
 
-      The command will return a list of pixel formats your camera supports, such as `MJPG` (also notated as `MJPEG`) or `YUYV` (also notated as `YUY2`).
+      The command will return a list of pixel formats your camera supports, such as `MJPG` (set `format` to `MJPEG` for this one) or `YUYV`.
       In order to use a camera device with Viam, it must support at least one of the pixel formats listed in [Using `format`](#using-format).
       If your camera does not support any of these formats, it cannot be used with Viam.
 
