@@ -30,7 +30,7 @@ _Wheeled odometry_ is the estimation of the rate of change of position, orientat
 Because of this method of estimation, you don't have to have a specific piece of movement sensor hardware to implement `wheeled-odometry` on your machine.
 This model uses [encoders](/reference/components/encoder/) from [position reporting motors](/reference/components/motor/) to get an odometry estimate of a wheeled base as it moves.
 
-With a configured `wheeled-odometry` movement sensor, your machine calculates an estimation of the position, orientation, linear velocity, and angular velocity of the wheeled base each time `time_interval_msec` elapses during a [session](/reference/apis/sessions/).
+With a configured `wheeled-odometry` movement sensor, your machine calculates an estimation of the position, orientation, linear velocity, and angular velocity of the wheeled base each time `time_interval_msecs` elapses during a [session](/reference/apis/sessions/).
 You can access these readings through the [movement sensor API](/reference/apis/components/movement-sensor/#api).
 For the best accuracy with odometry calculations, it is recommended you configure a time interval of less than `1000` milliseconds.
 
@@ -61,7 +61,7 @@ To prepare your machine, attach [encoders](/reference/components/encoder/) to ea
         "base": "<your-base-name>",
         "left_motors": ["<your-base-left-motor-name-1>", "<your-base-left-motor-name-2>"],
         "right_motors": ["<your-base-right-motor-name-1", "your-base-right-motor-name-2>"],
-        "time-interval-msec": <number>
+        "time_interval_msecs": <number>
       }
     }
   ]
@@ -101,4 +101,4 @@ The following attributes are available for `wheeled-odometry` movement sensors:
 | `base` | string | **Required** | The `name` of the [base](/reference/components/base/) to which the encoders making up this movement sensor are wired. |
 | `left_motors` | object | **Required** | A list containing the name of each of the bases' left [position-reporting motors](/reference/components/motor/gpio/). |
 | `right_motors` | object | **Required** | A list containing the name of each of the bases' right [position-reporting motors](/reference/components/motor/gpio/). |
-| `time_interval_msec` | float | Optional | The time in milliseconds between each wheeled odometry calculation.<br>Default: `500.0`</br> |
+| `time_interval_msecs` | float | Optional | The time in milliseconds between each wheeled odometry calculation.<br>Default: `500.0`</br> |
