@@ -5,7 +5,7 @@ weight: 15
 type: "docs"
 tags: ["chat_model", "services", "llm"]
 description: "Chat with, count tokens for, embed text with, and load LoRA adapters onto the large language models a chat model service serves."
-capabilities: ["sdks", "ml-models"]
+capabilities: ["sdks", "chat-models"]
 diataxis: reference
 icon: true
 images: ["/icons/components/generic.svg"]
