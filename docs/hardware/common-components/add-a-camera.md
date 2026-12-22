@@ -174,6 +174,13 @@ Its controls work only while the machine part is online.
 
 You should see a live feed from the camera.
 
+The panel in the Test section is headed **GetImages** because it shows what the camera returns from `GetImages`, the same call your code makes.
+The refresh-interval dropdown sets how often the panel calls `GetImages`: **Refresh every second** (the default), **Refresh every 5 seconds**, or **Manual refresh**.
+**Live** shows the camera's video stream instead of calling `GetImages` repeatedly.
+With **Manual refresh**, each click of the refresh button next to the dropdown makes one `GetImages` call; with any other option, that button pauses the panel by switching to **Manual refresh**.
+When the dropdown isn't set to **Live** and the camera returns images from named sources, such as `color` and `depth`, the **Source** dropdown picks which one to show.
+None of these controls change the camera's configuration.
+
 ## Try it
 
 Capture an image from your camera programmatically.
