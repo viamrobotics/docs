@@ -23,13 +23,13 @@ A few important boundaries:
 {{< tabs >}}
 {{% tab name="Viam app" %}}
 
-The in-app tag UI works for images. For other binary types (files, point clouds, audio), tag with the CLI or the SDK.
+On the **DATA** page, you can tag images. To tag another type of file, such as video or audio, open a [dataset](/train/create-a-dataset/) that contains it and click the file, or use the CLI or the SDK.
 
 1. On the **DATA** page, click an image (the **Images** sub-tab is the default view). A side panel slides in from the right with the **ACTIONS** tab selected.
 1. In the side panel, scroll to the **Tags** section.
 1. Type a tag name and press Enter. Click the **x** next to a tag to remove it.
 
-The Viam app applies tags one image at a time. To tag many items in one operation, or to tag non-image binary data, use the CLI or the SDK.
+The Viam app applies tags one item at a time. To tag many items in one operation, use the CLI or the SDK.
 
 {{% /tab %}}
 {{% tab name="CLI" %}}
