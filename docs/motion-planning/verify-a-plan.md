@@ -159,6 +159,7 @@ A relative pose constraint keeps frame B at a fixed pose in frame A for the whol
 
 ```go
 // Keep right-arm's end 500 mm along left-arm's x axis for the whole move.
+// NewPoseFromPoint sets no rotation, so both arm ends must also keep the same orientation.
 constraints := &motionplan.Constraints{
     RelativePoseConstraint: []motionplan.RelativePoseConstraint{{
         FrameA:                   "left-arm",
@@ -170,12 +171,23 @@ constraints := &motionplan.Constraints{
 }
 ```
 
+If the arms already hold the object, compute the offset from a start state that includes both arms, and use it as `Offset`. It captures both the position and the orientation between the frames:
+
+```go
+startPoses, err := startState.ComputePoses(ctx, fs)
+if err != nil {
+    logger.Fatal(err)
+}
+offset := spatialmath.PoseBetween(startPoses["left-arm"].Pose(), startPoses["right-arm"].Pose())
+```
+
 Pass `constraints` in the `PlanRequest` as in the frozen frame example. The planner checks the constraint at every step of the trajectory:
 
 - `Offset` is required, and both tolerances must be greater than zero. Otherwise `PlanMotion` returns an error before it plans.
-- The start state must include a configuration for both frames.
+- The start state must include a configuration for every arm or other moving component that positions either frame.
 - The start state must already hold frame B within tolerance of the offset. Otherwise `PlanMotion` returns an error that begins `start state: relative pose constraint violated`.
-- Each goal still needs a pose for both frames.
+- A pose goal needs a pose for both frames, and those poses must match `Offset` within tolerance.
+- A joint-configuration goal needs no poses, but its configuration must also satisfy the constraint.
 
 Relative pose constraints work only with `armplanning`. A motion service `Move` call sent through a client returns `relative_pose_constraints are only supported by armplanning and cannot be sent over the motion service API` if its constraints include one.
 
