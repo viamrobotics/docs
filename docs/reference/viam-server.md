@@ -100,6 +100,14 @@ There are a few updates that may make your machine temporarily unavailable:
 
 To avoid performing these updates until your machine is ready for maintenance, you can define a maintenance window.
 A maintenance window consists of one or multiple conditions that determine if maintenance is currently allowed.
+
+{{< alert title="Important" color="note" >}}
+A maintenance window doesn't only control version upgrades.
+While maintenance isn't allowed, `viam-server` also holds changes to the machine's configuration, such as adding a component, editing a service's attributes, or removing a module.
+You can still save these changes, but the machine keeps running its current configuration and applies them when maintenance is next allowed.
+For the few changes that still apply, see [how `viam-server` decides whether maintenance is allowed](#maintenance-decision).
+{{< /alert >}}
+
 To configure a maintenance window, you need to create a sensor that returns true when your maintenance conditions are met and false otherwise.
 
 To set one up in the Viam app, see [Configure a maintenance window](/fleet/manage-versions/#configure-a-maintenance-window).
@@ -123,6 +131,8 @@ maintenance : {
 | `maintenance_allowed_key` | string | Required unless `follow_part` is set | The key of the key value pair for the reading returned by the sensor. |
 | `follow_part` | object | Optional | Instead of `sensor_name` and `maintenance_allowed_key`, follow another part's maintenance window: an object with the part's `address` and `auth`, in the same form as a remote part's. Requires `viam-server` v1.18.0 or later. See [Follow another part's maintenance window](/fleet/manage-versions/#follow-another-parts-maintenance-window). |
 | `disabled` | boolean | Optional | If `true`, the maintenance window stays in the saved configuration, but Viam leaves it out of the configuration the machine receives, so the machine applies changes as if it had no maintenance window. In the Viam app, select **Disable** or **Enable** in the maintenance card's **...** menu. Default: `false`. |
+
+<a id="maintenance-decision"></a>
 
 `viam-server` decides whether maintenance is allowed as follows:
 
