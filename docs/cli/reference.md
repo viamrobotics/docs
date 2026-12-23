@@ -1055,7 +1055,7 @@ The `locations` command allows you to manage the [locations](/reference/) that y
 With it, you can list available locations, filter locations by organization, or create and delete location API keys.
 
 ```sh {class="command-line" data-prompt="$"}
-viam locations list [--organization=<organization>]
+viam locations list [--organization=<organization>] [--format=<text|json>]
 viam locations api-key create [--location-id=<location-id>] [--name=<name>] [--org-id=<org-id>]
 viam locations api-key delete --key-id=<key-id>
 ```
@@ -1065,13 +1065,14 @@ viam locations api-key delete --key-id=<key-id>
 List all locations (name and id) that the authenticated session has access to, grouped by organization.
 
 ```sh {class="command-line" data-prompt="$"}
-viam locations list [--organization=<organization>]
+viam locations list [--organization=<organization>] [--format=<text|json>]
 ```
 
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
 | `--organization` | Restrict results to this organization. Default: the org set by `viam defaults set-org` if it exists, else the first one alphabetically. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of locations, each with `id`, `name`, `parent_location_id`, `organization_id` and `organization_name`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `locations api-key create`
 
@@ -1172,12 +1173,12 @@ This includes:
 viam machines create --name=<machine name> --location=<location id>
 viam machines update --machine=<machine id> [--new-name=<new name>] [--new-location=<new location id>]
 viam machines delete --machine=<machine id>
-viam machines list
-viam machines status --machine=<machine id>
+viam machines list [--format=<text|json>]
+viam machines status --machine=<machine id> [--format=<text|json>]
 viam machines logs --machine=<machine id> [...named args]
 viam machines api-key create --machine-id=<machine id> --org-id=<org id> --name=<key name>
 viam machines api-key delete --key-id=<key id>
-viam machines part list --machine=<machine id>
+viam machines part list --machine=<machine id> [--format=<text|json>]
 viam machines part logs --part=<part id> [...named args]
 viam machines part status --part=<part id>
 viam machines part run --part=<part id> --method=<method> [--data=<data>] [--stream=<interval>]
@@ -1258,6 +1259,7 @@ viam machines list --all --organization=12345
 | `--all` | List all machines in the organization. Overrides `--location` flag. Default: `false`. | Optional |
 | `--location` | ID of the location to list machines in. | Optional |
 | `--organization` | ID of the organization to list machines in. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of machines, each with `id`, `name`, `location`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines status`
 
@@ -1274,6 +1276,7 @@ viam machines status --machine=123
 | `--machine` | Machine ID or name. | **Required** |
 | `--location` | ID of the location that the machine belongs to. | Optional |
 | `--organization` | ID of the organization that the machine belongs to. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints the machine's `id`, `name`, `location`, `last_access` and `online_state`, and a `parts` array with each part's `id`, `name`, `main_part`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines logs`
 
@@ -1348,6 +1351,7 @@ viam machines part list --machine=123
 | `--machine` | Machine ID or name. | **Required** |
 | `--location` | ID of the location that the machine belongs to. | Optional |
 | `--organization` | ID of the organization that the machine belongs to. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of parts, each with `id`, `name`, `main_part`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines part status`
 
@@ -2595,7 +2599,7 @@ viam module build list
 The `organizations` command allows you to list the organizations your authenticated session has access to, and to create a new organization API key.
 
 ```sh {class="command-line" data-prompt="$"}
-viam organizations list
+viam organizations list [--format=<text|json>]
 viam organizations api-key create --org-id=<org-id> [--name=<key-name>]
 viam organizations support-email [get | set] --org-id=<org-id> --support-email=<support-email>
 viam organizations logo [get | set] --org-id=<org-id> [--logo-path=<logo-path>]
@@ -2623,6 +2627,11 @@ List all organizations (name, ID, and [namespace](/build-modules/module-referenc
 # list all the organizations that you are currently authenticated to
 viam organizations list
 ```
+
+<!-- prettier-ignore -->
+| Argument | Description | Required? |
+| -------- | ----------- | --------- |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of organizations, each with `id`, `name` and `public_namespace`. Default: `text`. | Optional |
 
 ### `organizations api-key create`
 
