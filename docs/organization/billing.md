@@ -61,19 +61,22 @@ The credit applies to any mix of usage, such as data, training, and simulation.
 Usage beyond the credit is billed at Viam's standard rates and charged to your payment method on file.
 For each plan's base fee and included usage, see [Starter, Pro, and Max pricing plans](https://www.viam.com/packages/robot-policy-training).
 
-You choose a plan when you create an organization on the [plans page](https://app.viam.com/plans).
-A paid plan requires a credit card, which you add before the organization moves to the plan.
+To start a paid plan, create a new organization on the [plans page](https://app.viam.com/plans): name the organization, pick a plan, and add a credit card.
+The organization joins the plan once your card is saved, and nothing is charged that day.
+The option to create an organization in the Viam app's navigation menu doesn't offer paid plans.
+
+To change or cancel a plan, email [billing@viam.com](mailto:billing@viam.com).
 
 ### Prorated base fee
 
-The base fee for the month you join a plan is prorated: you pay only for the days left in that month, counting the day you join.
-For example, a plan with a $20 base fee that you join on December 10 costs $20 × 22 / 31 = $14.19 for December.
-Before you add your card, the plans page shows the prorated amount and the date of your first invoice.
+When you pick a plan, the **Add a payment method** dialog shows the plan's terms before you enter your card:
 
-Your first invoice, on the first day of the next month, covers the prorated base fee and any usage that month beyond the credit.
-After that, the full base fee and your usage are billed together on the first day of each month.
+- **Base fee (prorated)**: the base fee for the rest of the current month, counting the day you join.
+  For example, for a plan with a $20 base fee that you join on December 10, the dialog shows $20 × 22 / 31 = $14.19 for December 10 to 31.
+- **First invoice**: the first day of the next month.
+  The dialog states that this invoice covers the prorated base fee and any usage that month beyond what's included in the plan.
 
-To change or cancel a plan, email [billing@viam.com](mailto:billing@viam.com).
+Under these terms, the base fee and any usage beyond what's included are billed on the first day of each month after that.
 
 ## Check data usage
 
@@ -161,7 +164,7 @@ Your organization can have two kinds of credit, and Viam applies them to each mo
 1. **Recurring credit**: a fixed amount taken off your usage charges every month.
    The amount depends on your organization's plan: a [paid plan](#paid-plans) includes a larger recurring credit than an organization without one.
    Unused recurring credit doesn't carry over to the next month.
-   A paid plan's base fee isn't usage, so the recurring credit doesn't reduce it.
+   The recurring credit applies to usage, not to a paid plan's base fee.
 1. **One-time credit**: a balance from a [promo code](#apply-a-promo-code), used up across invoices until it runs out.
 
 The monthly usage section shows how much recurring credit applies this month.
