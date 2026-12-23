@@ -33,7 +33,7 @@ Each configured component and service appears as a card. What you can do depends
 | Camera             | View live feed, capture frames                                                                                                              |
 | Encoder            | Read position and ticks                                                                                                                     |
 | Gantry             | Move axes, read positions                                                                                                                   |
-| Gripper            | Open, close, stop                                                                                                                           |
+| Gripper            | Open, close, stop, and set the percent open on grippers that support it                                                                     |
 | Input controller   | View button and axis states                                                                                                                 |
 | Motor              | Set power, set RPM, go to position, read position                                                                                           |
 | Movement sensor    | Read position, orientation, compass heading, angular and linear velocity, linear acceleration, and accuracy (whichever the sensor supports) |
@@ -42,6 +42,7 @@ Each configured component and service appears as a card. What you can do depends
 | Servo              | Set angle, read current angle                                                                                                               |
 | Switch             | Toggle position                                                                                                                             |
 | Generic component  | Send custom commands (DoCommand)                                                                                                            |
+| Chat model service | Chat with a model, list the available models, load and unload LoRA adapters                                                                 |
 | Discovery service  | View discovery results                                                                                                                      |
 | ML model service   | Run inference                                                                                                                               |
 | Navigation service | Send custom commands (DoCommand), get status                                                                                                |
