@@ -23,7 +23,9 @@ The Viam TypeScript SDK does not work with Expo (neither Expo Go nor development
 - A configured Viam machine
 - The machine's address, an API key, and an API key ID
 
-Get the credentials from the machine's **CONNECT** tab in the Viam app. Click **CONNECT**, select **Browser TS**, toggle **Include API key** on, and copy the `host`, `authEntity`, and `payload` values.
+Get the credentials from the machine's **CONNECT** tab in the Viam app. Click **CONNECT**, select **Browser TS**, and click **Show secrets**. Copy the `host` from the generated code sample, and the API key ID (`authEntity`) and API key (`payload`) from the environment variable lines above it.
+
+{{% snippet "secret-share.md" %}}
 
 ## Create a project
 

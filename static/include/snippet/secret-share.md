@@ -1,4 +1,4 @@
-{{< alert title="Caution: Keep your API key safe" color="caution" >}}
-We strongly recommend that you add your API key as an environment variable.
-Anyone with your API key can access your machine, and the computer running your machine.
+{{< alert title="Caution: Do not publish your API key in source code" color="caution" >}}
+Do not commit or publish source code that contains your API key.
+Anyone who has your API key and API key ID can control your machine.
 {{< /alert >}}
