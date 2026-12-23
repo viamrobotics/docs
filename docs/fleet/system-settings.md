@@ -145,7 +145,7 @@ In the machine settings card, open **Settings** and expand **System**. Set `os_a
 | `"security"`                                                | Install security updates only using the OS's built-in upgrade schedule. Debian only.                                                         |
 | <code style="white-space: nowrap">"managed-all"</code>      | Install all available OS package updates on a schedule controlled by `viam-agent`. Works on apt-based, RPM-based, and Windows distributions. |
 | <code style="white-space: nowrap">"managed-security"</code> | Install security updates only on a schedule controlled by `viam-agent`. Works on apt-based, RPM-based, and Windows distributions.            |
-| `"disable"`                                                 | Disable automatic OS updates.                                                                                                                |
+| `"disable"`                                                 | Turn off apt's automatic upgrades on apt-based distributions. Doesn't change snap refreshes, RPM-based distributions, or Windows Update.     |
 | `""` (empty)                                                | Do not change the system's current update settings. This is the default.                                                                     |
 
 Managed modes work on apt-based distributions (Debian, Ubuntu, Raspberry Pi OS), RPM-based distributions (Fedora, RHEL 7+, Rocky Linux, AlmaLinux, CentOS 7), and Windows (using the PSWindowsUpdate PowerShell module).
@@ -156,6 +156,10 @@ If an upgrade in a managed mode requires a reboot, `viam-agent` waits until the 
 It also defers reboots while any package manager transaction is in progress, whether started by `viam-agent` itself or by an external tool, to prevent interrupting an installation mid-transaction.
 
 The `"all"` and `"security"` modes require Debian (including Debian-based systems like Raspberry Pi OS) with the Bullseye, Bookworm, or Trixie release codename. On Ubuntu, an RPM-based distribution, or Windows, use a managed mode instead. When a selected mode is not supported on the running OS, the agent logs a warning and the setting has no effect.
+
+`"disable"` turns off apt's own unattended upgrades: `viam-agent` disables the `apt-daily-upgrade.timer` systemd timer and sets `APT::Periodic::Unattended-Upgrade "0"` in <FILE>/etc/apt/apt.conf.d/20auto-upgrades</FILE>.
+It doesn't stop snap refreshes, which snapd schedules separately.
+On a machine without `apt-get`, such as an RPM-based distribution or Windows, `"disable"` changes nothing.
 
 ## Configure OS log forwarding
 

@@ -161,6 +161,10 @@ It also defers reboots while any package manager transaction is in progress, whe
 
 The `"all"` and `"security"` modes require Debian (including Debian-based systems like Raspberry Pi OS) with the Bullseye, Bookworm, or Trixie release codename. On Ubuntu, an RPM-based distribution, or Windows, use a managed mode instead. On Windows, managed modes use the `PSWindowsUpdate` PowerShell module. When a selected mode is not supported on the running OS, the agent logs a warning and the setting has no effect.
 
+`"disable"` turns off apt's own unattended upgrades: `viam-agent` disables the `apt-daily-upgrade.timer` systemd timer and sets `APT::Periodic::Unattended-Upgrade "0"` in <FILE>/etc/apt/apt.conf.d/20auto-upgrades</FILE>.
+It doesn't stop snap refreshes, which snapd schedules separately.
+On a machine without `apt-get`, such as an RPM-based distribution or Windows, `"disable"` changes nothing.
+
 ### Log forwarding
 
 | Field                                        | Type    | Default        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
