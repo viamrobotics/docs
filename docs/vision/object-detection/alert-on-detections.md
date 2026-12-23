@@ -99,7 +99,7 @@ Add the filtered camera module to your machine:
 For a fuller walkthrough that combines the filtered camera with an ML detector, see [Capture only the images you need](/data/capture-sync/filtered-camera/). The [`filtered-camera` module README](https://app.viam.com/module/viam/filtered-camera) has the raw attribute reference.
 
 {{% alert title="Tip" color="tip" %}}
-To verify your confidence threshold, expand the **TEST** panel on your vision service card, click the **⋮** button on the camera feed, select the right camera in the **Camera** dropdown, and observe the confidence levels for live detections.
+To verify your confidence threshold, expand the **TEST** panel on your vision service card and observe the confidence levels for live detections. If the feed isn't showing the right camera, select it from the **Camera** dropdown under the **⋮** button in the lower-right corner of the feed.
 {{% /alert %}}
 
 ### 2. Configure data capture and sync

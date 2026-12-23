@@ -173,7 +173,7 @@ This fragment works with any camera. If you were using a USB webcam instead of t
 
 1. Find the **Test** section at the bottom of the `vision-service` configuration panel
 2. Expand the **Test** card
-3. Click the **⋮** button on the camera feed. If `inspection-cam` isn't already selected in the **Camera** dropdown, select it
+3. If the feed isn't showing `inspection-cam`, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown
 4. In the same options, set **Updates** to **live**
 5. Check that detection and labeling are working
 

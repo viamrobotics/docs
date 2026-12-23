@@ -177,7 +177,7 @@ Below the feed, set **Mode** to **Point cloud** and click **Start point cloud** 
 {{<imgproc src="/tutorials/pick-and-place/control-camera-pointcloud.png" resize="1200x" declaredimensions=true alt="The GetPointCloud control showing a live point cloud of the blocks, with a hovered point's x, y, z coordinates and distance to origin.">}}
 
 {{< checkpoint >}}
-The camera card shows a live color stream from `cam-1`. Because you configured both the `color` and `depth` sensors, set **Mode** back to **Image**, click the **⋮** button on the feed, set **Updates** to **every second** and **Source** to `depth`, and confirm that stream updates too. If the card is blank, check the Logs tab for a camera error before moving on.
+The camera card shows a live color stream from `cam-1`. Because you configured both the `color` and `depth` sensors, set **Mode** back to **Image**, click the **⋮** button in the lower-right corner of the feed, set **Updates** to **every second** and **Source** to `depth`, and confirm that stream updates too. If the card is blank, check the Logs tab for a camera error before moving on.
 {{< /checkpoint >}}
 
 ### Move the arm
