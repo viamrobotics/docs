@@ -174,7 +174,7 @@ This fragment works with any camera. If you were using a USB webcam instead of t
 1. Find the **Test** section at the bottom of the `vision-service` configuration panel
 2. Expand the **Test** card
 3. If not already selected, select `inspection-cam` as the camera source
-4. Set **Detections/Classifications** to `Live`
+4. Set **Updates** to **live**
 5. Check that detection and labeling are working
 
 {{<imgproc src="/tutorials/first-project/vision-service-test.png" resize="x1100" declaredimensions=true alt="Vision service test panel showing a can detected with a bounding box and FAIL label." class="imgzoom shadow">}}
