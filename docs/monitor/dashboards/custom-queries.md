@@ -15,7 +15,8 @@ For an explanation of the built-in methods and when you need custom queries, see
 
 ## Where custom queries apply
 
-You can use a custom query as either the **window method** or the **aggregation method** (or both) on any time series, stat, or table widget. In the widget configuration panel, select **Custom query** from the method dropdown and enter your MQL pipeline stages.
+- **Time series and stat widgets**: in the widget configuration panel, set the **Window method** to **Custom query** and enter your MQL pipeline stages. You can still choose a built-in aggregation method, which runs on the output of your query.
+- **Table widgets**: tables always use a custom query. Enter your MQL pipeline stages in the widget configuration panel.
 
 ## Write a custom query
 
@@ -34,11 +35,23 @@ For example, a `$group` stage that computes the average temperature per hour:
 
 You can chain multiple stages. Each stage receives the output of the previous stage.
 
+### What runs before your query
+
+The dashboard adds `$match` stages before your first stage. They select the widget's resource and capture method, and apply the dashboard's timeframe, location, machine, and fragment filters. You don't need to repeat those filters.
+
+To make a custom query faster:
+
+- Narrow the timeframe or filters, or switch the data source to the hot data store, to reduce how much data the query reads. See [Query performance and cost](/monitor/dashboards/overview/#query-performance-and-cost).
+- If you need only some of the readings, start with your own `$match` stage so that later stages process fewer documents.
+- In time series widgets, group readings with `$group` or end with a `$limit` stage. Time series queries have no row limit, but a query that returns more than 16&nbsp;MB fails.
+
 ### Supported operators
 
 Custom queries support the following MQL aggregation pipeline stages:
 
-`$addFields`, `$bucket`, `$bucketAuto`, `$collStats`, `$count`, `$densify`, `$documents`, `$facet`, `$fill`, `$geoNear`, `$graphLookup`, `$group`, `$indexStats`, `$limit`, `$listSessions`, `$lookup`, `$match`, `$merge`, `$out`, `$planCacheStats`, `$project`, `$redact`, `$replaceRoot`, `$replaceWith`, `$sample`, `$search`, `$searchMeta`, `$set`, `$setWindowFields`, `$skip`, `$sort`, `$sortByCount`, `$unionWith`, `$unset`, `$unwind`, `$vectorSearch`
+`$addFields`, `$bucket`, `$bucketAuto`, `$count`, `$densify`, `$fill`, `$geoNear`, `$group`, `$limit`, `$match`, `$project`, `$redact`, `$replaceRoot`, `$replaceWith`, `$sample`, `$set`, `$setWindowFields`, `$skip`, `$sort`, `$sortByCount`, `$unset`, `$unwind`
+
+A query that uses any other stage returns an error.
 
 For documentation on each operator, see the [MongoDB aggregation pipeline stages reference](https://www.mongodb.com/docs/manual/reference/mql/aggregation-stages/).
 
@@ -62,7 +75,7 @@ For **table** widgets, the output can be any structure. Each field in the output
 
 ## Examples
 
-### Rolling hourly average
+### Hourly average
 
 Compute the average temperature for each hour, per machine:
 
