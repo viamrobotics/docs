@@ -55,7 +55,7 @@ Created binary dataset my-dataset with dataset ID: abcdef12-3456-7890-abcd-ef123
 
 Save the dataset ID for subsequent commands.
 
-This creates a binary dataset, which holds images.
+This creates a binary dataset, which holds binary files, usually images.
 To create a [sequence dataset](/train/create-a-dataset/#choose-a-dataset-type), which holds [sequences](/data/sequences/), add `--type=sequence`:
 
 ```sh {class="command-line" data-prompt="$"}
@@ -78,12 +78,12 @@ viam dataset list --dataset-ids=abc,def
 
 Each line shows the dataset's name, ID, organization ID, and type, `binary` or `sequence`.
 
-### Add images to a dataset
+### Add files to a dataset {#add-images-to-a-dataset}
 
-Adding images to a dataset creates references to the binary data items, it does not copy the data.
-Removing images removes the references without deleting the underlying data.
+Adding images or other binary files to a dataset creates references to them; it does not copy the data.
+Removing files removes the references without deleting the underlying data.
 
-Add images matching a filter (uses the same filter flags as [data export](/cli/manage-data/#export-images-and-binary-files)):
+Add all files matching a filter (uses the same filter flags as [data export](/cli/manage-data/#export-images-and-binary-files)):
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add filter \
@@ -95,7 +95,10 @@ viam dataset data add filter \
   --end=2026-03-01T00:00:00Z
 ```
 
-Add specific images by ID:
+The filter matches every binary file type, including video and audio.
+To add only images, add `--mime-types=image/jpeg,image/png`.
+
+Add specific files by ID:
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add ids \
@@ -103,7 +106,7 @@ viam dataset data add ids \
   --binary-data-ids=aaa,bbb,ccc
 ```
 
-### Remove images from a dataset
+### Remove files from a dataset {#remove-images-from-a-dataset}
 
 By filter:
 

@@ -199,6 +199,8 @@ The Viam app can add data to both dataset types.
 
 **Binary dataset:**
 
+The Viam app can add only images. To add other files, such as video or audio, use the CLI or an SDK.
+
 1. Click the **DATA** tab in the top navigation.
 2. Use the filters to find the images you want. Filter by machine, component,
    time range, or tags.
@@ -229,7 +231,7 @@ The CLI can add data to both dataset types.
 
 **Binary dataset:**
 
-Add images to a dataset using filter criteria:
+Add files to a dataset using filter criteria:
 
 ```bash
 viam dataset data add filter \
@@ -238,11 +240,12 @@ viam dataset data add filter \
   --tags=label1,label2
 ```
 
-This adds all images matching the filter to the dataset. You can filter by
-location, machine, component, tags, or time range.
-To add images by ID instead, see [Datasets and training](/cli/datasets-and-training/).
+This adds every binary file matching the filter to the dataset, including non-image files such as video.
+To add only images, add `--mime-types=image/jpeg,image/png`.
+You can also filter by location, machine, component, tags, or time range.
+To add files by ID instead, see [Datasets and training](/cli/datasets-and-training/).
 
-To remove images, use `viam dataset data remove`.
+To remove files, use `viam dataset data remove`.
 
 **Sequence dataset:**
 
