@@ -92,7 +92,7 @@ Save the configuration.
 
 1. Navigate to the **CONTROL** tab.
 2. Click your vision service.
-3. The feed starts on the service's default camera. To run the detector on a different camera, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown. Bounding boxes appear as an overlay on the live camera feed and refresh automatically.
+3. The feed starts on the service's default camera, if it has one. To run the detector on a different camera, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown. Bounding boxes appear as an overlay on the live camera feed and refresh automatically.
 
 Point the camera at the target color. Bounding boxes should appear around regions of that hue. If you see:
 

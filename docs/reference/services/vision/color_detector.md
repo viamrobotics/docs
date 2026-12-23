@@ -124,7 +124,7 @@ Object colors vary dramatically with lighting. Verify your target color value un
 ### Live camera footage
 
 1. Open your machine in the Viam app and either click the vision service's **Test** area or navigate to the **CONTROL** tab and select the vision service.
-2. The feed starts on the service's default camera. To run the detector on a different camera, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown. Detections appear as bounding boxes on the live camera feed and refresh automatically.
+2. The feed starts on the service's default camera, if it has one. To run the detector on a different camera, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown. Detections appear as bounding boxes on the live camera feed and refresh automatically.
 
 {{< imgproc src="/services/vision/detections.png" alt="Live camera feed with bounding boxes drawn around detected regions" resize="450x" declaredimensions=true >}}
 
