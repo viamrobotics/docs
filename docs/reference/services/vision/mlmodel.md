@@ -202,7 +202,7 @@ Test an `mlmodel` vision service from the [Control tab](/monitor/default-interfa
 ### Live camera footage
 
 1. Open your machine in the Viam app and click the vision service's **Test** area, or navigate to the **CONTROL** tab and select the vision service.
-2. In the **Camera** dropdown, select the camera whose feed you want the vision service to run on. Detections above `default_minimum_confidence` appear as bounding boxes on the live camera feed and refresh automatically.
+2. Click the **⋮** button on the camera feed. In the **Camera** dropdown, select the camera whose feed you want the vision service to run on. Detections above `default_minimum_confidence` appear as bounding boxes on the live camera feed and refresh automatically.
 
 {{< imgproc src="/services/vision/detections.png" alt="A vision service test panel showing bounding boxes on a live camera feed" resize="450x" declaredimensions=true >}}
 

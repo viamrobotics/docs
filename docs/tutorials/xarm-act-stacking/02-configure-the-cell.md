@@ -269,7 +269,7 @@ Tune in a short loop:
 
 The config adds two `erh:vmodutils:arm-position-saver` switches, `follower-home` and `leader-home`. Don't create them. Move each arm to a safe home pose, then save that pose to its switch.
 
-The quickest way to pose an arm is by hand. On the **CONTROL** tab, find the `xarm` card's **ManualMode** row and click **Enter**. Manual mode starts after the **Enable after** delay, 5 seconds by default, which gives you time to put a hand on the arm, and ends on its own once the **Enabled for** time runs out. Guide the end of the arm to a home pose: the gripper raised above the middle of the work area, pointing down, with both blocks in view of the wrist camera. Click **Exit**. Do the same on the `leader-arm` card, posing the leader to match the xArm.
+The quickest way to pose an arm is by hand. On the **CONTROL** tab, find the `xarm` card's **SetManualMode** section and click **Enter**. Manual mode starts after the delay in the **after** field, 5 seconds by default, which gives you time to put a hand on the arm, and ends on its own once the **Enable for** time runs out. Guide the end of the arm to a home pose: the gripper raised above the middle of the work area, pointing down, with both blocks in view of the wrist camera. Click **Exit**. Do the same on the `leader-arm` card, posing the leader to match the xArm.
 
 Lift the xArm clear of the table before you turn on manual mode. If it touches something as it goes compliant, the controller stops it with error C37 and leaves it stiff.
 

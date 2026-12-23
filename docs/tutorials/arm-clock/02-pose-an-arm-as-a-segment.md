@@ -49,9 +49,9 @@ Move the arm to upright between poses so it doesn't sweep across the wall; the n
 
 1. On the **CONFIGURE** tab, open the `d1-arm-1` card's **TEST** section.
 1. Under **MoveToJointPositions**, click **Joint Positions**.
-1. Enter the upright position, `[0, 0, 170, 0, 0, 0]`, as joints 0 to 5, and click **Execute**.
-1. Enter the laid-left position and click **Execute**.
-1. Go back to upright, then enter the laid-down position and click **Execute**.
+1. Enter the upright position, `[0, 0, 170, 0, 0, 0]`, as joints 0 to 5, and click **Move arm**.
+1. Enter the laid-left position and click **Move arm**.
+1. Go back to upright, then enter the laid-down position and click **Move arm**.
 1. Repeat for laid right and laid up, going back to upright before each one.
 
 {{< imgproc src="/tutorials/arm-clock/poses-strip.jpg" resize="1400x" declaredimensions=true alt="Five crops of the front camera's image of d1-arm-1 on the wall. With joint 0 at 0 the arm lies flat to the left of its mount; at 90 it lies flat below it; at 180 to the right; at -90 above it. Upright, the arm points at the camera and shows only as a short stub at its mount." >}}
@@ -73,10 +73,10 @@ An arm standing upright turns in place instead, because it points away from the 
 
 Every change of direction in this clock takes three moves: raise the arm to upright, turn joint 0, then lay it down.
 
-1. In the `d1-arm-1` card, enter the laid-left position and click **Execute**.
-1. Enter the laid-right position, `[180, 100, 170, 0, 0, 0]`, and click **Execute**, while you watch the camera image.
-1. Enter the upright position and click **Execute**, then turn joint 0 by entering `[180, 0, 170, 0, 0, 0]`.
-1. Enter the laid-right position again and click **Execute**.
+1. In the `d1-arm-1` card, enter the laid-left position and click **Move arm**.
+1. Enter the laid-right position, `[180, 100, 170, 0, 0, 0]`, and click **Move arm**, while you watch the camera image.
+1. Enter the upright position and click **Move arm**, then turn joint 0 by entering `[180, 0, 170, 0, 0, 0]`.
+1. Enter the laid-right position again and click **Move arm**.
 
 {{< checkpoint >}}
 In step 2, the arm sweeps through the space below its mount on its way from left to right.

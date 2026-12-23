@@ -169,7 +169,7 @@ Viam-trained ML models already use the expected names, so `remap_input_names` an
 
 After each attribute change, save the configuration and let `viam-server` reconfigure. Watch the **CONTROL** tab for a few seconds:
 
-1. Open the vision service card and select your camera in the **Camera** dropdown.
+1. Open the vision service card, click the **⋮** button on the camera feed, and select your camera in the **Camera** dropdown.
 2. Point the camera at a known object your model was trained on.
 3. Confirm the overlay shows a bounding box with the expected label.
 4. Move the object out of frame and confirm the box disappears.

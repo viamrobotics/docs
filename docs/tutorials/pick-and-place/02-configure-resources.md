@@ -170,14 +170,14 @@ On the camera card, confirm you get a live feed:
 
 {{<imgproc src="/tutorials/pick-and-place/control-camera-stream.png" resize="1200x" declaredimensions=true alt="The cam-1 Control card showing a live color stream of the blocks.">}}
 
-Below the **GetImages** control, you can toggle **GetPointCloud** on and set the "Camera up vector" to "-y" to see a live stream of the pointcloud data from the camera as a 3D scene. Hovering over any part of the point cloud with your mouse will display the x, y, z coordinates of that point from the perspective of the camera and distance from the camera sensor.
+Below the feed, set **Mode** to **Point cloud** and click **Start point cloud** to see the point cloud data from the camera as a 3D scene. In the **View** panel, set **Up axis** to **-y** to turn the scene the right way up.
 
 <!-- ASSET P1 control-camera-pointcloud (UI): Control camera card, live point clouds -->
 
 {{<imgproc src="/tutorials/pick-and-place/control-camera-pointcloud.png" resize="1200x" declaredimensions=true alt="The GetPointCloud control showing a live point cloud of the blocks, with a hovered point's x, y, z coordinates and distance to origin.">}}
 
 {{< checkpoint >}}
-The camera card shows a live color stream from `cam-1`. Because you configured both the `color` and `depth` sensors, switch the **GetImages** stream rate to "Refresh every second" and the source to depth and confirm that stream updates too. If the card is blank, check the Logs tab for a camera error before moving on.
+The camera card shows a live color stream from `cam-1`. Because you configured both the `color` and `depth` sensors, set **Mode** back to **Image**, click the **⋮** button on the feed, set **Updates** to **every second** and **Source** to `depth`, and confirm that stream updates too. If the card is blank, check the Logs tab for a camera error before moving on.
 {{< /checkpoint >}}
 
 ### Move the arm
@@ -186,19 +186,19 @@ The camera card shows a live color stream from `cam-1`. Because you configured b
 The next section moves the physical arm using joint control. Before you run a move, confirm the workspace is clear, keep the e-stop within reach, and change one joint a small amount at a time. Large or combined joint moves can drive the arm into the table, the camera, or itself.
 {{< /alert >}}
 
-The arm card shows the arm's current joint positions, and provides two different control methods to test the arm, Joint Control and Cartesian control. Joint Control lets you manually set a joint's desired position and click execute, while the cartesian control lets you move the arm to a specific pose in space. Before using either, it is always a good idea to press **Current position** to set the desired values to match the arm's current state. Try moving the last two joints, joint 4 and joint 5 (the xArm6's six joints are numbered 0 through 5 in this UI): **MoveToJointPositions** opens in **Jogging** mode, so tap the **+** or **−** button next to each joint and watch the end of the arm move. Each tap moves the joint by the **Jog step** (5 degrees by default) as soon as you release the button. To set exact angles with sliders and **Execute** instead, switch to **Joint Positions** mode. Then, under **MoveToPosition**, press **Current position** and confirm the **Pose Values** populate with the arm's current x, y, and z.
+The arm card shows the arm's current joint positions, and provides two different control methods to test the arm, Joint Control and Cartesian control. Joint Control lets you manually set a joint's desired position and click **Move arm**, while the cartesian control lets you move the arm to a specific pose in space. Before using either, it is always a good idea to press **Set fields to current** to set the desired values to match the arm's current state. Try moving the last two joints, joint 4 and joint 5 (the xArm6's six joints are numbered 0 through 5 in this UI): **MoveToJointPositions** opens in **Jogging** mode, so tap the **+** or **−** button next to each joint and watch the end of the arm move. Each tap moves the joint by the **Jog step** (5 degrees by default) as soon as you release the button. To set exact angles with sliders and **Move arm** instead, switch to **Joint Positions** mode. Then, under **MoveToPosition**, press **Set fields to current** and confirm the pose fields show the arm's current x, y, and z.
 
 <!-- ASSET P1 control-arm-card (UI+): MoveToJointPositions in Jogging mode with the per-joint jog buttons, and the MoveToPosition "Current position" button -->
 
 {{<imgproc src="/tutorials/pick-and-place/control-arm-card.png" resize="1200x" declaredimensions=true alt="The arm Control card with MoveToJointPositions in Jogging mode, showing minus and plus 5 degree buttons for each joint, and MoveToPosition with its Current position and Execute buttons.">}}
 
 {{< checkpoint >}}
-Tapping a joint's jog button moves the physical arm, and pressing **Current position** under **MoveToPosition** fills the Pose Values. If nothing moves or you see an error message, confirm `arm-1` shows as online in the **CONFIGURE** tab and that the Logs tab has no connection errors for it.
+Tapping a joint's jog button moves the physical arm, and pressing **Set fields to current** under **MoveToPosition** fills in the arm's current pose. If nothing moves or you see an error message, confirm `arm-1` shows as online in the **CONFIGURE** tab and that the Logs tab has no connection errors for it.
 {{< /checkpoint >}}
 
 ### Control the gripper
 
-The gripper test card lets you open and close a gripper, check whether the gripper is moving and whether it believes it's holding an object. Place a block between the fingers, and press **Grab** to close the fingers and hold the block. **Open** releases the block. This grab-and-release is the same action your Python code performs later in the workshop when it picks a block and drops it in a bin. If your gripper card also shows a holding status indicator, it now reads true while the block is held and false once the gripper is open and empty.
+The gripper test card lets you open and close a gripper, check whether the gripper is moving and whether it believes it's holding an object. Place a block between the fingers, and press **Grab** to close the fingers and hold the block. **Open** releases the block. This grab-and-release is the same action your Python code performs later in the workshop when it picks a block and drops it in a bin. If your gripper reports whether it's holding something, **IsHoldingSomething** on the card reads **Holding** while the block is held and **Empty** once the gripper is open.
 
 <!-- ASSET P1 control-gripper-grab (MOTION): gripper closing on a block via Grab, then Open releasing -->
 
