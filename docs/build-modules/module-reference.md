@@ -30,6 +30,35 @@ For details on configuring modules and modular resources on a machine:
 - [Registry validation rules](#registry-validation-rules) — valid API and model identifier formats
 - [meta.json schema](#metajson-schema) — module metadata including visibility settings
 
+### Local modules {#local-modules}
+
+A local module runs from a file on the machine instead of a package from the registry.
+To add one, put an entry with `"type": "local"` in the `modules` array of the machine's JSON configuration:
+
+```json {class="line-numbers linkable-line-numbers"}
+"modules": [
+  {
+    "type": "local",
+    "name": "my-sensor-module",
+    "executable_path": "/home/me/my-sensor-module/bin/module"
+  }
+]
+```
+
+<!-- prettier-ignore -->
+| Field | Type | Required | Description |
+| ----- | ---- | -------- | ----------- |
+| `type` | string | **Required** | `"local"` for a local module. |
+| `name` | string | **Required** | A name for the module on this machine. It can't be `parent`. |
+| `executable_path` | string | **Required** | The path to the module's executable on the machine, absolute or relative to the working directory of `viam-server`. It can also be a `.tar.gz` or `.tgz` tarball, which must contain a `meta.json` whose `entrypoint` names the executable. |
+| `env` | object | Optional | Environment variables to pass to the module process. |
+| `log_level` | string | Optional | The log level to pass to the module, for example `"debug"`. |
+| `tcp_mode` | boolean | Optional | Connect to the module over TCP instead of a Unix socket. |
+| `first_run_timeout` | string | Optional | The timeout for the module's [first-run script](#first-run-scripts). Default: `"1h"`. |
+
+`viam-server` checks that `executable_path` exists before it starts the module.
+If it doesn't, the module is skipped with a [`Module config validation error; skipping`](/monitor/common-errors/#module-config-validation-error-skipping) log line.
+
 ## Module lifecycle
 
 Every module, local or registry, runs as a separate child process alongside
