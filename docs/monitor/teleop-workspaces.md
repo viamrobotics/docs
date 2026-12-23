@@ -56,7 +56,7 @@ Teleop workspaces support all the widget types that dashboards support (GPS, sta
 For details on configuring GPS, stat, time series, and table widgets, see [Create dashboards](/monitor/dashboards/create-dashboards/). The configuration is the same, with these differences:
 
 - Stat widgets show the most recent reading only (no windowing or aggregation).
-- Table widgets support custom queries only (no column-based display).
+- Time series and table widgets each set their own time range, because workspaces have no dashboard-wide timeframe filter.
 - Time series widgets do not support the Sum window method.
 
 For a full comparison, see the [dashboards and teleop workspaces table](/monitor/dashboards/overview/#dashboards-and-teleop-workspaces).
