@@ -1,0 +1,70 @@
+{{- $versions := site.Data.package_versions -}}
+<div class="vr" id="package-versions">
+  <header class="vr-hero">
+    <div>
+      <span class="vr-eyebrow">Viam platform</span>
+      <h1>{{ .Page.Title }}</h1>
+      <p>Copy an update command or open a version’s GitHub changelog.</p>
+    </div>
+    <span class="vr-checked">Checked {{ time.Format "Jan 2, 2006" $versions.checked }}</span>
+  </header>
+  {{- range site.Data.packages }}
+  <section class="vr-packages" aria-labelledby="{{ anchorize .title }}">
+    <h2 id="{{ anchorize .title }}">{{ .title }}</h2>
+    <div class="vr-grid">
+      {{- range .items }}
+      {{- $release := index $versions.releases .repo }}
+      {{- if not $release }}{{ errorf "Run scripts/sync_releases.py for %s" .repo }}{{ end }}
+      <article class="vr-card vr-package">
+        <div class="vr-package-head">
+          <i class="vr-icon {{ .icon }}" aria-hidden="true"></i>
+          <div>
+            <h3>{{ .name }}</h3>
+            <span class="vr-repo">viamrobotics/{{ .repo }}</span>
+          </div>
+          <a class="vr-version" href="{{ $release.url }}" aria-label="{{ .name }} {{ $release.tag }} on GitHub">{{ strings.TrimPrefix "releases/" $release.tag }} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p>{{ .summary }}</p>
+        {{- if .command }}
+        <div class="vr-command">
+          <code>{{ .command }}</code>
+          <button type="button" hidden aria-label="Copy {{ .name }} update command" title="Copy command"><i class="far fa-copy" aria-hidden="true"></i></button>
+        </div>
+        {{- with .context }}<small>{{ . }}</small>{{ end }}
+        {{- else }}
+        <a class="vr-guide" href="{{ relref $.Page .update }}">{{ .guide }} <span aria-hidden="true">→</span></a>
+        {{- end }}
+        <div class="vr-foot">
+          <time datetime="{{ $release.date }}">{{ time.Format "Jan 2, 2006" $release.date }}</time>
+          <a href="{{ relref $.Page .path }}">Docs</a>
+          <a href="{{ $release.url }}">Changelog <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+  <p class="vr-detail">Versions reflect the latest stable GitHub releases. The CLI, Go SDK, and <code>viam-server</code> share the RDK release tag.</p>
+  <span class="sr-only" role="status"></span>
+</div>
+<script>
+  if (navigator.clipboard) {
+    document.querySelectorAll("#package-versions button").forEach((button) => {
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        const status = document.querySelector("#package-versions [role=status]");
+        try {
+          await navigator.clipboard.writeText(button.previousElementSibling.textContent);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy manually";
+        }
+        status.textContent = button.textContent;
+        setTimeout(() => {
+          button.innerHTML = '<i class="far fa-copy" aria-hidden="true"></i>';
+          status.textContent = "";
+        }, 2400);
+      });
+    });
+  }
+</script>

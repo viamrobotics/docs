@@ -1,0 +1,207 @@
+# Copy one entry per update. Use a stable id so shared links keep working.
+# - id: short-stable-id
+#   title: Start with a verb and name the new capability
+#   interfaces: [App, CLI] # App, Mobile, SDK, MCP, CLI, Server, Modules
+#   tags: [Fleet management] # Optional tags populate the Feature filter.
+#   use_case: >-
+#     Describe who benefits and a task they can now accomplish.
+#   details: >-
+#     Give the starting point, steps, and key constraints. Use Markdown for UI labels and code.
+#   links:
+#     - label: Read the setup guide
+#       path: /path/to/guide/
+#     - label: Open the tool
+#       path: https://app.viam.com/...
+#   documented: "YYYY-MM-DD" # Docs merge date. Use released instead for a verified release.
+#   prs: [1234] # Optional editorial references, never rendered.
+#
+# For a registry module, include Modules in interfaces and set released, module
+# (namespace:name), and version. Link to tagged source. The registry link is automatic.
+
+- id: hand-tracking
+  title: Control one or two robot arms with your hands
+  interfaces: [Mobile]
+  tags: [Teleoperation]
+  use_case: >-
+    Use one hand to guide each arm through a task, like holding a container steady with one arm while the other places an object inside.
+  details: >-
+    Stand an iPhone with a TrueDepth front camera facing you.
+    In Viam mobile app 1.33.0 or later, open the machine and tap **… → Arm controller → Use your hands**.
+    For two arms, select **Use both hands** and choose the arm for your left hand first.
+    Clear the workspace, then hold up an open palm until you see **Ready**.
+    Pinch your thumb and index finger to move and release the pinch to stop.
+  links:
+    - label: Set up hand tracking
+      path: /teleop/phone/#control-the-arm-with-your-hands
+    - label: Check the workspace requirements
+      path: /teleop/how-arm-teleop-works/#what-the-planner-checks
+  documented: "2026-12-14"
+  prs: [5691, 5631]
+
+- id: deploy-files
+  title: Deploy versioned files across a fleet
+  interfaces: [App, CLI]
+  tags: [Fleet management]
+  use_case: >-
+    When several machines share a camera calibration file, you can roll out a revision to a test group and keep the rest of the fleet on the previous version.
+  details: >-
+    Upload an archive from **Fleet → Files** in the Viam app or run `viam packages upload` with `--type=archive`.
+    Add the package to a shared fragment and pin the version.
+    For a package named `calibration-data`, set the camera’s file path to `${packages.archive.calibration-data}/camera-intrinsics.json`.
+    Each machine resolves the path locally.
+  links:
+    - label: Deploy files to machines
+      path: /fleet/deploy-files/
+    - label: Manage versions
+      path: /fleet/manage-versions/
+    - label: Open fragments
+      path: https://app.viam.com/fragments
+  documented: "2026-12-11"
+  prs: [5681]
+
+- id: viam-skill
+  title: Install the Viam skill for coding agents
+  interfaces: [CLI, MCP]
+  tags: [Coding agents]
+  use_case: >-
+    Give your coding agent instructions for common Viam tasks, like finding a machine’s ID, checking whether it’s online, and choosing between the CLI and MCP tools.
+  details: >-
+    With Viam CLI v1.19.0 or later, run `viam skills install` to install `using-viam` for the agents detected in your home directory.
+    To share it with one project instead, pass a skills directory such as `--dir=./.claude/skills`.
+    The Viam MCP server also serves the same skill.
+  links:
+    - label: Install the skill
+      path: /cli/reference/#skills
+    - label: Use the skill over MCP
+      path: /reference/mcp/#skills
+  documented: "2026-12-11"
+  prs: [5688]
+
+- id: dexmate
+  title: Connect a Dexmate Vega humanoid to Viam
+  interfaces: [Modules]
+  tags: [Humanoids]
+  use_case: >-
+    Use the same Viam application to move a Vega’s arms and watch a grasp through its head camera.
+    The module also exposes the head, torso, and mobile base as components.
+  details: >-
+    Run `viam-server` on the robot’s Jetson or a computer that can reach its Zenoh network.
+    Set `ROBOT_NAME` and `ZENOH_CONFIG` in the module environment, then configure each joint group as an arm.
+    For RGB or depth images, start Dexmate’s sensor services and add a camera component for each stream.
+  links:
+    - label: Set up the Vega
+      path: https://github.com/viam-labs/dexmate/tree/v0.6.0#setup
+    - label: GitHub release
+      path: https://github.com/viam-labs/dexmate/releases/tag/v0.6.0
+  released: "2026-12-11"
+  module: viam-labs:dexmate
+  version: "0.6.0"
+
+- id: simulate-existing-machine
+  title: Test your code on a simulated copy of a machine
+  interfaces: [App, SDK]
+  tags: [Simulation]
+  use_case: >-
+    Keep developing while the physical machine is in use.
+    A simulated copy lets your application call the same components by name and use the same coordinate frames.
+  details: >-
+    Create a second machine in the Viam app and add a MuJoCo or Isaac Sim world.
+    Copy the original configuration, then replace each hardware model and its attributes with the simulated equivalents.
+    Connect your SDK client with the copy’s address and credentials and verify that its components respond.
+  links:
+    - label: Simulate an existing machine
+      path: /simulate/simulate-an-existing-machine/
+    - label: Check the copy
+      path: /simulate/simulate-an-existing-machine/#verify-the-copy
+  documented: "2026-12-09"
+  prs: [5587, 5684]
+
+- id: agibot
+  title: Connect an AgiBot G2 or X2 to Viam
+  interfaces: [Modules]
+  tags: [Humanoids]
+  use_case: >-
+    Build a teleoperation interface for either humanoid using Viam’s arm API.
+    On the G2, you can also use depth images and lidar point clouds to inspect the robot’s surroundings.
+  details: >-
+    Add the AgiBot module from the registry, choose the models for your robot, and configure its arms and head as separate components.
+    On a G2, add the head camera for depth images or the lidar for point clouds.
+  links:
+    - label: Explore the supported models
+      path: https://github.com/viam-modules/agibot/tree/v0.0.2#module-agibot
+  released: "2026-12-06"
+  module: viam:agibot
+  version: "0.0.2"
+
+- id: xarm-stacking
+  title: Teach an xArm6 to stack blocks from demonstrations
+  interfaces: [App, SDK]
+  tags: [Robot policy training]
+  use_case: >-
+    If you’re trying imitation learning for the first time, this workshop takes you from recording a successful stack to running a trained policy on the same robot.
+  details: >-
+    Guide an SO-ARM101 leader arm by hand while the xArm6 follows it.
+    Save successful demonstrations to a dataset in the Viam app, train an Action Chunking Transformer (ACT) policy, and deploy it to the xArm6.
+    The companion repository includes the cell and controller configurations.
+  links:
+    - label: Follow the workshop
+      path: /tutorials/xarm-act-stacking/
+    - label: Get the example configurations
+      path: https://github.com/viam-devrel/xarm-act-stacking
+  documented: "2026-12-04"
+  prs: [5493]
+
+- id: composite-models
+  title: Expose multiple APIs from one device
+  interfaces: [SDK]
+  tags: [Go]
+  use_case: >-
+    If you’re writing a driver for a depth camera with a built-in motion sensor, users can now configure the device once and access both APIs under the same name.
+  details: >-
+    In Go, use `resource.RegisterMultiAPI` to register one constructor for the APIs and `resource.Compose` to combine their implementations.
+    Clients use the usual camera and movement sensor methods.
+    The Go SDK, Viam CLI, and `viam-server` must all be at v1.17.0 or later.
+  links:
+    - label: Build a composite model
+      path: /build-modules/build-a-composite-model/
+    - label: Check package versions
+      path: /releases/versions/
+  documented: "2026-12-04"
+  prs: [5583]
+
+- id: mentorpi
+  title: Drive a MentorPi rover over USB
+  interfaces: [Modules]
+  tags: [Mobile bases]
+  use_case: >-
+    Use a Hiwonder MentorPi M1 or A1 for a rover project without setting up ROS.
+    The same USB connection carries drive commands, battery voltage, and odometry.
+  details: >-
+    Connect the controller board to the computer running `viam-server` over USB serial.
+    Add `devrel:mentorpi:base` to drive the rover.
+    Add `devrel:mentorpi:battery` for voltage and `devrel:mentorpi:odometry` for velocity and heading.
+  links:
+    - label: Configure the base
+      path: https://github.com/viam-devrel/mentorpi-base/tree/0.2.2#model-devrelmentorpibase
+  released: "2026-12-02"
+  module: devrel:mentorpi
+  version: "0.2.2"
+
+- id: maintenance-hours
+  title: Schedule configuration updates outside working hours
+  interfaces: [Modules, Server]
+  tags: [Fleet management]
+  use_case: >-
+    Keep a busy machine running through a shift by scheduling component and service updates for overnight.
+  details: >-
+    Add the `time-allowed` sensor from the maintenance module and set its start and end times.
+    A window can span midnight, for example from 10 PM to 6 AM local time.
+    In the machine’s `maintenance` configuration, set `sensor_name` to the sensor’s full name and `maintenance_allowed_key` to `is_allowed`.
+  links:
+    - label: Configure a time window
+      path: https://github.com/viam-modules/maintenance/tree/v0.1.0#using-with-a-maintenance-window
+    - label: Check which updates can wait
+      path: /reference/viam-server/#maintenance-window
+  released: "2026-12-01"
+  module: viam:maintenance
+  version: "0.1.0"
