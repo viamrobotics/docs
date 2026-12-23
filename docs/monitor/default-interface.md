@@ -156,6 +156,7 @@ To customize your view, drag cards to reorder them, use the eye icon to hide or 
 
 In version 1.28.0 and later, expand the arm's card on **Control**.
 Keep the area around the arm clear.
+To stop the arm while it's moving, tap **STOP** on its card.
 
 - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
 - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.

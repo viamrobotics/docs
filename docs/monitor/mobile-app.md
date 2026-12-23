@@ -17,7 +17,8 @@ To add or change components, services, or modules, use **CONFIGURE** in the web 
 
 ## Get started
 
-Before you start, you need a Viam account with access to an organization.
+You need a Viam account that belongs to an organization.
+If you're new to Viam, you can [create both in the app](#sign-in-and-find-your-machine).
 
 - If you just received a device with Viam preinstalled, follow [End-user device setup](/fleet/end-user-setup/) instead.
 - If you're starting with bare hardware, [set up your first machine](/set-up-a-machine/first-machine/) first.
@@ -26,19 +27,23 @@ Before you start, you need a Viam account with access to an organization.
 
 {{% snippet "mobile-app-install.md" %}}
 
-The app asks for these permissions when a feature needs them.
-You can change them later in your phone's settings.
+The app asks for notifications and, on iOS, local network access when you first sign in.
+It asks for the other permissions when a feature needs them.
+You can change permissions later in your phone's settings.
 
 | Permission                  | Used to                                                                                                          |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Notifications               | Receive [machine alerts](/monitor/alert/#receive-alerts-on-your-phone)                                           |
 | Bluetooth or nearby devices | [Set up a new device](/fleet/end-user-setup/#set-up-with-the-viam-mobile-app) over Bluetooth                     |
+| Local network (iOS)         | Connect to machines on the same network as your phone                                                            |
+| Location (Android)          | Find nearby devices during Bluetooth setup                                                                       |
 | Camera                      | Take photos to upload, and track your phone's movement for [phone teleoperation](/teleop/phone/)                 |
 | Photos                      | [Upload images](/data/capture-sync/upload-other-data/#upload-images-with-the-mobile-app) from your photo library |
 
 ### Sign in and find your machine
 
 1. Sign in with the [same method you use on the web](/organization/overview/#create-an-account-and-log-in): email and password, Google, GitHub, or, on iOS, Apple.
+   If you don't have an account, tap **Create account**. If someone invited you to an organization, [accept the invitation](/organization/access/#accept-or-decline-an-invitation) first. If you don't belong to any organization, the app asks you to create one.
 1. Tap the organization name at the top of the screen.
    If you belong to more than one organization, choose one under **Other organizations**.
 1. Tap **Locations**, select the location, then tap the machine name.
@@ -50,28 +55,11 @@ If you can't sign in or don't see your machine, see [Can't sign in or find a mac
 
 ## Find your way around a machine
 
-<figure style="max-width: 23rem;">
-  <div style="position: relative; aspect-ratio: 391 / 664; overflow: hidden;">
-    <img src="/monitor/mobile-machine.png" alt="The Control tab on an example machine with a green status dot and a camera card marked Ready." width="1206" height="2622" style="display: block; width: 100%; height: auto; max-height: none;">
-    <svg viewBox="0 0 391 664" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;">
-      <g fill="#0055ba" stroke="white" stroke-width="1.5">
-        <circle cx="41" cy="107" r="10"/>
-        <circle cx="114" cy="107" r="10"/>
-        <circle cx="177" cy="107" r="10"/>
-      </g>
-      <g fill="white" text-anchor="middle" font-size="13" font-weight="bold">
-        <text x="41" y="112">1</text>
-        <text x="114" y="112">2</text>
-        <text x="177" y="112">3</text>
-      </g>
-    </svg>
-  </div>
-  <figcaption style="margin-top: 0.75rem;">
-    <strong>1. Details</strong> identifies the machine and its main part.
-    <strong>2. Control</strong> shows live readings and controls for each resource.
-    <strong>3. Logs</strong> shows events and errors.
-  </figcaption>
-</figure>
+A machine's screen has these tabs:
+
+- **Details** identifies the machine and its main part.
+- **Control** shows live readings and controls for each resource.
+- **Logs** shows events and errors.
 
 The **...** menu at the top of a machine holds machine-level actions such as favorites, **View machine config** (read-only JSON), restart, rename, and delete.
 

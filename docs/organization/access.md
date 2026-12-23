@@ -54,6 +54,7 @@ Tap an email address to see what access the person has.
 As an organization owner, you can:
 
 - **Invite a user.** Tap **Invite user**, choose **Operator** or **Owner**, enter the email address, and tap **Invite**.
+  The form starts with **Owner** selected, so check the role before you send the invitation.
   Either role applies to the entire organization. Choose **Operator** for someone who only needs to operate machines.
 - **Manage a pending invitation.** Expand the invited email address and tap **Resend invitation** or **Revoke**.
 - **Remove a member.** Expand the member's email address, tap **Remove user**, and confirm **Yes**. This removes their membership in the organization.

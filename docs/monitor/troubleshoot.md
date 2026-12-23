@@ -24,9 +24,11 @@ If a machine is missing or you see **Login method denied**, [check your account 
 If the machine is offline, you can still check logs that reached the cloud before it disconnected.
 For newer logs, [check the machine itself](#machine-shows-as-offline).
 
+On a machine with more than one part, the mobile app shows logs for and restarts only the main part. Use the web app for the other parts.
+
 1. Open the machine in the [Viam mobile app](/monitor/mobile-app/).
    In **Details**, check **Machine ID** and **Part ID**, then review the OS, network addresses, and software versions.
-1. Open **Logs** and tap the filter icon.
+1. Open **Logs**, which shows the last 24 hours by default, and tap the filter icon.
    Under **Time**, select **Around a time**, enter the incident time, and set the time window. Check the time zone and tap **Apply**.
 1. All severity levels start selected. Tap **DEBUG** and **INFO** to leave only **WARN** and **ERROR**.
    Tap an entry to inspect the timestamp, caller, and message.
