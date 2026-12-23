@@ -513,7 +513,7 @@ Get the width and turning radius of the {{< glossary_tooltip term_id="model" tex
 
 **Returns:**
 
-- ([viam.components.base.Base.Properties](https://python.viam.dev/autoapi/viam/components/base/base/index.html#viam.components.base.base.Base.Properties)): The properties of the base.
+- ([viam.components.base.Base.Properties](https://python.viam.dev/autoapi/viam/components/base/index.html#viam.components.base.Base.Properties)): The properties of the base.
 
 **Example:**
 
@@ -900,6 +900,82 @@ final geometries = await myBase.getGeometries();
 ```
 
 For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/Base/getGeometries.html).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### Get3DModels
+
+Get the 3D models of the base, keyed by name.
+If the base's model doesn't provide 3D models, the response is empty.
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.proto.common.Mesh](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Mesh)]): The 3D models associated with the Component, keyed by name.
+
+**Example:**
+
+```python {class="line-numbers linkable-line-numbers"}
+my_base = Base.from_robot(robot=machine, name="my_base")
+models = await my_base.get_3d_models()
+```
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/base/client/index.html#viam.components.base.client.BaseClient.get_3d_models).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(map[string]*commonpb.Mesh)](https://pkg.go.dev/go.viam.com/api/common/v1#Mesh): The 3D models of the resource, keyed by link or part name.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myBase, err := base.FromProvider(machine, "my_base")
+
+// Get3DModels is optional: check that the base implements resource.Modeled3D.
+if modeled, ok := myBase.(resource.Modeled3D); ok {
+  models, err := modeled.Get3DModels(context.Background(), nil)
+}
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/resource#Modeled3D).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<Record\<string, [Mesh](https://ts.viam.dev/classes/commonApi.Mesh.html)>>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const base = new VIAM.BaseClient(machine, 'my_base');
+const models = await base.get3DModels();
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/BaseClient.html#get3dmodels).
 
 {{% /tab %}}
 {{< /tabs >}}

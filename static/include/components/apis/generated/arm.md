@@ -419,13 +419,13 @@ Unlike `MoveThroughJointPositions`, the full trajectory does not have to be know
 
 **Parameters:**
 
-- `batches` (AsyncIterator[List[[viam.components.arm.Arm.TrajectoryPoint](https://python.viam.dev/autoapi/viam/components/arm/arm/index.html#viam.components.arm.arm.Arm.TrajectoryPoint)]]) (required): an asynchronous iterator of lists of TrajectoryPoint. Each list becomes one wire TrajectoryBatch.
+- `batches` (AsyncIterator[List[[viam.components.arm.Arm.TrajectoryPoint](https://python.viam.dev/autoapi/viam/components/arm/index.html#viam.components.arm.Arm.TrajectoryPoint)]]) (required): an asynchronous iterator of lists of TrajectoryPoint. Each list becomes one wire TrajectoryBatch.
 - `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
 - `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
 
 **Returns:**
 
-- (AsyncIterator[[viam.components.arm.Arm.TrajectoryUpdate](https://python.viam.dev/autoapi/viam/components/arm/arm/index.html#viam.components.arm.arm.Arm.TrajectoryUpdate)]): the arm’s updates, yielded as they arrive.
+- (AsyncIterator[[viam.components.arm.Arm.TrajectoryUpdate](https://python.viam.dev/autoapi/viam/components/arm/index.html#viam.components.arm.Arm.TrajectoryUpdate)]): the arm’s updates, yielded as they arrive.
 
 **Example:**
 
@@ -562,7 +562,8 @@ For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_s
 
 ### Get3DModels
 
-Get the 3D models of the arm.
+Get the 3D models of the arm, keyed by name.
+If the arm's model doesn't provide its own 3D models, the response contains the visual meshes from its kinematic model, if it has any.
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -603,10 +604,19 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 
 **Returns:**
 
-- [(map[string]*commonpb.Mesh)](https://pkg.go.dev/go.viam.com/api/common/v1#Mesh)
+- [(map[string]*commonpb.Mesh)](https://pkg.go.dev/go.viam.com/api/common/v1#Mesh): The 3D models of the resource, keyed by link or part name.
 - [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
 
-For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/components/arm#Arm).
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myArm, err := arm.FromProvider(machine, "my_arm")
+
+// Get the arm's 3D models.
+models, err := myArm.Get3DModels(context.Background(), nil)
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/resource#Modeled3D).
 
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
@@ -850,7 +860,7 @@ Get which features the arm supports, such as manual mode and direct Cartesian co
 
 **Returns:**
 
-- ([viam.components.arm.Arm.Properties](https://python.viam.dev/autoapi/viam/components/arm/arm/index.html#viam.components.arm.arm.Arm.Properties)): The arm’s properties; whether it supports software-enabled manual mode
+- ([viam.components.arm.Arm.Properties](https://python.viam.dev/autoapi/viam/components/arm/index.html#viam.components.arm.Arm.Properties)): The arm’s properties; whether it supports software-enabled manual mode
     and whether it supports direct cartesian commands (`move_to_position`).
 
 **Example:**
@@ -1030,6 +1040,8 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/
 
 **Parameters:**
 
+- `includeCollisionMeshes` [bool](https://api.flutter.dev/flutter/dart-core/bool-class.html) (optional)
+- `includeVisualMeshes` [bool](https://api.flutter.dev/flutter/dart-core/bool-class.html) (optional)
 - `extra` [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html)<[String](https://api.flutter.dev/flutter/dart-core/String-class.html), dynamic>? (optional)
 
 **Returns:**
