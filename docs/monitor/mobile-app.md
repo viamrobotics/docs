@@ -9,11 +9,21 @@ capabilities: ["mobile-app"]
 diataxis: overview
 ---
 
-The Viam mobile app lets operators and machine owners check on, operate, and troubleshoot machines from a phone.
+The Viam mobile app lets you check on, operate, and troubleshoot your machines from a phone.
 It uses the same account, organizations, and permissions as the [web app](https://app.viam.com).
 
-The mobile app doesn't edit machine configuration.
-To add or change components, services, or modules, use **CONFIGURE** in the web app.
+This page is for anyone who operates or manages machines with Viam.
+It shows you how to install the app, sign in, and find a machine, then links to a guide for each task you can do in the app.
+To build a mobile app for your own users instead, see [Flutter setup](/build-apps/setup/flutter/).
+
+You can't edit a machine's configuration directly in the mobile app.
+To add or change components, services, or modules, use one of these:
+
+- [The web app](/hardware/configure-hardware/), on the machine's **CONFIGURE** tab
+- [The CLI](/cli/configure-machines/)
+- [The Viam MCP server](/reference/mcp/), from an AI assistant that supports it
+- [The fleet management API](/reference/apis/fleet/), from your own code
+- [The Viam AI assistant](/hardware/ai-assistant/), which can save changes for you, including from [**Ask AI** on your phone](/hardware/ai-assistant/#use-ask-ai-on-your-phone)
 
 ## Get started
 
@@ -46,28 +56,30 @@ You can change permissions later in your phone's settings.
    If you don't have an account, tap **Create account**. If someone invited you to an organization, [accept the invitation](/organization/access/#accept-or-decline-an-invitation) first. If you don't belong to any organization, the app asks you to create one.
 1. Tap the organization name at the top of the screen.
    If you belong to more than one organization, choose one under **Other organizations**.
-1. Tap **Locations**, select the location, then tap the machine name.
-   A green dot next to the name means the machine is online.
+1. Tap **Locations** and select the location.
+   Each machine in the list shows its status: **LIVE**, **OFFLINE**, or **AWAITING SETUP**.
+1. Tap the machine name to open it.
+   If the machine is offline, [check its connection](/monitor/troubleshoot/#machine-shows-as-offline).
 1. To get back to this machine quickly, tap **...** > **Add to favorites**.
-   Favorites appear on the **Favorites** tab and [sync with the web app](/monitor/monitor/#use-the-mobile-app) in version 1.31.0 and later.
+   Favorites appear on the **Favorites** tab and [sync with the web app](/monitor/monitor/#favorite-machines) in version 1.31.0 and later.
 
-If you can't sign in or don't see your machine, see [Can't sign in or find a machine](#cant-sign-in-or-find-a-machine).
+If you can't sign in or don't see your machine, see [Can't sign in or find a machine in the mobile app](#cant-sign-in-or-find-a-machine-in-the-mobile-app).
 
 ## Find your way around a machine
 
 A machine's screen has these tabs:
 
-- **Details** identifies the machine and its main part.
+- **Details** identifies the machine and its main part, and lists the part's modules. To restart a module, tap the refresh icon next to it.
 - **Control** shows live readings and controls for each resource.
 - **Logs** shows events and errors.
 
 The **...** menu at the top of a machine holds machine-level actions such as favorites, **View machine config** (read-only JSON), restart, rename, and delete.
 
-## What you can do
+## What you can do in the mobile app
 
 | Task                                    | Where in the app                           | Guide                                                                                             |
 | --------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Check machine status                    | Machine name and **Details**               | [Monitor machine status](/monitor/monitor/#use-the-mobile-app)                                    |
+| Check machine status                    | Machine name and **Details**               | [Monitor machine status](/monitor/monitor/)                                                       |
 | Watch a camera feed or sensor readings  | **Control** > camera or sensor card        | [Check a live reading](/monitor/default-interface/#check-a-live-reading)                          |
 | Operate a motor, gripper, or arm        | **Control** > resource card                | [Viam mobile app controls](/monitor/default-interface/#viam-mobile-app)                           |
 | Move an arm with your phone or hands    | **Control** > arm card                     | [Teleoperate an arm with your phone](/teleop/phone/)                                              |
@@ -82,15 +94,14 @@ The **...** menu at the top of a machine holds machine-level actions such as fav
 | Open an app hosted by your organization | Organization name > **Apps**               | Opens in your phone's browser. To build your own, see [Build apps](/build-apps/overview/).        |
 | Rename or delete a machine              | **...** > **Rename** or **Delete machine** | [Rename or delete a machine](#rename-or-delete-a-machine)                                         |
 
-## Can't sign in or find a machine
+## Can't sign in or find a machine in the mobile app
 
 | What you see                                      | What to do                                                                                                                                                                                                                                                                                      |
 | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Login method denied**                           | Tap **Back to Login** and use a sign-in method [allowed by the organization](/organization/overview/#restrict-sign-in-methods).                                                                                                                                                                 |
+| A "Login method denied" message                   | Tap **Back to Login** and use a sign-in method [allowed by the organization](/organization/overview/#restrict-sign-in-methods).                                                                                                                                                                 |
 | Forgot your password                              | Tap **Forgot password?**, enter your email, and tap **Send reset link**.                                                                                                                                                                                                                        |
 | Your organization is missing                      | Different sign-in methods can create separate accounts with the same email. Tap your initials > **Log out**, then sign in with the method you used to accept the invitation. If it's still missing, ask an owner to check your [invitation](/organization/access/#manage-access-on-your-phone). |
 | The organization opens but the machine is missing | Ask an owner to check your [access to that location or machine](/organization/rbac/#machines).                                                                                                                                                                                                  |
-| The machine shows as offline                      | [Check its connection](/monitor/troubleshoot/#machine-shows-as-offline).                                                                                                                                                                                                                        |
 
 ## Rename or delete a machine
 

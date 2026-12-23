@@ -151,6 +151,7 @@ If a card is missing, clear the search and resource filters and expand any colla
 A layout can hide a card or omit a resource added later.
 Tap **Reset** in **Layout** to return to the default view.
 To customize your view, drag cards to reorder them, use the eye icon to hide or show cards, then tap **Apply**.
+If a saved layout is selected, first tap **...** next to its name and tap **Remove**.
 
 ### Move an arm from its card
 
@@ -164,4 +165,4 @@ To stop the arm while it's moving, tap **STOP** on its card.
 - In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
 - For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
 
-For tasks outside **Control**, see [machine status and favorites](/monitor/monitor/#use-the-mobile-app), [logs and configuration](/monitor/troubleshoot/#investigate-a-problem-on-your-phone), and [images and datasets](/data/mobile-images/).
+For tasks outside **Control**, see [machine status and favorites](/monitor/monitor/), [logs and configuration](/monitor/troubleshoot/#investigate-a-problem-on-your-phone), and [images and datasets](/data/mobile-images/).

@@ -20,7 +20,7 @@ For common errors and their solutions, see [Common errors](/monitor/common-error
 
 ### Investigate a problem on your phone
 
-If a machine is missing or you see **Login method denied**, [check your account and access](/monitor/mobile-app/#cant-sign-in-or-find-a-machine).
+If a machine is missing or you see **Login method denied**, [check your account and access](/monitor/mobile-app/#cant-sign-in-or-find-a-machine-in-the-mobile-app).
 If the machine is offline, you can still check logs that reached the cloud before it disconnected.
 For newer logs, [check the machine itself](#machine-shows-as-offline).
 

@@ -326,7 +326,7 @@ This prevents false alerts from brief network interruptions.
 
 If no alert arrives, open your phone's notification settings for **Viam Robotics** and enable notifications.
 Confirm that the event occurred, check the trigger's target app and recipients, then repeat the test after the [notification interval](#manage-alert-frequency).
-If the alert opens an access error, [check the allowed sign-in methods and machine permissions](/monitor/mobile-app/#cant-sign-in-or-find-a-machine).
+If the alert opens an access error, [check the allowed sign-in methods and machine permissions](/monitor/mobile-app/#cant-sign-in-or-find-a-machine-in-the-mobile-app).
 
 For notifications in your own app, see [Set up custom push notifications](/monitor/custom-push-notifications/).
 

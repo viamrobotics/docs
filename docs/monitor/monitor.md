@@ -13,6 +13,10 @@ aliases:
 
 Check the status of your machines from the Viam app, the mobile app, or the command line.
 
+Unless noted, the steps on this page are for the web app.
+Each **Mobile app** note says what you can also do on your phone.
+To get started on your phone, [install the mobile app and sign in](/monitor/mobile-app/).
+
 ## Check fleet status
 
 Navigate to the [**FLEET** page](https://app.viam.com/fleet/machines) and click the **machines** tab.
@@ -32,6 +36,9 @@ Choose **None** to show all machines in one table again.
 
 To see how much binary and tabular data your fleet has synced in the last 48 hours, organization owners can open the **Data usage** tab of the billing page. See [Check data usage](/organization/billing/#check-data-usage).
 
+**Mobile app:** tap **Locations** and select a location to see whether each machine is **LIVE**, **OFFLINE**, or **AWAITING SETUP**.
+The mobile app doesn't have a table of all machines, grouping, or data usage.
+
 ### Favorite machines
 
 Set the machines you check most often as favorites so you can find them quickly.
@@ -41,9 +48,11 @@ To turn this on or off, click the star in the table header.
 You can see your favorites from every organization on the **Machine Favorites** tab in your user settings.
 
 Favorites belong to your user account, so other members of your organization can't see them.
-The [Viam mobile app](#use-the-mobile-app) shows the same favorites.
 A machine that is deleted, or that you can no longer access, is hidden from your favorites.
 If you regain access, it reappears.
+
+**Mobile app** (version 1.31.0 or later): open a machine and tap **...** > **Add to favorites** or **Remove from favorites**.
+Your favorites from every organization are on the **Favorites** tab, and changes sync with the web app.
 
 To manage favorites from an AI agent, use the `list_favorite_machines`, `add_favorite_machine`, and `remove_favorite_machine` tools in the [Viam MCP server](/reference/mcp/).
 
@@ -67,6 +76,10 @@ Click the **status** dropdown to see details about each {{< glossary_tooltip ter
   `viam-agent` reports connections every 5 minutes and on any change. If an online part's last report is more than 11 minutes old, the field adds **last reported** with how long ago.
   Parts without a report, such as those running an older `viam-agent` or a non-Linux OS, show **–**.
 
+**Mobile app:** the dot next to the machine's name is green when the machine is online and red when it's offline.
+The **Details** tab shows the main part's operating system, software versions, addresses, and modules, and the machine and part IDs.
+It doesn't show other parts, last online time, or network health.
+
 ## Check resource health
 
 On a machine's **CONFIGURE** page, look for a red exclamation icon on any resource card.
@@ -89,11 +102,17 @@ Once the module fails, its own errors show again, but a resource card keeps hidi
 When an update to a registry module fails while the previous version keeps running, the module card shows a yellow **UPDATE FAILED** pill, the cards show a warning banner, and errors stay visible.
 The sidebar flags the same states on module and resource rows, for example **module failed** or **build failed**.
 
+**Mobile app:** on the **Control** tab, each resource card shows a status, such as **READY** or **UNHEALTHY**.
+If a card shows an error count, tap it to open that resource's logs.
+The mobile app doesn't show the module states in this section.
+
 For more detailed debugging, see [Troubleshoot problems](/monitor/troubleshoot/).
 
 ## Test a machine remotely
 
 On the [**CONTROL** tab](/monitor/default-interface/), you can remotely operate the machine and test each configured resource without writing code.
+
+**Mobile app:** the **Control** tab has cards for many of the same resources. See [Viam mobile app controls](/monitor/default-interface/#viam-mobile-app).
 
 ## Use the command line
 
@@ -124,12 +143,4 @@ To find the machine ID, click the **...** menu on the machine's page and select 
 To receive an email, webhook, or push notification when a machine goes offline, configure a trigger.
 See [Set up alerts](/monitor/alert/).
 
-## Use the mobile app
-
-[Sign in and find your machine](/monitor/mobile-app/#sign-in-and-find-your-machine) in the Viam mobile app.
-Check the status dot next to its name and open **Details** to verify the machine and main part IDs.
-
-In version 1.31.0 and later, tap **...** > **Add to favorites** on the machine.
-Return to **Favorites** to find it across organizations.
-To remove it, open the machine and tap **...** > **Remove from favorites**.
-Either change also updates [your favorites on the web](#favorite-machines).
+**Mobile app:** you can [receive alerts on your phone](/monitor/alert/#receive-alerts-on-your-phone), but you set up the trigger in the web app.

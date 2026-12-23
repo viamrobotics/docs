@@ -10,13 +10,13 @@ diataxis: how-to
 ---
 
 Use the **Data** tab in the [Viam mobile app](/monitor/mobile-app/) to browse JPEG and PNG images stored in the cloud.
-For example, you can collect a photo of a dented can during an inspection and add it to a training dataset before you leave the site.
+For example, you can take a photo during an inspection and add it to a training dataset before you leave the site.
 
 Use an account with permission to upload and tag images and manage datasets, such as an [organization owner](/organization/rbac/).
 
 ## Find an uploaded image
 
-1. [Upload a photo of a dented can](/data/capture-sync/upload-other-data/#upload-images-with-the-mobile-app) and note the organization, location, and machine you used.
+1. [Upload a photo](/data/capture-sync/upload-other-data/#upload-images-with-the-mobile-app) and note the organization, location, and machine you used.
 1. In the same organization, tap **Data** > **Images**.
 1. Tap the filter icon, choose the **Location** and **Machine**, then tap **Apply**.
    Tap the thumbnail to open the photo.
@@ -27,18 +27,18 @@ A **Dataset** or **Tags** filter can hide a new image until you add it to that d
 
 ## Tag the image and add it to a dataset
 
-1. Under **Tags**, enter `dented` in **Add a tag** and tap **+**.
-   The tag describes the whole image. To mark the dent's position, [draw a bounding box](/train/annotate-data/) in the web app.
-1. Under **Datasets**, tap **Choose or create dataset** and enter `can-inspection`.
+1. Under **Tags**, type a label for the image in **Add a tag**, such as `needs-review`, and tap **+**.
+   The tag applies to the whole image. To label an object within the image, [draw a bounding box](/train/annotate-data/) in the web app.
+1. Under **Datasets**, tap **Choose or create dataset** and enter a dataset name.
    Tap the matching binary dataset, or tap **Create new dataset** if there are no matches.
-1. Check that `can-inspection` appears under **Datasets** on the image.
-1. Return to **Images**, clear the filters, then filter by **Dataset** and select `can-inspection`.
+1. Check that the dataset appears under **Datasets** on the image.
+1. Return to **Images**, clear the filters, then filter by **Dataset** and select your dataset.
    Tap **Apply** and confirm the photo appears.
-   To find only dented cans in that dataset, also enter `dented` under **Tags**, press Enter, and tap **Apply**.
+   To show only images in that dataset with your tag, also enter the tag under **Tags**, press Enter, and tap **Apply**.
 
-To remove just this photo from the dataset, open the photo and tap **×** next to `can-inspection`.
+To remove just this photo from the dataset, open the photo and tap **×** next to the dataset's name.
 The photo stays in cloud storage and in any other datasets.
-To remove the tag, tap **×** next to `dented` under **Tags**. This leaves dataset membership unchanged.
+To remove the tag, tap **×** next to it under **Tags**. This leaves dataset membership unchanged.
 
 ## Manage datasets
 

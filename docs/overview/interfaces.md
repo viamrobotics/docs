@@ -44,7 +44,7 @@ Here is what you'll find:
 [Use the Viam mobile app on iOS or Android](/monitor/mobile-app/) to check machine status, watch a live feed, and inspect logs.
 You can also [move an arm with your phone](/teleop/phone/), [organize images](/data/mobile-images/), and [manage organization members](/organization/access/#manage-access-on-your-phone).
 
-To edit a machine's configuration directly, use the web app. The mobile app's configuration viewer is read-only.
+The mobile app's configuration viewer is read-only. To edit a machine's configuration directly, use the web app, the CLI, an SDK, or the MCP server.
 
 ## CLI
 
