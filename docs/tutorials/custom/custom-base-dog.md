@@ -247,7 +247,7 @@ The CLI module generator generates the files for your modular resource.
    - Module name: `base`
    - Language: `Python`
    - Visibility: `Private`
-   - Namespace/Organization ID:
+   - Namespace or Organization ID:
      - Navigate to your organization settings through the menu in upper right corner of the page.
        Find the **Public namespace** (or create one if you haven't already) and copy that string.
        In the example snippets below, the namespace is `viamlabs`.
