@@ -124,7 +124,7 @@ On **Control**, expand a resource card to see its readings and controls.
 | Camera or sensor | Watch the live feed or refresh sensor readings. **Latest Capture** shows the most recent cloud record (version 1.30.0 or later).                                                                                      |
 | Data manager     | Tap **Sync** to [request a sync and check the result](/data/capture-sync/capture-and-sync-data/#verify-sync-on-your-phone) (version 1.30.0 or later).                                                                 |
 | Motor            | Adjust speed and direction from the [motor card](/tutorials/control/control-motor/#option-2-control-from-the-mobile-app).                                                                                             |
-| Gripper          | Open or close the gripper. **Percent open** appears only if the [gripper supports it](/hardware/common-components/add-a-gripper/).                                                                                    |
+| Gripper          | Open or close the gripper. **Percent open** (version 1.33.0 or later) appears only if the [gripper supports it](/hardware/common-components/add-a-gripper/).                                                          |
 | Arm              | [Set joint positions or a pose](#move-an-arm-from-its-card), or [use your phone or hands](/teleop/phone/) to move the arm. Hand control requires version 1.33.0 or later and an iPhone with a TrueDepth front camera. |
 
 For resources that support `DoCommand`, you can [save commands as favorites](/reference/sdks/docommand/#save-commands-as-favorites).

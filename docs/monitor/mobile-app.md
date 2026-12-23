@@ -37,6 +37,8 @@ If you're new to Viam, you can [create both in the app](#sign-in-and-find-your-m
 
 {{% snippet "mobile-app-install.md" %}}
 
+The mobile app steps in these docs match version 1.33.0. If your screens look different, update the app.
+
 The app asks for notifications and, on iOS, local network access when you first sign in.
 It asks for the other permissions when a feature needs them.
 You can change permissions later in your phone's settings.
