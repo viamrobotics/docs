@@ -77,7 +77,7 @@ If the setting doesn't save, check the **LOGS** tab for a configuration error.
 ## Check live detections {#check-live-detections}
 
 1. Roll five dice onto the background.
-1. In the `dice-detector` card, click **Test** and select `camera`.
+1. In the `dice-detector` card, click **Test**, click the **⋮** button in the lower-right corner of the feed, and select `camera` in the **Camera** dropdown.
 
 {{< checkpoint >}}
 The camera feed shows a box around each die, labeled with its value and a confidence score, and the values match the dice.

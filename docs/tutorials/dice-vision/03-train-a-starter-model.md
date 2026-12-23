@@ -53,7 +53,7 @@ They go in a new dataset, `dice-train`, so `dice-starter` stays fully labeled.
 1. On the **DATA** tab, click **DATASETS**, then click **Create dataset**.
 1. Name it `dice-train`, leave **Data type** set to **Binary Data**, and click **Create dataset**.
 1. On the **CONFIGURE** tab, open the **Test** section of the `camera` card.
-1. Roll, click **Add to dataset**, select `dice-train`, and confirm.
+1. Roll, click the **⋮** button in the lower-right corner of the feed, click **Add to dataset**, select `dice-train`, and confirm.
 1. Repeat until you've added about 70 images.
 
 Vary the rolls as you did in [Phase 1](/tutorials/dice-vision/capture-a-starter-set/): one to five dice, different positions, some touching.

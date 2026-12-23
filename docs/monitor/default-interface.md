@@ -33,7 +33,7 @@ Each configured component and service appears as a card. What you can do depends
 | Camera             | View live feed, capture frames                                                                                                              |
 | Encoder            | Read position and ticks                                                                                                                     |
 | Gantry             | Move axes, read positions                                                                                                                   |
-| Gripper            | Open, close, stop                                                                                                                           |
+| Gripper            | Open, close, stop, and set the percent open on grippers that support it                                                                     |
 | Input controller   | View button and axis states                                                                                                                 |
 | Motor              | Set power, set RPM, go to position, read position                                                                                           |
 | Movement sensor    | Read position, orientation, compass heading, angular and linear velocity, linear acceleration, and accuracy (whichever the sensor supports) |
@@ -42,6 +42,7 @@ Each configured component and service appears as a card. What you can do depends
 | Servo              | Set angle, read current angle                                                                                                               |
 | Switch             | Toggle position                                                                                                                             |
 | Generic component  | Send custom commands (DoCommand)                                                                                                            |
+| Chat model service | Chat with a model, list the available models, load and unload LoRA adapters                                                                 |
 | Discovery service  | View discovery results                                                                                                                      |
 | ML model service   | Run inference                                                                                                                               |
 | Navigation service | Send custom commands (DoCommand), get status                                                                                                |
@@ -54,8 +55,9 @@ The section starts with a link, **Use the 3D scene to visualize and preview move
 Below it, the section moves the component with the [motion service](/reference/apis/services/motion/)'s `Move`:
 
 - **Motion service**: the motion service to use. This selector appears only when the machine has more than one, counting the default `builtin` service. It defaults to a motion service you configured rather than `builtin`.
-- **Destination frame**: the reference frame the destination pose is expressed in. The default is `world`.
-- **Destination pose**: the target pose, with translations in millimeters. It starts as the component's current pose in the destination frame. Under **Quick set**, **Zero** sets it to the zero pose without moving anything.
+- **Component**: the frame to move. It starts on the component whose card you opened.
+- **Destination frame**: the reference frame the destination pose is expressed in. The default is `world`, and choosing another component sets it back to `world`.
+- **Destination pose**: the target pose, with translations in millimeters. It starts as the component's current pose in the destination frame.
 - **World state** and **Constraints**: optional JSON that the section passes to `Move`.
 
 Click **Execute** to call `Move` with these values.
