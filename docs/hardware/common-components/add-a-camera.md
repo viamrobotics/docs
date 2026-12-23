@@ -174,6 +174,10 @@ Its controls work only while the machine part is online.
 
 You should see a live feed from the camera.
 
+The panel in the Test section shows what the camera returns from `GetImages`, the same call your code makes.
+The menu sets how often the panel calls `GetImages` and enables other view options for the feed.
+None of these controls change the camera's configuration.
+
 ## Try it
 
 Capture an image from your camera programmatically.
