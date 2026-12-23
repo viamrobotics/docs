@@ -19,6 +19,11 @@ component_description: "Use pipelines for applying transformations to an input i
 Use the `transform` model to apply transformations to input source images.
 The transformations are applied in the order they are written in the `pipeline`.
 
+{{< alert title="Not available on Windows" color="note" >}}
+The Windows build of `viam-server` doesn't include the `transform` camera model.
+A configuration that uses it on a Windows machine fails because the model isn't registered.
+{{< /alert >}}
+
 ## Configuration
 
 ```json {class="line-numbers linkable-line-numbers"}
