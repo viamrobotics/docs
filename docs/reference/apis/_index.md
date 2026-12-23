@@ -112,4 +112,5 @@ See every service API and its methods at a glance in one compact grid.
 {{% card link="/reference/apis/services/base-rc/" customTitle="Base Remote Control service API" noimage="True" %}}
 {{% card link="/reference/apis/services/discovery/" customTitle="Discovery service API" noimage="True" %}}
 {{% card link="/reference/apis/services/world-state-store/" customTitle="World state store service API" noimage="True" %}}
+{{% card link="/reference/apis/services/chat-model/" customTitle="Chat model service API" noimage="True" %}}
 {{< /cards >}}

@@ -24,30 +24,30 @@ Navigate to your machine's page in the Viam app and click the **CONTROL** tab.
 
 Each configured component and service appears as a card. What you can do depends on the resource type:
 
-| Resource type      | What you can do                                          |
-| ------------------ | -------------------------------------------------------- |
-| Arm                | Move joints, set joint positions, read current positions |
-| Base               | Drive with an arrow pad, set speed with a power slider   |
-| Board              | Read and write GPIO pins, ADC/DAC values                 |
-| Button             | View button state, simulate press                        |
-| Camera             | View live feed, capture frames                           |
-| Encoder            | Read position and ticks                                  |
-| Gantry             | Move axes, read positions                                |
-| Gripper            | Open, close, stop                                        |
-| Input controller   | View button and axis states                              |
-| Motor              | Set power, set RPM, go to position, read position        |
-| Movement sensor    | Read position, orientation, velocity                     |
-| Power sensor       | Read voltage, current, power, battery percent            |
-| Sensor             | Read current values                                      |
-| Servo              | Set angle, read current angle                            |
-| Switch             | Toggle position                                          |
-| Generic component  | Send custom commands (DoCommand)                         |
-| Discovery service  | View discovery results                                   |
-| ML model service   | Run inference                                            |
-| Navigation service | Send custom commands (DoCommand), get status             |
-| SLAM service       | View map and pose                                        |
-| Vision service     | Run detections and classifications on camera feeds       |
-| Generic service    | Send custom commands (DoCommand)                         |
+| Resource type      | What you can do                                                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Arm                | Move joints, set joint positions, read current positions                                                                                    |
+| Base               | Drive with an arrow pad, set speed with a power slider                                                                                      |
+| Board              | Read and write GPIO pins, ADC/DAC values                                                                                                    |
+| Button             | View button state, simulate press                                                                                                           |
+| Camera             | View live feed, capture frames                                                                                                              |
+| Encoder            | Read position and ticks                                                                                                                     |
+| Gantry             | Move axes, read positions                                                                                                                   |
+| Gripper            | Open, close, stop                                                                                                                           |
+| Input controller   | View button and axis states                                                                                                                 |
+| Motor              | Set power, set RPM, go to position, read position                                                                                           |
+| Movement sensor    | Read position, orientation, compass heading, angular and linear velocity, linear acceleration, and accuracy (whichever the sensor supports) |
+| Power sensor       | Read voltage, current, power, battery percent                                                                                               |
+| Sensor             | Read current values                                                                                                                         |
+| Servo              | Set angle, read current angle                                                                                                               |
+| Switch             | Toggle position                                                                                                                             |
+| Generic component  | Send custom commands (DoCommand)                                                                                                            |
+| Discovery service  | View discovery results                                                                                                                      |
+| ML model service   | Run inference                                                                                                                               |
+| Navigation service | Send custom commands (DoCommand), get status                                                                                                |
+| SLAM service       | View map and pose                                                                                                                           |
+| Vision service     | Run detections and classifications on camera feeds                                                                                          |
+| Generic service    | Send custom commands (DoCommand)                                                                                                            |
 
 A card also has a **Move** section when its component's frame can be moved by the motion service: the component has joints, or it is attached to a frame that does, such as a gripper or camera mounted on an arm.
 The section starts with a link, **Use the 3D scene to visualize and preview movement before executing**, that opens the [3D scene](/visualization/3d-scene/) with the component selected.

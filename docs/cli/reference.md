@@ -1024,6 +1024,9 @@ viam kinematics convert --input-file=urdf/arm.urdf --output-file=arm.json --pack
 
 # convert an SVA file and keep 20% of the triangles in each collision mesh
 viam kinematics convert --input-file=arm_sva.json --output-file=arm.json --decimate=0.2
+
+# convert a URDF and take the model's pose at its tool center point link
+viam kinematics convert --input-file=arm.urdf --output-file=arm.json --output-frame=tcp_link
 ```
 
 ### `kinematics convert`
@@ -1036,12 +1039,15 @@ Convert a URDF, SVA, or DH file to a kinematic model file.
 | `--input-file` | Path to the file to convert: a `.urdf` file, or a `.json` file holding SVA, DH, or a kinematic model. | **Required** |
 | `--output-file` | Path where the kinematic model file will be written. Must end in `.json`. | **Required** |
 | `--package-root` | Directory that `package://` mesh paths resolve under, for a URDF that is not at its package root. URDF input only: the command fails if you pass it with a `.json` input file. | Optional |
+| `--output-frame` | Link or joint of a URDF that the model's pose is taken at, such as a tool center point, in place of its end effector or, for a URDF that branches, the link its branches share. A joint's frame is its child link's. URDF input only: the command fails with `--output-frame applies to a URDF, <file> is not one` for a `.json` input file. Requires CLI v1.20.0 or later. | Optional |
 | `--decimate` | Fraction of triangles to keep in each collision mesh, greater than `0` and at most `1`. Each collision mesh, including joint geometry, that has more triangles than the target is replaced with a simplified PLY mesh that encloses the original and keeps at most that fraction of its triangles, with a minimum of 12. Visual meshes are not changed. Default: `1` (no decimation). | Optional |
 
 The command writes the model's meshes under `meshes/<name>/collision/` and `meshes/<name>/visual/` next to the output file, where `<name>` is the output file name without `.json` (`--output-file=arm.json` writes `meshes/arm/collision/` and `meshes/arm/visual/`). The output file refers to them by relative path, so load it from disk with that directory beside it.
 It then reads the output file back and fails if its forward kinematics don't match the input file's.
 It warns when the model carries more than 8 MiB of mesh data, since every `GetKinematics` response for the model includes its meshes.
 For a URDF, collision meshes must be STL or PLY files, and visual DAE meshes and visual cylinders are left out of the output with a warning.
+From CLI v1.20.0, the command also converts a URDF whose tree branches, such as a two-finger gripper.
+Without `--output-frame`, the model's pose is taken at the link the branches share, and the command warns `<file> branches, so the model's pose is taken at <link>, the link its branches share; pass --output-frame to take it elsewhere`.
 
 ## `locations`
 
@@ -1348,7 +1354,7 @@ viam machines part list --machine=123
 Retrieve machine status for a specified machine part.
 
 ```sh {class="command-line" data-prompt="$"}
-viam machines part status --machine=<machine id>
+viam machines part status --part=<part id>
 ```
 
 <!-- prettier-ignore -->
@@ -1545,7 +1551,7 @@ The alias is `viz`.
 
 The CLI finds the app through `--app-path`, then the `VIAM_VISUALIZER_PATH` environment variable, then its own cache in <file>~/.viam/visualizer/</file>.
 If the cache is empty, the first run downloads the latest release from GitHub and checks it against the release's checksums.
-The command stays in the foreground while the app is open; <kbd>Ctrl+C</kbd> closes the app.
+The command stays in the foreground while the app is open; `Ctrl+C` closes the app.
 There is no build for Linux or Windows on arm64.
 
 ```sh {class="command-line" data-prompt="$"}

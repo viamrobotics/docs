@@ -50,6 +50,23 @@ Hosted Viam Applications create access tokens through the Viam OAuth flow when a
 
 Access tokens are useful when the same app shows different data to different users, and they are the only credential type you use in a hosted Viam Application.
 
+### Short-lived access tokens
+
+An access token expires. If your app keeps a `ViamClient` open longer than its token lasts, pass an access token provider instead of a fixed token (TypeScript SDK v0.80.0 and later). The client calls `getAccessToken` before every request, so the token your app refreshes is the one each request sends:
+
+```typescript
+const client = await VIAM.createViamClient({
+  credentials: {
+    type: "access-token-provider",
+    getAccessToken: async () => getCurrentToken(),
+  },
+});
+```
+
+`getAccessToken` runs on every request, and concurrent requests call it at the same time. Return a cached token and refresh it only when it is near expiry, sharing one pending refresh among concurrent callers. It must always resolve or throw: a request with no timeout waits on it indefinitely.
+
+`createRobotClient`, and so `ViamClient.connectToMachine`, accepts the same provider. It asks for a token on every dial and reconnect, so return tokens for one user; to switch users, connect again. To stop a robot client from reconnecting when there is no valid session, throw `new ConnectError(message, Code.Unauthenticated)`. Any other error counts as temporary, and the client keeps reconnecting.
+
 ### Sign in users of your own mobile app
 
 For the Viam Robotics app, follow [Sign in and find your machine](/monitor/mobile-app/#sign-in-and-find-your-machine).
@@ -97,4 +114,6 @@ For apps on Viam Applications, you do not store credentials; Viam injects them t
 
 ## Robot secrets
 
-Robot secrets are a legacy credential type from earlier versions of Viam. They still work for backward compatibility. Use API keys instead in new apps.
+Robot secrets are a legacy credential type from earlier versions of Viam. They still work for backward compatibility. Use [API keys](#api-keys) instead in new apps.
+
+A machine part secret, the `cloud.secret` value in a machine's `/etc/viam.json` file, gives the same access as an owner of that one machine. It does not give access to other machines in the same location: calls for another machine's configuration, logs, data, API keys, or secrets are denied. To reach several machines from one app, use a [location or organization API key](/organization/api-keys/).

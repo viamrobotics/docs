@@ -33,6 +33,8 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/s
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
+To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
+
 **Parameters:**
 
 - `extra` ({}) (optional): Extra arguments to pass to the sync request.

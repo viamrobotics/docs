@@ -50,6 +50,8 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/c
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
+To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
+
 **Parameters:**
 
 - `audioData` (Uint8Array) (required): The audio data to play.

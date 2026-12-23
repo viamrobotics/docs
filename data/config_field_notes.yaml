@@ -148,6 +148,7 @@ blocks:
     - title: Viam-managed and legacy remote fields
       fields:
       - managed_by
+      - forward_caller
       - secret
   jobs:
     title: Jobs
@@ -287,6 +288,10 @@ fields:
     meaning: Another part to follow instead of a sensor, given as an object with that part's `address`
       and `auth`, in the same form as a remote.
     link: fleet/manage-versions.md#follow-another-parts-maintenance-window
+  maintenance.disabled:
+    meaning: When `true`, the window stays in the saved config but the Viam app leaves `maintenance` out of
+      the config the machine receives, so `viam-server` applies config updates without waiting for a window.
+    link: fleet/manage-versions.md#maintenance-windows
   cloud.id:
     meaning: ID of this machine part.
     status: cloud
@@ -517,6 +522,11 @@ fields:
     meaning: Service settings, such as data capture, for resources on the remote; each entry has a `type`
       such as `data_manager` and `attributes`.
     link: data/reference.md#data-capture-method-attributes
+  remotes[].forward_caller:
+    meaning: Set by the Viam app on each config fetch when this machine's API key has only the **Member** role
+      on the remote; the machine then passes along the original caller with calls it forwards there.
+    link: organization/fine-grained-permissions.md#machines-with-remotes
+    status: cloud
   remotes[].secret:
     meaning: Older form of remote authentication, a location secret that `viam-server` uses as the remote's
       credentials in place of `auth`.

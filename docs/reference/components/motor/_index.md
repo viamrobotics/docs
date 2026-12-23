@@ -13,6 +13,9 @@ icon: true
 images: ["/icons/components/motor.svg"]
 aliases:
   - "/components/motor/"
+  - "/reference/components/motor/dmc4000/"
+  - "/components/motor/dmc4000/"
+  - "/operate/reference/components/motor/dmc4000/"
 ---
 
 This section documents the configuration attributes for each built-in motor model.
@@ -28,11 +31,12 @@ The following motor models ship with `viam-server`:
 
 | Model                             | Description                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------- |
-| [`dmc4000`](dmc4000/)             | Stepper motor driven by a DMC-40x0 series motion controller.                  |
 | [`encoded-motor`](encoded-motor/) | Standard brushed or brushless DC motor with an encoder.                       |
 | [`fake`](fake/)                   | A model for testing, with no physical hardware.                               |
 | [`gpio`](gpio/)                   | Supports standard brushed or brushless DC motors.                             |
 | [`gpiostepper`](gpiostepper/)     | Supports stepper motors driven by basic GPIO-controlled stepper driver chips. |
+
+DMC-40x0 series motion controllers are no longer supported by a built-in model.
 
 ## Micro-RDK models
 

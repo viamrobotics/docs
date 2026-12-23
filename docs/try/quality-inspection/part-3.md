@@ -120,15 +120,15 @@ viam module generate
 
 Enter these values when prompted:
 
-| Prompt                 | Value                      |
-| ---------------------- | -------------------------- |
-| Module name            | `inspection-module`        |
-| Language               | `Go`                       |
-| Visibility             | `Private`                  |
-| Namespace/Organization | _Select your organization_ |
-| Resource type          | `Generic Service`          |
-| Model name             | `inspector`                |
-| Register module        | `Yes`                      |
+| Prompt                       | Value                                          |
+| ---------------------------- | ---------------------------------------------- |
+| Module name                  | `inspection-module`                            |
+| Language                     | `Go`                                           |
+| Visibility                   | `Private`                                      |
+| Namespace or Organization ID | _Your public namespace from the previous step_ |
+| Resource type                | `Generic Service`                              |
+| Model name                   | `inspector`                                    |
+| Register module              | `Yes`                                          |
 
 **Why Generic Service?** Viam has built-in APIs for hardware (camera, motor, arm). When your logic doesn't fit those categories, Generic Service provides a flexible `DoCommand` interface—ideal for application-specific logic like inspection.
 

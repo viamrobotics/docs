@@ -23,7 +23,7 @@ sdks_supported = ["go", "python", "flutter", "typescript"]
 ## at runtime if desired:
 components = ["arm", "base", "board", "button", "camera", "encoder", "gantry", "generic_component", "gripper",
               "input_controller", "motor", "movement_sensor", "pose_tracker", "power_sensor", "sensor", "servo", "switch", "audio_in", "audio_out"]
-services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "slam", "vision", "world_state_store"]
+services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "navigation", "slam", "vision", "world_state_store", "chat_model"]
 app_apis = ["app", "billing", "data", "dataset", "data_sync", "mltraining"]
 robot_apis = ["robot"]
 
@@ -284,6 +284,11 @@ proto_map = {
         "name": "MotionServiceClient",
         "methods": []
     },
+    "navigation": {
+        "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/navigation/v1/navigation_grpc.pb.go",
+        "name": "NavigationServiceClient",
+        "methods": []
+    },
     "slam": {
         "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/slam/v1/slam_grpc.pb.go",
         "name": "SLAMServiceClient",
@@ -337,6 +342,11 @@ proto_map = {
     "world_state_store": {
         "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/worldstatestore/v1/world_state_store_grpc.pb.go",
         "name": "WorldStateStoreServiceClient",
+        "methods": []
+    },
+    "chat_model": {
+        "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/chatmodel/v1/chatmodel_grpc.pb.go",
+        "name": "ChatModelServiceClient",
         "methods": []
     }
 }
@@ -688,6 +698,8 @@ def format_method_usage(parsed_usage_string, go_method_name, resource, path_to_m
             return_string += f"- [({param_type})]({param_type_link}): The command response."
         elif go_method_name == "Geometries" and param_type == "[]spatialmath.Geometry":
             return_string += f"- [({param_type})]({param_type_link}): The geometries associated with this resource, in any order."
+        elif go_method_name == "Get3DModels" and param_type == "map[string]*commonpb.Mesh":
+            return_string += f"- [({param_type})]({param_type_link}): The 3D models of the resource, keyed by link or part name."
         elif go_method_name == "Kinematics" and param_type == "referenceframe.Model":
             return_string += f"- [({param_type})]({param_type_link}): The kinematics model of the resource."
         elif go_method_name == "IsMoving" and param_type == "bool":
@@ -898,6 +910,7 @@ def write_markdown(type, names, methods):
         ## knowing when we are at the top of the include file, or whether to double newline
         ## between protos:
         is_first_method_in_this_resource = True
+        typescript_node_note_written = False
 
         ## Determine where to write output for this resource:
         full_path_to_resource_file = os.path.join(path_to_generated, resource + '.md')
@@ -1010,7 +1023,7 @@ def write_markdown(type, names, methods):
                             ## Replace underscores, and convert generic_component to just generic:
                             resource_adjusted = resource.replace('generic_component', 'generic').replace('_','-')
                             proto_anchor_link = '/reference/apis/components/' + resource_adjusted + '/#' + proto_link
-                        elif type == 'service' and resource in ['base_remote_control', 'motion', 'slam', 'vision']:
+                        elif type == 'service' and resource in ['base_remote_control', 'motion', 'navigation', 'slam', 'vision']:
                             proto_anchor_link = '/reference/apis/services/' + resource.replace('base_remote_control', 'base-rc') + '/#' + proto_link
                         elif type == 'service' and resource == 'data_manager':
                             proto_anchor_link = '/reference/apis/services/data/#' + proto_link
@@ -1026,6 +1039,8 @@ def write_markdown(type, names, methods):
                             proto_anchor_link = '/reference/apis/services/ml/#' + proto_link
                         elif type == 'service' and resource == 'world_state_store':
                             proto_anchor_link = '/reference/apis/services/world-state-store/#' + proto_link
+                        elif type == 'service' and resource == 'chat_model':
+                            proto_anchor_link = '/reference/apis/services/chat-model/#' + proto_link
                         elif type == 'app' and resource == 'app':
                             proto_anchor_link = '/reference/apis/fleet/#' + proto_link
                         elif type == 'app' and resource in ["billing", "mltraining"]:
@@ -1317,6 +1332,13 @@ def write_markdown(type, names, methods):
 
                         if typescript_method_name and "typescript" in sdks:
                             output_file.write('{{% tab name="TypeScript" %}}\n\n')
+                            ## Once per resource file, point Node.js users to the setup page. Node has no
+                            ## built-in WebRTC, and agents that skip the setup page lose many turns to it.
+                            ## Only machine APIs: the app client (type 'app') dials app.viam.com over gRPC
+                            ## and needs no WebRTC.
+                            if type in ['component', 'service', 'robot'] and not typescript_node_note_written:
+                                output_file.write("To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).\n\n")
+                                typescript_node_note_written = True
 
                             ## Assemble possible method override filepaths. Provide a file at one or both of these locations to
                             ## inject additional MD content either before or after the auto-generated method content:

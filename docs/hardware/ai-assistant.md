@@ -100,6 +100,9 @@ component does before you add it.
 
 The assistant saves the change and says in the panel what it saved.
 
+To see each API call the assistant made, expand its list of steps. Each step
+links to that API's reference.
+
 ### Check or undo what it saved
 
 Check the new or changed resource in the Builder, including its model, name, and
@@ -200,7 +203,10 @@ command's exit code.
 
 The assistant uses commands for the machine's operating system (Linux, macOS,
 or Windows PowerShell). Shell commands are available only on machine pages, not
-on fragment pages.
+on fragment pages. Each command runs through the shell service of the machine
+part itself, never through a remote's shell service, even one with the same
+name. A part running `viam-server` older than v0.56 needs an update before the
+assistant can run commands on it.
 
 If the machine has no shell service, the assistant adds the
 [`ViamShellDanger` fragment](https://app.viam.com/fragment/b511adfa-80ab-4a70-9bd5-fbb14696b17e/json)

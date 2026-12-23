@@ -28,6 +28,13 @@ Three signals tell you what the scene is receiving before you change anything:
 - **Logs.** The scene logs the fetches that fail: frames, poses, point clouds, and world
   state store reads. A badge shows the error count; open the **Logs** panel to read them.
 
+## The tab shows 3D scene unavailable
+
+The 3D scene draws with WebGPU, or with WebGL 2 when WebGPU isn't available. If the
+browser can start neither, the **3D SCENE** tab shows **3D scene unavailable** instead of
+the scene. Turn on hardware acceleration in your browser's settings, or open the tab in
+another browser.
+
 ## A frame or geometry is in the wrong place
 
 Frames and configured geometry come from the machine configuration, so a misplaced one

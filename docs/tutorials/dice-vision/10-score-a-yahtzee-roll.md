@@ -30,7 +30,7 @@ An inline module is one you write in a code editor in the Viam app.
 When you save, Viam stores your code and deploys it to your machine, so you don't need a terminal, a local Python install or an API key.
 
 Your module is a generic service: a service with no fixed set of methods of its own.
-You run it by sending it a command, a small piece of JSON such as `{"score": {}}`, from the **Test** section of its card.
+You run it by sending it a command, a small piece of JSON such as `{"score": {}}`, from the **DoCommand** section of its card.
 Its `do_command` method reads the command and decides what to do.
 
 The module doesn't connect to the machine; it's already part of it.
@@ -191,7 +191,7 @@ A Python error with a line number usually means part of the code was pasted in t
 ## Score a roll {#score-a-roll}
 
 1. Roll five dice onto the background, and move any other dice out of the camera's view.
-1. In the `yahtzee-scorer` card, open the **Test** section and expand **DoCommand**.
+1. In the `yahtzee-scorer` card, expand the **DoCommand** section.
 1. Enter `{"read": {}}` and click **Execute**.
 1. Check that the five values match the dice.
 1. Enter `{"score": {}}` and click **Execute**.

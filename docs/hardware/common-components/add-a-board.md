@@ -77,36 +77,54 @@ Confirm it shows as **Live** in the upper left.
 For most single-board computers, the board works with **no additional
 configuration**. The model auto-detects available pins.
 
-If you need analog readers or digital interrupts, add them in the attributes:
-
-**Analog readers:**
-
-```json
-{
-  "analogs": [
-    {
-      "name": "my-analog",
-      "pin": "32",
-      "spi_bus": "main",
-      "chip_select": "0",
-      "channel": 0
-    }
-  ]
-}
-```
+If you need analog readers or digital interrupts, add them in the board's attributes.
+Attribute names differ between board models, so check your model's documentation in the [registry](https://app.viam.com/registry).
+The following examples are for the `viam:raspberry-pi` models.
 
 **Digital interrupts:**
 
+Raspberry Pi models configure interrupts in `pins`, with `"type": "interrupt"`:
+
 ```json
 {
-  "digital_interrupts": [
+  "pins": [
     {
       "name": "my-interrupt",
-      "pin": "37"
+      "pin": "37",
+      "type": "interrupt"
     }
   ]
 }
 ```
+
+**Analog readers:**
+
+Raspberry Pis don't have a built-in analog-to-digital converter (ADC).
+To read analog values, wire an MCP3008 ADC to the Pi's SPI pins, then configure each ADC channel you use:
+
+```json
+{
+  "board_settings": {
+    "enable_spi": true
+  },
+  "analogs": [
+    {
+      "name": "my-analog",
+      "channel": "0",
+      "spi_bus": "0",
+      "chip_select": "0"
+    }
+  ]
+}
+```
+
+- `channel`: the input channel on the ADC that the analog signal is wired to, as a string.
+- `spi_bus`: the number of the SPI bus that connects the ADC to the Pi.
+- `chip_select`: the chip select line the ADC is wired to: `"0"` (physical pin 24) or `"1"` (physical pin 26).
+- `board_settings.enable_spi`: turns on the Pi's SPI interface, which is off by default.
+  If SPI isn't already on, the module enables it and reboots the Pi.
+
+The Raspberry Pi 5 model (`viam:raspberry-pi:rpi5`) doesn't support analog readers.
 
 ### 4. Save the configuration
 
