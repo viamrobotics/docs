@@ -151,6 +151,34 @@ The frozen frame stays at its start configuration for the whole plan:
 
 Frozen frame constraints work only with `armplanning`. The motion service API has no field for them, so a motion service `Move` call sent through a client returns an error if its constraints include one.
 
+### Keep two frames at a fixed pose to each other
+
+When two arms carry one object, such as a board held at both ends, each arm can move but neither can move relative to the other.
+A relative pose constraint keeps frame B at a fixed pose in frame A for the whole move (RDK v1.21.0 and later).
+`Offset` is frame B's pose in frame A:
+
+```go
+// Keep right-arm's end 500 mm along left-arm's x axis for the whole move.
+constraints := &motionplan.Constraints{
+    RelativePoseConstraint: []motionplan.RelativePoseConstraint{{
+        FrameA:                   "left-arm",
+        FrameB:                   "right-arm",
+        Offset:                   spatialmath.NewPoseFromPoint(r3.Vector{X: 500}),
+        PositionToleranceMM:      2,
+        OrientationToleranceDegs: 2,
+    }},
+}
+```
+
+Pass `constraints` in the `PlanRequest` as in the frozen frame example. The planner checks the constraint at every step of the trajectory:
+
+- `Offset` is required, and both tolerances must be greater than zero. Otherwise `PlanMotion` returns an error before it plans.
+- The start state must include a configuration for both frames.
+- The start state must already hold frame B within tolerance of the offset. Otherwise `PlanMotion` returns an error that begins `start state: relative pose constraint violated`.
+- Each goal still needs a pose for both frames.
+
+Relative pose constraints work only with `armplanning`. A motion service `Move` call sent through a client returns `relative_pose_constraints are only supported by armplanning and cannot be sent over the motion service API` if its constraints include one.
+
 ## Read the plan
 
 If `PlanMotion` returns without an error, the goal is feasible from the start
