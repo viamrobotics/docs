@@ -11,6 +11,14 @@ date: "2025-03-07"
 aliases:
   - /operate/reference/components/gantry/
   - /hardware-components/add-a-gantry/
+  - /operate/reference/components/gantry/single-axis/
+  - /operate/reference/components/gantry/multi-axis/
+  - /components/gantry/oneaxis/
+  - /components/gantry/multiaxis/
+  - /components/gantry/single-axis/
+  - /components/gantry/multi-axis/
+  - /reference/components/gantry/single-axis/
+  - /reference/components/gantry/multi-axis/
 ---
 
 Add a gantry to your machine's configuration so you can control linear positioning along one or more axes from the Viam app and from code.
@@ -26,20 +34,18 @@ provides:
 - **Axis lengths**: query the travel range of each axis.
 - **Homing**: run a homing sequence to establish a reference position.
 
-Viam includes two built-in gantry models:
+The [`viam:generic-gantry`](https://app.viam.com/module/viam/generic-gantry) module provides two gantry models:
 
-| Model         | What it does                                                      |
-| ------------- | ----------------------------------------------------------------- |
-| `single-axis` | Controls one linear rail driven by a motor.                       |
-| `multi-axis`  | Composes multiple single-axis gantries into a coordinated system. |
+| Model                             | What it does                                                      |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `viam:generic-gantry:single-axis` | Controls one linear rail driven by a motor.                       |
+| `viam:generic-gantry:multi-axis`  | Composes multiple single-axis gantries into a coordinated system. |
 
-The `fake` built-in model is useful for testing without hardware. Search for `gantry` in the [Viam registry](https://app.viam.com/registry) to see available models.
+The built-in `fake` model is useful for testing without hardware.
 
 ### Built-in models
 
-- [`fake`](/reference/components/gantry/fake/) — A model used for testing, with no physical hardware.
-- [`multi-axis`](/reference/components/gantry/multi-axis/) — Supports a gantry with multiple linear rails. Composed of multiple single-axis gantries.
-- [`single-axis`](/reference/components/gantry/single-axis/) — Supports a gantry with a singular linear rail.
+- [`fake`](/reference/components/gantry/fake/): A model used for testing, with no physical hardware.
 
 ### Registry modules
 
@@ -56,7 +62,7 @@ For gantries not covered above, search for `gantry` in the [Viam registry](https
 ### 1. Prerequisites
 
 - Your machine is online in the Viam app.
-- For the `single-axis` model: a [motor](/hardware/common-components/add-a-motor/)
+- For the `viam:generic-gantry:single-axis` model: a [motor](/hardware/common-components/add-a-motor/)
   is configured and tested.
 - You know the travel length of your axis in millimeters and the distance per
   motor revolution.
@@ -67,9 +73,10 @@ For gantries not covered above, search for `gantry` in the [Viam registry](https
 2. Select **Blocks**.
 3. Search for the gantry model that matches your setup:
    - For a single linear rail driven by a motor, search for
-     **single-axis**.
+     **generic-gantry** and select **viam:generic-gantry:single-axis**.
    - For a multi-axis system composed of multiple single-axis gantries,
-     search for **multi-axis**.
+     search for **generic-gantry** and select
+     **viam:generic-gantry:multi-axis**.
 4. Name your gantry (for example, `my-gantry`) and click **Add to machine**.
 
 ### 3. Configure gantry attributes
@@ -84,18 +91,20 @@ For gantries not covered above, search for `gantry` in the [Viam registry](https
 }
 ```
 
-| Attribute           | Type   | Required | Description                                                                   |
-| ------------------- | ------ | -------- | ----------------------------------------------------------------------------- |
-| `motor`             | string | Yes      | Name of the motor that drives this axis.                                      |
-| `length_mm`         | int    | Yes      | Total travel length of the axis in mm.                                        |
-| `mm_per_rev`        | int    | Yes      | Distance traveled per motor revolution in mm (for example, lead screw pitch). |
-| `board`             | string | No       | Board with limit switches, if using them.                                     |
-| `limit_pins`        | object | No       | Pin names for limit switches at each end of travel.                           |
-| `gantry_mm_per_sec` | int    | No       | Default speed in mm/s. Defaults to 100.                                       |
+| Attribute                | Type            | Required | Description                                                                                         |
+| ------------------------ | --------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| `motor`                  | string          | Yes      | Name of the motor that drives this axis.                                                            |
+| `length_mm`              | float           | Yes      | Total travel length of the axis in mm.                                                              |
+| `mm_per_rev`             | float           | Yes      | Distance traveled per motor revolution in mm (for example, lead screw pitch).                       |
+| `board`                  | string          | No       | Board with limit switches. Required if you set `limit_pins`.                                        |
+| `limit_pins`             | list of strings | No       | Pin names for zero, one, or two limit switches. Requires `board`.                                   |
+| `limit_pin_enabled_high` | bool            | No       | `true` if the switches read high when triggered. Required if you set `limit_pins`.                  |
+| `gantry_mm_per_sec`      | float           | No       | Default speed in mm/s when a move command doesn't specify one. If unset, the motor runs at 100 RPM. |
+| `kinematics_file`        | string          | No       | Path to a kinematics JSON file for motion planning.                                                 |
 
 **Multi-axis gantry:**
 
-First configure each axis as a separate `single-axis` gantry, then compose
+First configure each axis as a separate `viam:generic-gantry:single-axis` gantry, then compose
 them:
 
 ```json
@@ -105,10 +114,10 @@ them:
 }
 ```
 
-| Attribute             | Type            | Required | Description                                                     |
-| --------------------- | --------------- | -------- | --------------------------------------------------------------- |
-| `subaxes_list`        | list of strings | Yes      | Names of the single-axis gantry components.                     |
-| `move_simultaneously` | bool            | No       | Whether to move all axes at the same time. Defaults to `false`. |
+| Attribute             | Type            | Required | Description                                                                                                  |
+| --------------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
+| `subaxes_list`        | list of strings | Yes      | Names of the single-axis gantry components, in axis order. Positions and lengths are returned in this order. |
+| `move_simultaneously` | bool            | No       | Whether to move all axes at the same time. Defaults to `false`.                                              |
 
 ### 4. Save and test
 

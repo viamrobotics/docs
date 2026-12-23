@@ -577,7 +577,7 @@ Then [set its start pose](#set-an-arms-start-pose) so it starts clear of the sce
 
 Instead of adding each table and fixture to MuJoCo one at a time, you can export the cell from a machine's **3D SCENE** tab and load it as one scene file.
 The export holds everything the tab draws, including obstacles you laid out in [Build mode](/visualization/3d-scene/build-mode/).
-Viam visualization's toolbar has the same export; see [Export a scene for simulation](/visualization/viam-visualization/#export-a-scene-for-simulation) for what it includes.
+Viam Visualization has the same **File** menu export; see [Export a scene for simulation](/visualization/viam-visualization/#export-a-scene-for-simulation) for what it includes.
 
 {{< tabs >}}
 {{% tab name="MuJoCo" %}}
@@ -585,7 +585,7 @@ Viam visualization's toolbar has the same export; see [Export a scene for simula
 1. On the machine's **3D SCENE** tab, hide the arms, grippers, and other components your simulation already has as their own components: select each one and turn off its visibility on the Details panel's **Appearance** tab.
    Do this outside Build mode, which saves visibility to the machine's config.
    The export leaves hidden objects out, so the scene doesn't hold a second copy of them.
-1. Click **Export scene as URDF and MJCF** (download icon) in the toolbar, and unzip <file>scene-urdf-mjcf.zip</file> on the computer that runs the simulation.
+1. Open the **File** menu in the toolbar and click **Export** next to **URDF + MJCF**, then unzip <file>scene-urdf-mjcf.zip</file> on the computer that runs the simulation.
 1. Add a `viam-labs:mujoco-sim:scene` component that points at the export's <file>mjcf/scene.xml</file>.
    Its frame places the file's origin, must have parent `world`, and must have no `geometry`:
 

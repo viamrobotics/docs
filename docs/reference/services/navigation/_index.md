@@ -18,16 +18,17 @@ build:
   publishResources: true
 ---
 
-{{< alert title="Discontinued" color="caution" >}}
-Support for the navigation service has been discontinued.
-`viam-server` v1.13.0 and later no longer include the `rdk:builtin:builtin` navigation model that this page configures.
+{{< alert title="Outdated" color="caution" >}}
+This page describes the `rdk:builtin:builtin` navigation model, which `viam-server` v1.13.0 and later no longer include.
+Navigation is now provided by the [`viam-labs:nav-stack`](https://app.viam.com/module/viam-labs/nav-stack) module, which implements the [navigation API](/reference/apis/services/navigation/).
 This page is retained for reference only.
 {{< /alert >}}
 
 The navigation service is the stateful definition of Viam's [motion service](/reference/services/motion/).
 It uses GPS to autonomously navigate a rover [base](/reference/components/base/) to user-defined waypoints.
 
-Configure your base with a navigation service, add waypoints, and set the mode of the service to [**Waypoint**](/reference/apis/services/navigation/#setmode) to move your rover along a defined path at your desired motion configuration.
+Configure your base with a navigation service, add waypoints, and set the mode of the service to **Waypoint** to move your rover along a defined path at your desired motion configuration.
+Waypoints and modes were part of the earlier navigation API, which the current [navigation API](/reference/apis/services/navigation/) replaced.
 
 ## Requirements
 
@@ -231,9 +232,8 @@ Then, to calibrate your frame system for the most accurate autonomous GPS naviga
 
 ## API
 
-The [navigation service API](/reference/apis/services/navigation/) supports the following methods:
-
-{{< readfile "/static/include/services/apis/generated/navigation-table.md" >}}
+The `rdk:builtin:builtin` model implemented the earlier navigation API, including methods such as `SetMode` and `AddWaypoint`, which the current API no longer has.
+For the current API, implemented by `viam-labs:nav-stack`, see the [navigation API](/reference/apis/services/navigation/) page.
 
 ## Control tab usage
 

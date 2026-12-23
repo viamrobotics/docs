@@ -42,6 +42,14 @@ The favorite machine tools (`list_favorite_machines`, `add_favorite_machine`, an
 
 `set_machine_config` and `set_machine_config_properties` are experimental and may change or be removed. `set_machine_config` replaces a machine part's entire saved configuration, and refuses the change if the configuration has changed since `read_machine_config` returned it. `set_machine_config_properties` sets individual properties by dotted path, such as `components.my-camera.attributes.fps`.
 
+`update_agent_config` changes a machine part's [viam-agent settings](/fleet/system-settings/), the `agent` section of the part's configuration, and saves the change. It takes a JSON Merge Patch whose top-level keys are limited to `version_control`, `advanced_settings`, `system_configuration`, `network_configuration`, and `additional_networks`, and refuses any other key. A `null` value removes the part's own setting for that key, but a value a fragment sets for the same key stays in force: to override it, set an explicit value instead. It returns the agent section before and after the change. `read_machine_metadata` reports the viam-agent and `viam-server` versions each part last reported running, as `running_agent_version` and `running_viam_server_version`, when the part runs under viam-agent.
+
+The config read tools (`read_machine_config`, `read_fragment_config`, and the items the config write tools return) don't return binary data.
+A mesh geometry's `mesh_data`, a model file's `original_file.bytes`, and any other base64 string of 4 KB or more come back as a placeholder: `[omitted: <n> KB of base64 binary data, sha256 <hash>; a config saved with this placeholder keeps the stored value]`.
+A part or fragment read on its own that is still larger than 96 KB has its largest values replaced with `[omitted to fit the size limit: <n> KB, sha256 <hash>; ...]`.
+Saving a placeholder unchanged into the part or fragment whose `config` it was read from keeps the stored value.
+A placeholder from another part, a fragment, `rendered_config`, or an unsaved draft is refused with an `InvalidArgument` error, so leave that field out and copy the value in the Viam app instead.
+
 The dataset and sequence tools (`list_datasets`, `create_dataset`, `delete_dataset`, `list_sequences`, `read_sequence`, `update_sequence`, `delete_sequences`, `add_sequences_to_dataset`, and `remove_sequences_from_dataset`) manage [datasets](/train/create-a-dataset/) and their sequences. Deleting a dataset or removing sequences from it keeps the captured images, readings, and sequences; only their membership in the dataset is removed. `delete_sequences` deletes the sequences themselves but keeps the data captured during them.
 
 The training tools (`list_training_scripts`, `list_training_containers`, `submit_training_job`, `list_training_jobs`, `read_training_job`, `read_training_job_logs`, and `cancel_training_job`) run [custom training jobs](/train/custom-training-scripts/). Each `submit_training_job` call starts a new job whose GPU time counts toward the usage of the dataset's organization, so it is marked destructive and is not safe to repeat: a call that fails or times out may still have started a job, so check `list_training_jobs` before submitting again. `cancel_training_job` cancels a pending or in-progress job; GPU time used before the cancellation still counts toward usage.
@@ -59,6 +67,9 @@ The machine and fragment config item tools also add, re-pin, and remove entries 
 
 `read_machine_status` reads a machine part's live status from `viam-server`: the machine state, the configuration revision and when it last changed, and each resource's state, error, and last update time.
 `run_shell_command` runs one shell command on a machine part through the part's shell service and returns the command's output, with no exit code. The command runs with the shell service's privileges, usually root. The part needs a shell service (`rdk:service:shell`), which the [`ViamShellDanger` fragment](https://app.viam.com/fragment/b511adfa-80ab-4a70-9bd5-fbb14696b17e/json) adds.
+The shell service must run on that part itself and be ready: the tool never uses a remote's shell service, even one with the same name.
+Otherwise it fails with `part "<name>" has no ready rdk:service:shell service of its own`.
+A part on `viam-server` older than v0.56 doesn't report which part runs a service, so it needs a `viam-server` update before it can use `run_shell_command`.
 
 Each `call_machine_api` call opens its own session with the machine and closes it when the call returns, so on a machine with sessions enabled, the machine stops what the call started, such as a motor's power, shortly after the call ends.
 To keep it running, such as a gripper's grip, set `disable_sessions` to `true`: the call is made without a session, and the machine keeps doing what it started until a later call, such as `Stop`, ends it.

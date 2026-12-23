@@ -86,12 +86,12 @@ and velocity estimates without any additional sensors.
 }
 ```
 
-| Attribute            | Type            | Required | Description                               |
-| -------------------- | --------------- | -------- | ----------------------------------------- |
-| `base`               | string          | Yes      | Name of the wheeled base component.       |
-| `left_motors`        | list of strings | Yes      | Left motor names (must have encoders).    |
-| `right_motors`       | list of strings | Yes      | Right motor names (must have encoders).   |
-| `time_interval_msec` | float           | No       | How often to recalculate. Default: `500`. |
+| Attribute             | Type            | Required | Description                               |
+| --------------------- | --------------- | -------- | ----------------------------------------- |
+| `base`                | string          | Yes      | Name of the wheeled base component.       |
+| `left_motors`         | list of strings | Yes      | Left motor names (must have encoders).    |
+| `right_motors`        | list of strings | Yes      | Right motor names (must have encoders).   |
+| `time_interval_msecs` | float           | No       | How often to recalculate. Default: `500`. |
 
 ### Option B: Hardware sensor (GPS, IMU)
 

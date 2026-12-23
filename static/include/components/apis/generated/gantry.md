@@ -52,6 +52,8 @@ For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/c
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
+To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
+
 **Parameters:**
 
 - `extra` ({}) (optional)
@@ -506,6 +508,82 @@ final geometries = await myGantry.getGeometries();
 ```
 
 For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/Gantry/getGeometries.html).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### Get3DModels
+
+Get the 3D models of the gantry, keyed by name.
+If the gantry's model doesn't provide its own 3D models, the response contains the visual meshes from its kinematic model, if it has any.
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.proto.common.Mesh](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Mesh)]): The 3D models associated with the Component, keyed by name.
+
+**Example:**
+
+```python {class="line-numbers linkable-line-numbers"}
+my_gantry = Gantry.from_robot(robot=machine, name="my_gantry")
+models = await my_gantry.get_3d_models()
+```
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/gantry/client/index.html#viam.components.gantry.client.GantryClient.get_3d_models).
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+**Parameters:**
+
+- `ctx` [(Context)](https://pkg.go.dev/context#Context): A Context carries a deadline, a cancellation signal, and other values across API boundaries.
+- `extra` [(map[string]interface{})](https://go.dev/blog/maps): Extra options to pass to the underlying RPC call.
+
+**Returns:**
+
+- [(map[string]*commonpb.Mesh)](https://pkg.go.dev/go.viam.com/api/common/v1#Mesh): The 3D models of the resource, keyed by link or part name.
+- [(error)](https://pkg.go.dev/builtin#error): An error, if one occurred.
+
+**Example:**
+
+```go {class="line-numbers linkable-line-numbers"}
+myGantry, err := gantry.FromProvider(machine, "my_gantry")
+
+// Get3DModels is optional: check that the gantry implements resource.Modeled3D.
+if modeled, ok := myGantry.(resource.Modeled3D); ok {
+  models, err := modeled.Get3DModels(context.Background(), nil)
+}
+```
+
+For more information, see the [Go SDK Docs](https://pkg.go.dev/go.viam.com/rdk/resource#Modeled3D).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<Record\<string, [Mesh](https://ts.viam.dev/classes/commonApi.Mesh.html)>>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const gantry = new VIAM.GantryClient(machine, 'my_gantry');
+const models = await gantry.get3DModels();
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/GantryClient.html#get3dmodels).
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -996,6 +1074,8 @@ For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/
 
 **Parameters:**
 
+- `includeCollisionMeshes` [bool](https://api.flutter.dev/flutter/dart-core/bool-class.html) (optional)
+- `includeVisualMeshes` [bool](https://api.flutter.dev/flutter/dart-core/bool-class.html) (optional)
 - `extra` [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html)<[String](https://api.flutter.dev/flutter/dart-core/String-class.html), dynamic>? (optional)
 
 **Returns:**

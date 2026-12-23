@@ -115,6 +115,30 @@ The service configuration applies to `Move` requests only; other planning, such 
 }
 ```
 
+## Arm speed
+
+From `viam-server` v1.20.0, a `Move` request can set how fast the arms in the plan move by passing `move_options` in its `extra`:
+
+```json
+{
+  "move_options": {
+    "max_vel_degs_per_sec": 30,
+    "max_acc_degs_per_sec2": 60
+  }
+}
+```
+
+`max_vel_degs_per_sec` is the maximum joint speed and `max_acc_degs_per_sec2` the maximum joint acceleration, the same field names as the arm API's move options.
+A limit you leave out keeps its default of 10 degrees per second or 10 degrees per second squared.
+The limits aren't checked against the arm's own limits.
+
+With `move_options`, the motion service streams the plan to the arms, even when only one arm moves.
+The request fails before anything moves if the plan can't be streamed: a component other than an arm moves, an arm has a joint that isn't revolute, an arm doesn't accept `MoveThroughJointPositionsStreamed`, or the machine runs a Windows build of `viam-server`.
+Non-positive values, fields other than these two, per-joint limits, and `max_tcp_speed` are rejected before planning.
+
+Without `move_options`, a plan that moves several arms is streamed at the default limits when it can be, and one that moves a single arm or can't be streamed is executed in steps.
+See [What the planner does not do](/motion-planning/how-planning-works/#what-the-planner-does-not-do).
+
 ## Planning defaults
 
 The builtin service compiles the defaults below into the binary. To change them at runtime, pass overrides through the `extra` map on a `Move` call (see the algorithms reference for the tunable list).
@@ -134,7 +158,7 @@ The builtin motion service supports the following commands through `DoCommand`:
 | Command               | Description                                                                                                                 |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `"plan"`              | Generate a motion plan without executing it. A partial plan also sets `"plan_partialwp"` to the number of goals it reaches. |
-| `"execute"`           | Execute a previously generated plan.                                                                                        |
+| `"execute"`           | Execute a previously generated plan. Add a `"move_options"` key to set the arm speed, as in [Arm speed](#arm-speed).        |
 | `"executeCheckStart"` | Execute a plan after verifying the arm is at the expected start position.                                                   |
 
 ## CLI commands

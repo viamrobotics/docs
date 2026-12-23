@@ -31,6 +31,8 @@ For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/
 {{% /tab %}}
 {{% tab name="TypeScript" %}}
 
+To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/build-apps/setup/node/).
+
 **Parameters:**
 
 - `extra` ({}) (optional)
@@ -70,6 +72,56 @@ final geometries = await myGeneric.getGeometries();
 ```
 
 For more information, see the [Flutter SDK Docs](https://flutter.viam.dev/viam_sdk/Generic/getGeometries.html).
+
+{{% /tab %}}
+{{< /tabs >}}
+
+### Get3DModels
+
+Get the 3D models of the generic component, keyed by name.
+If the generic component's model doesn't provide 3D models, the response is empty.
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+**Parameters:**
+
+- `extra` (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), Any]) (optional): Extra options to pass to the underlying RPC call.
+- `timeout` ([float](https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex)) (optional): An option to set how long to wait (in seconds) before calling a time-out and closing the underlying RPC call.
+
+**Returns:**
+
+- (Mapping[[str](https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str), [viam.proto.common.Mesh](https://python.viam.dev/autoapi/viam/proto/common/index.html#viam.proto.common.Mesh)]): The 3D models associated with the Component, keyed by name.
+
+**Example:**
+
+```python {class="line-numbers linkable-line-numbers"}
+my_generic_component = Generic.from_robot(robot=machine, name="my_generic_component")
+models = await my_generic_component.get_3d_models()
+```
+
+For more information, see the [Python SDK Docs](https://python.viam.dev/autoapi/viam/components/generic/client/index.html#viam.components.generic.client.GenericClient.get_3d_models).
+
+{{% /tab %}}
+{{% tab name="TypeScript" %}}
+
+**Parameters:**
+
+- `extra` ({}) (optional)
+- `callOptions` (CallOptions) (optional)
+
+**Returns:**
+
+- (Promise\<Record\<string, [Mesh](https://ts.viam.dev/classes/commonApi.Mesh.html)>>)
+
+**Example:**
+
+```ts {class="line-numbers linkable-line-numbers"}
+const generic = new VIAM.GenericComponentClient(machine, 'my_generic_component');
+const models = await generic.get3DModels();
+```
+
+For more information, see the [TypeScript SDK Docs](https://ts.viam.dev/classes/GenericComponentClient.html#get3dmodels).
 
 {{% /tab %}}
 {{< /tabs >}}

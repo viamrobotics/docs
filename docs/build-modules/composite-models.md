@@ -24,6 +24,9 @@ A module registers a composite model under every API it serves.
 A user adds it to a machine with one config entry, and the `api` in that entry can be any one of the model's APIs.
 `viam-server` reads the full set from the module, so the entry doesn't list the others.
 
+When the entry's `api` is a service API, the entry still takes a `frame`, set the same way as a component's.
+The frame system uses it on `viam-server` v1.20.0 and later; earlier versions drop it from a service entry in the config the machine gets from Viam.
+
 On the machine, the composite is one resource with one lifecycle.
 `viam-server` constructs it once, reconfigures it once, and closes it once.
 It advertises the resource once per API, under the same name:
@@ -97,7 +100,7 @@ Separate models are still the right choice for some devices:
   The frame system handles one kinematic part per resource, so a composite can include at most one of them.
   An arm with a built-in gripper is two models, an arm and a gripper.
   A model that registers more than one panics when the module starts.
-- **Have a frame per API.** A composite has one frame in the frame system, set in its config entry.
+- **Have a frame per API.** A composite has one frame in the frame system, set in its config entry, whichever of its APIs the entry uses.
 - **Let users turn off one API.** Every config entry for the model serves all of its APIs, whether or not the user calls them.
 - **Run on older `viam-server` versions.** Composites need `viam-server` v1.17.0 or later.
 

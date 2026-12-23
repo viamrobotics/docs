@@ -30,7 +30,6 @@ GPIO motor drivers typically use one of two wiring schemes:
 
 ### Built-in models
 
-- [`dmc4000`](/reference/components/motor/dmc4000/) — Stepper motor driven by a DMC-40x0 series motion controller.
 - [`encoded-motor`](/reference/components/motor/encoded-motor/) — Standard brushed or brushless DC motor with an encoder.
 - [`fake`](/reference/components/motor/fake/) — A model for testing, with no physical hardware.
 - [`gpio`](/reference/components/motor/gpio/) — Supports standard brushed or brushless DC motors.

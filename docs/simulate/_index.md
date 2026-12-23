@@ -81,7 +81,7 @@ A simulated machine is an ordinary machine whose hardware layer is replaced by a
 You see a simulation in two ways:
 
 - **The 3D SCENE tab** draws Viam's own model of the machine, which is what the motion planner sees: each component's frame and geometry, and the arm in its current joint positions.
-  It has no textures or lighting, and it shows loose objects only if the machine has the simulator's world state service.
+  It doesn't render the simulator's textures or lighting, and it shows loose objects only if the machine has the simulator's world state service.
 - **A camera component** renders the simulated scene itself, with the simulator's materials and lighting.
   It's the only way to see in the Viam app what the simulator sees, and it's what vision services and data capture read from.
 

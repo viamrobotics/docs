@@ -360,6 +360,9 @@ Replace `<simulator>` with `MuJoCo` or `Isaac Sim`.
 `read_machine_config` on the original returns `rendered_config`, the config the machine runs, with fragments already resolved and robot credentials removed.
 Copy its components and services from there, not from `config`, which holds only fragment references.
 Module `env` values and attributes can still hold secrets, so remove them as the list above says.
+`read_machine_config` returns binary data, such as a mesh geometry's `mesh_data` or a kinematics file's `original_file.bytes`, as a placeholder: `[omitted: <n> KB of base64 binary data, sha256 <hash>; a config saved with this placeholder keeps the stored value]`.
+A placeholder saves only into the part whose `config` it was read from, so a copy from `rendered_config` that includes one is refused.
+Leave those fields out of the copy, and copy their values on the new machine's **CONFIGURE** tab in **JSON** mode.
 
 Write the copy with `add_machine_config_item`, one call per resource.
 It doesn't take a `frame`, so set each resource's frame afterward with `update_machine_config_item` and a patch such as `{"frame": {"parent": "world"}}`.

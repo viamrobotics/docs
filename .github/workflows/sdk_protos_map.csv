@@ -55,6 +55,7 @@ base,GetProperties,No,get_properties,Properties,properties,getProperties
 base,IsMoving,No,is_moving,IsMoving,isMoving,isMoving
 base,Stop,Yes,stop,Stop,stop,stop
 base,GetGeometries,No,get_geometries,Geometries,getGeometries,getGeometries
+base,Get3DModels,No,get_3d_models,Get3DModels,,get3DModels
 base,Reconfigure,No,,Reconfigure,,
 base,DoCommand,Yes,do_command,DoCommand,doCommand,doCommand
 base,GetStatus,No,get_status,Status,getStatus,getStatus
@@ -104,6 +105,7 @@ camera,GetProperties,,get_properties,Properties,properties,getProperties
 camera,DoCommand,,do_command,DoCommand,doCommand,doCommand
 camera,GetStatus,,get_status,Status,getStatus,getStatus
 camera,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+camera,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 ## HACK:  proto for close, manually mapping:
 camera,GetResourceName,,get_resource_name,Name,getResourceName,name
 camera,Close,,close,Close,,
@@ -127,6 +129,7 @@ gantry,GetLengths,,get_lengths,Lengths,lengths,getLengths
 gantry,Home,,home,Home,home,home
 ## TED: Gantry in Go SDK doesn't appear to implement (inherit) this:
 gantry,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+gantry,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 ## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
 gantry,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gantry,Stop,,stop,Stop,stop,stop
@@ -140,6 +143,7 @@ gantry,Close,,close,Close,,
 ## Generic Component
 ## NOTED:Generic Component in Go SDK doesn't appear to implement (inherit) these:
 generic_component,GetGeometries,No,get_geometries,,getGeometries,getGeometries
+generic_component,Get3DModels,No,get_3d_models,,,get3DModels
 generic_component,DoCommand,Yes,do_command,DoCommand,doCommand,doCommand
 generic_component,GetStatus,No,get_status,Status,getStatus,getStatus
 ## HACK: No proto for close, manually mapping:
@@ -158,6 +162,7 @@ gripper,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gripper,IsHoldingSomething,,is_holding_something,IsHoldingSomething,isHoldingSomething,isHoldingSomething
 gripper,Stop,,stop,Stop,stop,stop
 gripper,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+gripper,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 gripper,GetCurrentInputs,,get_current_inputs,CurrentInputs,getCurrentInputs,getCurrentInputs
 gripper,GoToInputs,,go_to_inputs,GoToInputs,goToInputs,goToInputs
 gripper,Reconfigure,,,Reconfigure,,
@@ -341,6 +346,46 @@ motion,GetResourceName,,get_resource_name,Name,getResourceName,name
 motion,Close,,close,Close,,
 
 
+## Navigation
+navigation,AddLocation,,add_location,AddLocation,addLocation,addLocation
+navigation,GetLocation,,get_location,GetLocation,getLocation,getLocation
+navigation,ListLocations,,list_locations,ListLocations,listLocations,listLocations
+navigation,UpdateLocation,,update_location,UpdateLocation,updateLocation,updateLocation
+navigation,DeleteLocation,,delete_location,DeleteLocation,deleteLocation,deleteLocation
+navigation,AddRoute,,add_route,AddRoute,addRoute,addRoute
+navigation,GetRoute,,get_route,GetRoute,getRoute,getRoute
+navigation,ListRoutes,,list_routes,ListRoutes,listRoutes,listRoutes
+navigation,UpdateRoute,,update_route,UpdateRoute,updateRoute,updateRoute
+navigation,DeleteRoute,,delete_route,DeleteRoute,deleteRoute,deleteRoute
+navigation,AddZone,,add_zone,AddZone,addZone,addZone
+navigation,GetZone,,get_zone,GetZone,getZone,getZone
+navigation,ListZones,,list_zones,ListZones,listZones,listZones
+navigation,UpdateZone,,update_zone,UpdateZone,updateZone,updateZone
+navigation,DeleteZone,,delete_zone,DeleteZone,deleteZone,deleteZone
+navigation,NavigateToLocation,,navigate_to_location,NavigateToLocation,navigateToLocation,navigateToLocation
+navigation,NavigateToPoint,,navigate_to_point,NavigateToPoint,navigateToPoint,navigateToPoint
+navigation,NavigateRoute,,navigate_route,NavigateRoute,navigateRoute,navigateRoute
+navigation,PlanToPoint,,plan_to_point,PlanToPoint,planToPoint,planToPoint
+navigation,PlanToLocation,,plan_to_location,PlanToLocation,planToLocation,planToLocation
+navigation,ExecutePlan,,execute_plan,ExecutePlan,executePlan,executePlan
+navigation,GoToLocation,,go_to_location,GoToLocation,goToLocation,goToLocation
+navigation,GoToPoint,,go_to_point,GoToPoint,goToPoint,goToPoint
+navigation,Suspend,,suspend,Suspend,suspend,suspend
+navigation,Resume,,resume,Resume,resume,resume
+navigation,Cancel,,cancel,Cancel,cancel,cancel
+navigation,GetPosition,,get_position,GetPosition,getPosition,getPosition
+navigation,GetNavigationStatus,,get_navigation_status,GetNavigationStatus,getNavigationStatus,getNavigationStatus
+navigation,GetProperties,,get_properties,GetProperties,getProperties,getProperties
+navigation,GetCostmap,,get_costmap,GetCostmap,getCostmap,getCostmap
+## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
+navigation,Reconfigure,,,Reconfigure,,
+navigation,FromRobot,,from_robot,,,
+navigation,DoCommand,,do_command,DoCommand,doCommand,doCommand
+navigation,GetStatus,,get_status,Status,getStatus,getStatus
+navigation,GetResourceName,,get_resource_name,Name,getResourceName,name
+navigation,Close,,close,Close,,
+
+
 ## SLAM
 slam,GetPosition,,get_position,Position,,getPosition
 ## HACK: SLAM (Go) implements proto GetPointCloudMap in user-facing helper PointCloudMapFull instead:
@@ -382,6 +427,18 @@ world_state_store,DoCommand,,do_command,DoCommand,,doCommand
 world_state_store,GetStatus,,get_status,Status,,getStatus
 world_state_store,GetResourceName,,get_resource_name,Name,,name
 world_state_store,Close,,close,Close,,
+
+## Chat Model
+chat_model,Chat,,,Chat,,chat
+chat_model,ListModels,,,ListModels,,listModels
+chat_model,CountTokens,,,CountTokens,,countTokens
+chat_model,Embed,,,Embed,,embed
+chat_model,LoadAdapter,,,LoadAdapter,,loadAdapter
+chat_model,UnloadAdapter,,,UnloadAdapter,,unloadAdapter
+chat_model,DoCommand,,,DoCommand,,doCommand
+chat_model,GetStatus,,,Status,,getStatus
+chat_model,GetResourceName,,,Name,,name
+chat_model,Close,,,Close,,
 
 ## App
 app,GetUserIDByEmail,,get_user_id_by_email,GetUserIDByEmail,,getUserIDByEmail
