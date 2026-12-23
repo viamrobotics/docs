@@ -122,6 +122,15 @@ Alongside `state`, each `ModuleStatus` reports:
   module reaches `STATE_READY` or you reconfigure it. A count that keeps climbing
   indicates a module stuck in a restart loop, such as a Python module with a syntax
   error.
+- `version`: the package version that the running module process started from.
+  For a local module, including a registry module that `viam module reload-local`
+  points at a local path, it is `local`. After a cloud `viam module reload`, it is
+  the reload build's version, which starts with `reload-`. It is set only while the
+  module is in `STATE_READY` and is empty in every other state. An empty value in
+  `STATE_READY` means that `viam-server` couldn't determine the version. After you
+  update a module, a `STATE_READY` status that reports the new version confirms
+  that the new version is running. `viam-server` v1.21.0 and later report this
+  field.
 
 To diagnose a module that failed to start, read its `ModuleStatus` from
 `GetMachineStatus`. A module in `STATE_UNHEALTHY` reports the cause in `error` and
