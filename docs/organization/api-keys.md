@@ -223,6 +223,9 @@ You must be an organization owner to delete a key in the Viam app.
 
 - **Machine key**: Navigate to the machine's page, click the **CONNECT** tab, and select **API keys**.
   In the key's row, click the trash icon (**Delete API key**), then click **Delete** to confirm.
+  This list shows every key that can reach the machine, including keys scoped to its location or organization, with the machine's default key first.
+  Only keys with a role on the machine itself have a trash icon here: delete the others from the organization's settings.
+  Deleting a key removes all of its access, not only its access to this machine.
 - **Any key in the organization**: Click the organization name in the top navigation bar, then **Settings**.
   In the **API keys** section, click **Show details** on the key, click **Remove API key**, and confirm.
 
