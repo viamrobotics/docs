@@ -131,8 +131,8 @@ You can control your motor directly using the web UI, the mobile app, or the SDK
 ### Option 1: Control from the app
 
 Navigate to your machine's **CONTROL** tab and click on the motor panel.
-Then use the **Power %** slider to set the motor's speed.
-Use the **Backwards** and **Forwards** buttons to change the direction.
+In the **Quick move** section, use the **Power** slider to set the motor's speed.
+Press and hold **Forward** or **Backward** to turn the motor in that direction. The motor stops when you release the button.
 
 {{<gif webm_src="/get-started/quickstarts/motor-control.webm" mp4_src="/get-started/quickstarts/motor-control.mp4" alt="Using the slider, Backwards, and Forwards buttons to control the direction and speed of a configured motor" class="aligncenter"  min-height="750px">}}
 
