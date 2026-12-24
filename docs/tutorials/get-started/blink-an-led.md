@@ -179,13 +179,13 @@ When you configure your board component, Viam generates a control panel for it.
 Click the [**CONTROL** tab](/monitor/default-interface/#web-ui) to view the control panels for all your machine's components (in this case, just the board).
 
 Click the board card to expand it.
-Here, you can click on **Get** to get the current status of your pin.
-The first time you click **Get Pin State**, it should return "Pin: 8 is low."
+In the **GetGPIO** section, enter `8` in **Pin** and click **Get** to read the current state of your pin.
+The first time you click **Get**, **State** should show **Low**.
 
 ![Control tab showing the board control panel. The 'Board Local' row is expanded, and under the 'Get' row, the pin is set to '8.' A red box is around the 'Get Pin State' button and the output, which reads, 'Pin: 8 is low.'](/tutorials/blink-an-led/get-pin-state.png)
 
-You can now use the **Set** menu to set the status of your pin to **high**.
-Once you click **Get Pin State** again, it will look like this:
+You can now use the **SetGPIO** section to set your pin to **High**: enter `8` in **Pin**, choose **High** under **Level**, and click **Execute**.
+Once you click **Get** again, it will look like this:
 
 ![Control tab showing the board control panel. The 'Board Local' row is expanded, and under the 'Set' row, the pin is set to '8.' A red box is around the 'Set Pin State' field.](/tutorials/blink-an-led/set-pin-state.png)
 
