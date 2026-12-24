@@ -18,7 +18,7 @@ This page uses TypeScript SDK names for the specific APIs. The Flutter SDK suppo
 
 An API key is the default credential for a client app. You create the key in the Viam app, scope it to what it should be allowed to access, and pass it to the SDK at connection time.
 
-An API key has two pieces: an **ID** (the `authEntity` field in the SDK) and a **secret** (the `payload` field). Both are required for every connection. The secret is shown only at creation time; if you lose it, rotate the key to generate a new secret.
+An API key has two pieces: an **ID** (the `authEntity` field in the SDK) and a **secret** (the `payload` field). Both are required for every connection. If you lose the secret, copy it again from the **API keys** list in the Viam app: on the machine's **CONNECT** tab for a machine key, or in your organization's settings for any key. If the secret is exposed, [rotate the key](/organization/api-keys/#rotate-a-key) to generate a new one.
 
 ```typescript
 const machine = await VIAM.createRobotClient({

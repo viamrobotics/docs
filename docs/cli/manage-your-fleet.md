@@ -307,7 +307,7 @@ Create an API key scoped to a specific machine:
 viam machines api-key create --machine-id=<machine-id>
 ```
 
-The CLI prints the key ID and key value. Save both immediately; the key value is only shown once.
+The CLI prints the key ID and key value. You can also copy both later from the **API keys** list in the Viam app.
 
 ```sh {class="command-line" data-prompt="$" data-output="1-3"}
 Successfully created key:

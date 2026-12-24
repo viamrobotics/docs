@@ -63,7 +63,7 @@ Organization keys have the `organization_owner` role with full read and write ac
 viam organizations api-key create --org-id=<org-id> --name=my-org-key
 ```
 
-The CLI prints the key ID and key value. Save both immediately; the key value is only shown once.
+The CLI prints the key ID and key value. You can also copy both later from the **API keys** list in the Viam app.
 
 ```sh {class="command-line" data-prompt="$" data-output="1-3"}
 Successfully created key:
