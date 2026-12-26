@@ -130,6 +130,52 @@ The following steps show you how to use the following APIs from a module:
 {{% /tab %}}
 {{< /tabs >}}
 
+### Query a resource's captured data from a Go module
+
+If your Go module needs recent readings that Viam captured for a resource on the same machine, embed `module.ResourceDataConsumer` in your resource struct and call `QueryTabularDataForResource`.
+You don't create a data client yourself: `QueryTabularDataForResource` creates one from the module's environment variables.
+
+```go {class="line-numbers linkable-line-numbers"}
+import (
+  "context"
+  "time"
+
+  "go.viam.com/rdk/logging"
+  "go.viam.com/rdk/module"
+  "go.viam.com/rdk/resource"
+)
+
+type mySensor struct {
+  resource.AlwaysRebuild
+  module.ResourceDataConsumer
+
+  name   resource.Name
+  logger logging.Logger
+}
+
+func (s *mySensor) Readings(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error) {
+  rows, err := s.QueryTabularDataForResource(ctx, "my-temp-sensor", &module.QueryTabularDataOptions{
+    TimeBack: time.Hour,
+  })
+  if err != nil {
+    return nil, err
+  }
+  return map[string]interface{}{"readings_last_hour": len(rows)}, nil
+}
+```
+
+`QueryTabularDataForResource` runs a `TabularDataByMQL` query in the organization in `VIAM_PRIMARY_ORG_ID`.
+The query returns the tabular data rows whose `part_id` is the module's machine part (`VIAM_MACHINE_PART_ID`), whose `component_name` is the resource name you pass, and whose `time_received` falls within the last 24 hours.
+Each row is a `map[string]any`.
+
+To change the query, pass a `*module.QueryTabularDataOptions`:
+
+- `TimeBack`: how far back to read, as a `time.Duration`. The default is 24 hours.
+- `AdditionalStages`: MQL stages to append after the opening `$match` stage, for example `$sort` or `$limit`.
+- The fields of [`app.TabularDataByMQLOptions`](https://pkg.go.dev/go.viam.com/rdk/app#TabularDataByMQLOptions), for example `TabularDataSourceType: app.TabularDataSourceTypeHotStorage` to read from the [hot data store](/data/hot-data-store/).
+
+The resource only gets data that was captured and synced, so [configure data capture](/data/capture-sync/capture-and-sync-data/) for the resource you query.
+
 ### Elevate access
 
 The [module environment variables](/reference/) `VIAM_API_KEY` and `VIAM_API_KEY_ID` provide [machine owner access](/organization/rbac/) for the machine the module is running on.
