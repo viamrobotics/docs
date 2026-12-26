@@ -133,13 +133,16 @@ The following steps show you how to use the following APIs from a module:
 ### Query a resource's captured data from a Go module
 
 If your Go module needs recent readings that Viam captured for a resource on the same machine, embed `module.ResourceDataConsumer` in your resource struct and call `QueryTabularDataForResource`.
-You don't create a data client yourself: the first query creates one from the module's environment variables.
+You don't create a data client yourself: `QueryTabularDataForResource` creates one from the module's environment variables.
 
 ```go {class="line-numbers linkable-line-numbers"}
 import (
+  "context"
   "time"
 
+  "go.viam.com/rdk/logging"
   "go.viam.com/rdk/module"
+  "go.viam.com/rdk/resource"
 )
 
 type mySensor struct {
