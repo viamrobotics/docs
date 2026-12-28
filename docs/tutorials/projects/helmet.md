@@ -103,7 +103,6 @@ Configure your [webcam](/reference/components/camera/webcam/) so that your machi
 
 To test your camera, go to the **CONTROL** tab and click to expand your camera's panel.
 
-Toggle **View `my_webcam`** to the "on" position.
 The video feed should display.
 If it doesn't, double-check that your config is saved correctly, and check the **LOGS** tab for errors.
 
@@ -188,8 +187,7 @@ Now that the detector is configured, it's time to test it!
 
 2. Click the **objectfilter_cam** panel to open your detector camera controls.
 
-3. Toggle **View objectfilter_cam** to the "on" position.
-   This displays a live feed from your webcam with detection bounding boxes overlaid on it.
+3. The panel displays a live feed from your webcam with detection bounding boxes overlaid on it.
 
 4. The detector can recognize humans with and without hard hats on.
    Try positioning yourself in front of the camera without anything on your head, and then with a helmet on, and watch the bounding boxes appear.
