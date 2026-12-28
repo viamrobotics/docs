@@ -199,7 +199,7 @@ The Viam app can add data to both dataset types.
 
 **Binary dataset:**
 
-The Viam app can add only images. To add other files, such as video or audio, use the CLI or an SDK.
+The Viam app can add only JPEG and PNG images. To add other files, such as video or audio, use the CLI or an SDK.
 
 1. Click the **DATA** tab in the top navigation.
 2. Use the filters to find the images you want. Filter by machine, component,
