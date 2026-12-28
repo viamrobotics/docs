@@ -94,6 +94,9 @@ Bounding boxes mark the location of specific objects within an image. Use them
 when you are building an object detection model -- for example, detecting
 packages on a conveyor belt.
 
+In the Viam app, you can draw bounding boxes and run model predictions only on JPEG and PNG images.
+Other files in a dataset, including other image types such as WebP, can have tags but not bounding boxes.
+
 {{< tabs >}}
 {{% tab name="Viam app" %}}
 

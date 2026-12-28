@@ -639,7 +639,7 @@ viam datapipelines delete --id=abc123
 ## `dataset`
 
 The `dataset` command allows you to manage machine data in datasets.
-With it, you can add or remove images or sequences from a dataset, export data from a dataset, or filter a dataset by tags.
+With it, you can add or remove files or sequences from a dataset, export data from a dataset, or filter a dataset by tags.
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset create --org-id=<org-id> --name=<name> [--type=<binary|sequence>]
@@ -726,7 +726,7 @@ viam dataset delete --dataset-id=123
 ### `dataset export`
 
 Download all the data from a dataset to a specified output directory.
-For a binary dataset, this writes the image files and a `dataset.jsonl` file.
+For a binary dataset, this writes the dataset's files and a `dataset.jsonl` file.
 For a [sequence dataset](/train/create-a-dataset/), it starts an export job on the server, waits for it, and writes `<dataset-id>.zip` (three Parquet files) plus a `binary_data/` folder of images.
 
 ```sh {class="command-line" data-prompt="$"}
@@ -765,7 +765,7 @@ viam dataset merge --name=CombinedDataset --dataset-ids=123,456 --org-id=789
 
 ### `dataset data add ids`
 
-Add new images to an existing dataset by binary data ID. See [Using the `ids` argument](#using-the-ids-argument) for details on retrieving the IDs.
+Add new files to an existing dataset by binary data ID. See [Using the `ids` argument](#using-the-ids-argument) for details on retrieving the IDs.
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add ids --dataset-id=abc --binary-data-ids=aaa,bbb
@@ -774,12 +774,12 @@ viam dataset data add ids --dataset-id=abc --binary-data-ids=aaa,bbb
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
-| `--dataset-id` | Dataset to add images to. To retrieve the ID, navigate to your dataset's page, click **…** in the left-hand menu, and click **Copy dataset ID**. | **Required** |
-| `--binary-data-ids` | The binary data IDs of the images to add. | **Required** |
+| `--dataset-id` | Dataset to add files to. To retrieve the ID, navigate to your dataset's page, click **…** in the left-hand menu, and click **Copy dataset ID**. | **Required** |
+| `--binary-data-ids` | The binary data IDs of the files to add. | **Required** |
 
 ### `dataset data add filter`
 
-Add to an existing dataset images that match a specified [filter](#using-the-filter-argument).
+Add to an existing dataset all binary files that match a specified [filter](#using-the-filter-argument). To add only images, set `--mime-types=image/jpeg,image/png`.
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add filter --dataset-id=abc --location-ids=123 --org-ids=456 --start=2023-01-01T05:00:00.000Z --end=2023-10-01T04:00:00.000Z --tags=example
@@ -788,7 +788,7 @@ viam dataset data add filter --dataset-id=abc --location-ids=123 --org-ids=456 -
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
-| `--dataset-id` | Dataset to add images to. | **Required** |
+| `--dataset-id` | Dataset to add files to. | **Required** |
 | `--org-id` | Organization ID of the organization the dataset belongs to. | Optional |
 | `--org-ids` | Organization IDs of the organizations to filter data on. | Optional |
 | `--start` | ISO-8601 timestamp indicating the start of the interval. | Optional |
@@ -807,7 +807,7 @@ viam dataset data add filter --dataset-id=abc --location-ids=123 --org-ids=456 -
 
 ### `dataset data remove ids`
 
-Remove images from an existing dataset by binary data ID. See [Using the `ids` argument](#using-the-ids-argument) for details on retrieving the IDs.
+Remove files from an existing dataset by binary data ID. See [Using the `ids` argument](#using-the-ids-argument) for details on retrieving the IDs.
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data remove ids --dataset-id=abc --binary-data-ids=aaa,bbb
@@ -816,12 +816,12 @@ viam dataset data remove ids --dataset-id=abc --binary-data-ids=aaa,bbb
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
-| `--dataset-id` | Dataset to remove images from. | **Required** |
-| `--binary-data-ids` | The binary data IDs of the images to remove. | **Required** |
+| `--dataset-id` | Dataset to remove files from. | **Required** |
+| `--binary-data-ids` | The binary data IDs of the files to remove. | **Required** |
 
 ### `dataset data remove filter`
 
-Remove from an existing dataset images that match a specified [filter](#using-the-filter-argument).
+Remove from an existing dataset all binary files that match a specified [filter](#using-the-filter-argument).
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data remove filter --dataset-id=abc --location-ids=123 --org-ids=456 --start=2023-01-01T05:00:00.000Z --end=2023-10-01T04:00:00.000Z --tags=example
@@ -830,7 +830,7 @@ viam dataset data remove filter --dataset-id=abc --location-ids=123 --org-ids=45
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
-| `--dataset-id` | Dataset to remove images from. | **Required** |
+| `--dataset-id` | Dataset to remove files from. | **Required** |
 | `--org-ids` | Organization IDs of the organizations to filter data on. | Optional |
 | `--start` | ISO-8601 timestamp indicating the start of the interval. | Optional |
 | `--end` | ISO-8601 timestamp indicating the end of the interval. | Optional |
@@ -877,8 +877,8 @@ viam dataset sequence remove --dataset-id=abc --sequence-ids=aaa,bbb
 
 ### Using the `ids` argument
 
-When you use the `viam dataset data add` and `viam dataset data remove` commands, you specify images to add or remove using their binary data IDs as a comma-separated list.
-For example, the following command adds three images specified by their binary data IDs to the specified dataset:
+When you use the `viam dataset data add` and `viam dataset data remove` commands, you specify files to add or remove using their binary data IDs as a comma-separated list.
+For example, the following command adds three files specified by their binary data IDs to the specified dataset:
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add ids --binary-data-ids=abc,123 --dataset-id=abc
@@ -905,8 +905,8 @@ You cannot use filter arguments such as `--start` or `--end` with the `ids` argu
 
 ### Using the `filter` argument
 
-When you use the `viam dataset data add`, `viam dataset data remove` or `viam data tag` commands, you can optionally `filter` by common search criteria to `add` or `remove` a specific subset of images based on a search filter.
-For example, the following command adds all images captured between January 1 and October 1, 2023, that have the `example` tag applied, to the specified dataset:
+When you use the `viam dataset data add`, `viam dataset data remove` or `viam data tag` commands, you can optionally `filter` by common search criteria to `add` or `remove` a specific subset of files based on a search filter.
+For example, the following command adds all binary files captured between January 1 and October 1, 2023, that have the `example` tag applied, to the specified dataset:
 
 ```sh {class="command-line" data-prompt="$"}
 viam dataset data add filter --dataset-id=abc --org-ids=123 --start=2023-01-01T05:00:00.000Z --end=2023-10-01T04:00:00.000Z --tags=example
