@@ -22,7 +22,8 @@ To watch a camera live, use the camera's video stream instead, from the **CONTRO
 ## Models
 
 `viam-server` does not include a video service that records video.
-The [`viam:viamrtsp`](https://app.viam.com/module/viam/viamrtsp) module's `viam:viamrtsp:video-service` model records an RTSP camera to a rolling buffer on disk.
+The [`viam:viamrtsp`](https://app.viam.com/module/viam/viamrtsp) module's `viam:viamrtsp:video-service` model records a camera to a rolling buffer on disk.
+It records the module's own RTSP cameras, and any other camera that returns JPEG images, such as a [webcam](/reference/components/camera/webcam/) with its `format` set to `MJPEG`.
 You set the buffer's maximum size in gigabytes, and the model deletes the oldest video when the buffer is full.
 How many hours of video that holds depends on the camera's resolution and bitrate.
 The model's `DoCommand` can also save a clip to a folder that the [data manager](/data/capture-sync/) syncs, so you can upload only the clips you need.
