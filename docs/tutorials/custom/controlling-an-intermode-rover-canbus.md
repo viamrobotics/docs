@@ -325,7 +325,7 @@ After you configured the base, go to the [**CONTROL**](/monitor/default-interfac
 Be careful, the Intermode is a large and powerful rover - make sure you have the shutoff key in hand for emergencies and make sure your rover has sufficient space to drive around without hitting anyone or anything.
 {{< /alert >}}
 
-In the **Quick move** section, click **Keyboard control** to drive with your keyboard.
+Click **Keyboard control** to drive with your keyboard.
 While keyboard control is on, use **W** and **S** to go forward and back, and **A** and **D** to arc and spin.
 Press **Esc** to turn it off.
 

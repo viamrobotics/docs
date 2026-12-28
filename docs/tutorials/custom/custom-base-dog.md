@@ -452,8 +452,8 @@ Click the **quadruped** component panel to expand it and reveal the controls.
 
 ![Screenshot of the CONTROL tab with the custom base card expanded to reveal arrow control buttons.](/tutorials/custom-base-dog/control-tab.png)
 
-1. To see where the robot is going, expand your camera's own card. Its feed starts when you expand it.
-2. In the base card's **Quick move** section, click **Keyboard control** to drive with the WASD keys on your keyboard. Press **Esc** to turn it off.
+1. To see where the robot is going, expand your camera's card.
+2. In the base card, click **Keyboard control** to drive with the WASD keys on your keyboard. Press **Esc** to turn it off.
 3. Use the **W**, **A**, **S** and **D** keys to make the robot walk forward, turn left, walk backward or turn right.
 
 {{% alert title="Tip" color="tip" %}}

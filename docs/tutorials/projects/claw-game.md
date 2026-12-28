@@ -418,9 +418,9 @@ In order to control the claw through Viam, you will now wire the relay to the Ra
 
 Once `viam-server` has started, you can test closing and opening the claw.
 The Viam `board` component gives us an interface for this.
-Go to the **CONTROL** tab for your machine and open the `MyBoard` card. In the **SetGPIO** section, enter `8` in **Pin**, choose **High** under **Level**, and click **Execute**.
+Go to the **CONTROL** tab for your machine, open the `MyBoard` card, and set GPIO pin 8 to high.
 The relay will trigger the claw circuit to be closed when the GPIO pin state is set to high and your claw will close.
-Now choose **Low** and click **Execute** again: the claw will open.
+Now set the pin to low: the claw will open.
 
 ![GPIO pin 8 getting set as high on the Control panel.](/tutorials/claw-game/app-gpio-high.png)
 
