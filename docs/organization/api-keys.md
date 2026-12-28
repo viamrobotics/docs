@@ -58,7 +58,7 @@ For the full permission matrix, see [Permissions](/organization/rbac/).
    - **Machine**: Navigate to the machine's page and click the **CONNECT** tab.
 1. Click **Generate key** or **Add key**.
 1. Give the key a descriptive name (for example, `production-deploy-script` or `warehouse-monitoring`).
-1. Copy the key and key ID immediately. You will not be able to see the key again.
+1. In the **API keys** list, copy the key and key ID. You can come back to this list and copy them again.
 
 {{% /tab %}}
 {{% tab name="CLI" %}}
@@ -115,8 +115,8 @@ api_key, api_key_id = await client.app_client.create_key(
 
 {{< alert title="Important" color="note" >}}
 Store your API key securely.
-Viam does not store the key value after creation.
-If you lose it, you must rotate or create a new key.
+The key value stays readable after you create it: anyone whose own role covers the key's access can copy it from the **API keys** list in the Viam app, and the SDK methods that [list keys](#list-api-keys) return it.
+If a key is exposed, [rotate it](#rotate-a-key) or [delete it](#delete-a-key).
 {{< /alert >}}
 
 ### Create an Operator-role key with the SDK
