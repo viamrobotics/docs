@@ -4,7 +4,7 @@ title: "Data dashboards"
 weight: 10
 layout: "docs"
 type: "docs"
-description: "Understand dashboard widget types, the windowing and aggregation query model, what makes dashboard queries slow, and how dashboards differ from teleop workspaces."
+description: "Understand dashboard widget types, the windowing and aggregation query model, what makes queries slow, and how dashboards differ from teleop workspaces."
 capabilities: ["dashboards"]
 diataxis: explanation
 ---
