@@ -26,8 +26,26 @@ The [`viam:viamrtsp`](https://app.viam.com/module/viam/viamrtsp) module's `viam:
 It records the module's own RTSP cameras, and any other camera that returns JPEG images, such as a [webcam](/reference/components/camera/webcam/) with its `format` set to `MJPEG`.
 You set the buffer's maximum size in gigabytes, and the model deletes the oldest video when the buffer is full.
 How many hours of video that holds depends on the camera's resolution and bitrate.
+The model stores video in 30-second segments, so the stored video may not include the most recent 30 seconds.
 The model's `DoCommand` can also save a clip to a folder that the [data manager](/data/capture-sync/) syncs, so you can upload only the clips you need.
-See the module's README on its registry page for its configuration attributes and commands.
+
+A minimal configuration names the camera to record and the buffer size:
+
+```json {class="line-numbers linkable-line-numbers"}
+{
+  "name": "video-1",
+  "api": "rdk:service:video",
+  "model": "viam:viamrtsp:video-service",
+  "attributes": {
+    "camera": "my-camera",
+    "storage": {
+      "size_gb": 10
+    }
+  }
+}
+```
+
+See the module's README on its registry page for its other configuration attributes and its commands.
 
 {{< alert title="Note" color="note" >}}
 The `viam:viamrtsp:video-service` model ignores the `video_codec` argument to `GetVideo` and chooses the codec itself.
