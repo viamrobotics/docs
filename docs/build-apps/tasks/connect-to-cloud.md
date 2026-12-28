@@ -165,7 +165,7 @@ const orgId = orgs[0].id;
 const summaries = await client.appClient.listMachineSummaries(orgId);
 for (const location of summaries) {
   console.log(`Location: ${location.locationName}`);
-  for (const machine of location.machines) {
+  for (const machine of location.machineSummaries) {
     console.log(`  ${machine.machineName} (${machine.machineId})`);
   }
 }
