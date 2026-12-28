@@ -244,6 +244,13 @@ Filter by keyword and time range:
 viam machines logs --machine <machine-name-or-id> --keyword "motor" --start 2026-04-07T10:00:00Z --end 2026-04-07T11:00:00Z
 ```
 
+Find the logs for one traced request by its trace ID.
+See [Find the logs for a request](/monitor/tracing/#find-the-logs-for-a-request).
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --keyword <trace-id>
+```
+
 Filter by a relative time window:
 
 ```sh {class="command-line" data-prompt="$"}

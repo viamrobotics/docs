@@ -767,6 +767,10 @@ s.logger.CWarnw(ctx, "Source returned unexpected field", "field", fieldName)
 s.logger.CErrorw(ctx, "Failed to connect to source", "error", err)
 ```
 
+Pass the `ctx` your method receives to the context-aware methods (`CInfof`, `CDebugf`, `CWarnw`, `CErrorw`, and so on).
+When [tracing](/monitor/tracing/) is enabled, the log then carries the trace and span IDs of the request, so you can [find the logs for a request](/monitor/tracing/#find-the-logs-for-a-request).
+Use the plain methods (`Infof`, `Debugf`, and so on) only where there is no `ctx`, such as in a background goroutine.
+
 {{% /tab %}}
 {{< /tabs >}}
 
