@@ -31,7 +31,7 @@ Keyboard navigation pauses while you type in a field or hold `⌘` (or `Ctrl`).
 
 ## Details panel fields
 
-The Details panel shows the selected entity's pose and geometry on its **Details** tab, and how it draws on its **Appearance** tab. A **POV** tab shows the scene from the entity's frame (see [Frame POV](/visualization/3d-scene/3d-scene-widgets/#frame-pov)), and a **Test** tab, shown for resources that have control widgets, holds the same widgets as **Settings** > **Widgets**. Fields that correspond to frame configuration are editable in [Build mode](/visualization/3d-scene/build-mode/) for configurable frames, and read-only otherwise. In [Move mode](/visualization/3d-scene/move-mode/), the panel becomes the move controls instead.
+The Details panel shows the selected entity's pose and geometry on its **Details** tab, and how it draws on its **Appearance** tab. A **POV** tab shows the scene from the entity's frame (see [Frame POV](/visualization/3d-scene/3d-scene-widgets/#frame-pov)), and a **Test** tab, shown for resources that have widgets, holds the same widgets as **Settings** > **Widgets**. Fields that correspond to frame configuration are editable in [Build mode](/visualization/3d-scene/build-mode/) for configurable frames, and read-only otherwise. In [Move mode](/visualization/3d-scene/move-mode/), the panel becomes the move controls instead.
 
 | Field                                                       | Meaning                                                                              | Frame configuration                                                                      |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ The panel header can copy the entity's pose and geometry as JSON. To center the 
 
 ## Settings
 
-**Settings** controls how the scene fetches and draws data, such as refresh rates, point cloud display, and which vision services render. Its **Widgets** tab opens [control widgets](/visualization/3d-scene/3d-scene-widgets/#open-a-control-widget) for the machine's resources. Pages that rely on a particular setting name it where it matters. Toggle the rest to see what they do.
+**Settings** controls how the scene fetches and draws data, such as refresh rates, point cloud display, and which vision services render. Its **Widgets** tab opens [widgets](/visualization/3d-scene/3d-scene-widgets/#open-a-control-widget) for the machine's resources. Pages that rely on a particular setting name it where it matters. Toggle the rest to see what they do.
 
 Each data stream has its own refresh rate: **Pose refresh rate** on the **Frames** tab, and **Refresh rate** on the **Cameras** and **Vision** tabs. A stream's folder in the **World** panel also has a settings button that opens the same controls.
 

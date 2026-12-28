@@ -12,7 +12,7 @@ aliases:
 ---
 
 Widgets are floating panels you overlay on the 3D scene so you can drive and read a machine
-without leaving the 3D view. Each widget is draggable and resizable. You open control widgets
+without leaving the 3D view. Each widget is draggable and resizable. You open widgets
 from the scene's **Settings** panel for any resource on the machine. To see the scene from a
 frame's point of view, use the Details panel's [POV tab](#frame-pov) instead.
 
@@ -34,7 +34,7 @@ machine part, so the layout you build survives a reload.
 
 ## What each resource offers
 
-Control widgets come from the same library of resource controls as the machine's **CONTROL**
+Widgets come from the same library of resource controls as the machine's **CONTROL**
 tab, so what a resource offers depends on its API. Each resource lists two kinds of widget:
 
 - **Controls** combine several calls into one tool, such as an arm's **Jog** and **Joints**.
@@ -46,8 +46,9 @@ panel you open for it, so you can stop it while another widget moves it.
 The motion service lists a **Move** widget, which moves a component to a pose in a destination
 frame. The **CONTROL** tab omits the motion service, so this widget is specific to the scene.
 
-Generic components and services, whose only API is `DoCommand`, list a single **DoCommand**
-widget: a JSON editor for sending a raw command and reading the response.
+Every resource that supports `DoCommand` lists a **DoCommand** widget: a JSON editor for sending
+a raw command and reading the response. For generic components and services, whose only API is
+`DoCommand`, it's the only widget.
 
 Resources with nothing to drive do not appear at all: the data manager, the sensors service,
 the shell service, and internal resources are left out of the list.
