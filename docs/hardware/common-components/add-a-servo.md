@@ -88,8 +88,8 @@ the pulse width:
 
 Click **Save**, then expand the **Test** section.
 
-- Enter a value in the **Desired angle (º)** field (the built-in `gpio` model accepts 0-180), then click **Execute** to move the servo.
-- Use the **Zero** or **Current position** buttons to quickly fill the input.
+- Under **Move**, enter a value in the **Desired angle** field (the built-in `gpio` model accepts 0-180), then click **Execute** to move the servo.
+- To move in small steps instead, use the **-** and **+** buttons under **Quick move**.
 - The servo should move smoothly and hold its position.
 
 ## Try it

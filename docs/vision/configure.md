@@ -210,8 +210,8 @@ The fastest check is the Viam app's live overlay:
 
 1. Go to the **CONTROL** tab.
 2. Find your vision service in the component list and open it.
-3. In the **Camera** dropdown, select the camera whose feed you want the vision service to run on. Detections appear as an overlay on the live camera feed.
-4. The overlay refreshes automatically once per second. To adjust, use the dropdown next to the Camera selector (**Live**, **Refresh every second**, **Refresh every 5 seconds**, or **Manual refresh**).
+3. The feed starts on the service's default camera, if it has one. To run the vision service on a different camera, click the **⋮** button in the lower-right corner of the feed and select it in the **Camera** dropdown. Detections appear as an overlay on the live camera feed.
+4. The overlay refreshes automatically once per second. To change how often it refreshes, set **Updates** in the feed's options (the **⋮** button in the lower-right corner of the feed). To refresh only when you ask, click the pause button beside **Updates**.
 
 Bounding boxes or classification labels should appear within a second or two. If you are using a COCO-class general-purpose model, point the camera at a person, a cup, or a keyboard.
 

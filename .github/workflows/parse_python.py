@@ -527,8 +527,10 @@ class PythonParser:
                             else:
                                 this_method_dict["code_sample"] = 'my_{} = {}.from_robot(robot=machine, name="my_{}")\n'.format(resource, resource.title().replace("_", ""), resource) + this_method_dict["code_sample"].replace("component", "my_{}".format(resource))
 
-                    # For get_geometries, update the code sample to be more specific:
-                    if method_name == "get_geometries":
+                    # For get_geometries, update the code sample to be more specific.
+                    # get_3d_models inherits the same generic `component.` sample from ComponentBase on every
+                    # component except the arm, whose own docstring already names `my_arm`:
+                    if method_name == "get_geometries" or (method_name == "get_3d_models" and resource != "arm"):
                         if type == "service":
                             if resource == "generic_service":
                                 this_method_dict["code_sample"] = 'my_{} = {}.from_robot(robot=machine, name="my_{}")\n'.format(resource, resource.title(), resource) + this_method_dict["code_sample"].replace("component", "my_{}".format(resource))

@@ -169,10 +169,14 @@ Its controls work only while the machine part is online.
 
 1. Find your camera component in the configuration view.
 2. Expand the **Test** section at the bottom of the component panel.
-3. Open the refresh-interval dropdown and select **Live** to see a live video feed from the camera.
-4. Click **Screenshot** to download a single frame, or click **Add to dataset** to save the current frame to a dataset.
+3. Click the **⋮** button in the lower-right corner of the feed to open its options, and set **Updates** to **live** to see a live video feed from the camera.
+4. In the same options, click **Screenshot** to download a single frame, or click **Add to dataset** to save the current frame to a dataset.
 
 You should see a live feed from the camera.
+
+The panel in the Test section shows what the camera returns from `GetImages`, the same call your code makes.
+The menu sets how often the panel calls `GetImages` and enables other view options for the feed.
+None of these controls change the camera's configuration.
 
 ## Try it
 

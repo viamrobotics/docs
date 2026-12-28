@@ -10,6 +10,7 @@
 | [`IsHoldingSomething`](/reference/apis/components/gripper/#isholdingsomething) | Return if the gripper is holding something. |
 | [`Stop`](/reference/apis/components/gripper/#stop) | Stops the gripper. |
 | [`GetGeometries`](/reference/apis/components/gripper/#getgeometries) | Get all the geometries associated with the gripper in its current configuration, in the frame of the gripper. |
+| [`Get3DModels`](/reference/apis/components/gripper/#get3dmodels) | Get the 3D models of the gripper, keyed by name. |
 | [`GetCurrentInputs`](/reference/apis/components/gripper/#getcurrentinputs) | Get the current joint input values of the gripper. |
 | [`GoToInputs`](/reference/apis/components/gripper/#gotoinputs) | Move the gripper to the specified joint input values. |
 | [`Reconfigure`](/reference/apis/components/gripper/#reconfigure) | Reconfigure this resource. |

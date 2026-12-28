@@ -84,7 +84,7 @@ Each image you add here is one you'll label in [Phase 2](/tutorials/dice-vision/
 
 1. On the **CONFIGURE** tab, open the **Test** section of the `camera` card.
 1. Roll one to five dice onto the background.
-1. Click **Add to dataset**, select `dice-starter`, and confirm.
+1. Click the **⋮** button in the lower-right corner of the feed, click **Add to dataset**, select `dice-starter`, and confirm.
 1. Roll again and repeat until you've added 30 images.
 
 {{< imgproc src="/tutorials/dice-vision/camera-test-card.png" resize="600x" declaredimensions=true class="imgzoom shadow" alt="The camera card's TEST section showing a live GetImages feed of four dice on white paper, with the Add to dataset button below the image." >}}

@@ -144,6 +144,15 @@ A Pipes resource's shortcode resolution (clean `.md` variant versus raw `.html` 
 
 None of this lives under `docs/`, so `prettier-lint.yml`/`markdown-lint.yml` don't apply. `make build-prod` plus a full-site regression sweep (grep every section's/home's Markdown mirror for content that shouldn't be there) is the check--exactly what would have caught this system's one shipped bug, a `list.<format>` collision that replaced every section's real mirror content.
 
+## Release notes and package versions
+
+`/releases/` and `/releases/versions/` render entirely from `data/`, through the `release-notes` and `package-versions` shortcodes (each has an `.md` variant for the Markdown mirror).
+
+- **Add a release note** by copying the template comment at the top of `data/release_notes.yaml`. Keep `id` stable: it's the note's anchor. `layouts/partials/release-months.html` validates every entry and fails the build on a duplicate `id`, a missing required field, an unknown interface, setting both or neither of `released` and `documented`, incomplete module metadata, or an internal link to a page that doesn't exist. Both shortcodes call this partial, so the HTML and Markdown pages share one set of checks.
+- **Refresh package versions** with `python3 scripts/sync_releases.py` (set `GITHUB_TOKEN` to avoid rate limits). It reads the repos listed in `data/packages.yaml`, fetches each one's latest stable GitHub release, and rewrites `data/package_versions.json`. The build fails if a repo in `packages.yaml` has no entry in the snapshot.
+- **Sidebar**: `layouts/partials/sidebar-tree.html` special-cases the `releases` section so its pages show only the two release pages, not the full Docs tree.
+- Release-note text lives in YAML, so CI's vale check doesn't lint it. Run `vale` on the built `public/releases/index.md` after editing notes.
+
 ## Glossary content structure
 
 `docs/reference/glossary/` is a Hugo leaf bundle (it has `index.md`, not `_index.md`)—the only one in the content tree. The other `.md` files in that directory (`api.md`, `frame-system.md`, etc.) are page resources of that single bundle, not standalone site pages: they have no permalink of their own and never render their own HTML. `layouts/docs/glossary.html` and `layouts/partials/glossary-terms.html` read them with `.Resources.ByType "page"` and inline each one into the single `/reference/glossary/` page.

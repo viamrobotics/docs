@@ -69,6 +69,10 @@ sections:
       - path: /reference/components/
       - path: /reference/services/
       - path: /reference/machine-config-fields/
+  - title: "Releases"
+    pages:
+      - path: /releases/
+      - path: /releases/versions/
   - title: "Guides"
     pages:
       - path: /set-up-a-machine/first-machine/

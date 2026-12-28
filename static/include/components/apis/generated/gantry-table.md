@@ -6,6 +6,7 @@
 | [`GetLengths`](/reference/apis/components/gantry/#getlengths) | Get the lengths of the axes of the gantry (mm). |
 | [`Home`](/reference/apis/components/gantry/#home) | Run the homing sequence of the gantry to re-calibrate the axes with respect to the limit switches. |
 | [`GetGeometries`](/reference/apis/components/gantry/#getgeometries) | Get all the geometries associated with the gantry in its current configuration, in the frame of the gantry. |
+| [`Get3DModels`](/reference/apis/components/gantry/#get3dmodels) | Get the 3D models of the gantry, keyed by name. |
 | [`IsMoving`](/reference/apis/components/gantry/#ismoving) | Get if the gantry is currently moving. |
 | [`Stop`](/reference/apis/components/gantry/#stop) | Stop all motion of the gantry. |
 | [`Reconfigure`](/reference/apis/components/gantry/#reconfigure) | Reconfigure this resource. |

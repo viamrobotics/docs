@@ -55,6 +55,7 @@ base,GetProperties,No,get_properties,Properties,properties,getProperties
 base,IsMoving,No,is_moving,IsMoving,isMoving,isMoving
 base,Stop,Yes,stop,Stop,stop,stop
 base,GetGeometries,No,get_geometries,Geometries,getGeometries,getGeometries
+base,Get3DModels,No,get_3d_models,Get3DModels,,get3DModels
 base,Reconfigure,No,,Reconfigure,,
 base,DoCommand,Yes,do_command,DoCommand,doCommand,doCommand
 base,GetStatus,No,get_status,Status,getStatus,getStatus
@@ -104,6 +105,7 @@ camera,GetProperties,,get_properties,Properties,properties,getProperties
 camera,DoCommand,,do_command,DoCommand,doCommand,doCommand
 camera,GetStatus,,get_status,Status,getStatus,getStatus
 camera,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+camera,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 ## HACK:  proto for close, manually mapping:
 camera,GetResourceName,,get_resource_name,Name,getResourceName,name
 camera,Close,,close,Close,,
@@ -127,6 +129,7 @@ gantry,GetLengths,,get_lengths,Lengths,lengths,getLengths
 gantry,Home,,home,Home,home,home
 ## TED: Gantry in Go SDK doesn't appear to implement (inherit) this:
 gantry,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+gantry,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 ## HACK:  proto for these (and/or inherited in Go SDK), manually mapping:
 gantry,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gantry,Stop,,stop,Stop,stop,stop
@@ -140,6 +143,7 @@ gantry,Close,,close,Close,,
 ## Generic Component
 ## NOTED:Generic Component in Go SDK doesn't appear to implement (inherit) these:
 generic_component,GetGeometries,No,get_geometries,,getGeometries,getGeometries
+generic_component,Get3DModels,No,get_3d_models,,,get3DModels
 generic_component,DoCommand,Yes,do_command,DoCommand,doCommand,doCommand
 generic_component,GetStatus,No,get_status,Status,getStatus,getStatus
 ## HACK: No proto for close, manually mapping:
@@ -158,6 +162,7 @@ gripper,IsMoving,,is_moving,IsMoving,isMoving,isMoving
 gripper,IsHoldingSomething,,is_holding_something,IsHoldingSomething,isHoldingSomething,isHoldingSomething
 gripper,Stop,,stop,Stop,stop,stop
 gripper,GetGeometries,,get_geometries,Geometries,getGeometries,getGeometries
+gripper,Get3DModels,,get_3d_models,Get3DModels,,get3DModels
 gripper,GetCurrentInputs,,get_current_inputs,CurrentInputs,getCurrentInputs,getCurrentInputs
 gripper,GoToInputs,,go_to_inputs,GoToInputs,goToInputs,goToInputs
 gripper,Reconfigure,,,Reconfigure,,
