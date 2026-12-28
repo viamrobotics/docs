@@ -253,6 +253,9 @@ class TypeDocModel:
                     continue
                 link = self.url(target) if isinstance(target, int) and target in self.by_id else None
                 out += f"[`{p['text']}`]({link})" if link else f"`{p['text']}`"
+            elif p["kind"] == "text":
+                ## The docs style (vale Viam.AvoidObscure) rejects "e.g.":
+                out += p["text"].replace("e.g.,", "for example,").replace("e.g.", "for example")
             else:
                 out += p["text"]
         return out
