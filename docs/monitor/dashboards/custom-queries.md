@@ -38,7 +38,9 @@ You can chain multiple stages. Each stage receives the output of the previous st
 
 Custom queries support the following MQL aggregation pipeline stages:
 
-`$addFields`, `$bucket`, `$bucketAuto`, `$collStats`, `$count`, `$densify`, `$documents`, `$facet`, `$fill`, `$geoNear`, `$graphLookup`, `$group`, `$indexStats`, `$limit`, `$listSessions`, `$lookup`, `$match`, `$merge`, `$out`, `$planCacheStats`, `$project`, `$redact`, `$replaceRoot`, `$replaceWith`, `$sample`, `$search`, `$searchMeta`, `$set`, `$setWindowFields`, `$skip`, `$sort`, `$sortByCount`, `$unionWith`, `$unset`, `$unwind`, `$vectorSearch`
+`$addFields`, `$bucket`, `$bucketAuto`, `$count`, `$densify`, `$fill`, `$geoNear`, `$group`, `$limit`, `$match`, `$project`, `$redact`, `$replaceRoot`, `$replaceWith`, `$sample`, `$set`, `$setWindowFields`, `$skip`, `$sort`, `$sortByCount`, `$unset`, `$unwind`
+
+The widget editor accepts other MongoDB stage names, such as `$lookup` or `$unionWith`, but a query that uses one fails when it runs, with the error `disallowed aggregation stage '<stage>'`.
 
 For documentation on each operator, see the [MongoDB aggregation pipeline stages reference](https://www.mongodb.com/docs/manual/reference/mql/aggregation-stages/).
 
