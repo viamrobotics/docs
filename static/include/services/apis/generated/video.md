@@ -30,8 +30,8 @@ To connect from Node.js, which has no built-in WebRTC, see [Node.js setup](/buil
 
 - `startTimestamp` (Date) (optional): Start time for the video retrieval.
 - `endTimestamp` (Date) (optional): End time for the video retrieval.
-- `videoCodec` (string) (optional): Codec for the video (for example, "h264", "h265").
-- `videoContainer` (string) (optional): Container format (for example, "mp4", "fmp4").
+- `videoCodec` (string) (optional): Codec for the video (e.g., "h264", "h265").
+- `videoContainer` (string) (optional): Container format (e.g., "mp4", "fmp4").
 - `extra` ({}) (optional): Additional arguments.
 - `callOptions` (CallOptions) (optional)
 
