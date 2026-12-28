@@ -12,7 +12,7 @@ aliases:
 ---
 
 Widgets are floating panels you overlay on the 3D scene so you can drive and read a machine
-without leaving the 3D view. Each widget is draggable and resizable. You open control widgets
+without leaving the 3D view. Each widget is draggable and resizable. You open widgets
 from the scene's **Settings** panel for any resource on the machine. To see the scene from a
 frame's point of view, use the Details panel's [POV tab](#frame-pov) instead.
 
@@ -21,34 +21,34 @@ frame's point of view, use the Details panel's [POV tab](#frame-pov) instead.
 Click **Settings** (gear icon) in the top-right strip of the scene toolbar, then select the **Widgets** tab. The
 tab lists the machine's resources grouped by type: a heading per resource type
 (**Arm**, **Camera**, **Motor**, and so on), and under it one row per resource of that type,
-each showing the resource's name and how many of its controls are currently open, for example
+each showing the resource's name and how many of its widgets are currently open, for example
 `1/2`.
 
-Click a resource row to expand it, then toggle on a control. Each control you turn on opens
-as its own panel over the viewport, labeled with the resource's API and titled
-`<resource-name> · <control>`. Toggle it off to close the panel. If the machine has no
-resources with controls, the tab reads "No widgets available for this machine."
+Click a resource row to expand it, then toggle on a widget. Each widget you turn on opens as its own panel over the viewport,
+labeled with the resource's API and titled `<resource-name> · <widget>`. Toggle it off to close
+the panel. If the machine has no resources with widgets, the tab reads "No widgets available
+for this machine."
 
 Which widgets you have open, and where you dragged and sized their panels, are remembered per
 machine part, so the layout you build survives a reload.
 
 ## What each resource offers
 
-Control widgets come from the same library of resource controls as the machine's **CONTROL**
-tab, so what a resource offers depends on its API:
+Widgets come from the same library of resource controls as the machine's **CONTROL**
+tab, so what a resource offers depends on its API. Each resource lists two kinds of widget:
 
-- Resources whose API is broken into individual controls list one toggle per control, named
-  for the API method it drives. An arm, for example, lists **MoveToJointPositions**,
-  **MoveToPosition**, **Jogging**, **GetJointPositions**, **IsMoving**, **SetManualMode**, and
-  **DoCommand**.
-- Resources without individual controls list a single **Overview** toggle that opens the
-  resource's full control card.
-- The motion service lists a **Move** control: the frame-aware move panel that commands the
-  machine to move a selected frame, the same one the scene's move mode uses. The **CONTROL**
-  tab omits the motion service, so this control is specific to the scene.
-- Every resource that supports `DoCommand` also lists a **DoCommand** control: a JSON editor
-  for sending a raw command and reading the response. Generic components and services, whose
-  only API is `DoCommand`, list that one control.
+- **Controls** combine several calls into one tool, such as an arm's **Jog** and **Joints**.
+- **API methods** each call one method and are named for it, such as **GetJointPositions**.
+
+A resource with a **Stop** widget keeps its **Stop** button pinned at the top of every other
+panel you open for it, so you can stop it while another widget moves it.
+
+The motion service lists a **Move** widget, which moves a component to a pose in a destination
+frame. The **CONTROL** tab omits the motion service, so this widget is specific to the scene.
+
+Every resource that supports `DoCommand` lists a **DoCommand** widget: a JSON editor for sending
+a raw command and reading the response. For generic components and services, whose only API is
+`DoCommand`, it's the only widget.
 
 Resources with nothing to drive do not appear at all: the data manager, the sensors service,
 the shell service, and internal resources are left out of the list.
