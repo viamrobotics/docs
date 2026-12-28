@@ -1072,7 +1072,7 @@ viam locations list [--organization=<organization>] [--format=<text|json>]
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
 | `--organization` | Restrict results to this organization. Default: the org set by `viam defaults set-org` if it exists, else the first one alphabetically. | Optional |
-| `--format` | Output format: `text` or `json`. With `json`, prints an array of locations, each with `id`, `name`, `parent_location_id`, `organization_id` and `organization_name`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of locations, each with `id`, `name`, `parent_location_id`, `organization_id` and `organization_name`. Fields with no value are omitted. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `locations api-key create`
 
@@ -1259,7 +1259,7 @@ viam machines list --all --organization=12345
 | `--all` | List all machines in the organization. Overrides `--location` flag. Default: `false`. | Optional |
 | `--location` | ID of the location to list machines in. | Optional |
 | `--organization` | ID of the organization to list machines in. | Optional |
-| `--format` | Output format: `text` or `json`. With `json`, prints an array of machines, each with `id`, `name`, `location`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of machines, each with `id`, `name`, `location`, `location_name`, `organization_id`, `organization_name`, `main_part_id`, `last_access` and `online_state`. Fields with no value are omitted. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines status`
 
@@ -1276,7 +1276,7 @@ viam machines status --machine=123
 | `--machine` | Machine ID or name. | **Required** |
 | `--location` | ID of the location that the machine belongs to. | Optional |
 | `--organization` | ID of the organization that the machine belongs to. | Optional |
-| `--format` | Output format: `text` or `json`. With `json`, prints the machine's `id`, `name`, `location`, `last_access` and `online_state`, and a `parts` array with each part's `id`, `name`, `main_part`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints the machine's `id`, `name`, `location`, `last_access` and `online_state`, and a `parts` array with each part's `id`, `name`, `main_part`, `last_access` and `online_state`. Empty or false fields are omitted. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines logs`
 
@@ -1351,7 +1351,7 @@ viam machines part list --machine=123
 | `--machine` | Machine ID or name. | **Required** |
 | `--location` | ID of the location that the machine belongs to. | Optional |
 | `--organization` | ID of the organization that the machine belongs to. | Optional |
-| `--format` | Output format: `text` or `json`. With `json`, prints an array of parts, each with `id`, `name`, `main_part`, `last_access` and `online_state`. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of parts, each with `id`, `name`, `main_part`, `last_access` and `online_state`. Empty or false fields are omitted. Credentials such as part secrets and location secrets are never included. Default: `text`. | Optional |
 
 ### `machines part status`
 
@@ -2631,7 +2631,7 @@ viam organizations list
 <!-- prettier-ignore -->
 | Argument | Description | Required? |
 | -------- | ----------- | --------- |
-| `--format` | Output format: `text` or `json`. With `json`, prints an array of organizations, each with `id`, `name` and `public_namespace`. Default: `text`. | Optional |
+| `--format` | Output format: `text` or `json`. With `json`, prints an array of organizations, each with `id`, `name` and `public_namespace`. Fields with no value are omitted. Default: `text`. | Optional |
 
 ### `organizations api-key create`
 
