@@ -1,0 +1,6 @@
+# Generated files: GitHub collapses these in PR diffs.
+# Not listed: static/include/app/mcpserver/generated/, which is maintained by hand.
+static/include/**/apis/generated/*.md linguist-generated=true
+static/include/reference/generated/*.md linguist-generated=true
+data/config_fields.json linguist-generated=true
+data/package_versions.json linguist-generated=true
