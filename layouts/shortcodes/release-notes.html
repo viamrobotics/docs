@@ -1,5 +1,4 @@
 {{- $months := partial "release-months.html" . -}}
-{{- $interfaces := slice "App" "Mobile" "SDK" "MCP" "CLI" "Server" "Modules" -}}
 {{- $features := slice -}}
 {{- range site.Data.release_notes -}}
   {{- with .tags }}{{ $features = union $features . }}{{ end -}}
@@ -33,8 +32,6 @@
   <section class="vr-month" aria-labelledby="{{ anchorize .month }}">
     <h2 id="{{ anchorize .month }}"><a href="#{{ anchorize .month }}">{{ .month }}</a></h2>
     {{- range .notes }}
-      {{- $note := . }}
-      {{- range .interfaces }}{{ if not (in $interfaces .) }}{{ errorf "%s has unknown interface %q" $note.id . }}{{ end }}{{ end }}
       <article id="{{ .id }}" class="vr-note" data-features="{{ with .tags }}{{ delimit (collections.Apply . "anchorize" ".") " " }}{{ end }}" aria-labelledby="{{ .id }}-title">
         <div class="vr-headline">
           <h3 id="{{ .id }}-title">{{ .title }}</h3>
@@ -99,10 +96,6 @@
       render();
     }
     const url = new URL(location.href);
-    if (url.searchParams.has("interface")) {
-      url.searchParams.delete("interface");
-      history.replaceState(null, "", url);
-    }
     feature.value = url.searchParams.get("feature") || "";
     if (feature.selectedIndex < 0) feature.selectedIndex = 0;
     feature.addEventListener("change", update);

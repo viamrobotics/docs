@@ -30,7 +30,7 @@
           <code>{{ .command }}</code>
           <button type="button" hidden aria-label="Copy {{ .name }} update command" title="Copy command"><i class="far fa-copy" aria-hidden="true"></i></button>
         </div>
-        {{- with .context }}<small>{{ . }}</small>{{ end }}
+        {{- with .context }}<small>{{ . | markdownify }}</small>{{ end }}
         {{- else }}
         <a class="vr-guide" href="{{ relref $.Page .update }}">{{ .guide }} <span aria-hidden="true">→</span></a>
         {{- end }}

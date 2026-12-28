@@ -45,7 +45,7 @@
   use_case: >-
     When several machines share a camera calibration file, you can roll out a revision to a test group and keep the rest of the fleet on the previous version.
   details: >-
-    Upload an archive from **Fleet → Files** in the Viam app or run `viam packages upload` with `--type=archive`.
+    Upload files from the **FILES** tab on the **FLEET** page, or upload an archive with `viam packages upload --type=archive`.
     Add the package to a shared fragment and pin the version.
     For a package named `calibration-data`, set the camera’s file path to `${packages.archive.calibration-data}/camera-intrinsics.json`.
     Each machine resolves the path locally.
@@ -122,10 +122,10 @@
   tags: [Humanoids]
   use_case: >-
     Build a teleoperation interface for either humanoid using Viam’s arm API.
-    On the G2, you can also use depth images and lidar point clouds to inspect the robot’s surroundings.
+    On the G2 and the X2 (except the X2 EDU), you can also use depth images and lidar point clouds to inspect the robot’s surroundings.
   details: >-
     Add the AgiBot module from the registry, choose the models for your robot, and configure its arms and head as separate components.
-    On a G2, add the head camera for depth images or the lidar for point clouds.
+    On a G2 or an X2, add a camera for depth images or a lidar for point clouds.
   links:
     - label: Explore the supported models
       path: https://github.com/viam-modules/agibot/tree/v0.0.2#module-agibot
@@ -154,7 +154,6 @@
 - id: composite-models
   title: Expose multiple APIs from one device
   interfaces: [SDK]
-  tags: [Go]
   use_case: >-
     If you’re writing a driver for a depth camera with a built-in motion sensor, users can now configure the device once and access both APIs under the same name.
   details: >-

@@ -6,7 +6,7 @@
       repo: rdk
       path: /reference/viam-server/
       command: brew upgrade viam-server
-      context: macOS with Homebrew
+      context: macOS with Homebrew. On Linux, [`viam-agent`](/reference/viam-agent/#version-control) updates `viam-server`.
     - name: viam-agent
       icon: fas fa-layer-group
       summary: Manage startup and software updates on a machine.

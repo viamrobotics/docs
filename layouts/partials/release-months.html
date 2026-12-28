@@ -1,5 +1,6 @@
 {{/* Validate and group the same entries for HTML and Markdown. */}}
 {{- $notes := slice -}}
+{{- $interfaces := slice "App" "Mobile" "SDK" "MCP" "CLI" "Server" "Modules" -}}
 {{- $ids := slice -}}
 {{- range site.Data.release_notes -}}
   {{- if in $ids .id }}{{ errorf "Duplicate release note ID: %s" .id }}{{ end -}}
@@ -7,6 +8,7 @@
   {{- $id := .id -}}
   {{- if not (and .id .title .interfaces .use_case .details .links) }}{{ errorf "Incomplete release note: %s" .id }}{{ end -}}
   {{- if eq (not .released) (not .documented) }}{{ errorf "Set exactly one of released or documented for %s" .id }}{{ end -}}
+  {{- range .interfaces }}{{ if not (in $interfaces .) }}{{ errorf "%s has unknown interface %q" $id . }}{{ end }}{{ end -}}
   {{- $date := .released | default .documented -}}
   {{- range .links -}}
     {{- if not (and .label .path (or (hasPrefix .path "https://") (site.GetPage (index (split .path "#") 0)))) -}}

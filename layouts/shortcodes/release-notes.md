@@ -4,7 +4,7 @@
 {{ range .notes }}
 ### [{{ .title }}]({{ $.Page.Permalink }}#{{ .id }})
 
-**{{ delimit .interfaces ", " }}**{{ with .tags }} · {{ delimit . ", " }}{{ end }}{{ if .module }} · `{{ .module }}` v{{ .version }}{{ end }} · {{ if .released }}Released {{ .released }}{{ else }}Documented {{ .documented }}{{ end }}
+**{{ delimit .interfaces ", " }}**{{ with .tags }} · {{ delimit . ", " }}{{ end }}{{ if .module }} · `{{ .module }}` v{{ .version }}{{ end }}
 
 {{ .use_case }}
 
