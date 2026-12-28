@@ -130,9 +130,54 @@ The following steps show you how to use the following APIs from a module:
 {{% /tab %}}
 {{< /tabs >}}
 
-### Query a resource's captured data from a Go module
+### Query a resource's captured data from a module
 
-If your Go module needs recent readings that Viam captured for a resource on the same machine, embed `module.ResourceDataConsumer` in your resource struct and call `QueryTabularDataForResource`.
+If your module needs recent readings that Viam captured for a resource on the same machine, use the data consumer helper in the Python, Go, or C++ SDK.
+Each one runs a `TabularDataByMQL` query in the organization in `VIAM_PRIMARY_ORG_ID`.
+The query returns the tabular data rows whose `part_id` is the module's machine part (`VIAM_MACHINE_PART_ID`), whose `component_name` is the resource name you pass, and whose `time_received` falls within the time range you set.
+You can append MQL stages after that opening `$match` stage, for example `$sort` or `$limit`.
+
+The TypeScript and Flutter SDKs have no data consumer helper.
+Use the data client as shown in [Use platform APIs from a module](#use-platform-apis-from-a-module) instead.
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+Inherit from `ResourceDataConsumer` and call `query_tabular_data`:
+
+```python {class="line-numbers linkable-line-numbers"}
+import datetime
+from typing import Any, Dict, Mapping, Optional
+
+from viam.components.sensor import Sensor
+from viam.module.resource_data_consumer import ResourceDataConsumer
+from viam.resource.easy_resource import EasyResource
+
+
+class MySensor(Sensor, EasyResource, ResourceDataConsumer):
+    # ...
+
+    async def get_readings(
+        self, *, extra: Optional[Mapping[str, Any]] = None, timeout: Optional[float] = None, **kwargs
+    ) -> Mapping[str, Any]:
+        rows = await self.query_tabular_data(
+            "my-temp-sensor",
+            datetime.timedelta(hours=1),
+            additional_stages=[{"$limit": 100}],
+        )
+        return {"readings_last_hour": len(rows)}
+```
+
+- `resource_name`: the resource whose data to read.
+- `time_back`: how far back to read, as a `datetime.timedelta`. It is required.
+- `additional_stages`: optional MQL stages to append to the query.
+
+`query_tabular_data` creates a `ViamClient` from the module's environment variables each time you call it, and returns a list of dictionaries, one per row.
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+Embed `module.ResourceDataConsumer` in your resource struct and call `QueryTabularDataForResource`.
 You don't create a data client yourself: `QueryTabularDataForResource` creates one from the module's environment variables.
 
 ```go {class="line-numbers linkable-line-numbers"}
@@ -164,15 +209,47 @@ func (s *mySensor) Readings(ctx context.Context, extra map[string]interface{}) (
 }
 ```
 
-`QueryTabularDataForResource` runs a `TabularDataByMQL` query in the organization in `VIAM_PRIMARY_ORG_ID`.
-The query returns the tabular data rows whose `part_id` is the module's machine part (`VIAM_MACHINE_PART_ID`), whose `component_name` is the resource name you pass, and whose `time_received` falls within the last 24 hours.
 Each row is a `map[string]any`.
-
 To change the query, pass a `*module.QueryTabularDataOptions`:
 
 - `TimeBack`: how far back to read, as a `time.Duration`. The default is 24 hours.
-- `AdditionalStages`: MQL stages to append after the opening `$match` stage, for example `$sort` or `$limit`.
+- `AdditionalStages`: MQL stages to append to the query.
 - The fields of [`app.TabularDataByMQLOptions`](https://pkg.go.dev/go.viam.com/rdk/app#TabularDataByMQLOptions), for example `TabularDataSourceType: app.TabularDataSourceTypeHotStorage` to read from the [hot data store](/data/hot-data-store/).
+
+{{% /tab %}}
+{{% tab name="C++" %}}
+
+Create a `DataClient` from a `ViamClient`, construct a `DataConsumer` from it, and call `query_tabular_data`:
+
+```cpp {class="line-numbers linkable-line-numbers"}
+#include <chrono>
+#include <vector>
+
+#include <viam/sdk/app/data_client.hpp>
+#include <viam/sdk/app/viam_client.hpp>
+#include <viam/sdk/module/data_consumer.hpp>
+
+using namespace viam::sdk;
+
+// Uses VIAM_API_KEY and VIAM_API_KEY_ID from the module's environment.
+ViamClient viam_client = ViamClient::from_env();
+DataClient data_client = DataClient::from_viam_client(viam_client);
+DataConsumer consumer(data_client);
+
+std::vector<DataClient::BSONBytes> rows =
+    consumer.query_tabular_data("my-temp-sensor", {std::chrono::hours{1}, {}});
+```
+
+- `resource`: the resource whose data to read.
+- `query_options.time_back`: how far back to read, as a `std::chrono` duration. Set it: there is no default.
+- `query_options.additional_stages`: MQL stages to append to the query, as BSON bytes.
+
+`query_tabular_data` returns one BSON document per row, as bytes.
+Decode them with a BSON library of your choice.
+A `DataConsumer` doesn't own its `DataClient`, so keep the `DataClient` and its `ViamClient` alive for as long as you use the consumer, for example as members of your resource.
+
+{{% /tab %}}
+{{< /tabs >}}
 
 The resource only gets data that was captured and synced, so [configure data capture](/data/capture-sync/capture-and-sync-data/) for the resource you query.
 
