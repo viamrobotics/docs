@@ -19,7 +19,8 @@ flutter_resource_overrides = {
     "discovery": "DiscoveryClient",
     "audio_in": "AudioInClient",
     "audio_out": "AudioOutClient",
-    "data_manager": "DataManagerClient"
+    "data_manager": "DataManagerClient",
+    "video": "VideoClient"
 }
 
 ## Ignore these specific APIs if they error, are deprecated, etc:

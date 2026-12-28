@@ -243,7 +243,8 @@ class PythonParser:
             else: # robot
                 url = f"{self.scrape_url}/autoapi/viam/{type}/client/index.html"
 
-            if resource == 'base_remote_control' or resource == 'data_manager':
+            ## No Python client for these:
+            if resource in ('base_remote_control', 'data_manager', 'video'):
                 continue
 
             soup = make_soup(url)
