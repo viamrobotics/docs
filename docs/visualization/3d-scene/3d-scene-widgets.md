@@ -24,9 +24,7 @@ tab lists the machine's resources grouped by type: a heading per resource type
 each showing the resource's name and how many of its widgets are currently open, for example
 `1/2`.
 
-Click a resource row to expand it, then toggle on a widget. The row lists the resource's
-**Stop** widget first, if it has one, then its controls, then its one-method widgets under an
-**API methods** heading. Each widget you turn on opens as its own panel over the viewport,
+Click a resource row to expand it, then toggle on a widget. Each widget you turn on opens as its own panel over the viewport,
 labeled with the resource's API and titled `<resource-name> · <widget>`. Toggle it off to close
 the panel. If the machine has no resources with widgets, the tab reads "No widgets available
 for this machine."
@@ -42,20 +40,14 @@ tab, so what a resource offers depends on its API. Each resource lists two kinds
 - **Controls** combine several calls into one tool, such as an arm's **Jog** and **Joints**.
 - **API methods** each call one method and are named for it, such as **GetJointPositions**.
 
-An arm, for example, lists **Stop**, **Jog**, **Joints**, and **ManualMode**, then under
-**API methods**: **MoveToJointPositions**, **MoveToPosition**, **GetJointPositions**,
-**GetEndPosition**, **IsMoving**, **SetManualMode**, **GetManualMode**, **GetProperties**, and
-**DoCommand**.
+A resource with a **Stop** widget keeps its **Stop** button pinned at the top of every other
+panel you open for it, so you can stop it while another widget moves it.
 
-- A resource that has a **Stop** widget, such as an arm, base, gantry, gripper, motor, or servo,
-  keeps its **Stop** button pinned at the top of every other panel you open for it, so you can
-  stop it while another widget moves it.
-- The motion service lists a **Move** widget, which moves a component to a pose in a
-  destination frame (`world` by default) using the motion service. The **CONTROL** tab omits
-  the motion service, so this widget is specific to the scene.
-- Every resource that supports `DoCommand` also lists a **DoCommand** widget: a JSON editor
-  for sending a raw command and reading the response. Generic components and services, whose
-  only API is `DoCommand`, list that one widget.
+The motion service lists a **Move** widget, which moves a component to a pose in a destination
+frame. The **CONTROL** tab omits the motion service, so this widget is specific to the scene.
+
+Generic components and services, whose only API is `DoCommand`, list a single **DoCommand**
+widget: a JSON editor for sending a raw command and reading the response.
 
 Resources with nothing to drive do not appear at all: the data manager, the sensors service,
 the shell service, and internal resources are left out of the list.
