@@ -28,12 +28,13 @@ Built-in training rejects a job if the dataset doesn't meet these minimums:
 
 | Requirement        | Minimum                                                             |
 | ------------------ | ------------------------------------------------------------------- |
-| Labeled images     | 80% of the dataset                                                  |
+| Labeled images     | 80% of the images in the dataset                                    |
 | Examples per label | 10 images (classification) or 10 bounding boxes (object detection)  |
 | Total images       | 15 (object detection only; classification has no total-image floor) |
 
 Built-in training uses only the images in a dataset and skips any other files, such as video or audio.
-It can't train on a [sequence dataset](/train/create-a-dataset/).
+The minimums also count only images.
+Built-in training can't use a [sequence dataset](/train/create-a-dataset/).
 
 ## Choose a framework {#choose-a-framework}
 

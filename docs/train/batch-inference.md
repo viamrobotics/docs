@@ -108,13 +108,70 @@ Bounding box coordinates are returned as proportions between `0` and `1`, with `
 
 ## Script the command for many images
 
-`viam infer` runs against one image per invocation. To run against many images, script the CLI call in a loop.
+`viam infer` runs against one image per invocation. To run against many images, first collect the binary data IDs you want, then script the CLI call in a loop.
 
-### Bash example
+The Viam CLI has no command that lists binary data IDs, so use the Python SDK's [`binary_data_by_filter`](/reference/apis/data-client/#binarydatabyfilter) method to collect them. With `include_binary_data=False`, it returns only metadata, so it doesn't download the images.
+
+### 1. Collect binary data IDs
+
+Install the Python SDK (`pip install viam-sdk`) and save the following as `get_ids.py`.
+Replace the placeholder values with an [API key](/organization/access/#manage-api-key-access) for your organization and your organization ID, and adjust the filter.
+
+```python
+# Write the binary data ID of every image matching a filter to ids.txt.
+import asyncio
+from datetime import datetime, timezone
+
+from viam.app.viam_client import ViamClient
+from viam.rpc.dial import DialOptions
+from viam.utils import create_filter
+
+API_KEY = "YOUR-API-KEY"
+API_KEY_ID = "YOUR-API-KEY-ID"
+ORG_ID = "YOUR-ORGANIZATION-ID"
+
+
+async def main():
+    dial_options = DialOptions.with_api_key(api_key=API_KEY, api_key_id=API_KEY_ID)
+    client = await ViamClient.create_from_dial_options(dial_options)
+    data_client = client.data_client
+
+    data_filter = create_filter(
+        organization_ids=[ORG_ID],
+        mime_type=["image/jpeg"],
+        start_time=datetime(2025, 4, 1, tzinfo=timezone.utc),
+        end_time=datetime(2025, 4, 7, 23, 59, 59, tzinfo=timezone.utc),
+    )
+
+    last = None
+    count = 0
+    with open("ids.txt", "w") as f:
+        while True:
+            data, _, last = await data_client.binary_data_by_filter(
+                filter=data_filter,
+                limit=100,
+                last=last,
+                include_binary_data=False,
+            )
+            if not data:
+                break
+            for item in data:
+                f.write(item.metadata.binary_data_id + "\n")
+                count += 1
+
+    print(f"Wrote {count} binary data IDs to ids.txt")
+    client.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### 2. Run inference on each ID
 
 ```bash
 #!/usr/bin/env bash
-# Run a model against every image matching a filter, print detections to JSONL.
+# Run a model against every binary data ID in ids.txt.
 set -euo pipefail
 
 MODEL_NAME="person-detector"
@@ -122,10 +179,7 @@ MODEL_ORG="abcdef12-0000-0000-0000-000000000000"
 MODEL_VERSION="2025-04-14T16-38-25"
 ORG_ID="ghijkl34-0000-0000-0000-000000000000"
 
-# Get binary data IDs for all images captured in a time range.
-viam data export --mime-types image/jpeg \
-  --start 2025-04-01T00:00:00Z --end 2025-04-07T23:59:59Z \
-  --output-format ids > ids.txt
+python3 get_ids.py
 
 while read -r BIN_ID; do
   echo "=== $BIN_ID ==="

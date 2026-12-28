@@ -414,10 +414,10 @@ On your machine's **CONTROL** page, expand the **TEST** panel for your board com
 
 {{<imgproc src="/tutorials/plant-watering-pi/test-motor.png" resize="x400" declaredimensions=true alt="The test panel" class="imgzoom fill shadow" >}}
 
-In the **Pin** field, enter `8` to write to physical pin 8.
-To activate the motor and begin pumping water, use the **State** control to select **High**, then click **Set**.
+Under **SetGPIO**, enter `8` in the **Pin** field to write to physical pin 8.
+To activate the motor and begin pumping water, set **Level** to **High**, then click **Execute**.
 You should hear your motor activate and it should begin pumping water if immersed.
-To turn off the motor and stop pumping water, use the **State** control to select **Low**, then click **Set**.
+To turn off the motor and stop pumping water, set **Level** to **Low**, then click **Execute**.
 
 ### Test moisture sensor
 

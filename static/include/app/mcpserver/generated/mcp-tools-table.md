@@ -55,6 +55,7 @@
 | `set_machine_config_properties` | Write (destructive) |
 | `stop_simulation` | Write (destructive) |
 | `submit_training_job` | Write (destructive) |
+| `update_agent_config` | Write (destructive) |
 | `update_fragment_config_item` | Write (destructive) |
 | `update_machine_config_item` | Write (destructive) |
 | `update_sequence` | Write (destructive) |

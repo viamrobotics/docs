@@ -35,6 +35,9 @@ It runs as a system service (systemd on Linux, a Windows service on Windows, or 
 
 `viam-agent` supports 64-bit Linux (systemd), Windows, and Apple Silicon macOS. On macOS, `viam-agent` manages `viam-server` and version updates only; networking and system configuration do not run. The standard macOS path shown in the Viam app is to [install `viam-server` with Homebrew](/reference/viam-server/#install-viam-server-without-the-web-ui), which works on both Apple Silicon and Intel Macs without a root daemon; with Homebrew, you upgrade `viam-server` yourself using `brew upgrade viam-server`.
 
+The Windows build of `viam-server` leaves out some built-in models, including the [built-in arm models](/reference/components/arm/) and the [`transform` camera](/reference/components/camera/transform/).
+A configuration that uses one of them on a Windows machine fails because the model isn't registered.
+
 ## How they work together
 
 At a typical startup, the OS starts the service that runs `viam-agent`. `viam-agent` starts `viam-server` as a subprocess, monitors it, and handles restarts. If a new `viam-server` version is released and your cloud config permits it, `viam-agent` downloads and installs the update, then restarts `viam-server` on the new version.

@@ -1069,7 +1069,7 @@ Each model needs its own `init()` function calling `resource.RegisterComponent`
 1. Generate a sensor module using `viam module generate`.
 2. Open the generated resource file and implement your config validation and
    `GetReadings` method.
-3. Configure the module on your machine as a local module.
+3. Configure the module on your machine as a [local module](/build-modules/module-reference/#local-modules).
 4. Expand the **Test** section on your sensor. Verify readings appear
    automatically under **GetReadings**.
 5. [Enable data capture](/data/capture-sync/capture-and-sync-data/) on the

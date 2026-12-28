@@ -129,11 +129,11 @@ Click **Save**, then expand the **Test** section.
 
 - Under **MoveToJointPositions**, which opens in **Jogging** mode, tap the
   **+** or **−** button next to a joint to move it by the **Jog step**. To set
-  exact angles instead, switch to **Joint Positions** mode and press **Execute**.
+  exact angles instead, switch to **Joint Positions** mode and press **Move arm**.
 - Verify each joint moves in the expected direction.
 - Start with slow speeds until you're confident in the configuration.
-- If the arm supports manual mode, a **ManualMode** row appears at the top
-  of the card. Press **Enter** to move the arm by hand and **Exit** to
+- If the arm supports manual mode, a **SetManualMode** section appears near the
+  top of the card. Press **Enter** to move the arm by hand and **Exit** to
   return it to software control.
 
 {{< alert title="Support the arm before you enter manual mode" color="caution" >}}

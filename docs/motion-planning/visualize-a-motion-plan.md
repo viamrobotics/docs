@@ -39,6 +39,21 @@ The motion service saves plans only when its configuration tells it to:
 - `log_slow_plan_threshold_ms` saves plans that take longer than that many milliseconds. Set
   it to `-1` to save every plan, which is what captures successful plans for replay.
 
+For example:
+
+```json
+{
+  "name": "builtin",
+  "api": "rdk:service:motion",
+  "model": "rdk:builtin:builtin",
+  "attributes": {
+    "plan_file_path": "${environment.HOME}/.viam/plans",
+    "log_planner_errors": true,
+    "log_slow_plan_threshold_ms": -1
+  }
+}
+```
+
 These settings apply only to the motion service you configure them on, and to plans
 requested through that service. See
 [Motion service configuration](/motion-planning/reference/motion-service/#configuration-attributes).

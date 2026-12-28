@@ -95,7 +95,7 @@ Both paths share the same prep work first.
 
 ### Before you start
 
-**For cloud build (recommended):** create a Viam organization API key in the Viam app at your org's **Settings** page. The key value is shown once and can't be retrieved later, so save it before navigating away. You'll also need your module's code in a GitHub repo with the `url` set in `meta.json`; if you don't have one yet, you'll set it up in [Publish with cloud build](#release-with-cloud-build) below.
+**For cloud build (recommended):** create a Viam organization API key in the Viam app at your org's **Settings** page. The **API keys** list on that page shows the key ID and key value, and you can copy them again later. You'll also need your module's code in a GitHub repo with the `url` set in `meta.json`; if you don't have one yet, you'll set it up in [Publish with cloud build](#release-with-cloud-build) below.
 
 **For manual upload:** you need a way to build a binary for each platform you want to support. Cross-compiling from `linux/amd64` to `linux/arm64` requires `GOOS`/`GOARCH` for Go or building on the target architecture for Python (PyInstaller does not cross-compile).
 
