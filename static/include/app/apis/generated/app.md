@@ -2900,6 +2900,7 @@ Paths are dot-separated, such as `network.bind_address`.
 In `components`, `services`, `jobs`, `remotes`, `triggers`, `modules`, and `packages`, the second segment names the resource by name or ID, such as `components.my-camera.attributes.width_px`.
 In `fragments` and `fragment_mods`, the second segment is the fragment ID, such as `fragments.<fragment-id>.version`.
 If the part imports the same fragment more than once, name one import in `fragments` as `<fragment-id>@<prefix>`. Without a prefix, the path names the import that has no prefix, and returns an error if every import has one. A fragment mod applies to every import of its fragment, so `fragment_mods` paths can't name a prefix.
+A segment that is a whole number indexes a list, such as `components.my-arm.attributes.joints.0`. The index can name an existing entry, or the slot just past the end, which appends an entry. An index further out returns an error that gives the number of entries in the list. If the resource comes from a fragment, the index might not be checked, and an index further out can fill the gap with null entries.
 Fragment imports and fragment mods are always set in the part's own configuration, even if a fragment the part imports also imports that fragment.
 
 **Where a change is saved:**
