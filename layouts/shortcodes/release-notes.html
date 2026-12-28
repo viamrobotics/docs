@@ -44,6 +44,7 @@
           {{- end }}
           {{- range .tags }}<span class="vr-tag vr-topic">{{ . }}</span>{{ end }}
           {{- if .module }}<span class="vr-module-id">{{ .module }} · v{{ .version }}</span>{{ end }}
+          <time class="vr-date" datetime="{{ .date }}">{{ if .released }}Released{{ else }}Documented{{ end }} {{ time.Format "Jan 2, 2006" .date }}</time>
         </div>
         <p class="vr-use-case">{{ .use_case | markdownify }}</p>
         <p>{{ .details | markdownify }}</p>
