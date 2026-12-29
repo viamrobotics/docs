@@ -20,6 +20,8 @@ Viam runs the job on cloud GPUs and saves the trained model in your organization
 
 ## Prerequisites {#prerequisites}
 
+- The [organization owner](/organization/rbac/) role in the organization that owns the dataset.
+  Only organization owners can train models.
 - A dataset of labeled images: tags for classification, or bounding boxes for object detection.
   To make one, see [Create a dataset](/train/create-a-dataset/) and [Annotate data](/train/annotate-data/).
   For tips on making it a good one, see [Prepare a dataset for training](/train/create-a-dataset/#prepare-a-dataset-for-training).
