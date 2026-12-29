@@ -230,7 +230,8 @@ For more on log configuration, see [Logging](/reference/viam-server/#logging).
 
 ### Whole machine
 
-To turn on debug logging for all resources on the machine, add `"debug": true` to the JSON configuration:
+On the **CONFIGURE** tab, open the part's **...** menu and choose **Enable debug logs**.
+This sets `"debug": true` in the machine's configuration, which you can also add in JSON:
 
 ```json
 {
@@ -242,6 +243,19 @@ To turn on debug logging for all resources on the machine, add `"debug": true` t
 ### Individual resources
 
 Click the **...** menu on the resource's configuration card, select **Set log level**, and choose **Debug**.
+This sets the resource's `log_configuration` field, which you can also add in JSON:
+
+```json
+{
+  "name": "my-motor",
+  "api": "rdk:component:motor",
+  "model": "rdk:builtin:fake",
+  "attributes": {},
+  "log_configuration": {
+    "level": "debug"
+  }
+}
+```
 
 ### Resources matching a pattern
 
