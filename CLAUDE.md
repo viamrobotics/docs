@@ -92,6 +92,7 @@ The docs health dashboard (`viamrobotics/docs-health`, a private repo) rebuilds 
 - **Regenerating one resource by hand can silently drop content.** Check the diff size after every manual run. Two known causes:
   - For any app resource (`data`, `dataset`, `billing`, and so on), include `app` in the resource list (for example, `python3 .github/workflows/update_sdk_methods.py python,go,flutter,typescript app,data`). The Go parser only scrapes app-client methods when `app` is requested (`parse_go.py`), so a data-only run drops every Go tab.
   - If an SDK docs site is unreachable, the script logs a `URLError`, writes the files without that SDK's tabs, and still exits 0. Discard the output and rerun.
+- **GitHub collapses generated files in PR diffs.** `.gitattributes` marks them `linguist-generated`. When reviewing, expand them and check for unexpected deletions. When you add a new generated file, add its path there.
 - **Not every scraped SDK method needs a row.** Deprecated/orphaned services aren't necessarily excluded—`slam` is orphaned from navigation but still fully generated. No service is currently excluded on purpose (`navigation` was, until its reworked API was reconnected to the generator). If you deliberately leave a service with zero rows in `sdk_protos_map.csv` and unregistered in the script's resource map, so its generated page stops tracking the SDKs, note it here so the gap isn't mistaken for a bug.
 
 ## MCP server tool table
