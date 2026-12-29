@@ -123,7 +123,7 @@ By default, `viam-server` uses TLS for all connections. To disable TLS (for deve
 
 ## Configure bind address and port
 
-By default, `viam-server` listens on `localhost:8080`. To change the bind address:
+By default, a machine connected to Viam listens on port 8080 on all network interfaces. A `viam-server` that runs from a local configuration file with no `cloud` section listens on `localhost:8080`. To change the bind address:
 
 ```json
 {
@@ -132,6 +132,8 @@ By default, `viam-server` listens on `localhost:8080`. To change the bind addres
   }
 }
 ```
+
+You can also add the same `network` object to the machine's local credentials file, `/etc/viam.json` by default, next to its `cloud` object. `viam-server` uses the local value only when the machine's configuration in the Viam app doesn't set `bind_address`. If both set it, the value in the Viam app applies. `viam-server` reads the local file when it starts, so restart `viam-server` after you change it.
 
 ## Configure OS package updates
 
