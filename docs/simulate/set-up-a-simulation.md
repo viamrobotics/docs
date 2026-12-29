@@ -638,6 +638,26 @@ A simulated gripper's grab can report success even when the fingers close on not
 
 If all the checks pass, the simulation is running and responds to the same component APIs as real hardware.
 
+### Watch the simulation in Isaac Sim's own viewer {#watch-in-the-isaac-sim-viewer}
+
+The scene camera shows one view of the simulation.
+If you run Isaac Sim on your own GPU, you can also open the simulator's interactive viewport from another computer:
+
+1. On the computer you want to watch from, install NVIDIA's [Isaac Sim WebRTC Streaming Client](https://docs.isaacsim.omniverse.nvidia.com/latest/installation/manual_livestream_clients.html).
+2. Make sure that computer can reach TCP port 49100 and UDP port 47998 on the computer that runs the simulation.
+3. In the client, enter the IP address of the computer that runs the simulation, with no port.
+
+Two attributes of the `sim-world` component control the viewport, and both are `true` by default:
+
+- `livestream` streams the viewport to the client.
+  It applies only while `headless` is `true`.
+- `headless` runs Isaac Sim without a window on its own computer.
+  To see the simulator in a window there instead, set `headless` to `false`; the computer needs a display.
+
+If the computer has more than one network interface, set `livestream_public_ip` on `sim-world` to the IP address the client connects to.
+
+A simulation in the Viam cloud doesn't expose these ports, so watch it through the scene camera.
+
 ## 8. Build out the scene {#build-out-the-scene}
 
 The cell now has hardware and a camera on an empty floor.
