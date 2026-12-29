@@ -228,6 +228,7 @@ A variable the machine doesn't set uses its `default_value`, so in the example a
 Sometimes you need to change a single value from a fragment without creating a new fragment. Use fragment overrides (called "fragment mods" in JSON) to modify, add, or remove specific fields.
 
 In the machine's **CONFIGURE** tab, edit a resource that came from the fragment the same way you edit any other resource. Viam saves your change as an override on this machine; the fragment itself doesn't change.
+The same applies when you edit the resource's frame in the **3D SCENE** tab's [Build mode](/visualization/3d-scene/build-mode/#save-your-edits).
 
 In JSON mode, overrides use the `fragment_mods` array with [MongoDB update operator syntax](https://www.mongodb.com/docs/manual/reference/operator/update/), which may look unfamiliar if you have not used MongoDB:
 

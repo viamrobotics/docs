@@ -31,6 +31,8 @@ To model a fixed obstacle, such as a wall or a table, use the **+** button in th
 
 Edits stay local until you save. Save or discard them from the machine's header, as you would any configuration change, without leaving the tab.
 
+If the component comes from a fragment, saving a frame edit doesn't change the fragment. The edit is stored on this machine as an [override](/fleet/reuse-configuration/#override-specific-settings) in the machine configuration's `fragment_mods`, and it covers only the frame fields you changed. The rest of the frame keeps following the fragment.
+
 ## Edit frames with AI
 
 The **LLM Scene Builder** takes a prompt describing a change to a frame or its geometry, such as "move the arm 200 mm forward and rotate it 90 degrees left" or "make wall-2 wider to reach the edge of the floor", and proposes the change as a list of fields with their old and new values. Apply the proposal to add it to your edits, then save or discard it like any other edit.
