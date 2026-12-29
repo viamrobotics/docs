@@ -221,6 +221,50 @@ If a resource you configured is missing or unavailable, search the logs for `Res
 ]
 ```
 
+**For one request from your code**, turn on debug logging on the call itself, with no configuration change.
+Pass a key of your choice to find the lines it produces:
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+```python
+from viam.components.motor import Motor, MotorClient
+
+# machine is a connected RobotClient
+motor = Motor.from_robot(machine, "my-motor")
+
+metadata = MotorClient.Metadata()
+metadata.enable_debug_logging("my-debug-key")
+await motor.set_power(0.5, metadata=metadata)
+metadata.disable_debug_logging()
+```
+
+Until you call `disable_debug_logging`, debug logging stays on for every component and service call your program makes, not only the calls you pass `metadata` to.
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+```go
+// machine is a connected *client.RobotClient
+// logging is go.viam.com/rdk/logging
+myMotor, err := motor.FromProvider(machine, "my-motor")
+if err != nil {
+    logger.Fatal(err)
+}
+
+debugCtx := logging.EnableDebugModeWithKey(ctx, "my-debug-key")
+err = myMotor.SetPower(debugCtx, 0.5, nil)
+```
+
+Only calls that use `debugCtx` get debug logging.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+Each line the request adds has a `traceKey` field with your key, so search the logs for the key to find them.
+This covers `viam-server` and its built-in resources, though not every debug line in them supports it.
+It doesn't turn on debug logging inside modules.
+
 For more on log configuration, see [Logging](/reference/viam-server/#logging).
 
 By default, `viam-server` deduplicates log messages that repeat within a one-minute window.
