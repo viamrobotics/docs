@@ -276,8 +276,10 @@ motor = Motor.from_robot(machine, "my-motor")
 
 metadata = MotorClient.Metadata()
 metadata.enable_debug_logging("my-debug-key")
-await motor.set_power(0.5, metadata=metadata)
-metadata.disable_debug_logging()
+try:
+    await motor.set_power(0.5, metadata=metadata)
+finally:
+    metadata.disable_debug_logging()
 ```
 
 Until you call `disable_debug_logging`, debug logging stays on for every component and service call your program makes, not only the calls you pass `metadata` to.
@@ -295,6 +297,9 @@ if err != nil {
 
 debugCtx := logging.EnableDebugModeWithKey(ctx, "my-debug-key")
 err = myMotor.SetPower(debugCtx, 0.5, nil)
+if err != nil {
+    logger.Fatal(err)
+}
 ```
 
 Only calls that use `debugCtx` get debug logging.
