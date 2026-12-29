@@ -1,5 +1,5 @@
 {{- $versions := site.Data.package_versions -}}
-Latest stable GitHub releases as of {{ $versions.checked }}.
+Latest stable GitHub releases. Last updated {{ $versions.checked }}.
 The CLI, Go SDK, and `viam-server` share the RDK release tag.
 {{ range site.Data.packages }}
 ## {{ .title }}

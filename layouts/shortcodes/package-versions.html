@@ -6,7 +6,7 @@
       <h1>{{ .Page.Title }}</h1>
       <p>Copy an update command or open a version’s GitHub changelog.</p>
     </div>
-    <span class="vr-checked">Checked {{ time.Format "Jan 2, 2006" $versions.checked }}</span>
+    <span class="vr-checked">Updated {{ time.Format "Jan 2, 2006" $versions.checked }}</span>
   </header>
   {{- range site.Data.packages }}
   <section class="vr-packages" aria-labelledby="{{ anchorize .title }}">

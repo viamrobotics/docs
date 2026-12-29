@@ -33,11 +33,23 @@ def main():
     repos = {item["repo"] for group in groups for item in group["items"]}
     # Fetch every repo before writing. A failed lookup leaves the old snapshot intact.
     releases = {repo: latest(repo) for repo in sorted(repos)}
+    path = DATA / "package_versions.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    old_releases = old.get("releases", {})
+    if releases == old_releases:
+        # Leave the file, and its checked date, alone when no release changed.
+        print("No new releases.")
+        return
+    for repo in sorted(set(releases) | set(old_releases)):
+        before = old_releases.get(repo, {}).get("tag", "none")
+        after = releases.get(repo, {}).get("tag", "none")
+        if before != after:
+            print(f"{repo}: {before} -> {after}")
     snapshot = {
         "checked": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
         "releases": releases,
     }
-    (DATA / "package_versions.json").write_text(
+    path.write_text(
         json.dumps(snapshot, indent=2) + "\n", encoding="utf-8"
     )
 
