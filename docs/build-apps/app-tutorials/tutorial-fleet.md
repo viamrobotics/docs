@@ -139,7 +139,7 @@ async function listMachines(): Promise<Machine[]> {
   const summaries = await client.appClient.listMachineSummaries(ORG_ID);
   const machines: Machine[] = [];
   for (const location of summaries) {
-    for (const m of location.machines) {
+    for (const m of location.machineSummaries) {
       machines.push({
         id: m.machineId,
         name: m.machineName,
