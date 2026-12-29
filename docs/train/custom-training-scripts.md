@@ -21,6 +21,8 @@ To compare the two, see [Built-in or custom training](/train/overview/#training-
 
 ## Prerequisites {#prerequisites}
 
+- The [organization owner](/organization/rbac/) role in the organization that owns the dataset.
+  Only organization owners can submit training jobs.
 - A dataset to train on, either binary or sequence.
   See [Create a dataset](/train/create-a-dataset/).
 - The [Viam CLI](/cli/overview/), logged in, for testing, uploading and submitting from the command line.

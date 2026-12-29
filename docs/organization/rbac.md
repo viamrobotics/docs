@@ -123,7 +123,7 @@ Permissions for [data management](/data/) and [machine learning](/vision/configu
 | View data | **Yes** | **Yes** | **Yes\*** | **Yes\*** | **Yes\*\*** | **Yes\*\*** |
 | See data tags | **Yes** | No | Only tags applied to data they have access to | No | Only tags applied to data they have access to | No |
 | Edit data (add tags, delete info) | **Yes** | No | **Yes\*** | No | **Yes\*\*** | No |
-| Train models | **Yes** | No | **Yes** on data they have access to | No | **Yes** on data they have access to | No |
+| Train models | **Yes** | No | No | No | No | No |
 | Upload organization models/packages | **Yes** | No | **Yes** | No | **Yes** | No |
 | View organization models/packages | **Yes** | No | **Yes** | No | **Yes** | No |
 | Use organization models/packages | **Yes** | No | **Yes** | No | **Yes** | No |
@@ -136,7 +136,7 @@ Permissions for [data management](/data/) and [machine learning](/vision/configu
 | Delete dataset | **Yes** | No | No | No | No | No |
 | Add images to dataset | **Yes** | No | Can add images they have permissions on | No | Can add images they have permissions on | No |
 | Remove image from dataset | **Yes** | No | Can remove images in the dataset that they can see | No | Can remove images in the dataset that they can see | No |
-| Train on dataset | **Yes** | No | Trains on the portion of the dataset that they have access to | No | Trains on the portion of the dataset that they have access to | No |
+| Train on dataset | **Yes** | No | No | No | No | No |
 
 \*For data from the location
 
