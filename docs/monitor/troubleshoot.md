@@ -189,13 +189,48 @@ If the time range is a preset, such as the default last 12 hours, choose which l
 If you set your own start and end times, the button copies a link to that range right away.
 
 The default log level is `Info`.
-If you are not seeing helpful logs, enable debug logging.
+If you are not seeing helpful logs, [enable debug logging](#enable-debug-logging).
 
 If a resource you configured is missing or unavailable, search the logs for `Resource name`. Two resources sharing a name can stop both from building. See [Resource names](/hardware/configure-hardware/#resource-names).
 
-#### Enable debug logging
+### Access logs from the command line
 
-**For all resources on the machine**, add `"debug": true` to the JSON configuration:
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --levels error,warn
+```
+
+Stream logs in real time:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines part logs --part <part-name-or-id> --tail
+```
+
+Filter by keyword and time range:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --keyword "motor" --start 2026-04-07T10:00:00Z --end 2026-04-07T11:00:00Z
+```
+
+Filter by a relative time window:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --range 2h --levels error
+```
+
+View oldest logs first:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --range 1d --order asc
+```
+
+## Enable debug logging
+
+You can turn on debug logging for the whole machine, for some of its resources, or for one request.
+For more on log configuration, see [Logging](/reference/viam-server/#logging).
+
+### Whole machine
+
+To turn on debug logging for all resources on the machine, add `"debug": true` to the JSON configuration:
 
 ```json
 {
@@ -204,9 +239,13 @@ If a resource you configured is missing or unavailable, search the logs for `Res
 }
 ```
 
-**For individual resources**, click the **...** menu on the resource's configuration card, select **Set log level**, and choose **Debug**.
+### Individual resources
 
-**For resources matching a pattern**, configure the `log` field in the machine configuration:
+Click the **...** menu on the resource's configuration card, select **Set log level**, and choose **Debug**.
+
+### Resources matching a pattern
+
+Configure the `log` field in the machine configuration:
 
 ```json
 "log": [
@@ -221,8 +260,10 @@ If a resource you configured is missing or unavailable, search the logs for `Res
 ]
 ```
 
-**For one request from your code**, turn on debug logging on the call itself, with no configuration change.
-Pass a key of your choice to find the lines it produces:
+### One request from code
+
+Turn on debug logging on the call itself, with no configuration change.
+Pass a debug key, any string you choose, such as `my-debug-key`. Each log line the request produces is tagged with it:
 
 {{< tabs >}}
 {{% tab name="Python" %}}
@@ -261,44 +302,14 @@ Only calls that use `debugCtx` get debug logging.
 {{% /tab %}}
 {{< /tabs >}}
 
-Each line the request adds has a `traceKey` field with your key, so search the logs for the key to find them.
+Search the logs for your key to find the request's log lines.
 This covers `viam-server` and its built-in resources, though not every debug line in them supports it.
 It doesn't turn on debug logging inside modules.
 
-For more on log configuration, see [Logging](/reference/viam-server/#logging).
+### Log deduplication
 
 By default, `viam-server` deduplicates log messages that repeat within a one-minute window.
 To disable this, see [Disable log deduplication](/reference/viam-server/).
-
-#### Access logs from the command line
-
-```sh {class="command-line" data-prompt="$"}
-viam machines logs --machine <machine-name-or-id> --levels error,warn
-```
-
-Stream logs in real time:
-
-```sh {class="command-line" data-prompt="$"}
-viam machines part logs --part <part-name-or-id> --tail
-```
-
-Filter by keyword and time range:
-
-```sh {class="command-line" data-prompt="$"}
-viam machines logs --machine <machine-name-or-id> --keyword "motor" --start 2026-04-07T10:00:00Z --end 2026-04-07T11:00:00Z
-```
-
-Filter by a relative time window:
-
-```sh {class="command-line" data-prompt="$"}
-viam machines logs --machine <machine-name-or-id> --range 2h --levels error
-```
-
-View oldest logs first:
-
-```sh {class="command-line" data-prompt="$"}
-viam machines logs --machine <machine-name-or-id> --range 1d --order asc
-```
 
 ## Remote shell access
 
