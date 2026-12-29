@@ -189,44 +189,11 @@ If the time range is a preset, such as the default last 12 hours, choose which l
 If you set your own start and end times, the button copies a link to that range right away.
 
 The default log level is `Info`.
-If you are not seeing helpful logs, enable debug logging.
+If you are not seeing helpful logs, [enable debug logging](#enable-debug-logging).
 
 If a resource you configured is missing or unavailable, search the logs for `Resource name`. Two resources sharing a name can stop both from building. See [Resource names](/hardware/configure-hardware/#resource-names).
 
-#### Enable debug logging
-
-**For all resources on the machine**, add `"debug": true` to the JSON configuration:
-
-```json
-{
-  "debug": true,
-  "components": [{ ... }]
-}
-```
-
-**For individual resources**, click the **...** menu on the resource's configuration card, select **Set log level**, and choose **Debug**.
-
-**For resources matching a pattern**, configure the `log` field in the machine configuration:
-
-```json
-"log": [
-  {
-    "pattern": "rdk.components.arm",
-    "level": "debug"
-  },
-  {
-    "pattern": "rdk.services.*",
-    "level": "debug"
-  }
-]
-```
-
-For more on log configuration, see [Logging](/reference/viam-server/#logging).
-
-By default, `viam-server` deduplicates log messages that repeat within a one-minute window.
-To disable this, see [Disable log deduplication](/reference/viam-server/).
-
-#### Access logs from the command line
+### Access logs from the command line
 
 ```sh {class="command-line" data-prompt="$"}
 viam machines logs --machine <machine-name-or-id> --levels error,warn
@@ -255,6 +222,113 @@ View oldest logs first:
 ```sh {class="command-line" data-prompt="$"}
 viam machines logs --machine <machine-name-or-id> --range 1d --order asc
 ```
+
+## Enable debug logging
+
+You can turn on debug logging for the whole machine, for some of its resources, or for one request.
+For more on log configuration, see [Logging](/reference/viam-server/#logging).
+
+### Whole machine
+
+On the **CONFIGURE** tab, open the part's **...** menu and choose **Enable debug logs**.
+This sets `"debug": true` in the machine's configuration, which you can also add in JSON:
+
+```json
+{
+  "debug": true,
+  "components": [{ ... }]
+}
+```
+
+### Individual resources
+
+Click the **...** menu on the resource's configuration card, select **Set log level**, and choose **Debug**.
+This sets the resource's `log_configuration` field, which you can also add in JSON:
+
+```json
+{
+  "name": "my-motor",
+  "api": "rdk:component:motor",
+  "model": "rdk:builtin:fake",
+  "attributes": {},
+  "log_configuration": {
+    "level": "debug"
+  }
+}
+```
+
+### Resources matching a pattern
+
+Configure the `log` field in the machine configuration:
+
+```json
+"log": [
+  {
+    "pattern": "rdk.components.arm",
+    "level": "debug"
+  },
+  {
+    "pattern": "rdk.services.*",
+    "level": "debug"
+  }
+]
+```
+
+### One request from code
+
+Turn on debug logging on the call itself, with no configuration change.
+Pass a debug key, any string you choose, such as `my-debug-key`. Each log line the request produces is tagged with it:
+
+{{< tabs >}}
+{{% tab name="Python" %}}
+
+```python
+from viam.components.motor import Motor, MotorClient
+
+# machine is a connected RobotClient
+motor = Motor.from_robot(machine, "my-motor")
+
+metadata = MotorClient.Metadata()
+metadata.enable_debug_logging("my-debug-key")
+try:
+    await motor.set_power(0.5, metadata=metadata)
+finally:
+    metadata.disable_debug_logging()
+```
+
+Until you call `disable_debug_logging`, debug logging stays on for every component and service call your program makes, not only the calls you pass `metadata` to.
+
+{{% /tab %}}
+{{% tab name="Go" %}}
+
+```go
+// machine is a connected *client.RobotClient
+// logging is go.viam.com/rdk/logging
+myMotor, err := motor.FromProvider(machine, "my-motor")
+if err != nil {
+    logger.Fatal(err)
+}
+
+debugCtx := logging.EnableDebugModeWithKey(ctx, "my-debug-key")
+err = myMotor.SetPower(debugCtx, 0.5, nil)
+if err != nil {
+    logger.Fatal(err)
+}
+```
+
+Only calls that use `debugCtx` get debug logging.
+
+{{% /tab %}}
+{{< /tabs >}}
+
+Search the logs for your key to find the request's log lines.
+This covers `viam-server` and its built-in resources, though not every debug line in them supports it.
+It doesn't turn on debug logging inside modules.
+
+### Log deduplication
+
+By default, `viam-server` deduplicates log messages that repeat within a one-minute window.
+To disable this, see [Disable log deduplication](/reference/viam-server/).
 
 ## Remote shell access
 
