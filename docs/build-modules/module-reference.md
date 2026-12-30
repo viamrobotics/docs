@@ -167,6 +167,45 @@ the time it entered that state in `last_updated`. A rising `consecutive_failures
 count indicates a restart loop, where the module fails and retries repeatedly. For
 the full crash traceback, check the **LOGS** tab.
 
+### Package status
+
+`GetMachineStatus` also reports a `PackageStatus` for each package the machine
+config uses, including the package behind each registry module. Read it to see
+whether a module's package is still downloading, or whether its
+[first-run script](#first-run-scripts) is failing. `viam-server` v1.14.0 and later
+report it.
+
+`PackageStatus.state` is one of the following values:
+
+| State               | What is happening to the package                                              |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `STATE_UNSPECIFIED` | The state is unknown or unset.                                                |
+| `STATE_DOWNLOADING` | `viam-server` is downloading the package archive.                             |
+| `STATE_LOADING`     | The archive has downloaded, and `viam-server` is extracting and verifying it. |
+| `STATE_FIRST_RUN`   | The module's first-run script is running. Module packages only.               |
+| `STATE_READY`       | The package is installed and ready to use.                                    |
+| `STATE_FAILED`      | The package failed to download, to extract, or to complete its first run.     |
+
+Alongside `state`, each `PackageStatus` reports:
+
+- `name`, `type`, and `version`: the package's name, type (such as module or ML
+  model), and version from the machine config.
+- `last_updated`: the time of the package's most recent state change.
+- `error`: the error from the package's most recent failure. It is kept while
+  `viam-server` retries the same version, and is empty once the package reaches
+  `STATE_READY`.
+- `consecutive_failures`: the number of times the first-run script has failed for
+  this version. It resets to zero when the package reaches `STATE_READY` or its
+  version changes.
+- `bytes_downloaded` and `total_bytes`: download progress. `total_bytes` is zero
+  if the size is unknown.
+
+A first-run script that keeps failing shows as a module package whose `error`
+holds the script's failure and whose `consecutive_failures` keeps climbing. On
+`viam-server` versions earlier than v1.22.0, the error is cleared on each retry
+and `consecutive_failures` isn't reported, and a registry module's package can
+show as `STATE_READY` while its first run is failing.
+
 ### Communication
 
 By default, modules communicate with `viam-server` over a Unix domain socket
