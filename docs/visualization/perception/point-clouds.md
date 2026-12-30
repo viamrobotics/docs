@@ -25,7 +25,7 @@ detection. These render the same way.
 
 ## Adjust how point clouds display
 
-Open the **Settings** panel (gear icon) in the 3D scene tab to control point-cloud rendering:
+Open the **Settings** panel (gear icon) in the 3D scene tab to control point-cloud rendering. Point size, color, and enabled cameras are on the **Pointclouds** tab, and vision entities are on the **Vision** tab:
 
 - **Point size and color**: set the default size and color the scene draws points at.
 - **Enabled cameras**: turn each camera's point cloud on or off, so you can focus on one

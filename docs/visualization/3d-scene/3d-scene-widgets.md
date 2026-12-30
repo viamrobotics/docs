@@ -18,7 +18,7 @@ frame's point of view, use the Details panel's [POV tab](#frame-pov) instead.
 
 ## Open a control widget
 
-Click **Settings** (gear icon) in the top-right strip of the scene toolbar, then select the **Widgets** tab. The
+Click **Settings** (gear icon) in the top-right strip of the scene toolbar, then select the **Widgets** tab under **Advanced**. The
 tab lists the machine's resources grouped by type: a heading per resource type
 (**Arm**, **Camera**, **Motor**, and so on), and under it one row per resource of that type,
 each showing the resource's name and how many of its widgets are currently open, for example
