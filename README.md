@@ -10,7 +10,8 @@
 
 ## Build the docs locally
 
-For Mac Users: We have an [onboarding script](./onboarding.sh) that you can run with `make onboard`
+For Mac Users: We have an [onboarding script](./onboarding.sh) that you can run with `make onboard`. Currenlty only works with apple silicon chips.
+
 For windows users you will want to go through the onboarding script as that will have the most up to date list of what needs to be installed.
 
 You can build the docs for local development using the following command:
