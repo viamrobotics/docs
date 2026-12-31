@@ -35,7 +35,9 @@ Set up a project for writing a Viam app in C++: an embedded application, a high-
 - A configured Viam machine
 - The machine's URI (address), an API key ID, and an API key
 
-Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **C++**, and toggle **Include API key** on.
+Get the three credentials from the machine's **CONNECT** tab in the Viam app: go to the machine's page, click **CONNECT**, select **C++**, and click **Show secrets**. The address is in the generated code sample, and the API key ID and API key are in the environment variable lines above it.
+
+{{% snippet "secret-share.md" %}}
 
 ## Build or install the SDK
 

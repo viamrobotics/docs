@@ -392,8 +392,10 @@ Get the placeholder values from the Viam app:
 
 1. Open your machine's **CONNECT** tab.
 2. Select **SDK code sample**.
-3. Click the **Include API key** switch. The snippet on the page regenerates with your machine's real API key, API key ID, and machine address in place of the `<API-KEY>`, `<API-KEY-ID>`, and `<MACHINE-ADDRESS>` placeholders. Click the copy icon on the snippet to copy the whole thing.
+3. The code sample already contains your machine address. Click **Show secrets** to replace the `<API-KEY-ID>` and `<API-KEY>` placeholders in the environment variable lines above the sample with your machine's real values, then copy them from there.
 4. To view or copy API keys separately, open the **API keys** sidebar item on the same tab.
+
+{{% snippet "secret-share.md" %}}
 
 ## What's next
 
