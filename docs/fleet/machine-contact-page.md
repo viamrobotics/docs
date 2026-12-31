@@ -53,5 +53,4 @@ Viam emails the message as plain text.
 The email's Reply-To is the sender's address, so you can reply to them directly.
 The sender doesn't see who received the message.
 
-A sender who isn't signed in to Viam may have to solve a captcha first.
 To limit abuse, each sender's IP address can send 5 messages an hour, and each machine can receive 20 messages an hour.
