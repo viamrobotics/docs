@@ -202,32 +202,32 @@ With this configuration:
 {{% /tab %}}
 {{% tab name="Go"%}}
 
-Write a conditional statement that checks `FromDMContextKey`:
+Write a conditional statement that checks the `extra` map for `data.FromDMString`.
+When the data management service captures data, it passes `data.FromDMExtraMap` as `extra`, which sets `FromDMString` to `true`:
 
 {{< alert title="Important" color="note" >}}
-Use `FromDMContextKey` to check the caller of the data capture function when working with a modular _camera_ using the Go SDK.
-For all other components, you should use `FromDMString` instead.
+The data management service sets `FromDMString` in `extra` for every component, not just cameras.
 See the [sensor filter example](https://github.com/viam-labs/modular-filter-examples/blob/main/sensorfilter/sensor_filter.go) for example code to support working with a sensor.
 {{< /alert >}}
 
 ```go {class="line-numbers linkable-line-numbers"}
-images, metadata, err := c.actualCam.Images(ctx)
+images, metadata, err := c.actualCam.Images(ctx, filterSourceNames, extra)
 if err != nil {
-    return nil, resource.ResponseMetadata{}, errors.New("could not get images")
+    return nil, resource.ResponseMetadata{}, fmt.Errorf("could not get images: %w", err)
 }
 
-if ctx.Value(data.FromDMContextKey{}) != true {
-    // If not data management collector, return images without filtering.
+if extra[data.FromDMString] != true {
+    // If not called by the data management service, return images without filtering.
     return images, metadata, nil
 }
 
-detections, err := c.visionService.Detections(ctx, images[0].Image, map[string]interface{}{})
+detections, err := c.visionService.Detections(ctx, &images[0], nil)
 ```
 
 With this configuration:
 
-- Your camera gets images from the underlying camera, then checks if the data management service is the caller of the filter function by using `FromDMContextKey`.
-- If `FromDMContextKey` is `true` and the data management service is the caller, the code requests detections on the captured image.
+- Your camera gets images from the underlying camera, then checks if the data management service is the caller of the filter function by reading `FromDMString` from `extra`.
+- If `FromDMString` is `true`, the data management service is the caller, and the code requests detections on the captured image.
 
 {{% /tab %}}
 {{< /tabs >}}
@@ -266,7 +266,7 @@ Open <file>color_filter.go</file> and write a conditional statement inside of yo
 
 ```go {class="line-numbers linkable-line-numbers"}
 if len(detections) == 0 {
-   return nil, nil, data.ErrNoCaptureToStore
+    return nil, resource.ResponseMetadata{}, data.ErrNoCaptureToStore
 }
 ```
 
@@ -319,14 +319,18 @@ This code includes the utility function and safeguard you implemented earlier, a
 
 ```go {class="line-numbers linkable-line-numbers"}
 // Images returns images from the underlying camera, filtering based on the vision service when called by data management.
-func (c *colorFilterCam) Images(ctx context.Context) ([]camera.NamedImage, resource.ResponseMetadata, error) {
-    images, metadata, err := c.actualCam.Images(ctx)
+func (c *colorFilterCam) Images(
+    ctx context.Context,
+    filterSourceNames []string,
+    extra map[string]interface{},
+) ([]camera.NamedImage, resource.ResponseMetadata, error) {
+    images, metadata, err := c.actualCam.Images(ctx, filterSourceNames, extra)
     if err != nil {
-        return nil, resource.ResponseMetadata{}, errors.New("could not get images")
+        return nil, resource.ResponseMetadata{}, fmt.Errorf("could not get images: %w", err)
     }
 
-    if ctx.Value(data.FromDMContextKey{}) != true {
-        // If not data management collector, return images without filtering.
+    if extra[data.FromDMString] != true {
+        // If not called by the data management service, return images without filtering.
         return images, metadata, nil
     }
 
@@ -334,9 +338,9 @@ func (c *colorFilterCam) Images(ctx context.Context) ([]camera.NamedImage, resou
         return nil, resource.ResponseMetadata{}, data.ErrNoCaptureToStore
     }
 
-    detections, err := c.visionService.Detections(ctx, images[0].Image, map[string]interface{}{})
+    detections, err := c.visionService.Detections(ctx, &images[0], nil)
     if err != nil {
-        return nil, resource.ResponseMetadata{}, errors.New("could not get detections")
+        return nil, resource.ResponseMetadata{}, fmt.Errorf("could not get detections: %w", err)
     }
 
     if len(detections) == 0 {
@@ -528,112 +532,98 @@ In this code:
 package colorfilter
 
 import (
-"context"
-"fmt"
-
-    "go.viam.com/rdk/logging"
-    "github.com/pkg/errors"
+    "context"
+    "errors"
+    "fmt"
 
     "go.viam.com/rdk/components/camera"
     "go.viam.com/rdk/data"
+    "go.viam.com/rdk/logging"
     "go.viam.com/rdk/pointcloud"
     "go.viam.com/rdk/resource"
-    "go.viam.com/rdk/rimage/transform"
     "go.viam.com/rdk/services/vision"
-
+    "go.viam.com/rdk/spatialmath"
 )
 
 var (
     // Model is the full model definition.
-    Model = resource.NewModel("example", "camera", "colorfilter")
+    Model            = resource.NewModel("example", "camera", "colorfilter")
     errUnimplemented = errors.New("unimplemented")
 )
 
 func init() {
-    resource.RegisterComponent(camera.API, Model, resource.Registration[camera.Camera, *Config]{
-    Constructor: newCamera,
-    })
+    resource.RegisterComponent(camera.API, Model,
+        resource.Registration[camera.Camera, Config]{
+            Constructor: newColorFilter,
+        },
+    )
 }
 
-func newCamera(ctx context.Context, deps resource.Dependencies, conf resource.Config, logger logging.Logger) (camera.Camera, error) {
-    c := &colorFilterCam{
-        Named: conf.ResourceName().AsNamed(),
-        logger: logger,
-    }
-    if err := c.reconfigure(ctx, deps, conf); err != nil {
-        return nil, err
-    }
-    return c, nil
-}
-
-// Config contains the name to the underlying camera and the name of the vision service to be used.
+// Config contains the name of the underlying camera and the name of the vision service to use.
 type Config struct {
-    ActualCam string `json:"actual_cam"`
+    ActualCam     string `json:"actual_cam"`
     VisionService string `json:"vision_service"`
 }
 
-// Validate validates the config and returns implicit dependencies.
-func (cfg \*Config) Validate(path string) ([]string, error) {
+// Validate checks the config and returns the camera and vision service as required dependencies.
+func (cfg Config) Validate(path string) ([]string, []string, error) {
     if cfg.ActualCam == "" {
-        return nil, fmt.Errorf(`expected "actual_cam" attribute in %q`, path)
+        return nil, nil, fmt.Errorf(`expected "actual_cam" attribute in %q`, path)
     }
     if cfg.VisionService == "" {
-        return nil, fmt.Errorf(`expected "vision_service" attribute in %q`, path)
+        return nil, nil, fmt.Errorf(`expected "vision_service" attribute in %q`, path)
     }
-
-    return []string{cfg.ActualCam, cfg.VisionService}, nil
-
+    return []string{cfg.ActualCam, cfg.VisionService}, nil, nil
 }
 
-// A colorFilterCam wraps the underlying camera `actualCam` and only keeps the data captured on the actual camera if `visionService`
-// detects a certain color in the captured image.
+// colorFilterCam wraps the underlying camera actualCam and only keeps the data captured on the actual camera if
+// visionService detects a certain color in the captured image.
 type colorFilterCam struct {
+    resource.AlwaysRebuild
     resource.Named
-    actualCam camera.Camera
+
+    actualCam     camera.Camera
     visionService vision.Service
-    logger loggingg.Logger
+    logger        logging.Logger
 }
 
-// reconfigure applies config settings to the component. Called from the constructor.
-func (c *colorFilterCam) reconfigure(ctx context.Context, deps resource.Dependencies, conf resource.Config) error {
-    camConfig, err := resource.NativeConfig[*Config](conf)
+func newColorFilter(ctx context.Context, deps resource.Dependencies, rawConf resource.Config, logger logging.Logger) (camera.Camera, error) {
+    conf, err := resource.NativeConfig[Config](rawConf)
     if err != nil {
-        return err
+        return nil, err
     }
 
-    c.actualCam, err = camera.FromDependencies(deps, camConfig.ActualCam)
+    actualCam, err := camera.FromProvider(deps, conf.ActualCam)
     if err != nil {
-        return errors.Wrapf(err, "unable to get camera %v for colorfilter", camConfig.ActualCam)
+        return nil, fmt.Errorf("unable to get camera %v for colorfilter: %w", conf.ActualCam, err)
     }
 
-    c.visionService, err = vision.FromDependencies(deps, camConfig.VisionService)
+    visionService, err := vision.FromProvider(deps, conf.VisionService)
     if err != nil {
-        return errors.Wrapf(err, "unable to get vision service %v for colorfilter", camConfig.VisionService)
+        return nil, fmt.Errorf("unable to get vision service %v for colorfilter: %w", conf.VisionService, err)
     }
 
-    return nil
-
-}
-
-// DoCommand simply echoes whatever was sent.
-func (c \*colorFilterCam) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
-    return cmd, nil
-}
-
-// Close closes the underlying camera.
-func (c \*colorFilterCam) Close(ctx context.Context) error {
-    return c.actualCam.Close(ctx)
+    return &colorFilterCam{
+        Named:         rawConf.ResourceName().AsNamed(),
+        actualCam:     actualCam,
+        visionService: visionService,
+        logger:        logger,
+    }, nil
 }
 
 // Images returns images from the underlying camera, filtering based on the vision service when called by data management.
-func (c \*colorFilterCam) Images(ctx context.Context) ([]camera.NamedImage, resource.ResponseMetadata, error) {
-    images, metadata, err := c.actualCam.Images(ctx)
+func (c *colorFilterCam) Images(
+    ctx context.Context,
+    filterSourceNames []string,
+    extra map[string]interface{},
+) ([]camera.NamedImage, resource.ResponseMetadata, error) {
+    images, metadata, err := c.actualCam.Images(ctx, filterSourceNames, extra)
     if err != nil {
-        return nil, resource.ResponseMetadata{}, errors.New("could not get images")
+        return nil, resource.ResponseMetadata{}, fmt.Errorf("could not get images: %w", err)
     }
 
-    if ctx.Value(data.FromDMContextKey{}) != true {
-        // If not data management collector, return images without filtering.
+    if extra[data.FromDMString] != true {
+        // If not called by the data management service, return images without filtering.
         return images, metadata, nil
     }
 
@@ -641,9 +631,9 @@ func (c \*colorFilterCam) Images(ctx context.Context) ([]camera.NamedImage, reso
         return nil, resource.ResponseMetadata{}, data.ErrNoCaptureToStore
     }
 
-    detections, err := c.visionService.Detections(ctx, images[0].Image, map[string]interface{}{})
+    detections, err := c.visionService.Detections(ctx, &images[0], nil)
     if err != nil {
-        return nil, resource.ResponseMetadata{}, errors.New("could not get detections")
+        return nil, resource.ResponseMetadata{}, fmt.Errorf("could not get detections: %w", err)
     }
 
     if len(detections) == 0 {
@@ -653,27 +643,35 @@ func (c \*colorFilterCam) Images(ctx context.Context) ([]camera.NamedImage, reso
     return images, metadata, nil
 }
 
-// NextPointCloud does nothing.
-func (c \*colorFilterCam)NextPointCloud(ctx context.Context)(pointcloud.PointCloud, error)
-{
+// NextPointCloud is not implemented.
+func (c *colorFilterCam) NextPointCloud(ctx context.Context, extra map[string]interface{}) (pointcloud.PointCloud, error) {
     return nil, errUnimplemented
 }
 
-// Properties returns details about the camera.
-func (c \*colorFilterCam) Properties(ctx context.Context)(camera.Properties, error)
-{
+// Properties returns details about the underlying camera.
+func (c *colorFilterCam) Properties(ctx context.Context) (camera.Properties, error) {
     return c.actualCam.Properties(ctx)
 }
 
-// Projector does nothing.
-func (c \*colorFilterCam) Projector(ctx context.Context) (transform.Projector, error) {
+// Geometries returns the geometries of the underlying camera.
+func (c *colorFilterCam) Geometries(ctx context.Context, extra map[string]interface{}) ([]spatialmath.Geometry, error) {
+    return c.actualCam.Geometries(ctx, extra)
+}
+
+// DoCommand is not implemented.
+func (c *colorFilterCam) DoCommand(ctx context.Context, cmd map[string]interface{}) (map[string]interface{}, error) {
     return nil, errUnimplemented
+}
+
+// Close does nothing. The underlying camera is managed by viam-server.
+func (c *colorFilterCam) Close(ctx context.Context) error {
+    return nil
 }
 ```
 
 In this code:
 
-- The `Images` method gets images from the underlying camera, then checks if the data management service is the caller using `ctx.Value(data.FromDMContextKey{})`.
+- The `Images` method gets images from the underlying camera, then checks if the data management service is the caller by reading `data.FromDMString` from `extra`.
 
 - If `true`, the function calls the vision service to get detections and returns the images if the color is detected.
   Otherwise, it raises the [`ErrNoCaptureToStore`](https://github.com/viamrobotics/rdk/blob/214879e147970a454f78035e938ea853fcd79f17/data/collector.go#L44) error.
@@ -747,42 +745,19 @@ Follow these steps to code your entry point file:
 1. Add the code below which initializes and starts the filter module.
 
 ```go {class="line-numbers linkable-line-numbers"}
-// Package main is a module which serves the colorfilter custom module.
+// Package main is a module which serves the colorfilter camera model.
 package main
 
 import (
-  "context"
-
-  "go.viam.com/rdk/logging"
-  "go.viam.com/rdk/utils"
-
   "github.com/viam-labs/modular-filter-examples/colorfilter"
+
   "go.viam.com/rdk/components/camera"
   "go.viam.com/rdk/module"
+  "go.viam.com/rdk/resource"
 )
 
 func main() {
-  utils.ContextualMain(mainWithArgs, module.NewLoggerFromArgs("colorfilter_module"))
-}
-
-func mainWithArgs(ctx context.Context, args []string, logger logging.Logger) (err error) {
-  myMod, err := module.NewModuleFromArgs(ctx, logger)
-  if err != nil {
-    return err
-  }
-
-  err = myMod.AddModelFromRegistry(ctx, camera.API, colorfilter.Model)
-  if err != nil {
-    return err
-  }
-
-  err = myMod.Start(ctx)
-  defer myMod.Close(ctx)
-  if err != nil {
-    return err
-  }
-  <-ctx.Done()
-  return nil
+  module.ModularMain(resource.APIModel{API: camera.API, Model: colorfilter.Model})
 }
 ```
 
