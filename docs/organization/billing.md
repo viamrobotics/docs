@@ -25,8 +25,9 @@ The page has two tabs: **Overview**, which holds every section on this page exce
 The billing page displays three sections about your current and upcoming charges:
 
 **Monthly usage**, headed with the month's name (for example, **December usage**): your total charges so far for the current billing period, after [monthly credits](#monthly-credits).
+The section splits them into **Base fee**, **Usage**, and **Total** lines; the base fee is $0 unless your organization is on a [paid plan](#paid-plans).
 When a credit lowers your charges, the amount before credits appears struck through next to it, and a line below says how much credit was applied.
-If your organization is on a [paid plan](#paid-plans), a **Starter**, **Pro**, or **Max** label next to this heading shows which plan it's on.
+If your organization is on a [paid plan](#paid-plans), a **Starter**, **Pro**, or **Max** label next to this heading shows which plan it's on, with a **Change plan** button.
 Organizations on other plans don't see a label.
 
 **Next invoice**: the date of your next invoice.
@@ -65,18 +66,30 @@ To start a paid plan, create a new organization on the [plans page](https://app.
 The organization joins the plan once your card is saved, and nothing is charged that day.
 The option to create an organization in the Viam app's navigation menu doesn't offer paid plans.
 
-To change or cancel a plan, email [billing@viam.com](mailto:billing@viam.com).
+### Prorated first month
 
-### Prorated base fee
+The month you join a plan is prorated by the days left in it, counting the day you join, so you pay part of the base fee and get part of the plan's credit:
 
-When you pick a plan, the **Add a payment method** dialog shows the plan's terms before you enter your card:
+- **Base fee**: the plan's base fee × days left / days in the month.
+- **Included usage**: the plan's credit × days left / days in the month, but never less than the recurring credit of an organization without a plan.
 
-- **Base fee (prorated)**: the base fee for the rest of the current month, counting the day you join.
-  For example, for a plan with a $20 base fee that you join on December 10, the dialog shows $20 × 22 / 31 = $14.19 for December 10 to 31.
-- **First invoice**: the first day of the next month.
-  The dialog states that this invoice covers the prorated base fee and any usage that month beyond what's included in the plan.
+For example, joining Starter ($20 base fee, $27 credit) on December 10 leaves 22 of 31 days: a base fee of $20 × 22 / 31 = $14.19 and a credit of $27 × 22 / 31 = $19.16 for December.
+The **Add a payment method** dialog shows both amounts, and the date of your first invoice, before you enter your card.
 
-Under these terms, the base fee and any usage beyond what's included are billed on the first day of each month after that.
+Your first invoice, on the first day of the next month, covers the prorated base fee and any usage that month beyond the prorated credit.
+After that, the full base fee and your usage beyond the full credit are billed on the first day of each month.
+
+### Change or cancel a plan
+
+1. On the billing page, click **Change plan** next to your plan's label.
+1. Click **Switch to** the plan you want, or click **Switch to the free plan** to stop paying a base fee.
+1. Review the summary and confirm.
+
+The change takes effect at 00:00 UTC on the first day of the next month, so each month is billed at one plan.
+Until then, your organization stays on its current plan with its credit, and a paid plan's card stays required.
+Nothing is refunded.
+The monthly usage section shows the scheduled change, for example, **Changes to Pro on Jan 1**.
+To keep your current plan, click **Cancel** next to it.
 
 ## Check data usage
 
@@ -161,11 +174,12 @@ When your usage for the current month, after any one-time credit from a [promo c
 
 Your organization can have two kinds of credit, and Viam applies them to each monthly invoice in this order, before sales tax:
 
-1. **Recurring credit**: a fixed amount taken off your usage charges every month.
-   The amount depends on your organization's plan: a [paid plan](#paid-plans) includes a larger recurring credit than an organization without one.
+1. **Recurring credit**: an amount taken off your usage charges every month.
+   The amount depends on your organization's plan: a [paid plan](#paid-plans) includes a larger recurring credit than an organization without one, prorated in the month you join.
    Unused recurring credit doesn't carry over to the next month.
    The recurring credit applies to usage, not to a paid plan's base fee.
 1. **One-time credit**: a balance from a [promo code](#apply-a-promo-code), used up across invoices until it runs out.
+   Unlike the recurring credit, it covers a paid plan's base fee as well as usage.
 
 The monthly usage section shows how much recurring credit applies this month.
 
