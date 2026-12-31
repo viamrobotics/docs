@@ -298,7 +298,7 @@ Use these in client or module code to work with a composite:
 <!-- prettier-ignore -->
 | Function | Description |
 | -------- | ----------- |
-| `resource.NamedFromProvider(provider, name)` | Look up a resource by name alone. For a composite, returns one handle that serves every API. Works on the `resource.Dependencies` a constructor receives in RDK v1.22.0 and later. |
+| `resource.NamedFromProvider(provider, name)` | Look up a resource by name alone. For a composite, returns one handle that serves every API. Works on the `resource.Dependencies` a constructor receives. |
 | `resource.APIsOf(res)` | Return the APIs a resource serves. |
 | `resource.AsType[T]` | Called on a resource, return the part of it that serves the API with interface `T`, or a `TypeError` if it doesn't serve that API. |
 

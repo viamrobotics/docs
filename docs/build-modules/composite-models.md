@@ -53,16 +53,13 @@ The Go SDK also has helpers for working with the device as one handle:
 
 Other SDKs don't have these helpers yet, and composite models can only be written in Go.
 
-A module's constructor can call `resource.NamedFromProvider` on the `resource.Dependencies` it receives, if the module is built with RDK v1.22.0 or later.
+A module's constructor can call `resource.NamedFromProvider` on the `resource.Dependencies` it receives.
 For a composite dependency, it returns one handle over every API the resource depended on it under.
 
 ## Depend on a composite {#depend-on-a-composite}
 
 Another resource can depend on a composite under any API the composite serves, not only the API in the composite's config entry.
 For example, a resource's `Validate` can return `movementsensor.Named("combo").String()` for a composite configured under `rdk:component:camera`.
-
-This needs `viam-server` v1.22.0 or later.
-On earlier versions, the dependent resource isn't built, and the composite disappears from the machine with no error naming the cause.
 
 ## Which API handles shared methods {#which-api-handles-shared-methods}
 
@@ -74,7 +71,7 @@ Whether a composite is one struct or a base struct behind per-API facades, every
 A call reaches the same implementation whether it goes through an API's client or through the composite's own handle, such as the one `resource.NamedFromProvider` returns.
 Don't define `DoCommand` or `Status` on a facade.
 The handle sends these calls to the part for its canonical API, the API that sorts first alphabetically, so a facade's own version would answer some calls and not others.
-The one exception is `rdk:service:mlmodel`, which always sorts last because its gRPC service has no `DoCommand` method, so it is never the canonical API on `viam-server` v1.22.0 and later.
+The one exception is `rdk:service:mlmodel`, which always sorts last because its gRPC service has no `DoCommand` method, so it is never the canonical API.
 For a model serving `rdk:component:camera` and `rdk:component:movement_sensor`, the canonical API is the camera.
 
 The handle exposes only these shared methods, not any one API's own methods.
