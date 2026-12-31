@@ -41,7 +41,7 @@ The dashboard adds `$match` stages before your first stage. They select the widg
 
 To make a custom query faster:
 
-- Narrow the timeframe or filters, or switch the data source to the hot data store, to reduce how much data the query reads. See [Query performance and cost](/monitor/dashboards/overview/#query-performance-and-cost).
+- Shorten the timeframe to fewer days, or switch the data source to the hot data store, to reduce how much data the query reads. See [Query performance and cost](/monitor/dashboards/overview/#query-performance-and-cost).
 - If you need only some of the readings, start with your own `$match` stage so that later stages process fewer documents.
 - In time series widgets, group readings with `$group` or end with a `$limit` stage. Time series queries have no row limit, but a query that returns more than 16&nbsp;MB fails.
 
