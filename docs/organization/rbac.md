@@ -88,6 +88,7 @@ Permissions for managing org settings and user roles are as follows:
 | See billing page | **Yes** | No | No | No | No | No |
 | Get billing-related emails | **Yes** | No | No | No | No | No |
 | Edit org name | **Yes** | No | No | No | No | No |
+| Change the [machine contact page](/fleet/machine-contact-page/) settings | **Yes** | No | No | No | No | No |
 | Delete the org | **Yes** | No | No | No | No | No |
 | Leave the org | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
 | See their own role | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** | **Yes** |
