@@ -273,6 +273,8 @@ When an event occurs, Viam sends an HTTP request to the URL you specified for th
 | `part_online` | GET |
 | `part_offline` | GET |
 
+A [test notification](/monitor/alert/#test-a-trigger), sent with **Send test** on the trigger card, adds the query parameter `test=true` to the URL, so your function can tell it apart from a real event.
+
 ### Headers
 
 The request includes the following headers:
@@ -415,6 +417,8 @@ def hello_http(request):
 ### Troubleshooting
 
 If the HTTP request Viam sends results in an error, you can see this error logged in the machine logs.
+
+To check a webhook without waiting for the event, [send a test](/monitor/alert/#test-a-trigger) from the trigger card: the card shows each recipient's error instead of logging it.
 
 For example:
 
