@@ -13,19 +13,24 @@ Look up 3D scene controls and settings here. For what the scene shows and what e
 
 ## Navigation
 
-| Action                                 | Mouse             |
-| -------------------------------------- | ----------------- |
-| Orbit (rotate the view around a point) | Left-click drag   |
-| Pan (slide the view without rotating)  | Right-click drag  |
-| Zoom                                   | Scroll wheel      |
-| Select an entity                       | Left-click        |
-| Deselect                               | Click empty space |
+| Action                                              | Mouse                                 |
+| --------------------------------------------------- | ------------------------------------- |
+| Orbit (rotate the view around a point)              | Left-click drag                       |
+| Pan (slide the view without rotating)               | Right-click drag                      |
+| Zoom                                                | Scroll wheel                          |
+| Select an entity                                    | Left-click                            |
+| Select an entity and its children in the World tree | `Alt`+click (`Option`+click on macOS) |
+| Deselect                                            | Click empty space                     |
 
 On a trackpad, a two-finger swipe zooms, and pan needs a right-click held while dragging.
 
 ## Keyboard shortcuts
 
 The scene has keyboard shortcuts for moving the camera, focusing on, hiding, and isolating entities, switching transform tools, and undoing, redoing, and saving Build mode edits. For the full, current list, open **Settings** > **Keybindings** in the scene.
+
+To select every row shown in the **World** panel, press `Ctrl`+`A` (`⌘`+`A` on macOS). If you've typed a filter in the panel, only the matching rows are selected.
+
+`Delete` or `Backspace` deletes the selection. Deleting drawn objects and imported files can't be undone, so the scene asks you to confirm first. In Build mode, deleted frames and obstacles are removed from the staged configuration, and **Undo** restores them.
 
 Keyboard navigation pauses while you type in a field or hold `⌘` (or `Ctrl`).
 
@@ -101,4 +106,4 @@ A dropped folder without a `.urdf` loads each supported file in it on its own an
 
 Imported files are placed relative to the world frame.
 
-To remove an imported file, select it and use **Remove from scene** in the Details panel header.
+To remove an imported file, select it and use **Remove from scene** in the Details panel header, or press `Delete` or `Backspace`.
