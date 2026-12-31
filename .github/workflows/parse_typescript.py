@@ -22,6 +22,7 @@ typescript_resource_overrides = {
     "mltraining": "MlTraining",
     "world_state_store": "WorldStateStore",
     "chat_model": "ChatModel",
+    "video": "Video",
     "audio_in": "AudioIn",
     "audio_out": "AudioOut"
 }

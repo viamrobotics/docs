@@ -29,3 +29,6 @@
 - title: "Chat model"
   link: "/reference/apis/services/chat-model/"
   table: "/static/include/services/apis/generated/chat_model-table.md"
+- title: "Video"
+  link: "/reference/apis/services/video/"
+  table: "/static/include/services/apis/generated/video-table.md"

@@ -23,7 +23,7 @@ sdks_supported = ["go", "python", "flutter", "typescript"]
 ## at runtime if desired:
 components = ["arm", "base", "board", "button", "camera", "encoder", "gantry", "generic_component", "gripper",
               "input_controller", "motor", "movement_sensor", "pose_tracker", "power_sensor", "sensor", "servo", "switch", "audio_in", "audio_out"]
-services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "navigation", "slam", "vision", "world_state_store", "chat_model"]
+services = ["base_remote_control", "data_manager", "discovery", "generic_service", "mlmodel", "motion", "navigation", "slam", "vision", "world_state_store", "chat_model", "video"]
 app_apis = ["app", "billing", "data", "dataset", "data_sync", "mltraining"]
 robot_apis = ["robot"]
 
@@ -347,6 +347,11 @@ proto_map = {
     "chat_model": {
         "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/chatmodel/v1/chatmodel_grpc.pb.go",
         "name": "ChatModelServiceClient",
+        "methods": []
+    },
+    "video": {
+        "url": "https://raw.githubusercontent.com/viamrobotics/api/main/service/video/v1/video_grpc.pb.go",
+        "name": "VideoServiceClient",
         "methods": []
     }
 }
@@ -1041,6 +1046,8 @@ def write_markdown(type, names, methods):
                             proto_anchor_link = '/reference/apis/services/world-state-store/#' + proto_link
                         elif type == 'service' and resource == 'chat_model':
                             proto_anchor_link = '/reference/apis/services/chat-model/#' + proto_link
+                        elif type == 'service' and resource == 'video':
+                            proto_anchor_link = '/reference/apis/services/video/#' + proto_link
                         elif type == 'app' and resource == 'app':
                             proto_anchor_link = '/reference/apis/fleet/#' + proto_link
                         elif type == 'app' and resource in ["billing", "mltraining"]:

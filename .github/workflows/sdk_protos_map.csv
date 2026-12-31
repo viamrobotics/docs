@@ -440,6 +440,13 @@ chat_model,GetStatus,,,Status,,getStatus
 chat_model,GetResourceName,,,Name,,name
 chat_model,Close,,,Close,,
 
+## Video
+video,GetVideo,,,GetVideo,getVideo,getVideo
+video,DoCommand,,,DoCommand,doCommand,doCommand
+video,GetStatus,,,Status,getStatus,getStatus
+video,GetResourceName,,,Name,getResourceName,name
+video,Close,,,Close,,
+
 ## App
 app,GetUserIDByEmail,,get_user_id_by_email,GetUserIDByEmail,,getUserIDByEmail
 app,CreateOrganization,,create_organization,CreateOrganization,,createOrganization
