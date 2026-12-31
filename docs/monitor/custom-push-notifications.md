@@ -176,7 +176,9 @@ For all `notifications` fields, see [Trigger configuration](/reference/triggers/
 
 ## 5. Verify and troubleshoot
 
-Fire the trigger by creating the condition (sync matching data, take the machine offline, etc.) and confirm the notification arrives on a device that registered a token for the recipient and `app_id`.
+To check delivery without creating the condition, [send a test](/monitor/alert/#test-a-trigger) from the trigger card.
+
+To test the full path, fire the trigger by creating the condition (sync matching data, take the machine offline, etc.) and confirm the notification arrives on a device that registered a token for the recipient and `app_id`.
 If no notification arrives, see [Troubleshoot](#troubleshoot).
 
 ### Troubleshoot
@@ -200,3 +202,5 @@ Viam attaches the following data fields to every trigger-sent push, available to
 - `app_id`
 
 Use these to route the user to the relevant machine or part inside your app when they tap the notification.
+
+A push sent with **Send test** also has the field `test`, set to the string `"true"`, so your app can tell a test from a real event.

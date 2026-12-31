@@ -315,6 +315,13 @@ Part offline triggers fire on every state transition, so you receive a notificat
 Viam uses a 60-second buffer before declaring a part offline.
 This prevents false alerts from brief network interruptions.
 
+## Test a trigger
+
+To check a trigger's notifications without waiting for the real event, use **Send test** in the **Test** section of the trigger's card.
+If the card asks for a sample reading, enter only the fields themselves, such as `{ "battery_pct": 15 }`, without the `readings` key that captured sensor data has.
+
+Email subjects and push notification titles start with `[Test]`, and webhook requests carry the query parameter `test=true`.
+
 ## Manage alert frequency
 
 For data and conditional triggers, each notification method has a `seconds_between_notifications` setting that controls the minimum time between consecutive alerts.

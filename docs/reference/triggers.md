@@ -273,6 +273,8 @@ When an event occurs, Viam sends an HTTP request to the URL you specified for th
 | `part_online` | GET |
 | `part_offline` | GET |
 
+A [test notification](/monitor/alert/#test-a-trigger), sent with **Send test** on the trigger card, adds the query parameter `test=true` to the URL, so your function can tell it apart from a real event.
+
 ### Headers
 
 The request includes the following headers:

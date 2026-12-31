@@ -171,6 +171,7 @@ Before trying the end-to-end flow, confirm you have all three pieces from above 
 - Confirm the trigger is configured with **Data has been synced to the cloud** as the type.
 - Check that **Binary (image)** is selected as the data type.
 - Verify that at least one notification method (email, webhook, or push notification) is configured.
+- Click **Send test** in the trigger card's **Test** section to confirm that each recipient receives a notification. See [Test a trigger](/monitor/alert/#test-a-trigger).
 
 {{< /expand >}}
 
