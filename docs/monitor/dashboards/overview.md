@@ -118,7 +118,6 @@ Start with the changes at the top of this list, which reduce how much data a que
 
 - **Switch to the hot data store for recent data.** In the filter bar, open the **Source** dropdown and select **Hot data store**. Widgets then show only data from capture methods that [sync to the hot data store](/data/hot-data-store/#configure), and only for the number of hours you configured.
 - **Shorten the timeframe to fewer days.** Standard storage groups data by UTC day, and a query reads every day that its timeframe touches. Going from a week to a day reads much less data. Going from an hour to 10 minutes usually reads the same amount, because both read the whole day.
-- **Filter by location.** A location filter limits which machines' data a query reads. To view a single machine, set its location as well as the machine.
 - **Raise the refresh rate value.** The value is the number of seconds between queries. New GPS widgets query every second, and new stat, time series, and table widgets query every 60 seconds. Unless you need live positions, set GPS widgets to 30 seconds or more.
 - **Remove widgets and time series lines you don't need.** Each one adds a query to every refresh.
 
