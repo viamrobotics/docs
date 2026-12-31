@@ -129,12 +129,12 @@ If a dashboard is still slow because it summarizes a long history, use a [data p
 
 ### Query limits
 
-| Limit                          | Applies to                          | What happens when you reach it                                                                  |
-| ------------------------------ | ----------------------------------- | ----------------------------------------------------------------------------------------------- |
-| 1 minute per query             | All widgets                         | The query fails.                                                                                |
-| 16&nbsp;MB of results          | All widgets                         | The query fails with a `result set is too large` error.                                         |
-| 10,000 rows of results         | Stat and table widgets              | The widget uses the first 10,000 rows.                                                          |
-| 100&nbsp;TB of data each month | Standard storage, organization-wide | Queries to standard storage fail. [Contact us](mailto:support@viam.com) to request an increase. |
+| Limit                          | Applies to                                                                                                        | What happens when you reach it                                                                  |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| 1 minute per query             | All widgets                                                                                                       | The query fails.                                                                                |
+| 16&nbsp;MB of results          | All widgets                                                                                                       | The query fails with a `result set is too large` error.                                         |
+| 10,000 rows of results         | Stat and table widgets                                                                                            | The widget uses the first 10,000 rows.                                                          |
+| 100&nbsp;TB of data each month | Standard storage, shared with all of your organization's [tabular data queries](/data/reference/#query-reference) | Queries to standard storage fail. [Contact us](mailto:support@viam.com) to request an increase. |
 
 Too many queries at once can also fail with a `service temporarily busy` error. Refresh less often or show fewer widgets.
 
@@ -142,8 +142,8 @@ Too many queries at once can also fail with a `service temporarily busy` error. 
 
 Dashboard queries count toward your organization's data usage, including the queries from automatic refreshes:
 
-- **Standard storage**: billed by the amount of data each query reads and returns.
-- **Hot data store**: billed by how long each query runs and the amount of data it returns, in addition to the cost of storing the recent data.
+- **Standard storage**: queries show on your bill as **Tabular data query compute**, billed by the gigabytes of data they process.
+- **Hot data store**: queries show as **Recent data compute**. Storing the recent data is billed separately, as storage.
 
 To see your usage, check the [monthly usage breakdown](/organization/billing/). For prices, see [Viam pricing](https://www.viam.com/pricing).
 
