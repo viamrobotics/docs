@@ -317,26 +317,10 @@ This prevents false alerts from brief network interruptions.
 
 ## Test a trigger
 
-To check that a trigger's recipients receive its notifications without waiting for the real event, send a test from the trigger card:
+To check a trigger's notifications without waiting for the real event, use **Send test** in the **Test** section of the trigger's card.
+If the card asks for a sample reading, enter only the fields themselves, such as `{ "battery_pct": 15 }`, without the `readings` key that captured sensor data has.
 
-1. Save the machine's configuration.
-   The test uses the trigger as it is saved, so **Send test** is unavailable while the machine has unsaved changes.
-1. On the **CONFIGURE** tab, open the trigger's card and find the **Test** section.
-1. For a **Conditional data ingestion** trigger, or a **Data has been synced to the cloud** trigger that includes tabular data, edit the **Sample reading**.
-   It starts as `{ "x": 1 }`.
-   Enter only the fields themselves, such as `{ "battery_pct": 15 }`: Viam adds the key that captured data nests them under, such as `readings` for a sensor's Readings method.
-   For a machine logs trigger, edit the **Sample log message**.
-1. Click **Send test**.
-
-Viam sends a notification to each of the trigger's webhooks, email addresses, and push notification recipients right away, whatever their alert frequency, and lists each recipient with `sent` or the error it got.
-For a conditional trigger or a machine logs trigger, nothing is sent unless the sample reading meets the trigger's condition, or the sample message matches its regex, and the card says so.
-
-Test notifications are marked as tests: email subjects and push notification titles start with `[Test]`, and webhook requests carry the query parameter `test=true`.
-Push notifications also carry the data field `test`, which a [custom mobile app](/monitor/custom-push-notifications/#notification-payload) can read.
-A test doesn't count toward a recipient's alert frequency, and doesn't appear in the machine's logs.
-
-You need permission to edit the machine to send a test.
-You can send 5 tests a minute across all your machines.
+Email subjects and push notification titles start with `[Test]`, and webhook requests carry the query parameter `test=true`.
 
 ## Manage alert frequency
 

@@ -176,9 +176,7 @@ For all `notifications` fields, see [Trigger configuration](/reference/triggers/
 
 ## 5. Verify and troubleshoot
 
-To check delivery without creating the condition, save the machine's configuration and click **Send test** in the trigger card's **Test** section (see [Test a trigger](/monitor/alert/#test-a-trigger)).
-The test push notification's title starts with `[Test]`.
-If no device has registered a token for your application, the card reports `no device is registered for push notifications from this application`.
+To check delivery without creating the condition, [send a test](/monitor/alert/#test-a-trigger) from the trigger card.
 
 To test the full path, fire the trigger by creating the condition (sync matching data, take the machine offline, etc.) and confirm the notification arrives on a device that registered a token for the recipient and `app_id`.
 If no notification arrives, see [Troubleshoot](#troubleshoot).

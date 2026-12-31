@@ -418,8 +418,6 @@ def hello_http(request):
 
 If the HTTP request Viam sends results in an error, you can see this error logged in the machine logs.
 
-To check a webhook without waiting for the event, [send a test](/monitor/alert/#test-a-trigger) from the trigger card: the card shows each recipient's error instead of logging it.
-
 For example:
 
 ```txt
