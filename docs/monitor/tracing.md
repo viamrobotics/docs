@@ -183,3 +183,32 @@ For Viam API requests it serves, `viam-server` v1.20.0 and later export `viam.re
 `viam.resource.name` is the name of the resource the request targets, and is left off for requests that don't target a resource or that name a resource not on the machine.
 For streaming requests, the duration is how long the stream stays open.
 Earlier versions export the standard `rpc.server.duration` instead.
+
+`viam-server` v1.22.0 and later also export process metrics, for `viam-server` itself and for each module process:
+
+<!-- prettier-ignore -->
+| Metric | Type | Unit | Description |
+| ------ | ---- | ---- | ----------- |
+| `process.cpu.time` | Counter | s | CPU seconds the process has used, with the attribute `cpu.mode` set to `user` or `system`. |
+| `process.uptime` | Gauge | s | How long the process has been running. |
+| `process.memory.usage` | UpDownCounter | By | Physical memory in use (resident set size). |
+| `process.memory.virtual` | UpDownCounter | By | Committed virtual memory. |
+
+A module process's metrics carry the attribute `viam.module.name`, set to the module's name in the machine config.
+`viam-server`'s own process metrics have no `viam.module.name`.
+When a module restarts, its metrics describe the new process, so `process.cpu.time` and `process.uptime` start again from zero.
+
+They also export the machine's network metrics, on Linux and Windows only:
+
+<!-- prettier-ignore -->
+| Metric | Unit | Description |
+| ------ | ---- | ----------- |
+| `system.network.io` | By | Bytes received and transmitted, per interface. |
+| `system.network.packet.count` | {packet} | Packets received and transmitted, per interface. |
+| `system.network.errors` | {error} | Network errors, per interface. |
+| `system.network.packet.dropped` | {packet} | Packets dropped, per interface. |
+| `viam.network.socket.count` | {socket} | Sockets in use, with the attribute `network.transport` set to `tcp` or `udp`. |
+| `viam.network.socket.queue.length` | By | Linux only. Total length of all socket queues, by `network.transport` and `network.io.direction`. A listening TCP socket adds the number of connections in its accept backlog to the `receive` total. |
+| `viam.network.udp.drops` | {packet} | Linux only. Datagrams dropped by the UDP sockets that are open now, so it falls when one of them closes. |
+
+The per-interface metrics carry the attributes `network.interface.name` and `network.io.direction` (`receive` or `transmit`).
