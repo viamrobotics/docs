@@ -13,7 +13,7 @@ Every machine has a public contact page.
 Anyone who scans the machine's QR code with a phone camera reaches a short form, with no sign-in, and can tell the people responsible for the machine that something is wrong: it is stuck, blocking a doorway, or misbehaving.
 What they write is emailed to your organization.
 
-Use it for machines that work where your team isn't, such as a rover on a sidewalk, a robot in a warehouse, or a kiosk in a lobby.
+Use it for [machines in your fleet](/fleet/overview/) that work where your team isn't, such as a rover on a sidewalk, a robot in a warehouse, or a kiosk in a lobby.
 
 The contact page is always on for every machine, and has no on or off switch.
 Until an organization owner configures it, the page shows no organization, location, or machine names, and messages go to every organization owner.
@@ -29,7 +29,7 @@ The section also shows this link, if you want to share it without a label.
 
 ## Choose what the page shows and who receives messages
 
-You must be an organization owner to change these settings.
+You must be an [organization owner](/organization/rbac/) to change these settings.
 They apply to every machine in the organization.
 
 Go to your organization settings and open the **Machine Contact Page** tab:
