@@ -204,3 +204,5 @@ Viam attaches the following data fields to every trigger-sent push, available to
 - `app_id`
 
 Use these to route the user to the relevant machine or part inside your app when they tap the notification.
+
+A push sent with **Send test** also has the field `test`, set to the string `"true"`, so your app can tell a test from a real event.

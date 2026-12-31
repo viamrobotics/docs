@@ -324,7 +324,7 @@ To check that a trigger's recipients receive its notifications without waiting f
 1. On the **CONFIGURE** tab, open the trigger's card and find the **Test** section.
 1. For a **Conditional data ingestion** trigger, or a **Data has been synced to the cloud** trigger that includes tabular data, edit the **Sample reading**.
    It starts as `{ "x": 1 }`.
-   Nest the values the way captured data is nested, for example under `readings` for a sensor's Readings method.
+   Enter only the fields themselves, such as `{ "battery_pct": 15 }`: Viam adds the key that captured data nests them under, such as `readings` for a sensor's Readings method.
    For a machine logs trigger, edit the **Sample log message**.
 1. Click **Send test**.
 
@@ -332,6 +332,7 @@ Viam sends a notification to each of the trigger's webhooks, email addresses, an
 For a conditional trigger or a machine logs trigger, nothing is sent unless the sample reading meets the trigger's condition, or the sample message matches its regex, and the card says so.
 
 Test notifications are marked as tests: email subjects and push notification titles start with `[Test]`, and webhook requests carry the query parameter `test=true`.
+Push notifications also carry the data field `test`, which a [custom mobile app](/monitor/custom-push-notifications/#notification-payload) can read.
 A test doesn't count toward a recipient's alert frequency, and doesn't appear in the machine's logs.
 
 You need permission to edit the machine to send a test.
