@@ -5,7 +5,7 @@ weight: 5
 layout: "docs"
 type: "docs"
 description: "Capture data from any resource and sync it to the cloud."
-capabilities: ["data-capture"]
+capabilities: ["data-capture", "mobile-app"]
 diataxis: how-to
 date: "2025-01-30"
 aliases:
@@ -91,6 +91,18 @@ Wait 30 seconds to a minute for data to accumulate and sync, then:
    - **Time range** -- pick a recent window
 
 If you see data flowing in, capture and sync are working correctly.
+
+### Verify sync on your phone
+
+In [Viam mobile app](/monitor/mobile-app/) version 1.30.0 or later, open your machine and tap **Control**.
+
+1. Expand the data manager card and tap **Sync** to request an upload of pending captures.
+1. Expand the camera or sensor card and check **Latest Capture**.
+   Compare the capture time with the time you enabled capture. After the next capture and sync, check that the timestamp advances.
+
+**Sync** uploads data the machine has already collected. It doesn't take a new reading.
+Use the live feed or readings on the card to check current conditions.
+To find earlier synced images, [browse images on your phone](/data/mobile-images/).
 
 ## Reduce capture frequency {#reduce-capture-frequency}
 

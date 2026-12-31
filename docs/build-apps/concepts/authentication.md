@@ -67,6 +67,38 @@ const client = await VIAM.createViamClient({
 
 `createRobotClient`, and so `ViamClient.connectToMachine`, accepts the same provider. It asks for a token on every dial and reconnect, so return tokens for one user; to switch users, connect again. To stop a robot client from reconnecting when there is no valid session, throw `new ConnectError(message, Code.Unauthenticated)`. Any other error counts as temporary, and the client keeps reconnecting.
 
+### Sign in users of your own mobile app
+
+For the Viam Robotics app, follow [Sign in and find your machine](/monitor/mobile-app/#sign-in-and-find-your-machine).
+For your own app, [register an OAuth application with Viam](/organization/oauth/#set-up-auth-app) and configure the redirect URI that returns users to your app.
+
+Use the authorization code flow with PKCE (Proof Key for Code Exchange), and keep the client secret out of the app: anyone who installs the app can extract it.
+The example command on the OAuth page is for an app that can keep a secret. For a mobile app, set these flags instead:
+
+- `--pkce=required`
+- `--client-authentication=not_required_when_using_pkce`
+- `--enabled-grants="authorization_code,refresh_token"`
+
+After the user signs in through Viam's FusionAuth login page, exchange the authorization code for a Viam access token.
+Pass that token to the [Flutter SDK](/build-apps/setup/flutter/) to make requests as the signed-in user.
+For example, list the organizations the user can access:
+
+```dart
+import 'package:viam_sdk/viam_sdk.dart';
+
+Future<List<String>> organizationNames(String accessToken) async {
+  final viam = Viam.withAccessToken(accessToken);
+  final organizations = await viam.appClient.listOrganizations();
+  return organizations.map((org) => org.name).toList();
+}
+```
+
+`Viam.withAccessToken` keeps the token you pass it, and the token expires.
+To keep users signed in, request the `offline_access` scope at login to get a refresh token.
+Before the access token expires, use the refresh token to get a new one, then create a new `Viam` instance with it.
+
+Use the access token issued by Viam even when the user chooses a social sign-in provider. A provider's own token won't authenticate requests to Viam.
+
 ## Hosted Viam Applications: credential injection
 
 When you deploy a web app to Viam Applications, the Viam platform handles authentication. The behavior depends on the application type you declared in `meta.json`.

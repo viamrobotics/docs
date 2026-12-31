@@ -21,8 +21,10 @@ If you received a device with Viam pre-installed, follow these instructions to c
 
 Use this method if the device manufacturer configured Bluetooth provisioning.
 
-1. Install the Viam mobile app from the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) or [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
-1. Open the app and sign in. Select an organization and location for your machine.
+{{% snippet "mobile-app-install.md" %}}
+
+1. [Sign in and select an organization and location](/monitor/mobile-app/#sign-in-and-find-your-machine).
+   Turn on Bluetooth and allow the app to find nearby devices.
 1. Create a new machine or select an existing machine that has not been set up.
 1. Power on the device. Wait for it to boot and enable Bluetooth (this may take 1-2 minutes).
 1. Follow the app's instructions to connect to the device's Bluetooth signal. The device name begins with `viam-setup-` by default.
@@ -56,7 +58,7 @@ If the device cannot connect, it recreates the hotspot so you can try again.
 
 After setup, the device should appear as **Live** in the Viam app:
 
-- **Mobile app**: check the machine's status in the app.
+- **Mobile app**: open the machine and [check a live camera feed or sensor reading](/monitor/default-interface/#check-a-live-reading).
 - **Web app**: navigate to [app.viam.com/fleet/machines](https://app.viam.com/fleet/machines) and confirm the machine shows as online.
 
 ## Troubleshooting

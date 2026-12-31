@@ -5,7 +5,7 @@ weight: 10
 layout: "docs"
 type: "docs"
 description: "Create a binary or sequence dataset for training an ML model."
-capabilities: ["datasets", "sequences"]
+capabilities: ["datasets", "sequences", "mobile-app"]
 diataxis: how-to
 date: "2025-01-30"
 aliases:
@@ -16,6 +16,8 @@ aliases:
 A dataset is a named collection of data at the organization level that you use for training.
 Datasets come in two types, and you choose the type when you create the dataset.
 You can't change it later.
+
+To collect training images in the Viam mobile app, [add a photo to a new or existing binary dataset](/data/mobile-images/#tag-the-image-and-add-it-to-a-dataset).
 
 ## Choose a dataset type
 

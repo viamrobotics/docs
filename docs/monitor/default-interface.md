@@ -118,39 +118,53 @@ Use the download button to save your program as a file before leaving.
 
 ## Viam mobile app
 
-The Viam mobile app provides similar access from your phone:
+[Install the app, sign in, and find a machine](/monitor/mobile-app/).
+On **Control**, expand a resource card to see its readings and controls.
 
-- See which machines are online
-- View machine details including OS, platform, network info, and IDs
-- View live camera feeds
-- Adjust component settings
-- Switch between components
-- Control a component from its card, such as moving an arm or opening and closing a gripper
-- Restart, rename, and delete machines
-- Favorite a machine: tap **...** on the machine, then **Add to favorites**, and find it on the **Favorites** tab. Favorites are the same ones you set in the Viam web app (Viam mobile app 1.31.0 or later).
-- [Move an arm by moving your phone](/teleop/phone/), or on an iPhone with a TrueDepth front camera by moving your hands (arm controller; hand control needs Viam mobile app 1.33.0 or later)
-- Move an arm from its card (Viam mobile app 1.28.0 or later):
-  - **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
-  - **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
-  - **Live**, on by default, moves the arm with each step. Turn it off to set several values, then tap **Execute**.
-  - In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
-  - For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
-- See the latest data a resource captured to the cloud, such as a camera's latest image or a sensor's latest readings, in the **Latest Capture** section of its card (Viam mobile app 1.30.0 or later)
-- Request a data sync with the **Sync** button on the data manager's card (Viam mobile app 1.30.0 or later)
-- View a machine's configuration as read-only JSON, and copy it
-- Apply organization control layouts, which set which resource cards a machine shows and in what order (users with permission can also create and edit them)
-- [View machine logs](/monitor/troubleshoot/#check-logs)
-- [Upload images from your phone to the cloud](/data/capture-sync/upload-other-data/)
-- Browse JPEG and PNG images synced from your organization's machines in the **Data** tab, filtered by location, machine, dataset, and tags
-- Add and remove an image's tags, and add the image to or remove it from datasets
-- Create, rename, merge, and delete datasets in the **Data** tab's **DATASETS** view
+| Card             | What you can do                                                                                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Camera or sensor | Watch the live feed or refresh sensor readings. **Latest Capture** shows the most recent cloud record (version 1.30.0 or later).                                                                                      |
+| Data manager     | Tap **Sync** to [request a sync and check the result](/data/capture-sync/capture-and-sync-data/#verify-sync-on-your-phone) (version 1.30.0 or later).                                                                 |
+| Motor            | Adjust speed and direction from the [motor card](/tutorials/control/control-motor/#option-2-control-from-the-mobile-app).                                                                                             |
+| Gripper          | Open or close the gripper. **Percent open** (version 1.33.0 or later) appears only if the [gripper supports it](/hardware/common-components/add-a-gripper/).                                                          |
+| Arm              | [Set joint positions or a pose](#move-an-arm-from-its-card), or [use your phone or hands](/teleop/phone/) to move the arm. Hand control requires version 1.33.0 or later and an iPhone with a TrueDepth front camera. |
 
-The mobile app is available on the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) and [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US).
+For resources that support `DoCommand`, you can [save commands as favorites](/reference/sdks/docommand/#save-commands-as-favorites).
 
-<a href="https://apps.apple.com/vn/app/viam-robotics/id6451424162" target="_blank">
-  <img src="/appstore.png" width="200px" alt="apple store icon" class="center-if-small" >
-</a>
+### Check a live reading
 
-<a href="https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US" target="_blank">
-  <img src="/googleplay.png" width="200px" alt="google play store icon" class="center-if-small" >
-</a>
+1. Open the machine and check that a green dot appears next to its name.
+1. Open **Control** and expand the camera or sensor card.
+   For a camera, look for movement in the live feed.
+   For a sensor, check **GetReadings** and watch **Updated at** advance, or tap the refresh icon to request another reading.
+
+In version 1.30.0 and later, **Latest Capture** shows the last reading or image synced to the cloud, not a live one.
+Check its timestamp before using it to diagnose a problem.
+See [Verify sync on your phone](/data/capture-sync/capture-and-sync-data/#verify-sync-on-your-phone).
+
+### Choose a layout
+
+Tap the grid icon next to search to open **Layout**.
+Tap **Add saved layout**, choose a layout from your organization, then tap **Apply**.
+This changes your view of this part. Organization owners can create shared layouts with **+** and edit them from the saved layout's menu.
+Edits to a shared layout affect everyone who uses it.
+
+If a card is missing, clear the search and resource filters and expand any collapsed folders.
+A layout can hide a card or omit a resource added later.
+Tap **Reset** in **Layout** to return to the default view.
+To customize your view, drag cards to reorder them, use the eye icon to hide or show cards, then tap **Apply**.
+If a saved layout is selected, first tap **...** next to its name and tap **Remove**.
+
+### Move an arm from its card
+
+In version 1.28.0 and later, expand the arm's card on **Control**.
+Keep the area around the arm clear.
+To stop the arm while it's moving, tap **STOP** on its card.
+
+- **Joint Positions** tab: fine and coarse step buttons move each joint 1 or 10 degrees.
+- **Pose Values** tab: with **Live** on, an arrow pad moves the arm in X, Y, and Z. With **Live** off, X, Y, and Z have fine and coarse step buttons of 1 or 10 mm. The orientation values have step buttons of 0.01 or 0.1 in both modes.
+- **Live** is on by default and moves the arm with each step. Turn it off to set several values, then tap **Execute** to move the arm.
+- In the `world` frame, pose moves go through the machine's motion service. A **Motion service** picker appears when the machine has more than one. In the `local` frame, the arm moves itself.
+- For an arm that supports manual mode, a **Manual** switch on the card turns manual mode on and off (Viam mobile app 1.29.0 or later).
+
+For tasks outside **Control**, see [machine status and favorites](/monitor/monitor/), [logs and configuration](/monitor/troubleshoot/#investigate-a-problem-on-your-phone), and [images and datasets](/data/mobile-images/).

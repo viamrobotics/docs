@@ -5,12 +5,14 @@ weight: 30
 layout: "docs"
 type: "docs"
 description: "Apply tags to captured binary data so you can filter it, build datasets, or scope a delete operation."
-capabilities: ["datasets", "data-storage"]
+capabilities: ["datasets", "data-storage", "mobile-app"]
 diataxis: how-to
 ---
 
 Tags are short labels you attach to captured items.
 Use them to mark which items have been reviewed, group items by source or condition, build a dataset for ML training, or narrow the scope of a delete operation.
+
+To tag JPEG or PNG images from your phone, see [Browse and organize images on your phone](/data/mobile-images/#tag-the-image-and-add-it-to-a-dataset).
 
 A few important boundaries:
 

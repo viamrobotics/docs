@@ -16,7 +16,7 @@ aliases:
 date: "2024-12-04"
 updated: "2025-09-11"
 description: "Upload data to Viam from your local computer or mobile device using the data client API or the Viam mobile app."
-capabilities: ["data-capture"]
+capabilities: ["data-capture", "mobile-app"]
 diataxis: how-to
 ---
 
@@ -72,7 +72,7 @@ Unlike the data management service, the [`FileUploadFromPath`](/reference/apis/d
 The Viam mobile app lets you upload images directly from your phone, bypassing the normal capture and sync process.
 This is useful for quickly collecting training images for machine learning models.
 
-Install the app from the [App Store](https://apps.apple.com/vn/app/viam-robotics/id6451424162) or [Google Play](https://play.google.com/store/apps/details?id=com.viam.viammobile&hl=en&gl=US) if you haven't already.
+[Install the Viam mobile app and sign in](/monitor/mobile-app/) if you haven't already.
 
 1. In the app, select an organization, then tap **Locations** and navigate to the machine you want the data associated with.
    To switch organizations, tap the organization name at the top of the screen.
@@ -81,7 +81,8 @@ Install the app from the [App Store](https://apps.apple.com/vn/app/viam-robotics
    To pick more images, tap **+** at the top of the **Upload Images** screen.
 4. Tap **Upload** at the bottom of the screen.
 
-Uploaded images are associated with the machine part you selected but not with a specific component or method.
+Uploaded images are associated with the machine's main part and have no component or method.
+[Find the uploaded image, tag it, and add it to a dataset on your phone](/data/mobile-images/).
 
 ## Next steps
 
