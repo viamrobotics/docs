@@ -152,6 +152,37 @@ A method that returns an error marks its span with an error status, so a failed 
 Retrieve and inspect traces with the `viam traces` CLI commands.
 See [Traces](/monitor/troubleshoot/#traces) and [Work with traces](/cli/manage-your-fleet/#work-with-traces).
 
+## Find the logs for a request
+
+When tracing is enabled, `viam-server` vX.Y.Z and later and Go modules built with the same version of the Go SDK add the IDs of the current request's trace to the logs they write for it.
+Two kinds of log line carry a `trace_id` and a `span_id` field:
+
+- The debug-level log line that `viam-server` writes for each gRPC request it serves.
+- Any log line written with one of the Go logger's context-aware methods, such as `CInfof` or `CErrorw`, when you pass it the `ctx` of the request.
+
+To see every log line from one request, search the logs for its trace ID.
+On the **LOGS** tab, enter the trace ID in the keyword filter.
+From the command line, pass it to `--keyword`:
+
+```sh {class="command-line" data-prompt="$"}
+viam machines logs --machine <machine-name-or-id> --keyword <trace-id>
+```
+
+The search matches logs from `viam-server` and from every Go module the request passed through, because they share one trace ID.
+The `span_id` field narrows a line down to one method call within that trace.
+
+In a Go module, pass the `ctx` your method receives to the logger so its logs are included:
+
+```go
+func (s *mySensor) Readings(ctx context.Context, extra map[string]interface{}) (map[string]interface{}, error) {
+    s.logger.CInfof(ctx, "reading from %s", s.cfg.SourceURL)
+    // ...
+}
+```
+
+A log line written with a plain method such as `Infof`, or with a `ctx` that does not come from a request, has no trace ID.
+Logs from Python and C++ modules do not include trace IDs.
+
 ## Export metrics
 
 `viam-server` v1.16.0 and later can also export OpenTelemetry metrics to an OTLP collector over gRPC.
