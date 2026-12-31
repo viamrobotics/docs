@@ -34,19 +34,20 @@ For an explanation of each widget type and the query model behind them, see [Dat
 
 ### GPS
 
-Displays the current location reported by a movement sensor on a map.
+Displays the locations captured from a movement sensor on a map.
 
 1. Choose a movement sensor from the **Movement sensor name** dropdown.
-1. Set the **Refresh rate** in seconds.
+1. Set the **Refresh rate** in seconds. The default is 1, which queries your data every second. Unless you need live positions, set it to 30 or more to reduce [query load and cost](/monitor/dashboards/overview/#query-performance-and-cost).
 1. Click **Save**.
 
 ### Stat
 
 Displays a computed value from a sensor. By default, this is the most recent reading, but you can apply windowing and aggregation to show values like the average temperature across your fleet over the last hour.
 
-1. Choose a sensor from the **Sensor name** dropdown.
+1. Choose a sensor from the **Resource name** dropdown.
+1. Choose a capture method (for example, **Readings**).
+1. Set a title, units, and **Refetch rate** in seconds.
 1. Select the reading to display from the **Path** dropdown.
-1. Set a title, unit suffix, and refresh rate.
 1. To aggregate data, configure a **Window method** and **Aggregation method**. See [The query model](/monitor/dashboards/overview/#the-query-model) for details on these options.
 1. Click **Save**.
 
@@ -54,6 +55,8 @@ Displays a computed value from a sensor. By default, this is the most recent rea
 
 Displays a graph of sensor readings over time.
 You can add multiple lines to compare readings from different sensors or fields on the same graph.
+
+Set the **Refetch rate** in seconds for the whole widget. Each line runs its own query at that rate.
 
 To configure each line:
 
@@ -70,7 +73,7 @@ To configure each line:
    - **Max**: highest value in each window
    - **Sum**: total of all values in each window
    - **Custom query**: a custom MQL aggregation pipeline (see [Custom queries](/monitor/dashboards/custom-queries/))
-1. Optionally select an **Aggregation method** to combine data across machines. The same methods are available: Average, Count, Min, Max, Sum, and Custom query. See [The query model](/monitor/dashboards/overview/#the-query-model) for details.
+1. Optionally select an **Aggregation method** to combine data across machines. The available methods are None, Average, Count, Min, Max, and Sum. See [The query model](/monitor/dashboards/overview/#the-query-model) for details.
 1. Click **Save**.
 
 ### Table
@@ -78,20 +81,11 @@ To configure each line:
 Displays a grid of sensor readings.
 Each row is a reading and each column is a field.
 
-Tables support two display methods:
-
-**Columns** (no MQL required):
+You define the columns with a custom MQL query:
 
 1. Choose a sensor from the **Resource name** dropdown.
 1. Choose a capture method.
-1. Configure each column with its own data source and aggregation method.
-1. Click **Save**.
-
-**Custom query** (MQL):
-
-1. Choose a sensor from the **Resource name** dropdown.
-1. Choose a capture method.
-1. Set the refetch rate and time range in seconds.
+1. Set the **Refetch rate** in seconds. The time range comes from the dashboard's **Timeframe** filter.
 1. Write a custom MQL aggregation pipeline to transform your data into columns.
 
    For example, given sensor data with nested readings:
@@ -132,8 +126,11 @@ Use the filter bar at the top of a dashboard to scope which data the widgets dis
 - **Machine**: show data from a specific machine.
 - **Fragment**: show data from machines that use a specific fragment.
 - **Timeframe**: set the time range for historical data. The default is the last hour. You can use relative times like `now-1h` or `now-30m`, or set absolute start and end times.
+- **Source**: choose where widgets read data from. **Default** reads standard storage. **Hot data store** is faster but has only recent data, and only from capture methods that you [configure to sync to it](/data/hot-data-store/#configure).
 
-Filters apply to all widgets in the dashboard.
+Filters and the source apply to all widgets in the dashboard. They are stored in the page URL, not in the dashboard, so opening the dashboard from the dashboard list resets them. To keep a combination, bookmark or share the URL.
+
+If your widgets load slowly, see [Query performance and cost](/monitor/dashboards/overview/#query-performance-and-cost).
 
 ## Manage dashboards
 

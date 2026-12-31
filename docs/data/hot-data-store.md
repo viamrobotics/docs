@@ -86,7 +86,9 @@ retains. A scheduled cleanup job runs hourly and removes documents with a
 ## Query
 
 Queries execute against blob storage by default. To query the hot data store,
-specify it as the data source in your query.
+specify it as the data source in your query. In a
+[data dashboard](/monitor/dashboards/create-dashboards/#filter-dashboard-data),
+select **Hot data store** from the **Source** dropdown in the filter bar.
 
 {{< tabs >}}
 {{% tab name="Python" %}}

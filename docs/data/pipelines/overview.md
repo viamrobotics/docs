@@ -18,7 +18,7 @@ Pipelines are useful when:
 
 - **Your aggregation queries take too long.** If computing averages, counts, or rollups over raw data takes more than a few seconds, a pipeline pre-computes the result so you query a summary instead of scanning raw readings.
 - **You need the same computation on a schedule.** Hourly averages, daily counts, per-location rollups. A pipeline runs the query automatically and stores the result. No scripts, no cron jobs on your machine.
-- **You're feeding results into other tools.** Dashboards, alerts, or downstream pipelines can query the pipeline sink directly. The output is a small, stable collection that doesn't grow with your raw data volume.
+- **You're feeding results into other tools.** Apps you build, alerts, or downstream pipelines can query the pipeline sink directly. The output is a small, stable collection that doesn't grow with your raw data volume.
 
 Pipelines are not necessary when:
 
