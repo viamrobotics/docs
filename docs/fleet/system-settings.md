@@ -11,7 +11,7 @@ aliases:
   - /manage/fleet/system-settings/
 ---
 
-Configure system-level settings for deployed machines. These settings are managed by `viam-agent` and configured in your machine's JSON configuration under the agent config section. You can configure them directly on a machine or deploy them fleet-wide through a fragment.
+Configure system-level settings for deployed machines. Most of these settings are managed by `viam-agent` and live under the `agent` key of your machine's JSON configuration. The tunneling, TLS, and bind address settings are different: `viam-server` reads them from a top-level `network` object, alongside `agent`, not inside it. You can configure all of them directly on a machine or deploy them fleet-wide through a fragment.
 
 ## Agent version control
 
@@ -123,7 +123,14 @@ By default, `viam-server` uses TLS for all connections. To disable TLS (for deve
 
 ## Configure bind address and port
 
-By default, a machine connected to Viam listens on port 8080 on all network interfaces. A `viam-server` that runs from a local configuration file with no `cloud` section listens on `localhost:8080`. To change the bind address:
+By default, `viam-server` listens on port 8080.
+You can always reach it from the machine itself at `localhost:8080`.
+A machine connected to Viam also listens on all its other network interfaces, so other devices on the network can reach it.
+A `viam-server` that runs only from a local configuration file, without connecting to Viam, listens on `localhost` only.
+
+To change the address or port, set `bind_address` in a `network` object at the top level of the machine's JSON configuration, alongside `agent`, not inside it.
+`bind_address` replaces the default address and port.
+To keep `localhost` access, bind to all interfaces (`0.0.0.0` or an empty host, as in `:8081`) rather than to a single IP address:
 
 ```json
 {
@@ -133,7 +140,21 @@ By default, a machine connected to Viam listens on port 8080 on all network inte
 }
 ```
 
-You can also add the same `network` object to the machine's local credentials file, `/etc/viam.json` by default, next to its `cloud` object. `viam-server` uses the local value only when the machine's configuration in the Viam app doesn't set `bind_address`. If both set it, the value in the Viam app applies. `viam-server` reads the local file when it starts, so restart `viam-server` after you change it.
+### Set the bind address in the local credentials file
+
+You can also set `bind_address` in the machine's local credentials file (`/etc/viam.json` by default), next to the `cloud` object:
+
+```json
+{
+  "cloud": { ... },
+  "network": {
+    "bind_address": "0.0.0.0:8081"
+  }
+}
+```
+
+- If the machine's configuration in the Viam app also sets `bind_address`, the value in the Viam app applies.
+- `viam-server` reads this file only when it starts. Restart `viam-server` after you change it.
 
 ## Configure OS package updates
 
