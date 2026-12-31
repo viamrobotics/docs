@@ -53,8 +53,9 @@ Click **Add machine**, select a location, and click **Choose**.
 To put the machine in a new location, type the location's name and click **Create location "&lt;name&gt;"** instead.
 Then enter a name for the machine and click **Add machine**.
 
-The app opens your new machine's page on the **CONFIGURE** tab.
-The tab shows a banner titled **Set up your machine**.
+The app opens your new machine's page on the **3D SCENE** tab, with the AI assistant beside it.
+Click the **CONFIGURE** tab.
+It shows a banner titled **Set up your machine**.
 
 ## 2. Open the setup wizard
 

@@ -117,7 +117,7 @@ viam machines part list --machine <machine-name-or-id>
 
 Replace the placeholder values with your machine name or ID.
 You can find the machine name on the machine's page in the Viam app.
-To find the machine ID, click the **...** menu on the machine's page and select **Copy machine ID**.
+To find the machine ID, open the machine's **CONFIGURE** tab and click the copy icon next to **Machine ID** in the machine settings card's **Details** section. The ID is also in the page URL, after `/machine/`.
 
 ## Set up offline alerts
 
