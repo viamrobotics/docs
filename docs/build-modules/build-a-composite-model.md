@@ -260,6 +260,13 @@ Check that the API is in the list you pass to `RegisterMultiAPI` and that you pa
 
 {{% /expand %}}
 
+{{% expand "model \"...\" attempts to register api \"...\" more than once" %}}
+
+The list you pass to `RegisterMultiAPI` names the same API twice, so the module panics at startup.
+Remove the duplicate, then rebuild the module.
+
+{{% /expand %}}
+
 {{% expand "model \"...\" does not implement declared api \"...\"" %}}
 
 The constructor returned a resource that doesn't serve one of the APIs the model is registered under.
