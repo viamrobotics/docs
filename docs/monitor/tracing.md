@@ -158,6 +158,8 @@ See [Traces](/monitor/troubleshoot/#traces) and [Work with traces](/cli/manage-y
 Earlier versions ignore the variables below without logging anything.
 Metrics export is separate from the `tracing` config block: you turn it on with an environment variable, not in the machine config, and it does not require tracing to be enabled.
 
+### Turn on metrics export
+
 Set `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT` to the collector's URL, including the scheme:
 
 ```sh {class="command-line" data-prompt="$"}
@@ -174,12 +176,51 @@ Use `http://` for a collector without TLS and `https://` for one with TLS.
 Unlike the tracing `otlpendpoint` field, which takes `<collector-host>:4317`, a value without a scheme such as `localhost:4317` does not work: `viam-server` logs `Failed to set up OTLP metrics export` and exports nothing.
 When export starts, `viam-server` logs `Exporting OTLP metrics` with the endpoint.
 
+### Configure the exporter
+
 The exporter also reads the standard OpenTelemetry environment variables, including `OTEL_EXPORTER_OTLP_HEADERS` for authentication headers, `OTEL_EXPORTER_OTLP_TIMEOUT`, and `OTEL_METRIC_EXPORT_INTERVAL` (default 60 seconds).
 Metrics carry the resource attribute `service.name=viam-server` and, on a machine connected to Viam, `viam.part.id` set to the machine part ID.
 `OTEL_SERVICE_NAME` and `OTEL_RESOURCE_ATTRIBUTES` override these attributes.
+
+### Exported metrics
+
+#### RPC metrics
 
 `viam-server` exports `rpc.client.duration` for calls it makes to modules and remote machines.
 For Viam API requests it serves, `viam-server` v1.20.0 and later export `viam.resource.request.duration`, a histogram in milliseconds with the attributes `rpc.service`, `rpc.method`, `rpc.grpc.status_code`, and `viam.resource.name`.
 `viam.resource.name` is the name of the resource the request targets, and is left off for requests that don't target a resource or that name a resource not on the machine.
 For streaming requests, the duration is how long the stream stays open.
 Earlier versions export the standard `rpc.server.duration` instead.
+
+#### Process metrics
+
+`viam-server` v1.22.0 and later also export process metrics, for `viam-server` itself and for each module process:
+
+<!-- prettier-ignore -->
+| Metric | Type | Unit | Description |
+| ------ | ---- | ---- | ----------- |
+| `process.cpu.time` | Counter | s | CPU seconds the process has used, with the attribute `cpu.mode` set to `user` or `system`. |
+| `process.uptime` | Gauge | s | How long the process has been running. |
+| `process.memory.usage` | UpDownCounter | By | Physical memory in use (resident set size). |
+| `process.memory.virtual` | UpDownCounter | By | Committed virtual memory. |
+
+A module process's metrics carry the attribute `viam.module.name`, set to the module's name in the machine config.
+`viam-server`'s own process metrics have no `viam.module.name`.
+When a module restarts, its metrics describe the new process, so `process.cpu.time` and `process.uptime` start again from zero.
+
+#### Network metrics
+
+`viam-server` v1.22.0 and later also export the machine's network metrics, on Linux and Windows only:
+
+<!-- prettier-ignore -->
+| Metric | Unit | Description |
+| ------ | ---- | ----------- |
+| `system.network.io` | By | Bytes received and transmitted, per interface. |
+| `system.network.packet.count` | {packet} | Packets received and transmitted, per interface. |
+| `system.network.errors` | {error} | Network errors, per interface. |
+| `system.network.packet.dropped` | {packet} | Packets dropped, per interface. |
+| `viam.network.socket.count` | {socket} | Sockets in use, with the attribute `network.transport` set to `tcp` or `udp`. |
+| `viam.network.socket.queue.length` | By | Linux only. Total length of all socket queues, by `network.transport` and `network.io.direction`. A listening TCP socket adds the number of connections in its accept backlog to the `receive` total. |
+| `viam.network.udp.drops` | {packet} | Linux only. Datagrams dropped by the UDP sockets that are open now, so it falls when one of them closes. |
+
+The per-interface metrics carry the attributes `network.interface.name` and `network.io.direction` (`receive` or `transmit`).
