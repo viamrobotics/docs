@@ -71,7 +71,7 @@ Whether a composite is one struct or a base struct behind per-API facades, every
 A call reaches the same implementation whether it goes through an API's client or through the composite's own handle, such as the one `resource.NamedFromProvider` returns.
 Don't define `DoCommand` or `Status` on a facade.
 The handle sends these calls to the part for its canonical API, the API that sorts first alphabetically, so a facade's own version would answer some calls and not others.
-The one exception is `rdk:service:mlmodel`, which always sorts last because its gRPC service has no `DoCommand` method, so it is never the canonical API.
+`rdk:service:mlmodel` is the exception to the alphabetical order: it always sorts last, because its gRPC service has no `DoCommand` method, so it is never the canonical API.
 For a model serving `rdk:component:camera` and `rdk:component:movement_sensor`, the canonical API is the camera.
 
 The handle exposes only these shared methods, not any one API's own methods.
