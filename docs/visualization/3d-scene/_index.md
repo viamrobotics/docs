@@ -85,12 +85,15 @@ To try motion without risking hardware:
 
 ## What the scene renders
 
-The scene draws four kinds of element, each with its own appearance:
+The scene draws five kinds of element, each with its own appearance:
 
 - **Component frames** render as sets of red, green, and blue coordinate axes (X, Y, and
   Z), one per component, positioned by each frame's translation and orientation.
 - **Geometries** render as translucent shapes (a box, sphere, capsule, or cylinder) at the frame they
   are attached to.
+- **Arm 3D models** show what each link looks like, if the arm provides models, and render
+  together with the link's collision geometry. To draw only one of the two, change **Settings** >
+  **Scene** > **Arm Models**.
 - **Point clouds** from depth cameras render as colored point sets.
 - **Custom visuals** render as whatever their transforms describe: markers, arrows, lines,
   meshes, or extra geometries, published while the machine runs.
@@ -100,17 +103,18 @@ The scene draws four kinds of element, each with its own appearance:
 Every element of your machine's state in the scene traces back to one source. Select an
 entity in the **World** panel to follow it back to the component or service that produced it.
 
-| Element in the scene | Comes from                                                                  |
-| -------------------- | --------------------------------------------------------------------------- |
-| Component frame      | The frame system, from each component's frame configuration                 |
-| Attached geometry    | A component's `frame.geometry` in configuration                             |
-| Point cloud          | A depth camera, streamed live when the machine is online                    |
-| Custom visual        | A world state store service: the built-in store, or one a module implements |
+| Element in the scene | Comes from                                                                    |
+| -------------------- | ----------------------------------------------------------------------------- |
+| Component frame      | The frame system, from each component's frame configuration                   |
+| Attached geometry    | A component's `frame.geometry` in configuration                               |
+| Arm 3D model         | The arm, through [`Get3DModels`](/reference/apis/components/arm/#get3dmodels) |
+| Point cloud          | A depth camera, streamed live when the machine is online                      |
+| Custom visual        | A world state store service: the built-in store, or one a module implements   |
 
 Frames and geometry appear because they are part of the machine's configuration, which the
-scene reads whenever you open the tab. Point clouds stream from depth cameras while the
-machine is online, and custom visuals appear only while a world state store service holds
-them.
+scene reads whenever you open the tab. Arm 3D models load from the arm, and point clouds
+stream from depth cameras, while the machine is online. Custom visuals appear only while a
+world state store service holds them.
 
 The scene also draws things that aren't your machine's reported state: a Move mode preview,
 a replayed plan and its obstacles, and Build mode edits you haven't saved yet.
