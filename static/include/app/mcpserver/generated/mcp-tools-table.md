@@ -1,6 +1,7 @@
 | Tool | Category |
 | ---- | -------- |
 | `get_registry_item_information` | Read-only |
+| `list_data_pipelines` | Read-only |
 | `list_datasets` | Read-only |
 | `list_favorite_machines` | Read-only |
 | `list_machines` | Read-only |
@@ -51,6 +52,7 @@
 | `delete_sequences` | Write (destructive) |
 | `remove_favorite_machine` | Write (destructive) |
 | `remove_sequences_from_dataset` | Write (destructive) |
+| `rename_dataset` | Write (destructive) |
 | `set_machine_config` | Write (destructive) |
 | `set_machine_config_properties` | Write (destructive) |
 | `stop_simulation` | Write (destructive) |
