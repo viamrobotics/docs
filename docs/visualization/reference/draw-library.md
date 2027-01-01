@@ -52,7 +52,9 @@ on [Transform metadata](/visualization/reference/transform-metadata/).
 `NewSnapshot` builds a loadable
 [scene snapshot](/visualization/viam-visualization/#save-and-load-scene-snapshots); its
 options set the starting scene camera, the reference grid, default point rendering, and
-whether arms render as colliders, models, or both.
+whether the 3D models of components with kinematics, such as arms, render as colliders,
+models, or both. Set that last one with `WithRenderComponentModels`; `WithRenderArmModels`
+is a deprecated alias for it.
 
 ## What's next
 
